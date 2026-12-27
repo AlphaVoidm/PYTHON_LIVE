@@ -39,7 +39,7 @@ what the Round 10 audit found missing.
 | K1 | Program & sequential execution | A script is executed statement-by-statement, top to bottom; execution ends when statements run out; an unhandled error stops the run | 3 | Foundational | Fully taught |
 | K2 | Expression evaluation | Every expression evaluates/reduces to exactly one value; evaluation proceeds inside-out by precedence; step traces show intermediate values | 4 | Foundational→intermediate | Fully taught (trace technique can be strengthened — see §Gaps) |
 | K3 | Statement vs expression | Assignment is a statement (binds, returns nothing usable); a bare expression evaluates a value that is then discarded; they are not interchangeable | 4 | Intermediate practical | Fully taught |
-| K4 | Output & the evaluation driver (REPL vs script) | `print()` displays a value; REPL echoes expression values, scripts do not; same language, two drivers | 2 | Foundational | Fully taught |
+| K4 | Output & the evaluation driver (REPL vs script) | `print()` displays a value; REPL echoes expression values, scripts do not; same language, two drivers | 3 | Foundational | Fully taught |
 | K5 | Errors & traceback reading | SyntaxError (parse-time, caret at fault) vs runtime exceptions (NameError/TypeError/ValueError…); read: location → code line → exception name → explanation; errors are normal debugging input | 4 | Intermediate practical | Fully taught |
 | K6 | Compile-then-run mechanism (bytecode, PVM) | Source is compiled to bytecode, then interpreted instruction-by-instruction; the "line-by-line" model is a simplification of this | 2 | Foundational (mental model only) | Introduced; mechanism depth **Missing** (see G6) |
 
@@ -60,8 +60,8 @@ what the Round 10 audit found missing.
 |----|---------|------------------|---------|-------|--------------|
 | K13 | Mutable vs immutable types | Some types' objects can be changed in place (list, dict, set); others cannot (int, float, str, bool, tuple-as-container); immutability is a property of the type's objects | 4 | Intermediate practical | Fully taught |
 | K14 | Mutation vs rebinding | Changing an object's contents (visible to all aliases) vs binding a name to a different object (visible only through that name); conflating them is the central beginner bug class of M01 | 5 | Intermediate practical | Fully taught |
-| K15 | Augmented assignment (`+=`) asymmetry | `+=` mutates mutable operands in place but rebinds for immutable operands; on a list slot holding a tuple it rebinds the slot, on a list it extends the same object | 4 | Intermediate practical | Introduced (formal rule + slot cases belong with sequences) |
-| K16 | Copying objects | Assignment never copies; a copy is an equal object with a different identity; shallow copies duplicate the outer container and share inner objects; deep copies duplicate reachable structure | 4 | Intermediate practical | **Missing in lessons** (1.2 pointer promised it; 1.3 does not teach it — audit G2). Pilot destination: introduced at M01 close, taught with lists |
+| K15 | Augmented assignment (`+=`) asymmetry | `+=` mutates mutable operands in place but rebinds for immutable operands; on a list slot holding a tuple it rebinds the slot, on a list it extends the same object | 4 | Intermediate practical | Fully taught (core rule: list/int/str, Lesson 1.3 + Lab 1.3a); tuple-slot case = Optional advanced (B2 Ex. 6-6), formalised with sequences |
+| K16 | Copying objects | Assignment never copies; a copy is an equal object with a different identity; shallow copies duplicate the outer container and share inner objects; deep copies duplicate reachable structure | 4 | Intermediate practical | **Fully taught (shallow)** in 1.3 (`list(x)`/`x.copy()`, Lab 1.3b, debugging procedure); deep copy deferred to collections (destination named in 1.3). *Corrected in validation — Round 10 audit's "pointer unfulfilled" was inaccurate* |
 | K17 | Hashability as immutability's consequence | Hashable = usable as dict key/set member; requires hash code stable for the object's lifetime + consistent with equality; tuples hashable iff all items are; frozenset always | 3 | Intermediate practical | **Missing in lessons, deferral unstated** (audit G1). Destination: collections (dict/set) module |
 | K18 | `is` discipline & singletons | `is`/`is not` reserved for singletons (`None`, sentinels); never for value comparison (interning makes `is` on strings/small ints *sometimes* true — implementation detail, never to be depended on) | 4 | Intermediate practical | Introduced; explicit rule recommended (B2 boxed warning) |
 | K28 | Relative immutability of tuples | A tuple's *contents' identities* never change, but a contained mutable object's value can; hence a tuple's value can change and may be unhashable | 3 | Advanced conceptual (note-level in M01) | Optional advanced note at M01; full treatment with tuples/hashability |
@@ -105,9 +105,10 @@ Deferred branches: K8+K10 ──► K25 parameters;  K9 ──► K24 scope; K10
 
 Prerequisite rule enforced by the graph: nothing in C uses a term before B
 defines it; K16 (copying) is the first concept that *requires* K10+K11+K13
-together — which is why the pilot places it at the M01 close / lists
-boundary rather than inside 1.2, and why 1.2's current pointer (before
-K11/K13 exist) cannot be kept as-is.
+together. Validation finding: the existing lessons already honour this —
+1.2's forward pointer ("Lesson 1.3 shows how to make an actual copy") is
+fulfilled inside 1.3 after K11/K13 are established there, so the pointer
+stands; P2 only names the deep-copy destination explicitly.
 
 ## Cross-source disagreements found (and pilot resolutions)
 

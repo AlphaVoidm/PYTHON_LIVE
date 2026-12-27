@@ -98,8 +98,9 @@ Afterword · Appendices A–D (installing, editors, getting help, git) · Index.
    walkthrough + "you're in good company" normalisation, at Ch.2 already.
 2. **Explain-why exercises:** the valid-typo question (printed p.23) tests
    model, not recall.
-3. **Association language** quietly avoids the box trap that B7 falls
-   into — names associate values, without claiming storage mechanics.
+3. **Association framing** (with an occasional storage verb, "holds a
+   value") avoids the explicit box trap that B7 falls into — but develops
+   no consequences from it.
 4. **Syntax-vs-name error distinction** made concrete before flow control.
 
 ## Limitations / outdated material

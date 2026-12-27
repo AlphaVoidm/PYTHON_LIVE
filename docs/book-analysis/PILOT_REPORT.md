@@ -53,12 +53,16 @@ Full-book review (L4): completed for **no** source. No book is described as
    Evaluation/error technique: B7 reduction traces + B1 deliberate-error
    exercises. No concept in K1–K23 lacks an inspected owner or an explicit
    gap entry.
-3. **Three audit gaps confirmed against sources and given named homes:**
-   copying (K16 — B5 §5.6 shallow copy at M01 close; 1.2's pointer must be
-   repaired in P2), hashing (K17 — B2 "What is Hashable" → collections
-   module deferral), scope depth (K24 — B5 Ch.9/10 destinations located,
-   inspection pending). Each was previously *silent*; the map makes them
-   explicit deferrals, which is what the directive requires.
+3. **Audit gaps re-examined against sources and given named homes:**
+   hashing (K17 — B2 "What is Hashable" → collections module deferral) and
+   scope depth (K24 — B5 Ch.9/10 destinations located, inspection pending)
+   were previously *silent* in the lessons; the map makes them explicit
+   deferrals. Copying (K16) was listed from the Round 10 audit as
+   "promised but not taught" — **corrected by the Round 13 validation's
+   first-hand re-read**: Lesson 1.3 does teach shallow copying
+   (`list(x)`/`x.copy()`, Lab 1.3b), so the residual P2 item is only
+   naming the deep-copy destination. See
+   [`P1-VALIDATION-P2-PLAN.md`](../reviews/P1-VALIDATION-P2-PLAN.md).
 4. **One genuine source-side gap:** the float *representation* surprise
    (0.1+0.2) is taught by **none** of the pilot beginner books (B5/B7/B1
    are qualitative). The matrix records this honestly (G4): M02 must build
@@ -103,12 +107,14 @@ These are **user decisions**; the pilot records them, it does not settle them:
 
 ## 6. Proposed next step *if* the pilot is approved
 
-P2 (bounded, per the Round 10 audit remediation plan): revise Lessons
-1.1–1.3 without breaking their audited strengths — measurable objectives in
-the lesson bodies; explicit deferral notes with destinations (K17 hashing,
-K24 scope, K16 copying + pointer repair); book citations for 1.2/1.3 from
-the verified matrix rows; Part 6K professional-application sections;
-comparison tables (identity/equality, mutation/rebinding); explain-why
-assessments (B1 valid-typo pattern); B2-final re-verification pass for
-every Ch.6-derived claim. Estimated as the audit's P2 — scoped in the
-review round, not started here.
+P2 (bounded, per the Round 10 audit remediation plan as corrected by the
+Round 13 validation): revise Lessons 1.1–1.3 without breaking their audited
+strengths — measurable objectives in the lesson bodies; explicit deferral
+notes with destinations (K17 hashing, K24 scope; deep-copy naming);
+traceback-anatomy and evaluation-trace additions; book citations for
+1.2/1.3 from the verified matrix rows; Part 6K professional-application
+sections; comparison tables (identity/equality, mutation/rebinding);
+explain-why assessments (B1 valid-typo pattern); B2-final re-verification
+pass for every Ch.6-derived claim. Scoped concretely in
+[`P1-VALIDATION-P2-PLAN.md`](../reviews/P1-VALIDATION-P2-PLAN.md); not
+started here.
