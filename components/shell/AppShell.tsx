@@ -5,19 +5,17 @@ import { usePathname } from "next/navigation";
 import {
   Check,
   ChevronRight,
-  Circle,
   Coins,
-  FlaskConical,
   Home,
+  Lock,
   Map,
   Moon,
-  Sparkles,
   Sun,
   Turtle,
   Zap,
 } from "lucide-react";
 import { useThemeMotion } from "@/app/providers";
-import { PixelLandscape } from "@/components/art/PixelArt";
+import { PixelAvatar, PixelLandscape } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { lessonId, rankFor, RANKS, useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -72,7 +70,7 @@ export function TopBar() {
         {lesson && mod ? (
           <nav
             aria-label="Breadcrumb"
-            className="hidden xl:flex items-center gap-1.5 ml-4 text-sm min-w-0"
+            className="hidden xl:flex items-center gap-1.5 ml-4 text-sm min-w-0 border-2 border-line bg-surface2 px-3 py-2"
           >
             <span className="text-accent font-display font-semibold truncate max-w-64">
               Module {mod.order}: {mod.title}
@@ -95,7 +93,7 @@ export function TopBar() {
             className="hidden lg:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold"
             title={`Rank: ${rankFor(completed.length)}`}
           >
-            <Sparkles size={15} className="text-accent" aria-hidden />
+            <PixelAvatar className="w-6 h-6 border border-line shrink-0" />
             Lv {completed.length + 1}
           </span>
           <div
@@ -180,7 +178,7 @@ export function RailNav() {
               <p className="font-display font-bold text-[15px] leading-snug mb-3">
                 {mod.title}
               </p>
-              <ol className="relative ml-2 border-l-2 border-dashed border-line pl-5 space-y-1">
+              <ol className="space-y-1.5">
                 {mod.lessons.map((lesson) => {
                   const globalIdx = ALL_LESSONS.findIndex((l) => l.href === lesson.href);
                   const done = isComplete(lessonId(lesson.moduleSlug, lesson.slug));
@@ -192,43 +190,49 @@ export function RailNav() {
                     ),
                   ) && !done;
                   return (
-                    <li key={lesson.href} className="relative">
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "absolute -left-[27px] top-2.5 grid place-items-center w-[18px] h-[18px] border-2 border-line",
-                          done
-                            ? "bg-good text-black"
-                            : isCurrent
-                              ? "bg-pyyellow text-black"
-                              : "bg-surface2 text-muted",
-                        )}
-                      >
-                        {done ? (
-                          <Check size={12} strokeWidth={3.5} />
-                        ) : (
-                          <Circle size={8} fill="currentColor" />
-                        )}
-                      </span>
+                    <li key={lesson.href}>
                       <Link
                         href={lesson.href}
                         aria-current={isCurrent ? "step" : undefined}
                         className={cn(
-                          "block px-3 py-2.5 border-2 border-l-4 text-[15px] leading-snug",
+                          "flex items-center gap-2.5 px-2.5 py-2.5 border-2",
                           isCurrent
-                            ? "border-accent border-l-accent bg-surface2 font-semibold"
-                            : "border-transparent border-l-transparent hover:border-line hover:bg-surface",
+                            ? "border-accent bg-surface2 font-semibold"
+                            : "border-transparent hover:border-line hover:bg-surface",
                           locked && "opacity-60",
                         )}
                       >
-                        <span className="font-pixel text-[10px] text-muted block mb-0.5">
-                          {mod.order}.{lesson.order}
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "grid place-items-center w-8 h-8 border-2 border-line shrink-0 font-pixel text-[10px]",
+                            done
+                              ? "bg-good text-black"
+                              : isCurrent
+                                ? "border-pyyellow bg-pyyellow text-black"
+                                : "bg-surface2 text-muted",
+                          )}
+                        >
+                          {done ? (
+                            <Check size={15} strokeWidth={3.5} />
+                          ) : (
+                            `${mod.order}.${lesson.order}`
+                          )}
                         </span>
-                        {lesson.shortTitle}
-                        {locked ? (
-                          <span className="block text-xs text-muted mt-0.5">
-                            finish the previous lesson first
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display font-semibold text-[15px] leading-snug">
+                            {lesson.shortTitle}
                           </span>
+                          {locked ? (
+                            <span className="block text-xs text-muted mt-0.5">
+                              finish the previous lesson first
+                            </span>
+                          ) : null}
+                        </span>
+                        {isCurrent ? (
+                          <ChevronRight size={16} className="text-accent shrink-0" aria-hidden />
+                        ) : locked ? (
+                          <Lock size={15} className="text-muted shrink-0" aria-hidden />
                         ) : null}
                       </Link>
                     </li>
@@ -243,7 +247,7 @@ export function RailNav() {
         </div>
 
         <div className="pixel-panel overflow-hidden">
-          <PixelLandscape className="w-full h-28 block" />
+          <PixelLandscape className="w-full h-36 block" />
         </div>
 
         <div className="pixel-panel p-4">
@@ -272,15 +276,6 @@ export function RailNav() {
           </p>
         </div>
 
-        <div className="pixel-panel p-4 text-sm">
-          <p className="font-display font-bold flex items-center gap-2">
-            <FlaskConical size={16} className="text-accent" /> The Code Lab
-          </p>
-          <p className="text-muted mt-1 leading-snug">
-            Every lesson carries its own bench: real Python (3.13), running
-            safely in your browser.
-          </p>
-        </div>
       </div>
     </nav>
   );

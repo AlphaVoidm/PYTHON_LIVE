@@ -1,0 +1,128 @@
+# Reference visual specification — Pixel Python Learning Adventure Dashboard
+
+Stage 1 (analysis) per the user's fidelity workflow. The reference image
+(`Pixel Python Learning Adventure Dashboard.png`, 1536×1024) is the visual
+specification for the desktop lesson experience. Pixel-art laws applied
+(from the Pixelcore skill, engine deferred — no Chrome in sandbox):
+spec-before-code (this document), integer-pixel coordinates, computed
+light (moon/torch are the light causes inside scenes), look rounds via
+screenshots where the environment allows.
+
+## A. Global layout (measured from the 1536×1024 reference)
+
+- **Canvas:** 1536×1024 (3:2). App fills the canvas edge-to-edge with a
+  ~14px outer margin showing the near-black background.
+- **Header:** full width, ~64px tall (6.25% of height), one bordered bar.
+  Contains: logo block (left, bordered), gear-in-box, breadcrumb panel,
+  right cluster (streak/XP ceiling ~150px each, avatar+level, gear).
+- **Three columns** below the header, gaps ~14px:
+  - Left sidebar ≈ 270px (17.6%) — learning path, landscape art, progress.
+  - Centre column ≈ 800px (52%) — banner, tabs, content, prev/next, console.
+  - Right rail ≈ 360px (23.4%) — stacked tool panels.
+- **Centre column vertical stack:** scene+banner (~230px), tab bar (~44px),
+  "Big Idea" heading/text, diagram panel (~210px), tip line, prev/next bar
+  (~64px), Python console (~110px).
+- **Right rail stack (top→bottom):** Code Example (~210px), Output
+  (~110px), Memory Diagram (~190px), Key Takeaways (~170px), Quick Check
+  (~190px, wizard bottom-right overlapping the panel corner).
+
+## B. Design system (sampled from reference pixels)
+
+| Token | Sampled / estimated | Use |
+|---|---|---|
+| Outer bg | `#030309`–`#05050F` | page background |
+| Panel bg | `#070A19`–`#0D1329` (dark navy) | windows/cards |
+| Panel inset | `#05070F`–`#000000` | code/output wells |
+| Border | purple `#5B4396`–`#6D4FC2` | 2px panel outlines |
+| Accent purple | `#9B7BFF` / `#7C5CD6` | active tab, links, highlights |
+| Green (run/correct) | `#1F5B3F` button, `#4ADE80` bright | Run buttons, correct answers |
+| Gold | `#FFB02E` | XP, stars, warnings |
+| Parchment | `#DFB77B` base, ink `#3A2A12` | lesson banner |
+| Text / muted | `#EFE9FF` / `#A99BD1` | body / secondary |
+
+- **Typography:** pixel display face (Silkscreen, loaded weights 400/700)
+  for logo, panel titles (small caps), banner title; highly legible sans
+  (Atkinson Hyperlegible) for body; JetBrains Mono for code/console.
+  Reference body text is a rounded humanist sans — Atkinson is the
+  approved accessible stand-in (documented substitution).
+- **Borders/shadows:** 2px solid purple outlines, hard offset shadows
+  (no blur), bevelled top-light edges on panels, window-control squares
+  top-right of panel headers.
+- **Texture:** stepped sky bands + star pixels in scenes; parchment has
+  woven horizontal striping; panels are flat dark with subtle top bevel.
+- **Spacing:** 4px base; panel padding 12–16px; column gaps ~14px.
+
+## C. Component inventory → implementation map
+
+| # | Reference component | Our component |
+|---|---|---|
+| 1 | Header + branding | `TopBar`/`Logo` (AppShell) |
+| 2 | Learning-path sidebar | `RailNav` (AppShell) |
+| 3 | Module/lesson entries | RailNav rows (icon square + status) |
+| 4 | Progress indicators | Rail progress card + top XP/level chips |
+| 5 | Environment illustration | `PixelLandscape` (PixelArt.tsx) |
+| 6 | Central lesson header | Parchment banner in `LessonShell` |
+| 7 | Learn/Visualize/Code/Practice/Quiz nav | Lesson tab bar (anchor nav) |
+| 8 | Lesson content | MDX body + BigIdea card |
+| 9 | Interactive diagrams | `StepperFrame` visualisations |
+| 10 | Code editor | `CodeLab` (Monaco) |
+| 11 | Python output panel | Right-rail Output + lab output |
+| 12 | Memory visualization | Right-rail Memory Diagram (final-step mini) + full stepper |
+| 13 | Key takeaways | Right-rail Key Takeaways |
+| 14 | Quick assessment | Right-rail Quick Check + inline `CheckExercise` |
+| 15 | Bottom Python console | `MiniConsole` (real Pyodide REPL line) |
+| 16 | Characters | `PixelWizard`, `PixelAvatar`, explorer in landscape |
+
+## Fidelity decisions & honest substitutions
+
+- **Streak flame:** not reproduced — we have no activity data; showing a
+  fake streak would be a lie. XP/Level are derived from real completions.
+- **Tabs:** anchor navigation into one continuous lesson (preserves the
+  explanation→figure→lab narrative and §13 teaching order) rather than
+  five separate pages hiding content.
+- **Right-rail Code Example/Output/Memory Diagram:** live-derived from
+  the lesson's visualisation truth model final step (marked as preview;
+  the real run happens in the Code Lab). No duplicated hand-typed code.
+- **Screenshots:** Stage 5 requires a headless browser. None exists in
+  this sandbox and Playwright's CDN is unreachable here (verified in
+  Phase 1); attempt an npm-bundled Chromium (`@sparticuz/chromium` from
+  the allowed npm registry) at implementation time, else fall back to
+  served-HTML checks + user screenshots.
+- **Daylight theme:** retained as the light variant of the same system;
+  the reference defines the dark (canonical) theme.
+
+## Stage 5/6 — Screenshot comparison log (1536×1024, headless Chromium)
+
+Method: production build served locally; screenshots captured with
+Puppeteer + an npm-bundled Chromium (`@sparticuz/chromium`, libs from
+its bundled tarball — system mirrors/browsers are unreachable in the
+sandbox). Archived captures: `docs/reviews/screenshots/`
+(`lesson12-top.png`, `lesson12-viz.png`, `lesson12-lab-run.png`,
+`lesson12-console-run.png`, `home.png`).
+
+**Round 1 findings → fixes applied**
+- Code blocks collapsed to one line (`whitespace-nowrap` from the inline
+  `code` component leaked into block code) → block/inline code split on
+  the `language-` class.
+- Lesson MDX `#` title rendered as unstyled text → styled accent heading
+  (reference "Big Idea" treatment).
+- Castle/torch/explorer hidden behind the parchment; sky bands stripy;
+  trees blobby → landscape recomposed (castle left hill, explorer on
+  path left-of-parchment, layered tree right, softer hill layers),
+  parchment narrowed to reference proportion.
+- Monaco stuck on "Loading…" (loader raced to a CDN before local config;
+  CDN unreachable here) → module-load local init + local editor worker +
+  textarea fallback on init failure. Verified fixed: editor renders,
+  Run executes real Pyodide, output check passes; mini-console REPL
+  echo verified in the same browser session.
+
+**Remaining known deltas (honest list)**
+- Our landscape art is simpler/flatter than the reference's painted
+  scenery (fewer texture layers in trees/hills).
+- Parchment title wraps to 3 lines for long lesson titles (reference
+  title fits one line); font is Silkscreen pixel caps vs the reference's
+  heavier serif-pixel face.
+- Tabs are anchor navigation, not separate pages (see decisions above).
+- No streak flame (no activity data to be truthful with).
+- Right-rail Code Example is a truthful preview; the live editor is the
+  Code Lab in the content column.

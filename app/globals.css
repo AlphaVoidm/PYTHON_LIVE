@@ -5,17 +5,17 @@
    green run buttons) + Daylight Bench (light parchment variant).
    Semantic tokens only; components must never hard-code raw colours. */
 :root {
-  --bg: #17102b;
-  --surface: #211839;
-  --surface-2: #2b2150;
-  --surface-3: #3a2d68;
-  --line: #57468f;
+  --bg: #0b0716;
+  --surface: #120c26;
+  --surface-2: #1a1236;
+  --surface-3: #251a4a;
+  --line: #5b4396;
   --text: #f4efff;
   --muted: #bdaeda;
   --python-blue: #6ec1ff;
   --python-blue-deep: #2f6fed;
   --python-yellow: #ffd43b;
-  --accent: #a78bfa;
+  --accent: #9b7bff;
   --accent-deep: #7c5cd6;
   --gold: #ffb020;
   --good: #4ade80;

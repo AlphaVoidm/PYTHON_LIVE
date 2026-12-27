@@ -45,11 +45,23 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         <span className="flex-1">{children}</span>
       </li>
     ),
-    code: ({ children }) => (
-      <code className="font-mono font-semibold text-[0.92em] text-viz-name bg-surface3 border border-line px-1.5 py-0.5 whitespace-nowrap">
+    h1: ({ children }) => (
+      <h1 className="font-display font-bold text-[1.7rem] leading-snug text-accent mt-8 mb-4">
         {children}
-      </code>
+      </h1>
     ),
+    code: ({ children, className }) => {
+      // Block code (```python) arrives with className="language-…" and must
+      // keep its newlines; only inline code gets the nowrap chip style.
+      const isBlock = typeof className === "string" && className.includes("language-");
+      return isBlock ? (
+        <code className="font-mono text-[15px] leading-relaxed">{children}</code>
+      ) : (
+        <code className="font-mono font-semibold text-[0.92em] text-viz-name bg-surface3 border border-line px-1.5 py-0.5 whitespace-nowrap">
+          {children}
+        </code>
+      );
+    },
     pre: ({ children }) => (
       <pre className="pixel-inset my-5 p-4 overflow-x-auto font-mono text-[15px] leading-relaxed">
         {children}

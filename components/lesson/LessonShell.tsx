@@ -9,21 +9,29 @@ import {
   BookmarkCheck,
   Check,
   Eye,
-  FlaskConical,
   HelpCircle,
   ListChecks,
   Target,
   Terminal,
 } from "lucide-react";
 import { PixelLandscape, PixelWizard } from "@/components/art/PixelArt";
-import { ALL_LESSONS } from "@/lib/curriculum";
-import { lessonId, rankFor, useProgress } from "@/lib/progress";
+import MiniConsole from "@/components/lab/MiniConsole";
+import { lessonId, useProgress } from "@/lib/progress";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface AdjacentLink {
   href: string;
   label: string;
+}
+
+/** Final-step snapshot of the lesson's visualisation truth model,
+ *  shown in the right rail (Code Example / Output / Memory Diagram). */
+export interface LessonExample {
+  code: string[];
+  output: string[];
+  names: { name: string; objectId: string }[];
+  objects: { id: string; type: string; value: string }[];
 }
 
 const TABS = [
@@ -46,6 +54,7 @@ export default function LessonShell({
   lessonSlug,
   prev,
   next,
+  example,
   children,
 }: {
   eyebrow: string;
@@ -57,17 +66,14 @@ export default function LessonShell({
   lessonSlug: string;
   prev?: AdjacentLink;
   next?: AdjacentLink;
+  example?: LessonExample;
   children: ReactNode;
 }) {
-  const { completed, isComplete, markComplete } = useProgress();
+  const { isComplete, markComplete } = useProgress();
   const [activeTab, setActiveTab] = useState<TabKey>("learn");
   const articleRef = useRef<HTMLElement | null>(null);
   const id = lessonId(moduleSlug, lessonSlug);
   const done = isComplete(id);
-  const pct =
-    ALL_LESSONS.length === 0
-      ? 0
-      : Math.round((completed.length / ALL_LESSONS.length) * 100);
 
   function scrollToSection(key: TabKey) {
     setActiveTab(key);
@@ -97,11 +103,11 @@ export default function LessonShell({
       <section aria-label={`Lesson title: ${title}`} className="pixel-panel relative overflow-hidden mt-4">
         <PixelLandscape className="absolute inset-0 h-full w-full" />
         <div className="relative px-4 py-10 sm:py-14">
-          <div className="parchment pixel-clip mx-auto max-w-2xl px-5 py-5 sm:px-8 sm:py-6 text-center">
+          <div className="parchment pixel-clip mx-auto max-w-[580px] px-5 py-5 sm:px-8 sm:py-6 text-center">
             <p className="font-pixel text-[10px] sm:text-[11px] tracking-widest text-[#7a5a1e]">
               {eyebrow}
             </p>
-            <h1 className="font-display font-extrabold text-2xl sm:text-4xl leading-[1.15] mt-2 text-[#3a2a12]">
+            <h1 className="font-pixel font-bold text-xl sm:text-[1.75rem] leading-[1.35] mt-2 text-[#3a2a12]">
               {title}
             </h1>
             <p className="mt-2 text-sm sm:text-[15px] font-display font-semibold text-[#6b4e1e]">
@@ -152,35 +158,108 @@ export default function LessonShell({
       </section>
 
       <div className="mt-4 grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] items-start">
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0">
+          {children}
+          <MiniConsole />
+        </div>
 
         {/* Right rail (reference-style side panels) */}
         <aside className="hidden xl:block sticky top-[150px] space-y-5 self-start">
-          <section aria-label="Your progress" className="pixel-panel overflow-hidden">
-            <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent">
-              YOUR PROGRESS
-            </header>
-            <div className="p-4">
-              <p className="flex items-baseline justify-between">
-                <span className="font-display font-bold">{rankFor(completed.length)}</span>
-                <span className="font-mono text-sm text-muted">{pct}%</span>
-              </p>
-              <div
-                className="h-3.5 border-2 border-line bg-surface2 mt-2"
-                role="progressbar"
-                aria-valuenow={pct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`Module progress: ${completed.length} of ${ALL_LESSONS.length} lessons complete`}
-              >
-                <div className="h-full bg-good" style={{ width: `${pct}%` }} />
-              </div>
-              <p className="text-xs text-muted mt-2">
-                {completed.length} of {ALL_LESSONS.length} lessons complete ·{" "}
-                {completed.length * 100} XP
-              </p>
-            </div>
-          </section>
+          {example ? (
+            <>
+              <section aria-label="Code example" className="pixel-panel overflow-hidden">
+                <header className="flex items-center gap-2 px-4 py-2.5 border-b-2 border-line bg-surface2">
+                  <span className="font-pixel text-[11px] tracking-wider text-accent">
+                    CODE EXAMPLE
+                  </span>
+                  <span aria-hidden className="ml-auto flex gap-1">
+                    <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+                    <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+                  </span>
+                </header>
+                <div className="p-3">
+                  <ol className="font-mono text-[13px] leading-relaxed">
+                    {example.code.map((line, i) => (
+                      <li key={i} className="flex gap-2.5 whitespace-pre">
+                        <span aria-hidden className="text-muted select-none w-4 text-right shrink-0">
+                          {i + 1}
+                        </span>
+                        <span className="break-all">{line}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <Button
+                    type="button"
+                    variant="run"
+                    size="sm"
+                    className="mt-3"
+                    onClick={() => scrollToSection("code")}
+                  >
+                    <Terminal size={15} /> Run it in the lab
+                  </Button>
+                </div>
+              </section>
+
+              <section aria-label="Example output" className="pixel-panel overflow-hidden">
+                <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent">
+                  OUTPUT
+                </header>
+                <div className="p-3">
+                  <div className="pixel-inset p-3 font-mono text-[13px] leading-relaxed min-h-16">
+                    {example.output.length > 0 ? (
+                      example.output.map((line, i) => (
+                        <p key={i} className="whitespace-pre-wrap break-words">
+                          {line}
+                        </p>
+                      ))
+                    ) : (
+                      <p className="text-muted">(no output)</p>
+                    )}
+                    <p aria-hidden className="text-good">
+                      &gt;_
+                    </p>
+                  </div>
+                  <p className="text-[11px] text-muted mt-2 px-1">
+                    Preview of the example above — it runs for real in the
+                    Code Lab.
+                  </p>
+                </div>
+              </section>
+
+              <section aria-label="Memory diagram" className="pixel-panel overflow-hidden">
+                <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent">
+                  MEMORY DIAGRAM
+                </header>
+                <div className="p-3 space-y-2">
+                  {example.names.length === 0 ? (
+                    <p className="text-sm text-muted px-1">
+                      No names bound in this example.
+                    </p>
+                  ) : (
+                    example.names.map((n) => {
+                      const obj = example.objects.find((o) => o.id === n.objectId);
+                      return (
+                        <p key={n.name} className="flex items-center gap-2 min-w-0">
+                          <code className="font-mono font-bold text-sm bg-surface2 border-2 border-accent text-viz-name px-2 py-0.5 shrink-0">
+                            {n.name}
+                          </code>
+                          <span aria-hidden className="flex-1 border-t-2 border-dashed border-accent/70 min-w-2" />
+                          <ArrowRight size={14} className="text-accent shrink-0" aria-hidden />
+                          <code className="font-mono text-sm bg-surface2 border-2 border-gold text-viz-object px-2 py-0.5 truncate">
+                            {obj ? `${obj.value} ` : "?"}
+                            <span className="text-viz-type text-xs">{obj?.type}</span>
+                          </code>
+                        </p>
+                      );
+                    })
+                  )}
+                  <p className="text-[11px] text-muted px-1 pt-1">
+                    Final state of the example: names → objects they refer to.
+                  </p>
+                </div>
+              </section>
+            </>
+          ) : null}
 
           <section aria-label="Key takeaways" className="pixel-panel overflow-hidden">
             <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent">
@@ -216,26 +295,6 @@ export default function LessonShell({
             </div>
           </section>
 
-          <section aria-label="Code lab" className="pixel-panel overflow-hidden">
-            <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent flex items-center gap-2">
-              <FlaskConical size={15} aria-hidden /> CODE LAB
-            </header>
-            <div className="p-4">
-              <p className="text-sm leading-relaxed text-muted">
-                Real Python 3.13 runs in your browser on every bench below —
-                no simulator, no fake output.
-              </p>
-              <Button
-                type="button"
-                variant="run"
-                size="sm"
-                className="mt-3"
-                onClick={() => scrollToSection("code")}
-              >
-                <Terminal size={15} /> Jump to the lab
-              </Button>
-            </div>
-          </section>
         </aside>
       </div>
 

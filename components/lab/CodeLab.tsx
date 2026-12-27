@@ -24,8 +24,8 @@ function configureMonaco() {
       { token: "number", foreground: "ff9f5a" },
     ],
     colors: {
-      "editor.background": "#182238",
-      "editor.lineHighlightBackground": "#1f2c47",
+      "editor.background": "#1a1236",
+      "editor.lineHighlightBackground": "#251a4a",
       "editorCursor.foreground": "#ffd43b",
       "editorLineNumber.foreground": "#5a6a8a",
       "editor.activeLineNumber.foreground": "#ffd43b",
@@ -48,6 +48,27 @@ function configureMonaco() {
       "editor.activeLineNumber.foreground": "#7a5e00",
     },
   });
+}
+
+// Initialise at MODULE LOAD — before any <Editor> mounts — so the loader
+// uses the bundled local Monaco instead of racing off to a CDN fetch
+// (which fails offline/behind strict CSP and strands the editor on
+// "Loading…"). The worker is wired locally too; if either fails, the
+// component falls back to a plain textarea editor.
+try {
+  configureMonaco();
+} catch {
+  /* component effect retries and falls back */
+}
+const globalScope = globalThis as unknown as { MonacoEnvironment?: unknown };
+if (typeof Worker !== "undefined" && !globalScope.MonacoEnvironment) {
+  globalScope.MonacoEnvironment = {
+    getWorker: (_workerId: string, _label: string) =>
+      new Worker(
+        new URL("../../node_modules/monaco-editor/esm/vs/editor/editor.worker.js", import.meta.url),
+        { type: "module" },
+      ),
+  };
 }
 
 export interface CodeLabProps {
@@ -83,6 +104,9 @@ export default function CodeLab({
     } catch {
       setUsePlainEditor(true);
     }
+    // If the local Monaco still cannot initialise, swap in the plain
+    // textarea editor rather than stranding the learner on "Loading…".
+    loader.init().catch(() => setUsePlainEditor(true));
     // Boot the shared Pyodide worker while the learner reads, so the
     // first Run doesn't spend its timeout budget on engine startup.
     warmup();
@@ -259,7 +283,7 @@ export default function CodeLab({
           <RotateCcw size={16} /> Reset code
         </Button>
         <span className="text-xs text-muted ml-auto hidden sm:block">
-          Runs in a browser worker · 8s limit · nothing leaves this page
+          Runs in a browser worker · 10s limit · nothing leaves this page
         </span>
       </footer>
     </section>
