@@ -350,7 +350,7 @@ export function RailNav() {
         </div>
 
         <div className="pixel-panel overflow-hidden">
-          <PixelSidebarScene className="block w-full aspect-[300/200]" />
+          <PixelSidebarScene className="block w-full" />
         </div>
 
         <div className="pixel-panel p-4">

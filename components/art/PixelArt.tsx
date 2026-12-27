@@ -5,7 +5,7 @@
  * (generated master -> pixel-finish), never hand-drawn rect bands.
  * Sprites sit ON the painted ground, inset crop-safe from every edge.
  *   - PixelLandscape: home hero / lesson banner plate (960x240 viewBox).
- *   - PixelSidebarScene: rail footer plate (300x200 viewBox).
+ *   - PixelSidebarScene: rail footer, layered HTML over the painted plate.
  * The old hand-drawn SVG characters (PixelWizard/Avatar/Computer/Dino)
  * were deleted in round 8 — generated sprites and bundle art replaced them.
  */
@@ -26,29 +26,50 @@ export function PixelLandscape({ className }: { className?: string }) {
       {/* bundle pine tree sprite (left foreground, inset from edge) */}
       <image href="/assets/bundle/pine-tree.png" x={104} y={150} width={44} height={62} style={{ imageRendering: "pixelated" }} />
       {/* bundle lit torch sprite (right foreground, inset from edge) */}
-      <image href="/assets/bundle/lit-torch.gif" x={800} y={160} width={26} height={52} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/lit-torch.png" x={803} y={166} width={26} height={48} style={{ imageRendering: "pixelated" }} />
     </svg>
   );
 }
 
 export function PixelSidebarScene({ className }: { className?: string }) {
+  // Layered HTML (plate + sprites), NOT svg-slice: the wrapper's aspect ratio
+  // is locked to the plate's, so the scene can never crop at any container
+  // width/height (round 11 — svg slice cropped in some browser sizes).
+  const px = { imageRendering: "pixelated" } as const;
   return (
-    <svg
-      viewBox="0 0 300 200"
-      className={className}
+    <div
+      className={`relative aspect-[300/200] w-full overflow-hidden ${className ?? ""}`}
       aria-hidden="true"
-      preserveAspectRatio="xMidYMid slice"
     >
-      {/* painted plate: castle hill, meadow, path, trees, crescent moon */}
-      <image href="/assets/bundle/sidebar-plate.png" x={0} y={0} width={300} height={200} preserveAspectRatio="xMidYMid slice" />
-      {/* explorer: generated pixel sprite, on the painted path */}
-      <image href="/sprites/explorer.png" x={100} y={110} width={48} height={75} style={{ imageRendering: "pixelated" }} />
-      {/* generated portal sprite in the right-hand clearing */}
-      <image href="/assets/bundle/purple-portal.png" x={206} y={80} width={74} height={76} style={{ imageRendering: "pixelated" }} />
-      {/* bundle treasure chest at the portal's base */}
-      <image href="/assets/bundle/treasure-chest.png" x={248} y={150} width={40} height={39} style={{ imageRendering: "pixelated" }} />
-      {/* concept-sheet lantern beside the path (new-zip component) */}
-      <image href="/assets/concept/lantern.png" x={160} y={138} width={20} height={26} style={{ imageRendering: "pixelated" }} />
-    </svg>
+      <img
+        src="/assets/bundle/sidebar-plate.png"
+        alt=""
+        className="absolute inset-0 block h-full w-full"
+      />
+      <img
+        src="/sprites/explorer.png"
+        alt=""
+        className="absolute h-auto"
+        style={{ ...px, left: "33.3%", top: "55%", width: "16%" }}
+      />
+      <img
+        src="/assets/bundle/purple-portal.png"
+        alt=""
+        className="absolute h-auto"
+        style={{ ...px, left: "68.7%", top: "40%", width: "24.7%" }}
+      />
+      <img
+        src="/assets/bundle/treasure-chest.png"
+        alt=""
+        className="absolute h-auto"
+        style={{ ...px, left: "82.7%", top: "75%", width: "13.3%" }}
+      />
+      <img
+        src="/assets/concept/lantern.png"
+        alt=""
+        className="absolute h-auto"
+        style={{ ...px, left: "53.3%", top: "69%", width: "6.7%" }}
+      />
+    </div>
   );
 }
