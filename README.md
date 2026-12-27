@@ -41,7 +41,10 @@ The dev server compiles routes on demand (that is the "Compiling…" badge
 in the corner) and pays Monaco/Pyodide startup costs per page; production
 serves prebuilt chunks, and the labs additionally boot lazily as you
 scroll to them. The first Python run still downloads the ~11 MB Pyodide
-engine once per browser session — after that, runs are warm.
+engine once per browser session — after that, runs are warm. (Dev mode
+stays on webpack: Turbopack currently rejects `@next/mdx`'s loader
+options as non-serializable in Next 16.5 — verified twice; if you run
+dev on Windows it will feel far slower than the production build.)
 
 ## Documents
 

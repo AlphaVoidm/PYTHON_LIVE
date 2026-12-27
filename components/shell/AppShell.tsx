@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Python Live home">
-      <PixelDino className="w-11 h-auto shrink-0" />
+      <PixelDino className="w-14 h-auto shrink-0" />
       <span className="leading-none">
         <span className="block font-pixel text-[15px] tracking-wide">
           PYTHON<span className="text-[#4ade80]">LIVE</span>

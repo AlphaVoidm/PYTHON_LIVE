@@ -61,22 +61,21 @@ export default function PixelWorkshop({ className }: { className?: string }) {
       <rect x="228" y="178" width="112" height="8" fill="#9b8cf2" />
       <rect x="292" y="210" width="16" height="10" fill="#57468f" />
       <rect x="268" y="220" width="64" height="6" fill="#57468f" />
-      {/* lamp + stepped glow (the light cause) */}
+      {/* lamp + small stepped glow (the light cause) */}
       <g className="animate-lamp">
-        <rect x="398" y="150" width="46" height="34" fill="#ffd43b" opacity="0.14" />
-        <rect x="406" y="158" width="30" height="18" fill="#ffd43b" opacity="0.2" />
+        <rect x="408" y="160" width="26" height="14" fill="#ffd43b" opacity="0.18" />
       </g>
       <rect x="416" y="168" width="10" height="26" fill="#ffd43b" />
       <rect x="404" y="194" width="34" height="16" fill="#c9a227" />
       <rect x="416" y="164" width="10" height="8" fill="#fff3bf" />
-      {/* keyboard */}
-      <rect x="228" y="232" width="144" height="16" fill="#3a2d68" stroke="#57468f" strokeWidth="2" />
+      {/* keyboard ON the desk surface (bottom edge = desk top y=210) */}
+      <rect x="228" y="200" width="144" height="10" fill="#3a2d68" stroke="#57468f" strokeWidth="2" />
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-        <rect key={i} x={236 + i * 15} y="238" width="9" height="4" fill="#5ea9e6" opacity="0.7" />
+        <rect key={i} x={236 + i * 15} y="204" width="9" height="3" fill="#5ea9e6" opacity="0.7" />
       ))}
       {/* plant */}
-      <rect x="514" y="208" width="36" height="26" fill="#b3552e" />
-      <rect x="514" y="202" width="36" height="8" fill="#8a3f20" />
+      <rect x="514" y="184" width="36" height="26" fill="#b3552e" />
+      <rect x="514" y="178" width="36" height="8" fill="#8a3f20" />
       <rect x="528" y="170" width="8" height="34" fill="#3e9b5f" />
       <rect x="512" y="164" width="16" height="12" fill="#58d68d" />
       <rect x="540" y="176" width="16" height="12" fill="#58d68d" />

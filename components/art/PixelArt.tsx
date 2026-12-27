@@ -70,15 +70,18 @@ export function PixelLandscape({ className }: { className?: string }) {
       <path d="M210 153 L238 166 L254 190 L264 240 L252 240 L242 200 L222 172 Z" fill="#6b543a" />
       {/* explorer beside the path (chunky v2, wizard system): cap, backpack, stick */}
       <g>
-        {/* backpack protruding left */}
-        <rect x="185" y="192" width="11" height="26" fill="#8a5a2b" />
-        <rect x="185" y="192" width="11" height="6" fill="#a8743c" />
-        <rect x="193" y="192" width="3" height="26" fill="#6b4423" />
-        {/* walking stick protruding right-down */}
-        <rect x="214" y="202" width="4" height="7" fill="#6b4423" />
-        <rect x="217" y="209" width="4" height="7" fill="#6b4423" />
-        <rect x="220" y="216" width="4" height="8" fill="#6b4423" />
-        <rect x="223" y="224" width="4" height="8" fill="#54371c" />
+        {/* backpack + bedroll protruding left, clear of the torso */}
+        <rect x="180" y="182" width="15" height="6" fill="#d64541" />
+        <rect x="180" y="182" width="15" height="2" fill="#e86a5a" />
+        <rect x="181" y="188" width="13" height="30" fill="#8a5a2b" />
+        <rect x="181" y="188" width="13" height="6" fill="#a8743c" />
+        <rect x="191" y="188" width="3" height="30" fill="#6b4423" />
+        {/* walking stick: one continuous diagonal the hand grips */}
+        <rect x="214" y="202" width="5" height="7" fill="#7a5230" />
+        <rect x="217" y="209" width="5" height="7" fill="#7a5230" />
+        <rect x="220" y="216" width="5" height="7" fill="#7a5230" />
+        <rect x="223" y="223" width="5" height="9" fill="#654222" />
+        <rect x="214" y="202" width="2" height="14" fill="#9a6b40" />
         {/* legs + boots */}
         <rect x="196" y="208" width="8" height="13" fill="#21506b" />
         <rect x="206" y="208" width="8" height="13" fill="#1a4059" />
@@ -99,8 +102,8 @@ export function PixelLandscape({ className }: { className?: string }) {
         {/* head: skin shade band, 2x3 dark eyes (small-figure face law) */}
         <rect x="195" y="177" width="18" height="14" fill="#f2c79b" />
         <rect x="209" y="177" width="4" height="14" fill="#eabd8f" />
-        <rect x="199" y="185" width="3" height="4" fill="#1b1136" />
-        <rect x="207" y="185" width="3" height="4" fill="#1b1136" />
+        <rect x="198" y="184" width="4" height="5" fill="#1b1136" />
+        <rect x="206" y="184" width="4" height="5" fill="#1b1136" />
         {/* cap: crown, shade band, front brim, gold button */}
         <rect x="194" y="169" width="20" height="9" fill="#d64541" />
         <rect x="194" y="175" width="20" height="3" fill="#b23a36" />
@@ -498,8 +501,8 @@ export function PixelDino({ className }: { className?: string }) {
       <rect x="34" y="28" width="10" height="8" fill="#7ee2a8" />
       <rect x="41" y="18" width="14" height="4" fill="#1d5c3a" />
       {/* eye with catchlight, nostril, smile line */}
-      <rect x="44" y="22" width="7" height="9" fill="#150d28" />
-      <rect x="46" y="24" width="3" height="3" fill="#ffffff" />
+      <rect x="43" y="21" width="8" height="10" fill="#150d28" />
+      <rect x="45" y="23" width="3" height="3" fill="#ffffff" />
       <rect x="60" y="30" width="4" height="4" fill="#150d28" />
       <rect x="52" y="37" width="13" height="3" fill="#1d5c3a" />
     </svg>
