@@ -107,7 +107,15 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="mt-4">
-          <p className="font-pixel text-[10px] tracking-wider text-muted">HAIR</p>
+          <p className="flex items-center gap-1.5 font-pixel text-[10px] tracking-wider text-muted">
+            <img
+              src="/assets/concept/hairbrush.png"
+              alt=""
+              className="h-4 w-auto"
+              style={{ imageRendering: "pixelated" }}
+            />
+            HAIR
+          </p>
           <div className="mt-2 grid grid-cols-6 gap-2">
             {HAIR_STYLES.map((style, i) => (
               <button
@@ -143,7 +151,13 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
             </p>
           </div>
           <div className="pixel-inset bg-surface2 px-2 py-2 text-center">
-            <p className="font-display text-[15px] font-bold leading-none">
+            <p className="flex items-center justify-center gap-1 font-display text-[15px] font-bold leading-none">
+              <img
+                src="/assets/concept/gem.png"
+                alt=""
+                className="h-4 w-auto"
+                style={{ imageRendering: "pixelated" }}
+              />
               {completed.length * 100} XP
             </p>
             <p className="mt-1 font-pixel text-[8px] tracking-wider text-muted">

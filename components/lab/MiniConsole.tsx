@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Loader2, Play } from "lucide-react";
 import { usePyodide } from "@/lib/usePyodide";
+import { useThemeMotion } from "@/app/providers";
 import { Button } from "@/components/ui/button";
 
 interface Line {
@@ -23,6 +24,7 @@ export default function MiniConsole() {
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const { run, warmup } = usePyodide();
+  const { motion } = useThemeMotion();
   const logRef = useRef<HTMLDivElement | null>(null);
 
   const warmedRef = useRef(false);
@@ -127,7 +129,12 @@ export default function MiniConsole() {
             belong on the benches above.
           </p>
         </div>
-        <img src="/assets/bundle/crt-console.png" alt="" className="hidden sm:block w-36 h-auto shrink-0 self-center" style={{ imageRendering: "pixelated" }} />
+        <img
+          src={motion === "reduced" ? "/assets/bundle/crt-console.png" : "/assets/bundle/crt-console.gif"}
+          alt=""
+          className="hidden sm:block w-36 h-auto shrink-0 self-center"
+          style={{ imageRendering: "pixelated" }}
+        />
       </div>
     </section>
   );

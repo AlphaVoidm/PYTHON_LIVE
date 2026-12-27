@@ -305,6 +305,12 @@ export default function LessonShell({
           <div className="flex flex-wrap items-center gap-3">
             {done ? (
               <p className="inline-flex items-center gap-2 font-display font-bold text-good" role="status">
+                <img
+                  src="/assets/concept/sparkle.png"
+                  alt=""
+                  className="h-5 w-auto"
+                  style={{ imageRendering: "pixelated" }}
+                />
                 <Check size={19} strokeWidth={3} /> Lesson complete — nice work.
               </p>
             ) : (
