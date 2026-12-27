@@ -9,10 +9,10 @@ directive wins. Companion audit:
 [`docs/reviews/CONTENT_AUDIT.md`](reviews/CONTENT_AUDIT.md). Verification-side
 methodology: [`docs/sources/COVERAGE_METHODOLOGY.md`](sources/COVERAGE_METHODOLOGY.md).
 
-Chosen workstream (user decision, Round 12): **P1 — per-book chapter analyses
-and the knowledge map for the Module 01 → 02 boundary.** No large-scale
-content generation begins until these revised standards are approved
-(approval condition 7).
+Chosen workstream (user decision, Round 12; pilot authorised Round 13):
+**P1 — per-book chapter analyses and the knowledge map for the Module 01 →
+02 boundary.** The Round 13 pilot changed **no lesson files**; lesson
+development remains gated on user approval of the pilot artifacts.
 
 ## Non-negotiables (Directive Parts 1, 14)
 
@@ -176,7 +176,7 @@ beyond its evidence.
 | Artifact | Status | Path / note |
 |---|---|---|
 | Master Directive (permanent) | ✅ Implemented (Round 12) | `docs/standards/MASTER_EDUCATIONAL_CONTENT_DIRECTIVE.md` |
-| Educational Standards (this file) | ✅ Implemented, revision for approval | `docs/EDUCATIONAL_STANDARDS.md` |
+| Educational Standards (this file) | ✅ Implemented; **approved by user 2026-12-27** with 3 adjustments | `docs/EDUCATIONAL_STANDARDS.md` |
 | Source catalog | ✅ Implemented v1; P0 decisions open | `docs/sources/SOURCE_INVENTORY.md` |
 | Topic-level source matrix (preliminary) | ⚠️ Implemented (preliminary) | `docs/sources/SOURCE_TO_TOPIC_MATRIX.md` |
 | Verification methodology | ✅ Implemented | `docs/sources/COVERAGE_METHODOLOGY.md` |
@@ -195,7 +195,9 @@ beyond its evidence.
 Phase 1 source analysis → approval → Phase 2 knowledge engineering →
 approval → Phase 3 curriculum architecture → approval → Phase 4 lessons
 (module by module, checkpoints) → Phase 5 module validation → Phase 6
-continuous improvement. Current position: **audit complete (Round 10);
-P1 selected by user (Round 12); revised standards presented for approval;
-book analyses begin only after approval.** Approved content is not rewritten
-without demonstrated cause.
+continuous improvement. Current position: **standards approved by user
+(Round 13); P1 pilot executed (Round 13) — chapter analyses for B5/B2/B7/B1,
+inspection registry, boundary knowledge map, source-to-concept matrix,
+presented in `docs/book-analysis/PILOT_REPORT.md` for user review; no lessons
+modified during the pilot; lesson development waits for pilot approval.**
+Approved content is not rewritten without demonstrated cause.
