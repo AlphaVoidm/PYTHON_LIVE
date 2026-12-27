@@ -17,6 +17,7 @@ import {
 import { PixelLandscape } from "@/components/art/PixelArt";
 import MiniConsole from "@/components/lab/MiniConsole";
 import { lessonId, useProgress } from "@/lib/progress";
+import { ALL_LESSONS } from "@/lib/curriculum";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -300,24 +301,40 @@ export default function LessonShell({
       </div>
 
       <footer id="lesson-review" data-lesson-section="review" className="mt-12 pixel-panel p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-3">
-          {done ? (
-            <p className="inline-flex items-center gap-2 font-display font-bold text-good" role="status">
-              <Check size={19} strokeWidth={3} /> Lesson complete — nice work.
-            </p>
-          ) : (
-            <Button type="button" variant="primary" onClick={() => markComplete(id)}>
-              <Check size={17} strokeWidth={3} /> Mark lesson complete
-            </Button>
-          )}
-          <span className="text-sm text-muted">
-            Completing a lesson colours the path — pace yourself, the
-            exercises are the point.
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {done ? (
+              <p className="inline-flex items-center gap-2 font-display font-bold text-good" role="status">
+                <Check size={19} strokeWidth={3} /> Lesson complete — nice work.
+              </p>
+            ) : (
+              <Button type="button" variant="primary" onClick={() => markComplete(id)}>
+                <Check size={17} strokeWidth={3} /> Mark lesson complete
+              </Button>
+            )}
+            <span className="text-sm text-muted max-w-[330px]">
+              Completing a lesson colours the path — pace yourself, the
+              exercises are the point.
+            </span>
+          </div>
+          <div className="hidden sm:flex items-center gap-2.5">
+            <img
+              src="/assets/bundle/brown-spellbook.png"
+              alt=""
+              className="h-9 w-auto"
+              style={{ imageRendering: "pixelated" }}
+            />
+            <span className="leading-tight">
+              <span className="block font-pixel text-[9px] tracking-wider text-muted">
+                CURRENT MODULE
+              </span>
+              <span className="block font-display text-sm font-bold">{moduleTitle}</span>
+            </span>
+          </div>
         </div>
         <nav
           aria-label="Lesson navigation"
-          className="flex flex-wrap items-center justify-between gap-3 mt-6"
+          className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-5 border-t-2 border-line"
         >
           {prev ? (
             <Link
@@ -331,15 +348,37 @@ export default function LessonShell({
               </span>
             </Link>
           ) : (
-            <span />
+            <span aria-hidden className="hidden md:block w-44" />
           )}
-          <BookOpen size={22} className="text-accent hidden sm:block" aria-hidden />
+          <div className="flex items-center gap-1.5" role="img" aria-label="Module progress: completed lessons are filled squares">
+            {ALL_LESSONS.map((l) => {
+              const lid = lessonId(l.moduleSlug, l.slug);
+              return (
+                <span
+                  key={lid}
+                  title={l.title}
+                  aria-hidden
+                  className={cn(
+                    "block w-3.5 h-3.5 border-2 border-line",
+                    isComplete(lid) ? "bg-good" : "bg-surface2",
+                    lid === id && "outline outline-2 outline-accent outline-offset-2",
+                  )}
+                />
+              );
+            })}
+          </div>
           {next ? (
             <Link
               href={next.href}
-              className="pixel-press inline-flex items-center gap-2 min-h-11 px-4 border-2 border-line bg-accent-deep text-white font-display font-bold text-right"
+              className="pixel-press inline-flex items-center gap-2.5 min-h-11 px-4 border-2 border-line bg-accent-deep text-white font-display font-bold"
             >
-              <span>
+              <img
+                src="/assets/bundle/open-tome.png"
+                alt=""
+                className="h-7 w-auto"
+                style={{ imageRendering: "pixelated" }}
+              />
+              <span className="text-right">
                 <span className="block text-[10px] font-pixel tracking-wider text-white/80">NEXT</span>
                 {next.label}
               </span>
@@ -348,8 +387,14 @@ export default function LessonShell({
           ) : (
             <Link
               href="/curriculum"
-              className="pixel-press inline-flex items-center gap-2 min-h-11 px-4 border-2 border-line bg-accent-deep text-white font-display font-bold"
+              className="pixel-press inline-flex items-center gap-2.5 min-h-11 px-4 border-2 border-line bg-accent-deep text-white font-display font-bold"
             >
+              <img
+                src="/assets/bundle/brown-spellbook.png"
+                alt=""
+                className="h-7 w-auto"
+                style={{ imageRendering: "pixelated" }}
+              />
               Back to the path <ArrowRight size={17} />
             </Link>
           )}

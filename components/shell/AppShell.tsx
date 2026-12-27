@@ -213,7 +213,7 @@ const LESSON_ICONS: Record<string, typeof Terminal> = {
  *  pixel landscape and honest progress card at the foot (dashboard-style). */
 export function RailNav() {
   const pathname = usePathname();
-  const { completed, isComplete } = useProgress();
+  const { completed, isComplete, streak } = useProgress();
   const currentIdx = ALL_LESSONS.findIndex((l) => pathname === l.href);
   const pct =
     ALL_LESSONS.length === 0
@@ -317,6 +317,25 @@ export function RailNav() {
         <div className="pixel-panel p-4">
           <p className="font-pixel text-[11px] tracking-wider text-accent">
             YOUR PROGRESS
+          </p>
+          <p
+            className="flex items-center gap-1.5 text-xs text-muted mt-2"
+            title="Study streak — consecutive days with a completed lesson"
+          >
+            <img
+              src="/assets/bundle/flame-streak.png"
+              alt=""
+              className="h-4 w-auto"
+              style={{ imageRendering: "pixelated" }}
+            />
+            {streak > 0 ? (
+              <span>
+                <span className="font-display font-bold text-white">{streak}-day streak</span>
+                {" · "}keep it lit
+              </span>
+            ) : (
+              <span>Finish a lesson today to start a streak</span>
+            )}
           </p>
           <p className="flex items-baseline justify-between mt-2.5">
             <span className="font-display font-bold">{rankFor(completed.length)}</span>

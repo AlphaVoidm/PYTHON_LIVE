@@ -185,3 +185,26 @@ Verified against 3x-cropped screenshots of the user's three crops (`workshop-fix
   the Learning Path (`/curriculum`) hero banner plate — same painted-plate treatment
   as the home hero. Master kept at `pixel_chars/landscape/raw/library-grove-master.jpg`.
   Screenshot: `docs/reviews/screenshots/curriculum-grove.png`.
+
+- Round 8 (user critique of round 7): old rect overlays still sat ON the painted
+  hero plate (grass tufts/bushes) and the plate's harsh quantization + pixelated
+  scaling read as chunky pixels; Night Lab and sidebar scenes were still rect
+  furniture with sprites pasted in; lesson footer (orphan book icon, floating
+  NEXT) was weak. Fixes: hero plate re-finished smoother (1440px, 160 colours,
+  smooth scaling) with ALL rect overlays deleted; workshop and sidebar scenes
+  redesigned from scratch as generated painted plates (desk left-center left
+  bare for the snake; meadow clearing for the portal) with sprites grounded on
+  the painted surfaces; footer rebuilt (spellbook + module chip, progress
+  squares, open-tome NEXT). Found `lit-torch.png` was a chest+torch composite —
+  cropped to the torch half; torch/pine moved inside the slice-safe zone after
+  measuring actual rendered geometry (svg 1100x284 at 1536px: visible x 15..945).
+  New bundle (`python_adventurer_game_assets.zip`) banked: flame_streak now
+  shows a REAL streak (lib/progress records completion days; streakDays counts
+  consecutive days) in the sidebar progress panel; open_tome/brown_spellbook/
+  crossed_swords/terminal_prompt placed (footer, exercises header, lab header).
+  Discard pass per user rule: deleted unused PixelWizard/PixelAvatar/
+  PixelComputer/PixelDino SVG components, unused home/parchment-scroll/
+  wizard.png assets, and the superseded duplicate bundle zip. Character-creator
+  sheets (bases/hairstyles/concept) kept in the zip for a future avatar picker;
+  explorer sprite untouched (user-rated). Screenshots: home.png, workshop.png,
+  sidebar-scene.png, lesson-footer.png.

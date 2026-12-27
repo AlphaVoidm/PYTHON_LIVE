@@ -7,16 +7,23 @@ const EVENT = "python-live-progress-changed";
 
 export interface ProgressState {
   completed: string[];
+  /** Local YYYY-MM-DD days on which a lesson was completed (streak source). */
+  activityDays: string[];
 }
 
 function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return { completed: [] };
+    if (!raw) return { completed: [], activityDays: [] };
     const parsed = JSON.parse(raw) as ProgressState;
-    return { completed: Array.isArray(parsed.completed) ? parsed.completed : [] };
+    return {
+      completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+      activityDays: Array.isArray(parsed.activityDays)
+        ? parsed.activityDays.filter((d) => typeof d === "string")
+        : [],
+    };
   } catch {
-    return { completed: [] };
+    return { completed: [], activityDays: [] };
   }
 }
 
@@ -31,7 +38,7 @@ function write(state: ProgressState) {
 
 /** Single-device progress (slice scope: localStorage only, no accounts). */
 export function useProgress() {
-  const [state, setState] = useState<ProgressState>({ completed: [] });
+  const [state, setState] = useState<ProgressState>({ completed: [], activityDays: [] });
 
   useEffect(() => {
     setState(read());
@@ -46,9 +53,15 @@ export function useProgress() {
 
   const markComplete = useCallback((lessonId: string) => {
     const cur = read();
-    if (!cur.completed.includes(lessonId)) {
-      write({ completed: [...cur.completed, lessonId] });
-    }
+    const today = todayLocal(0);
+    write({
+      completed: cur.completed.includes(lessonId)
+        ? cur.completed
+        : [...cur.completed, lessonId],
+      activityDays: cur.activityDays.includes(today)
+        ? cur.activityDays
+        : [...cur.activityDays, today],
+    });
   }, []);
 
   const isComplete = useCallback(
@@ -56,11 +69,35 @@ export function useProgress() {
     [state.completed],
   );
 
-  return { completed: state.completed, markComplete, isComplete };
+  return {
+    completed: state.completed,
+    activityDays: state.activityDays,
+    streak: streakDays(state.activityDays),
+    markComplete,
+    isComplete,
+  };
 }
 
 export function lessonId(moduleSlug: string, lessonSlug: string) {
   return `${moduleSlug}/${lessonSlug}`;
+}
+
+function todayLocal(offset = 0): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+/** Consecutive days with at least one completed lesson, ending today or yesterday. */
+export function streakDays(days: string[]): number {
+  const set = new Set(days);
+  const start = set.has(todayLocal(0)) ? 0 : set.has(todayLocal(-1)) ? -1 : null;
+  if (start === null) return 0;
+  let n = 0;
+  for (let o = start; set.has(todayLocal(o)); o--) n++;
+  return n;
 }
 
 /** Rank titles derived honestly from completed-lesson count (no fake XP economy). */
