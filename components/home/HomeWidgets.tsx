@@ -53,7 +53,10 @@ export function ContinueCard() {
 /** ascii.rest motif (plays only on-screen; still frame under reduced motion). */
 export function TerminalMotif() {
   return (
-    <div aria-hidden className="overflow-hidden">
+    // .ascii-fit (globals.css) caps the art's font size and clips overflow,
+    // and the parent grid cell is min-w-0 — without those, the wide ASCII
+    // block blew out the grid and overlapped the neighbouring panel.
+    <div aria-hidden className="ascii-fit w-full min-w-0 text-accent">
       <Ascii piece="terminal" />
     </div>
   );

@@ -140,11 +140,16 @@ export default function CodeLab({
   return (
     <section
       aria-label={title}
+      data-lesson-section="code"
       className="pixel-panel my-6 overflow-hidden"
     >
-      <header className="flex flex-wrap items-center gap-3 px-4 py-3 border-b-2 border-line bg-surface">
-        <FlaskConical size={18} className="text-pyblue" aria-hidden />
-        <h3 className="font-display font-bold text-[15px]">{title}</h3>
+      <header className="flex flex-wrap items-center gap-3 px-4 py-3 border-b-2 border-line bg-surface2">
+        <FlaskConical size={18} className="text-accent" aria-hidden />
+        <h3 className="font-pixel text-[12px] sm:text-[13px] tracking-wide">{title}</h3>
+        <span aria-hidden className="ml-1 hidden sm:flex gap-1">
+          <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+          <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+        </span>
         <span
           aria-hidden
           className={cn(
@@ -241,7 +246,7 @@ export default function CodeLab({
             <Square size={16} /> Stop
           </Button>
         ) : (
-          <Button type="button" variant="yellow" onClick={handleRun}>
+          <Button type="button" variant="run" onClick={handleRun}>
             {status === "running" ? (
               <Loader2 size={17} className="animate-spin" />
             ) : (

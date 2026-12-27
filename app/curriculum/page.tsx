@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CurriculumList from "@/components/curriculum/CurriculumList";
+import { PixelLandscape } from "@/components/art/PixelArt";
 
 export const metadata: Metadata = {
   title: "Learning path — Python Live",
@@ -10,7 +11,15 @@ export const metadata: Metadata = {
 export default function CurriculumPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12">
-      <p className="font-pixel text-pyblue text-xs tracking-wider">THE WORLD MAP</p>
+      <section
+        aria-label="Pixel landscape banner"
+        className="pixel-panel relative overflow-hidden h-36 sm:h-44 mb-6"
+      >
+        <PixelLandscape className="absolute inset-0 h-full w-full" />
+        <span className="absolute bottom-3 left-3 border-2 border-line bg-surface/90 px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] tracking-wider text-accent">
+          THE WORLD MAP
+        </span>
+      </section>
       <h1 className="font-display font-bold text-3xl sm:text-4xl mt-2">
         Learning path
       </h1>

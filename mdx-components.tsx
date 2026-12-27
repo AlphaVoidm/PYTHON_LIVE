@@ -1,35 +1,52 @@
 import type { MDXComponents } from "mdx/types";
+import { Lightbulb } from "lucide-react";
 import CodeLab from "@/components/lab/CodeLabLazy";
 import ExecutionViz from "@/components/viz/ExecutionViz";
 import MemoryViz from "@/components/viz/MemoryViz";
 import MutationViz, { EqualityPlayground } from "@/components/viz/MutationViz";
 import { CheckExercise } from "@/components/exercises/Exercises";
+import type { ReactNode } from "react";
+
+/** Reference-style "big idea" callout: one sentence to carry away. */
+function BigIdea({ title = "THE BIG IDEA", children }: { title?: string; children: ReactNode }) {
+  return (
+    <aside aria-label={title} className="pixel-panel my-6 overflow-hidden">
+      <header className="flex items-center gap-2 px-4 py-2.5 border-b-2 border-line bg-surface2">
+        <Lightbulb size={16} className="text-pyyellow" aria-hidden />
+        <span className="font-pixel text-[11px] tracking-wider text-pyyellow">{title}</span>
+      </header>
+      <div className="p-4 sm:p-5 font-display text-[1.05rem] leading-relaxed [&_p]:m-0">
+        {children}
+      </div>
+    </aside>
+  );
+}
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h2: ({ children }) => (
-      <h2 className="font-display font-bold text-[1.55rem] leading-snug mt-12 mb-4 border-l-4 border-pyyellow pl-4">
+      <h2 className="font-display font-bold text-[1.4rem] leading-snug mt-12 mb-4 bg-surface2/80 border-2 border-line border-l-8 border-l-accent px-4 py-3">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-display font-bold text-xl mt-8 mb-3">{children}</h3>
+      <h3 className="font-display font-bold text-xl text-accent mt-9 mb-3">{children}</h3>
     ),
-    p: ({ children }) => <p className="my-4 leading-[1.75]">{children}</p>,
+    p: ({ children }) => <p className="my-4 leading-[1.8] text-[1.02rem]">{children}</p>,
     ul: ({ children }) => (
       <ul className="my-4 space-y-2 leading-relaxed list-none pl-1">{children}</ul>
     ),
     ol: ({ children }) => (
-      <ol className="my-4 space-y-2 leading-relaxed list-decimal pl-7">{children}</ol>
+      <ol className="my-4 space-y-2 leading-relaxed list-decimal pl-7 marker:text-accent marker:font-bold">{children}</ol>
     ),
     li: ({ children }) => (
       <li className="flex gap-2.5">
-        <span aria-hidden className="mt-[0.7em] shrink-0 w-2 h-2 bg-pyblue" />
+        <span aria-hidden className="mt-[0.7em] shrink-0 w-2 h-2 bg-accent" />
         <span className="flex-1">{children}</span>
       </li>
     ),
     code: ({ children }) => (
-      <code className="font-mono text-[0.92em] bg-surface2 border border-line px-1.5 py-0.5 whitespace-nowrap">
+      <code className="font-mono font-semibold text-[0.92em] text-viz-name bg-surface3 border border-line px-1.5 py-0.5 whitespace-nowrap">
         {children}
       </code>
     ),
@@ -39,13 +56,16 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </pre>
     ),
     a: ({ href, children }) => (
-      <a href={href} className="text-pyblue font-semibold underline decoration-2 underline-offset-2 hover:text-pyyellow">
+      <a href={href} className="text-accent font-semibold underline decoration-2 underline-offset-2 hover:text-pyyellow">
         {children}
       </a>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-5 border-l-4 border-pyblue bg-surface px-5 py-4 leading-relaxed [&>p]:my-0">
-        {children}
+      <blockquote className="my-5 border-2 border-line border-l-8 border-l-gold bg-surface px-5 py-4 leading-relaxed">
+        <span className="font-pixel text-[10px] tracking-wider text-gold block mb-1.5">
+          ★ TIP
+        </span>
+        <span className="[&_p]:my-0 block">{children}</span>
       </blockquote>
     ),
     hr: () => <hr className="my-10 border-t-2 border-dashed border-line" />,
@@ -55,6 +75,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     MutationViz,
     EqualityPlayground,
     CheckExercise,
+    BigIdea,
     ...components,
   };
 }

@@ -62,3 +62,16 @@ export function useProgress() {
 export function lessonId(moduleSlug: string, lessonSlug: string) {
   return `${moduleSlug}/${lessonSlug}`;
 }
+
+/** Rank titles derived honestly from completed-lesson count (no fake XP economy). */
+export const RANKS = [
+  "Path Starter",
+  "Foundations Initiate",
+  "Code Apprentice",
+  "Byte Knight",
+] as const;
+
+export function rankFor(completedCount: number): string {
+  const idx = Math.min(Math.max(completedCount, 0), RANKS.length - 1);
+  return RANKS[idx];
+}

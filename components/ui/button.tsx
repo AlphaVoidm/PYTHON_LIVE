@@ -8,7 +8,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-pyblue-deep text-white border-line hover:bg-pyblue",
+          "bg-accent-deep text-white border-line hover:bg-accent hover:text-[#17102b]",
+        run: "bg-good text-[#06230f] border-line hover:brightness-110",
         yellow:
           "bg-pyyellow text-[#1a1400] border-line hover:brightness-105",
         surface: "bg-surface text-text border-line hover:bg-surface2",

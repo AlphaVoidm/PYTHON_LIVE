@@ -22,11 +22,11 @@ export default function PixelWorkshop({ className }: { className?: string }) {
       preserveAspectRatio="xMidYMid slice"
     >
       {/* back wall + sky window */}
-      <rect x="0" y="0" width="640" height="360" fill="#131b2e" />
-      <rect x="0" y="0" width="640" height="252" fill="#182238" />
-      <rect x="432" y="28" width="168" height="128" fill="#0b1020" stroke="#2b3955" strokeWidth="4" />
-      <rect x="508" y="28" width="6" height="128" fill="#2b3955" />
-      <rect x="432" y="88" width="168" height="6" fill="#2b3955" />
+      <rect x="0" y="0" width="640" height="360" fill="#1b1136" />
+      <rect x="0" y="0" width="640" height="252" fill="#2b2150" />
+      <rect x="432" y="28" width="168" height="128" fill="#150d28" stroke="#57468f" strokeWidth="4" />
+      <rect x="508" y="28" width="6" height="128" fill="#57468f" />
+      <rect x="432" y="88" width="168" height="6" fill="#57468f" />
       <rect x="556" y="48" width="18" height="18" fill="#f4e9c8" />
       <rect x="562" y="48" width="6" height="6" fill="#e2d3a2" />
       <rect x="456" y="52" width="6" height="6" fill="#cfe0ff" />
@@ -39,28 +39,28 @@ export default function PixelWorkshop({ className }: { className?: string }) {
         <rect key={b.x} x={b.x} y={128 - b.h} width="10" height={b.h} fill={b.c} />
       ))}
       <rect x="44" y="122" width="10" height="4" fill="#e9eef8" />
-      <rect x="120" y="92" width="34" height="36" fill="none" stroke="#2b3955" strokeWidth="3" />
+      <rect x="120" y="92" width="34" height="36" fill="none" stroke="#57468f" strokeWidth="3" />
       <rect x="126" y="98" width="22" height="4" fill="#ffd43b" />
       <rect x="126" y="106" width="16" height="4" fill="#5ea9e6" />
       {/* wall clock */}
-      <rect x="300" y="44" width="44" height="44" fill="#0b1020" stroke="#2b3955" strokeWidth="4" />
+      <rect x="300" y="44" width="44" height="44" fill="#150d28" stroke="#57468f" strokeWidth="4" />
       <rect x="320" y="58" width="4" height="14" fill="#ffd43b" />
       <rect x="320" y="68" width="12" height="4" fill="#ffd43b" />
       {/* floor */}
-      <rect x="0" y="252" width="640" height="108" fill="#0d1424" />
-      <rect x="0" y="252" width="640" height="6" fill="#22304f" />
+      <rect x="0" y="252" width="640" height="108" fill="#1e1738" />
+      <rect x="0" y="252" width="640" height="6" fill="#3a2d68" />
       {/* desk */}
       <rect x="88" y="210" width="400" height="14" fill="#4a3826" />
       <rect x="104" y="224" width="12" height="62" fill="#3a2c1c" />
       <rect x="456" y="224" width="12" height="62" fill="#3a2c1c" />
       {/* monitor with code */}
-      <rect x="216" y="118" width="168" height="92" fill="#0b1020" stroke="#2b3955" strokeWidth="4" />
+      <rect x="216" y="118" width="168" height="92" fill="#150d28" stroke="#57468f" strokeWidth="4" />
       <rect x="228" y="130" width="52" height="8" fill="#ffd43b" />
       <rect x="228" y="146" width="96" height="8" fill="#5ea9e6" />
       <rect x="228" y="162" width="72" height="8" fill="#58d68d" />
       <rect x="228" y="178" width="112" height="8" fill="#9b8cf2" />
-      <rect x="292" y="210" width="16" height="10" fill="#2b3955" />
-      <rect x="268" y="220" width="64" height="6" fill="#2b3955" />
+      <rect x="292" y="210" width="16" height="10" fill="#57468f" />
+      <rect x="268" y="220" width="64" height="6" fill="#57468f" />
       {/* lamp + stepped glow (the light cause) */}
       <g className="animate-lamp">
         <rect x="398" y="150" width="46" height="34" fill="#ffd43b" opacity="0.14" />
@@ -70,7 +70,7 @@ export default function PixelWorkshop({ className }: { className?: string }) {
       <rect x="404" y="194" width="34" height="16" fill="#c9a227" />
       <rect x="416" y="164" width="10" height="8" fill="#fff3bf" />
       {/* keyboard */}
-      <rect x="228" y="232" width="144" height="16" fill="#22304f" stroke="#2b3955" strokeWidth="2" />
+      <rect x="228" y="232" width="144" height="16" fill="#3a2d68" stroke="#57468f" strokeWidth="2" />
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
         <rect key={i} x={236 + i * 15} y="238" width="9" height="4" fill="#5ea9e6" opacity="0.7" />
       ))}
@@ -87,14 +87,14 @@ export default function PixelWorkshop({ className }: { className?: string }) {
         <rect x="176" y="196" width="14" height="12" fill="#7ee2a8" />
         <rect x="184" y="182" width="14" height="16" fill="#58d68d" />
         <rect x="190" y="178" width="12" height="8" fill="#7ee2a8" />
-        <rect x="193" y="181" width="3" height="3" fill="#0b1020" />
+        <rect x="193" y="181" width="3" height="3" fill="#150d28" />
         <rect x="200" y="184" width="8" height="3" fill="#ff7a7a" />
         <rect x="206" y="183" width="3" height="5" fill="#ff7a7a" />
       </g>
       {/* rug */}
-      <rect x="140" y="306" width="360" height="28" fill="#1d2a47" />
-      <rect x="156" y="314" width="328" height="4" fill="#2b3955" />
-      <rect x="156" y="322" width="328" height="4" fill="#2b3955" />
+      <rect x="140" y="306" width="360" height="28" fill="#2b2150" />
+      <rect x="156" y="314" width="328" height="4" fill="#57468f" />
+      <rect x="156" y="322" width="328" height="4" fill="#57468f" />
     </svg>
   );
 }

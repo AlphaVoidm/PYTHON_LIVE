@@ -37,10 +37,18 @@ export function CheckExercise({
   const wasCorrect = picked === correctId;
 
   return (
-    <section aria-label={title} className="pixel-panel my-6 overflow-hidden">
-      <header className="flex items-center gap-2 px-4 py-3 border-b-2 border-line bg-surface">
-        <HelpCircle size={18} className="text-pyyellow" aria-hidden />
-        <h3 className="font-display font-bold text-[15px]">{title}</h3>
+    <section
+      aria-label={title}
+      data-lesson-section="practice"
+      className="pixel-panel my-6 overflow-hidden"
+    >
+      <header className="flex items-center gap-2 px-4 py-3 border-b-2 border-line bg-surface2">
+        <HelpCircle size={18} className="text-gold" aria-hidden />
+        <h3 className="font-pixel text-[12px] sm:text-[13px] tracking-wide">{title}</h3>
+        <span aria-hidden className="ml-auto hidden sm:flex gap-1">
+          <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+          <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+        </span>
       </header>
       <div className="p-4 sm:p-5">
         <p className="leading-relaxed">{prompt}</p>

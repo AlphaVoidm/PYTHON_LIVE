@@ -28,6 +28,12 @@ able to look at *any* `+=`, append, or reassignment in Module 01's
 vocabulary and answer, mechanically: **same object edited, or new object
 bound?** — and predict who else notices.
 
+<BigIdea>
+  When code "changes" a value, either the object is **edited in place**
+  (mutation — every alias notices) or the name is **re-tied to a new object**
+  (rebinding — only that name notices).
+</BigIdea>
+
 ## The two camps
 
 An object is **mutable** if its contents can be changed after creation

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, FlaskConical, GitBranch, Eye } from "lucide-react";
 import PixelWorkshop from "@/components/home/PixelWorkshop";
+import { PixelLandscape } from "@/components/art/PixelArt";
 import { ContinueCard, TerminalMotif } from "@/components/home/HomeWidgets";
 import { MODULES } from "@/lib/curriculum";
 import HomeReveal from "@/components/home/HomeReveal";
@@ -9,8 +10,19 @@ export default function HomePage() {
   const mod = MODULES[0];
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <section
+        data-reveal
+        aria-label="Python Live in a pixel night landscape"
+        className="pixel-panel relative overflow-hidden mb-6 h-44 sm:h-56"
+      >
+        <PixelLandscape className="absolute inset-0 h-full w-full" />
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 border-2 border-line bg-surface/90 px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] tracking-wider text-accent">
+          <span aria-hidden className="inline-block w-2 h-3.5 bg-pyyellow animate-caret" />
+          PYTHON LIVE · MODULE 01 OPEN
+        </span>
+      </section>
       <div data-reveal className="grid lg:grid-cols-5 gap-6 items-stretch">
-        <section className="lg:col-span-3 pixel-panel p-5 sm:p-7 relative overflow-hidden">
+        <section className="lg:col-span-3 pixel-panel p-5 sm:p-7 relative overflow-hidden min-w-0">
           <p className="font-pixel text-pyblue text-xs tracking-wider mb-3">
             MODULE 01 · OPEN NOW
           </p>
@@ -28,9 +40,9 @@ export default function HomePage() {
         </section>
         <div
           data-reveal
-          className="lg:col-span-2 pixel-panel overflow-hidden min-h-56"
+          className="lg:col-span-2 pixel-panel overflow-hidden min-w-0 self-start"
         >
-          <PixelWorkshop className="w-full h-full min-h-56" />
+          <PixelWorkshop className="block w-full h-auto aspect-[16/9]" />
           <p className="px-4 py-2.5 text-xs text-muted border-t-2 border-line bg-surface flex items-center gap-2">
             <span
               aria-hidden
@@ -73,7 +85,7 @@ export default function HomePage() {
       </section>
 
       <section data-reveal className="mt-10 grid lg:grid-cols-5 gap-6 items-stretch">
-        <div className="lg:col-span-3 pixel-panel p-5 sm:p-6">
+        <div className="lg:col-span-3 pixel-panel p-5 sm:p-6 min-w-0">
           <p className="font-pixel text-[11px] text-pyblue tracking-wider">
             DISTRICT 01
           </p>
@@ -104,11 +116,11 @@ export default function HomePage() {
             See the whole path <ArrowRight size={17} />
           </Link>
         </div>
-        <div className="lg:col-span-2 pixel-panel p-4 flex flex-col">
+        <div className="lg:col-span-2 pixel-panel p-4 flex flex-col min-w-0">
           <p className="font-pixel text-[11px] text-muted tracking-wider px-1">
             MEANWHILE, IN THE TERMINAL…
           </p>
-          <div className="flex-1 grid place-items-center py-2 text-pyblue">
+          <div className="flex-1 min-w-0 grid place-items-center py-2 overflow-hidden">
             <TerminalMotif />
           </div>
           <p className="text-xs text-muted px-1">

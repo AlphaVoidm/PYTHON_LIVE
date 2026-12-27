@@ -1,39 +1,49 @@
 @import "tailwindcss";
 
-/* Design tokens — Night Lab (canonical dark) + Daylight Bench (light).
+/* Design tokens — Pixel Night (canonical dark, modelled on the supplied
+   reference dashboard: deep indigo, purple window chrome, gold XP,
+   green run buttons) + Daylight Bench (light parchment variant).
    Semantic tokens only; components must never hard-code raw colours. */
 :root {
-  --bg: #0a0e17;
-  --surface: #121a2a;
-  --surface-2: #182238;
-  --surface-3: #1f2c47;
-  --line: #2b3955;
-  --text: #e9eef8;
-  --muted: #a7b3cc;
-  --python-blue: #5ea9e6;
-  --python-blue-deep: #2b6cb0;
+  --bg: #17102b;
+  --surface: #211839;
+  --surface-2: #2b2150;
+  --surface-3: #3a2d68;
+  --line: #57468f;
+  --text: #f4efff;
+  --muted: #bdaeda;
+  --python-blue: #6ec1ff;
+  --python-blue-deep: #2f6fed;
   --python-yellow: #ffd43b;
+  --accent: #a78bfa;
+  --accent-deep: #7c5cd6;
+  --gold: #ffb020;
   --good: #4ade80;
-  --warn: #ffb020;
-  --bad: #ff7a7a;
-  --viz-object: #8fb8ff;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+  --viz-object: #93c5fd;
   --viz-object-deep: #2b4c7e;
   --viz-name: #ffd43b;
-  --viz-type: #c4b5fd;
+  --viz-type: #d8b4fe;
+  --bevel-hi: rgba(255, 255, 255, 0.14);
+  --bevel-lo: rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f6f1e4;
-  --surface: #fffdf4;
-  --surface-2: #f1e9d2;
-  --surface-3: #e9dfc4;
-  --line: #d9cdb0;
-  --text: #1e2432;
-  --muted: #5a6378;
+  --bg: #f3ead3;
+  --surface: #fffaf0;
+  --surface-2: #f1e6c8;
+  --surface-3: #e7dab4;
+  --line: #c9ab7a;
+  --text: #2b2118;
+  --muted: #6f6250;
   --python-blue: #2470b8;
   --python-blue-deep: #1d5a94;
   --python-yellow: #e8b900;
+  --accent: #7c3aed;
+  --accent-deep: #5b21b6;
+  --gold: #b45309;
   --good: #177245;
   --warn: #8a5a00;
   --bad: #b3261e;
@@ -41,6 +51,8 @@
   --viz-object-deep: #dbeafe;
   --viz-name: #7a5e00;
   --viz-type: #5b21b6;
+  --bevel-hi: rgba(255, 255, 255, 0.7);
+  --bevel-lo: rgba(120, 90, 30, 0.25);
   color-scheme: light;
 }
 
@@ -55,6 +67,9 @@
   --color-pyblue: var(--python-blue);
   --color-pyblue-deep: var(--python-blue-deep);
   --color-pyyellow: var(--python-yellow);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-gold: var(--gold);
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
@@ -89,19 +104,28 @@ body {
   outline-offset: 2px;
 }
 
-/* Pixel-crafted surfaces */
+/* Lesson tab anchors must clear the sticky top bar + tab bar */
+[data-lesson-section] {
+  scroll-margin-top: 150px;
+}
+
+/* Beveled pixel window panels (reference dashboard chrome):
+   raised top/left light edge, dark bottom edge, hard drop shadow. */
 .pixel-panel {
   background: var(--surface);
   border: 2px solid var(--line);
-  box-shadow: 5px 5px 0 0 var(--line);
+  box-shadow:
+    inset 0 2px 0 0 var(--bevel-hi),
+    inset 0 -3px 0 0 var(--bevel-lo),
+    5px 5px 0 0 rgba(0, 0, 0, 0.35);
 }
 .pixel-inset {
   background: var(--surface-2);
   border: 2px solid var(--line);
-  box-shadow: inset 3px 3px 0 0 rgba(0, 0, 0, 0.25);
-}
-[data-theme="light"] .pixel-inset {
-  box-shadow: inset 3px 3px 0 0 rgba(120, 100, 40, 0.12);
+  box-shadow:
+    inset 0 3px 0 0 var(--bevel-lo),
+    inset 3px 0 0 0 var(--bevel-lo),
+    inset 0 -2px 0 0 var(--bevel-hi);
 }
 .pixel-clip {
   clip-path: polygon(
@@ -110,16 +134,57 @@ body {
   );
 }
 .pixel-press {
-  box-shadow: 4px 4px 0 0 var(--line);
+  box-shadow:
+    inset 0 2px 0 0 var(--bevel-hi),
+    4px 4px 0 0 rgba(0, 0, 0, 0.35);
   transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end);
 }
 .pixel-press:active {
   transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 0 var(--line);
+  box-shadow: 1px 1px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Parchment banner (lesson titles, reference-style scroll):
+   warm aged paper, dark ink, woven stripe texture. */
+.parchment {
+  background-color: #e9d8a6;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(146, 110, 52, 0.06) 0 2px,
+    transparent 2px 5px
+  );
+  border: 3px solid #a97f3f;
+  box-shadow:
+    inset 0 0 0 3px #f4e8c4,
+    inset 0 0 24px rgba(146, 110, 52, 0.35),
+    6px 6px 0 0 rgba(0, 0, 0, 0.45);
+  color: #3a2a12;
+}
+
+/* ASCII art must never blow out its grid cell (home terminal motif) */
+.ascii-fit {
+  max-width: 100%;
+  overflow: hidden;
+}
+.ascii-fit pre {
+  font-size: 8px;
+  line-height: 1.18;
+  white-space: pre;
+}
+@media (min-width: 640px) {
+  .ascii-fit pre {
+    font-size: 9.5px;
+  }
 }
 
 .rendering-pixelated {
   image-rendering: pixelated;
+}
+
+/* Retro scrollbars for rails */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 
 /* Reduced motion system: toggle + media query both land here */
@@ -156,3 +221,9 @@ body {
   to { transform: scale(1); opacity: 1; }
 }
 .animate-pop { animation: pop-in 160ms steps(3, end); }
+
+@keyframes flame-flicker {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.animate-flame { animation: flame-flicker 0.9s steps(2, end) infinite; }

@@ -48,12 +48,24 @@ export default function StepperFrame({
   return (
     <figure
       aria-label={title}
+      data-lesson-section="visualize"
       className="pixel-panel my-6 overflow-hidden"
       tabIndex={0}
     >
-      <figcaption className="flex items-start justify-between gap-4 px-4 py-3 border-b-2 border-line bg-surface">
-        <span className="font-pixel text-[11px] text-muted pt-1">FIG</span>
-        <span className="font-display font-bold text-right text-[15px]">{title}</span>
+      <figcaption className="flex items-center justify-between gap-4 px-4 py-3 border-b-2 border-line bg-surface2">
+        <span className="flex items-center gap-2.5 min-w-0">
+          <span className="font-pixel text-[10px] bg-accent-deep text-white border border-line px-1.5 py-1 shrink-0">
+            FIG
+          </span>
+          <span className="font-display font-bold text-right sm:text-left text-[15px] truncate">
+            {title}
+          </span>
+        </span>
+        <span aria-hidden className="hidden sm:flex gap-1 shrink-0">
+          <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+          <span className="w-2.5 h-2.5 bg-surface3 border border-line" />
+          <span className="w-2.5 h-2.5 bg-pyyellow border border-line" />
+        </span>
       </figcaption>
 
       <div className="grid md:grid-cols-[1fr_1.15fr]">
