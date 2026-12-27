@@ -1,21 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   Check,
   ChevronRight,
   Coins,
   Home,
+  Layers,
+  Link2,
   Lock,
   Map,
   Moon,
+  Settings,
+  Terminal,
   Sun,
   Turtle,
   Zap,
 } from "lucide-react";
 import { useThemeMotion } from "@/app/providers";
-import { PixelAvatar, PixelLandscape } from "@/components/art/PixelArt";
+import { PixelAvatar, PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { lessonId, rankFor, RANKS, useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -43,6 +48,7 @@ export function Logo() {
 
 export function TopBar() {
   const pathname = usePathname();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const { theme, motion, toggleTheme, toggleMotion } = useThemeMotion();
   const { completed } = useProgress();
   const pct = Math.round((completed.length / ALL_LESSONS.length) * 100);
@@ -142,11 +148,75 @@ export function TopBar() {
           >
             {theme === "night" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setSettingsOpen((o) => !o)}
+              aria-haspopup="menu"
+              aria-expanded={settingsOpen}
+              aria-label="Settings"
+              title="Settings"
+              className="pixel-press inline-flex items-center justify-center min-w-10 min-h-10 border-2 border-line bg-surface2 cursor-pointer"
+            >
+              <Settings size={17} />
+            </button>
+            {settingsOpen ? (
+              <>
+                <button
+                  type="button"
+                  aria-label="Close settings"
+                  className="fixed inset-0 z-[45] cursor-default"
+                  onClick={() => setSettingsOpen(false)}
+                />
+                <div
+                  role="menu"
+                  aria-label="Settings"
+                  className="pixel-panel absolute right-0 top-[calc(100%+8px)] z-50 w-60 p-3"
+                >
+                  <p className="font-pixel text-[11px] tracking-wider text-accent">
+                    SETTINGS
+                  </p>
+                  <div className="flex items-center justify-between mt-3">
+                    <span className="font-display text-sm font-semibold">Motion</span>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      aria-pressed={motion === "reduced"}
+                      onClick={toggleMotion}
+                      className="border-2 border-line bg-surface2 px-2.5 min-h-9 font-display text-xs font-bold cursor-pointer pixel-press"
+                    >
+                      {motion === "reduced" ? "Reduced" : "Full"}
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between mt-2.5">
+                    <span className="font-display text-sm font-semibold">Theme</span>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={toggleTheme}
+                      className="border-2 border-line bg-surface2 px-2.5 min-h-9 font-display text-xs font-bold cursor-pointer pixel-press"
+                    >
+                      {theme === "night" ? "Pixel Night" : "Daylight"}
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-muted mt-3 leading-relaxed">
+                    Applies instantly and is remembered on this device.
+                  </p>
+                </div>
+              </>
+            ) : null}
+          </div>
         </div>
       </div>
     </header>
   );
 }
+
+const LESSON_ICONS: Record<string, typeof Terminal> = {
+  "running-programs": Terminal,
+  "names-and-objects": Link2,
+  "mutable-and-immutable": Layers,
+};
 
 /** The learning-path rail: modules as districts, lessons as nodes,
  *  pixel landscape and honest progress card at the foot (dashboard-style). */
@@ -216,12 +286,15 @@ export function RailNav() {
                           {done ? (
                             <Check size={15} strokeWidth={3.5} />
                           ) : (
-                            `${mod.order}.${lesson.order}`
+                            (() => {
+                              const Icon = LESSON_ICONS[lesson.slug] ?? Terminal;
+                              return <Icon size={16} />;
+                            })()
                           )}
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-display font-semibold text-[15px] leading-snug">
-                            {lesson.shortTitle}
+                            {mod.order}.{lesson.order} {lesson.shortTitle}
                           </span>
                           {locked ? (
                             <span className="block text-xs text-muted mt-0.5">
@@ -247,7 +320,7 @@ export function RailNav() {
         </div>
 
         <div className="pixel-panel overflow-hidden">
-          <PixelLandscape className="w-full h-36 block" />
+          <PixelSidebarScene className="w-full h-44 block" />
         </div>
 
         <div className="pixel-panel p-4">

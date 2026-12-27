@@ -36,6 +36,13 @@ still-running `node` process), close those and retry; as a last resort
 rename the folder (`mv node_modules node_modules-old`) and run
 `npm ci`, or restart the Codespace/environment.
 
+**Fastest testing:** use a production build — `npm run build && npm start`.
+The dev server compiles routes on demand (that is the "Compiling…" badge
+in the corner) and pays Monaco/Pyodide startup costs per page; production
+serves prebuilt chunks, and the labs additionally boot lazily as you
+scroll to them. The first Python run still downloads the ~11 MB Pyodide
+engine once per browser session — after that, runs are warm.
+
 ## Documents
 
 - [`docs/PROJECT_VISION.md`](docs/PROJECT_VISION.md) — the master vision:

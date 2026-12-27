@@ -26,10 +26,12 @@ export default function MiniConsole() {
   const { run, warmup } = usePyodide();
   const logRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
+  const warmedRef = useRef(false);
+  function warmOnFocus() {
+    if (warmedRef.current) return;
+    warmedRef.current = true;
     warmup();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
@@ -108,6 +110,7 @@ export default function MiniConsole() {
             <input
               id="mini-console-input"
               value={value}
+              onFocus={warmOnFocus}
               onChange={(e) => setValue(e.target.value)}
               disabled={busy}
               placeholder={busy ? "Running…" : "e.g. [1, 2] + [3]  or  x = 5"}

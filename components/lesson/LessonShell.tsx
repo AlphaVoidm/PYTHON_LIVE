@@ -275,8 +275,8 @@ export default function LessonShell({
             <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-gold flex items-center gap-2">
               <HelpCircle size={15} aria-hidden /> QUICK CHECK
             </header>
-            <div className="p-4 flex gap-3">
-              <PixelWizard className="w-14 h-auto shrink-0 self-start" />
+            <div className="p-4 flex gap-4">
+              <PixelWizard className="w-24 h-auto shrink-0 self-center" />
               <div>
                 <p className="text-sm leading-relaxed">
                   The wizard insists: <strong>predict first, then reveal.</strong>{" "}

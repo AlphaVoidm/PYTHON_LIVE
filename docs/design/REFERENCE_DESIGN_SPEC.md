@@ -126,3 +126,12 @@ sandbox). Archived captures: `docs/reviews/screenshots/`
 - No streak flame (no activity data to be truthful with).
 - Right-rail Code Example is a truthful preview; the live editor is the
   Code Lab in the content column.
+
+
+### Stage 6, round 2 — user feedback on ac57142 (landing 7/10, computer sprite 10/10, characters 4/10, "too slow")
+
+- **Characters redrawn chunkier** to the computer sprite's quality bar: `PixelWizard` v3 (160x200 — bent starry hat with gold band, strand-shaded beard, star robe, belt, orb staff), shown larger (96px) in QUICK CHECK; `PixelAvatar` v2 spiky-hero; hero-landscape explorer shifted fully clear of the parchment footprint (verified in `lesson12-top.png`).
+- **Reference components reproduced:** sidebar rail landscape now a dedicated scene (`PixelSidebarScene` 300x200 — castle, river, explorer, portal, signpost); lesson rail rows use icon squares (terminal/link/layers) with "1.1 Understanding…" numbered titles; header **settings gear popover** (Motion Full/Reduced + Theme, outside-click close) wired to the same toggles as the header buttons.
+- **Performance:** Monaco now lazy-mounts when a lab approaches the viewport (600px margin) instead of three editors parsing up front; MiniConsole warms Pyodide on first focus, not on mount; `optimizePackageImports` for lucide-react; README documents production build as the fast path (dev "Compiling…" is on-demand uncaching) and the one-time ~11 MB Pyodide download.
+- Verified at 1536x1024 in headless Chromium: lesson top, lab end-to-end (lazy Monaco -> Run -> `[1, 2, 3, 4]`/True + "Exactly right"), wizard sprite, settings popover, home. Captures updated in `docs/reviews/screenshots/`.
+- Remaining known deltas unchanged: landscape art flatter than the reference painting; long parchment titles wrap to 3 lines; tabs are anchors; no streak flame (no truthful data yet).

@@ -11,6 +11,9 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   pageExtensions: ["ts", "tsx", "md", "mdx"],
 };
 

@@ -68,15 +68,15 @@ export function PixelLandscape({ className }: { className?: string }) {
       {/* winding path from castle gate to foreground */}
       <path d="M198 150 L234 164 L254 188 L268 240 L242 240 L234 198 L214 170 Z" fill="#4a3a2a" />
       <path d="M210 153 L238 166 L254 190 L264 240 L252 240 L242 200 L222 172 Z" fill="#6b543a" />
-      {/* explorer on the path (left of parchment footprint) */}
+      {/* explorer beside the path, fully clear of the parchment footprint */}
       <g>
-        <rect x="228" y="176" width="13" height="8" fill="#d64541" />
-        <rect x="226" y="184" width="17" height="4" fill="#d64541" />
-        <rect x="228" y="188" width="13" height="12" fill="#f2c79b" />
-        <rect x="226" y="200" width="17" height="15" fill="#3b6ea5" />
-        <rect x="228" y="215" width="6" height="13" fill="#2b2118" />
-        <rect x="237" y="215" width="6" height="13" fill="#2b2118" />
-        <rect x="243" y="202" width="11" height="4" fill="#8a6a42" />
+        <rect x="194" y="176" width="13" height="8" fill="#d64541" />
+        <rect x="192" y="184" width="17" height="4" fill="#d64541" />
+        <rect x="194" y="188" width="13" height="12" fill="#f2c79b" />
+        <rect x="192" y="200" width="17" height="15" fill="#3b6ea5" />
+        <rect x="194" y="215" width="6" height="13" fill="#2b2118" />
+        <rect x="203" y="215" width="6" height="13" fill="#2b2118" />
+        <rect x="209" y="202" width="11" height="4" fill="#8a6a42" />
       </g>
       {/* big tree (right): layered canopy clusters + highlights */}
       <g fill="#0d1f16">
@@ -129,117 +129,122 @@ export function PixelLandscape({ className }: { className?: string }) {
 }
 
 /**
- * Pixel wizard (v2 — detailed, shaded). Tall starry hat with bent tip,
- * long strand-shaded beard, belted robe with fold stripes, orb staff.
- * Drawn on a 140x180 integer grid; shading via darker/lighter rects only.
+ * Pixel wizard (v3 — chunky bold sprite, reference-style).
+ * Big readable shapes at small display sizes: starry bent-tip hat,
+ * huge strand-shaded beard, belted robe, orb staff. 160x200 grid.
  */
 export function PixelWizard({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 140 180"
-      className={className}
-      aria-hidden="true"
-      shapeRendering="crispEdges"
-    >
-      {/* staff (behind hand) */}
-      <rect x="104" y="58" width="6" height="106" fill="#8a5a2b" />
-      <rect x="104" y="58" width="2" height="106" fill="#6b4423" />
-      <rect x="99" y="40" width="16" height="16" fill="#ffb020" />
-      <rect x="102" y="36" width="10" height="20" fill="#ffb020" />
-      <rect x="95" y="44" width="24" height="8" fill="#ffb020" />
-      <rect x="103" y="44" width="8" height="8" fill="#ffe3a3" />
-      <rect x="106" y="47" width="3" height="3" fill="#fff7e0" />
-      {/* robe body */}
-      <rect x="38" y="92" width="58" height="74" fill="#2f4b9e" />
-      <rect x="38" y="92" width="58" height="10" fill="#3d63c4" />
-      <rect x="60" y="92" width="14" height="74" fill="#3d63c4" />
-      {/* fold stripes */}
-      <rect x="46" y="112" width="5" height="46" fill="#233a7d" />
-      <rect x="82" y="112" width="5" height="46" fill="#233a7d" />
-      <rect x="67" y="124" width="4" height="34" fill="#233a7d" />
+    <svg viewBox="0 0 160 200" className={className} aria-hidden="true" shapeRendering="crispEdges">
+      {/* staff + orb (behind hand) */}
+      <rect x="128" y="34" width="7" height="158" fill="#8a5a2b" />
+      <rect x="128" y="34" width="3" height="158" fill="#6b4423" />
+      <rect x="120" y="14" width="23" height="23" fill="#ffb020" />
+      <rect x="124" y="10" width="15" height="31" fill="#ffb020" />
+      <rect x="116" y="20" width="31" height="11" fill="#ffb020" />
+      <rect x="126" y="20" width="11" height="11" fill="#ffe3a3" />
+      <rect x="129" y="23" width="4" height="4" fill="#fff7e0" />
+      {/* robe: shoulders to wide hem, side shadow, front panel */}
+      <rect x="36" y="104" width="92" height="84" fill="#2f4b9e" />
+      <rect x="36" y="104" width="92" height="12" fill="#3d63c4" />
+      <rect x="36" y="104" width="10" height="84" fill="#1d2c5e" />
+      <rect x="118" y="104" width="10" height="84" fill="#1d2c5e" />
+      <rect x="66" y="116" width="32" height="72" fill="#3d63c4" />
+      <rect x="52" y="134" width="6" height="42" fill="#1d2c5e" />
+      <rect x="106" y="134" width="6" height="42" fill="#1d2c5e" />
       {/* belt + buckle */}
-      <rect x="38" y="118" width="58" height="9" fill="#8a5a2b" />
-      <rect x="62" y="119" width="10" height="7" fill="#ffd43b" />
-      <rect x="64" y="121" width="6" height="3" fill="#8a5a2b" />
-      {/* hem + shoes */}
-      <rect x="34" y="162" width="66" height="8" fill="#1d2c5e" />
-      <rect x="44" y="170" width="16" height="7" fill="#5b3a24" />
-      <rect x="74" y="170" width="16" height="7" fill="#5b3a24" />
-      {/* sleeves + hands */}
-      <rect x="26" y="98" width="14" height="34" fill="#2f4b9e" />
-      <rect x="26" y="98" width="14" height="7" fill="#3d63c4" />
-      <rect x="28" y="130" width="10" height="9" fill="#f2c79b" />
-      <rect x="94" y="96" width="14" height="30" fill="#2f4b9e" />
-      <rect x="94" y="96" width="14" height="7" fill="#3d63c4" />
-      <rect x="98" y="124" width="10" height="9" fill="#f2c79b" />
-      {/* stars on robe */}
+      <rect x="36" y="132" width="92" height="11" fill="#8a5a2b" />
+      <rect x="74" y="133" width="16" height="9" fill="#ffd43b" />
+      <rect x="77" y="136" width="10" height="4" fill="#8a5a2b" />
+      {/* hem + boots */}
+      <rect x="32" y="184" width="100" height="8" fill="#16224a" />
+      <rect x="46" y="192" width="22" height="8" fill="#5b3a24" />
+      <rect x="96" y="192" width="22" height="8" fill="#5b3a24" />
+      {/* sleeves + hands (right hand grips staff) */}
+      <rect x="20" y="108" width="18" height="40" fill="#2f4b9e" />
+      <rect x="20" y="108" width="18" height="9" fill="#3d63c4" />
+      <rect x="22" y="146" width="14" height="12" fill="#f2c79b" />
+      <rect x="124" y="104" width="18" height="36" fill="#2f4b9e" />
+      <rect x="124" y="104" width="18" height="9" fill="#3d63c4" />
+      <rect x="124" y="138" width="16" height="12" fill="#f2c79b" />
+      {/* robe stars */}
       <g fill="#ffd43b">
-        <rect x="50" y="136" width="3" height="9" />
-        <rect x="47" y="139" width="9" height="3" />
-        <rect x="80" y="146" width="3" height="9" />
-        <rect x="77" y="149" width="9" height="3" />
+        <rect x="50" y="152" width="4" height="12" />
+        <rect x="46" y="156" width="12" height="4" />
+        <rect x="104" y="162" width="4" height="12" />
+        <rect x="100" y="166" width="12" height="4" />
       </g>
-      {/* beard (strand-shaded, tapered) */}
-      <rect x="46" y="76" width="44" height="16" fill="#e9eef8" />
-      <rect x="48" y="92" width="40" height="18" fill="#e9eef8" />
-      <rect x="52" y="110" width="32" height="16" fill="#dfe6f2" />
-      <rect x="58" y="126" width="20" height="12" fill="#dfe6f2" />
-      <rect x="62" y="138" width="12" height="9" fill="#e9eef8" />
-      <g fill="#b9c4d8">
-        <rect x="54" y="94" width="3" height="26" />
-        <rect x="66" y="112" width="3" height="24" />
-        <rect x="78" y="94" width="3" height="30" />
-        <rect x="60" y="128" width="3" height="12" />
+      {/* beard: big volume tapering to a point, strand shading */}
+      <rect x="52" y="88" width="60" height="18" fill="#eef2fa" />
+      <rect x="54" y="106" width="56" height="20" fill="#eef2fa" />
+      <rect x="58" y="126" width="48" height="18" fill="#dde5f2" />
+      <rect x="64" y="144" width="36" height="16" fill="#dde5f2" />
+      <rect x="70" y="160" width="24" height="14" fill="#eef2fa" />
+      <rect x="76" y="174" width="12" height="10" fill="#eef2fa" />
+      <g fill="#aebbd2">
+        <rect x="62" y="108" width="4" height="34" />
+        <rect x="76" y="128" width="4" height="34" />
+        <rect x="92" y="108" width="4" height="40" />
+        <rect x="68" y="148" width="4" height="20" />
+        <rect x="84" y="150" width="4" height="18" />
       </g>
       {/* face */}
-      <rect x="50" y="54" width="36" height="26" fill="#f2c79b" />
-      <rect x="50" y="54" width="36" height="6" fill="#eabd8f" />
-      {/* bushy brows + eyes */}
-      <rect x="54" y="62" width="10" height="4" fill="#e9eef8" />
-      <rect x="72" y="62" width="10" height="4" fill="#e9eef8" />
-      <rect x="56" y="68" width="6" height="6" fill="#1b1136" />
-      <rect x="74" y="68" width="6" height="6" fill="#1b1136" />
-      <rect x="57" y="69" width="2" height="2" fill="#ffffff" />
-      <rect x="75" y="69" width="2" height="2" fill="#ffffff" />
-      {/* nose + cheeks + smile peeking over beard */}
-      <rect x="66" y="70" width="5" height="7" fill="#eabd8f" />
-      <rect x="52" y="72" width="6" height="4" fill="#f0a38a" opacity="0.7" />
-      <rect x="78" y="72" width="6" height="4" fill="#f0a38a" opacity="0.7" />
-      <rect x="64" y="79" width="9" height="3" fill="#b3552e" />
-      {/* tall hat: stepped crown bending right at the tip */}
-      <rect x="42" y="48" width="52" height="9" fill="#4a2f8f" />
-      <rect x="46" y="50" width="52" height="3" fill="#5b3ea8" />
-      <rect x="50" y="24" width="36" height="26" fill="#6d4fc2" />
-      <rect x="50" y="24" width="36" height="6" fill="#59389e" />
-      <rect x="54" y="12" width="26" height="14" fill="#6d4fc2" />
-      <rect x="62" y="4" width="18" height="10" fill="#59389e" />
-      <rect x="76" y="0" width="12" height="8" fill="#6d4fc2" />
-      <rect x="50" y="42" width="36" height="6" fill="#ffd43b" />
-      {/* hat stars */}
+      <rect x="54" y="60" width="56" height="32" fill="#f2c79b" />
+      <rect x="54" y="60" width="56" height="7" fill="#eabd8f" />
+      <rect x="58" y="70" width="14" height="5" fill="#eef2fa" />
+      <rect x="92" y="70" width="14" height="5" fill="#eef2fa" />
+      <rect x="61" y="77" width="8" height="8" fill="#1b1136" />
+      <rect x="95" y="77" width="8" height="8" fill="#1b1136" />
+      <rect x="63" y="78" width="3" height="3" fill="#ffffff" />
+      <rect x="97" y="78" width="3" height="3" fill="#ffffff" />
+      <rect x="79" y="79" width="6" height="9" fill="#eabd8f" />
+      <rect x="56" y="82" width="8" height="5" fill="#f0a38a" opacity="0.75" />
+      <rect x="100" y="82" width="8" height="5" fill="#f0a38a" opacity="0.75" />
+      {/* hat: wide brim, stepped crown bending to a tip, gold band + stars */}
+      <rect x="38" y="52" width="88" height="10" fill="#4a2f8f" />
+      <rect x="38" y="52" width="88" height="3" fill="#6d4fc2" />
+      <rect x="48" y="26" width="64" height="28" fill="#6d4fc2" />
+      <rect x="48" y="26" width="64" height="7" fill="#59389e" />
+      <rect x="60" y="12" width="44" height="16" fill="#6d4fc2" />
+      <rect x="84" y="2" width="28" height="12" fill="#59389e" />
+      <rect x="96" y="0" width="16" height="6" fill="#6d4fc2" />
+      <rect x="48" y="44" width="64" height="8" fill="#ffd43b" />
       <g fill="#ffd43b">
-        <rect x="58" y="28" width="3" height="9" />
-        <rect x="55" y="31" width="9" height="3" />
-        <rect x="72" y="16" width="3" height="8" />
-        <rect x="69" y="19" width="9" height="3" />
+        <rect x="64" y="30" width="4" height="12" />
+        <rect x="60" y="34" width="12" height="4" />
+        <rect x="88" y="16" width="4" height="11" />
+        <rect x="84" y="20" width="12" height="4" />
+        <rect x="102" y="6" width="3" height="3" fill="#ffe3a3" />
       </g>
-      <rect x="85" y="34" width="3" height="3" fill="#ffe3a3" />
     </svg>
   );
 }
 
-/** Tiny hero portrait for the level chip (32x32 integer grid). */
+/** Tiny hero portrait for the level chip: spiky red hair, hoodie (32x32). */
 export function PixelAvatar({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true" shapeRendering="crispEdges">
       <rect x="0" y="0" width="32" height="32" fill="#2b2150" />
-      <rect x="8" y="4" width="16" height="6" fill="#6b4423" />
-      <rect x="6" y="8" width="20" height="14" fill="#f2c79b" />
-      <rect x="6" y="8" width="20" height="4" fill="#6b4423" />
-      <rect x="10" y="14" width="3" height="4" fill="#1b1136" />
-      <rect x="19" y="14" width="3" height="4" fill="#1b1136" />
-      <rect x="13" y="19" width="6" height="2" fill="#b3552e" />
-      <rect x="5" y="23" width="22" height="9" fill="#7c5cd6" />
-      <rect x="13" y="23" width="6" height="9" fill="#f2c79b" />
+      {/* spiky hair */}
+      <g fill="#d64541">
+        <rect x="7" y="6" width="18" height="7" />
+        <rect x="5" y="3" width="6" height="5" />
+        <rect x="12" y="1" width="6" height="6" />
+        <rect x="20" y="2" width="6" height="5" />
+      </g>
+      <rect x="9" y="4" width="5" height="3" fill="#e86a3a" />
+      <rect x="18" y="3" width="5" height="3" fill="#e86a3a" />
+      {/* face */}
+      <rect x="7" y="10" width="18" height="13" fill="#f2c79b" />
+      <rect x="10" y="15" width="4" height="5" fill="#1b1136" />
+      <rect x="19" y="15" width="4" height="5" fill="#1b1136" />
+      <rect x="11" y="16" width="2" height="2" fill="#ffffff" />
+      <rect x="20" y="16" width="2" height="2" fill="#ffffff" />
+      <rect x="13" y="20" width="7" height="2" fill="#b3552e" />
+      <rect x="8" y="24" width="16" height="8" fill="#2f6fed" />
+      <rect x="8" y="24" width="16" height="2" fill="#5b4396" />
+      <rect x="14" y="26" width="2" height="3" fill="#ffffff" />
+      <rect x="17" y="26" width="2" height="3" fill="#ffffff" />
     </svg>
   );
 }
@@ -287,6 +292,102 @@ export function PixelComputer({ className }: { className?: string }) {
         <rect x="146" y="58" width="3" height="8" />
         <rect x="143" y="61" width="9" height="3" />
       </g>
+    </svg>
+  );
+}
+
+/** Detailed sidebar landscape (rail footer): castle, river, explorer, portal. 300x200. */
+export function PixelSidebarScene({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 300 200" className={className} aria-hidden="true" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid slice">
+      {/* dusk sky */}
+      <rect x="0" y="0" width="300" height="200" fill="#2a1a52" />
+      <rect x="0" y="46" width="300" height="34" fill="#3d2468" />
+      <rect x="0" y="74" width="300" height="30" fill="#57386e" />
+      <rect x="196" y="10" width="26" height="26" fill="#f4e9c8" />
+      <rect x="192" y="16" width="34" height="14" fill="#f4e9c8" />
+      {[[20,16],[70,26],[130,12],[170,30],[250,44],[40,52],[110,40]].map(([x,y],i)=>(
+        <rect key={i} x={x} y={y} width="3" height="3" fill="#cfe0ff" opacity="0.8" />
+      ))}
+      {/* far hills + ground */}
+      <path d="M0 108 L80 92 L170 104 L300 96 L300 200 L0 200 Z" fill="#1e4d36" />
+      <path d="M0 128 L120 114 L300 126 L300 200 L0 200 Z" fill="#265c40" />
+      <path d="M0 162 L300 156 L300 200 L0 200 Z" fill="#1a4030" />
+      {/* castle (left): stone walls, purple roofs, gold windows, flag */}
+      <g>
+        <rect x="16" y="66" width="20" height="62" fill="#8d94a8" />
+        <rect x="16" y="66" width="20" height="8" fill="#aab1c4" />
+        <path d="M12 68 L26 48 L40 68 Z" fill="#6d4fc2" />
+        <rect x="40" y="78" width="30" height="50" fill="#7d8499" />
+        <path d="M36 80 L55 58 L74 80 Z" fill="#59389e" />
+        <rect x="74" y="60" width="18" height="68" fill="#8d94a8" />
+        <rect x="74" y="60" width="18" height="8" fill="#aab1c4" />
+        <path d="M70 62 L83 42 L96 62 Z" fill="#6d4fc2" />
+        <rect x="47" y="104" width="12" height="24" fill="#241947" />
+        <rect x="22" y="80" width="6" height="10" fill="#ffd43b" />
+        <rect x="52" y="90" width="6" height="9" fill="#ffd43b" />
+        <rect x="80" y="76" width="6" height="10" fill="#ffd43b" />
+        <rect x="82" y="30" width="3" height="14" fill="#241947" />
+        <rect x="85" y="30" width="13" height="7" fill="#ff7a7a" />
+      </g>
+      {/* round trees */}
+      <g>
+        <rect x="118" y="96" width="7" height="22" fill="#4a3826" />
+        <rect x="102" y="76" width="38" height="22" fill="#1d5c3a" />
+        <rect x="108" y="68" width="26" height="12" fill="#2a7a4c" />
+        <rect x="210" y="100" width="7" height="20" fill="#4a3826" />
+        <rect x="196" y="82" width="34" height="20" fill="#174a2e" />
+        <rect x="202" y="74" width="22" height="11" fill="#1d5c3a" />
+      </g>
+      {/* winding river */}
+      <path d="M148 112 L162 128 L150 150 L168 176 L186 200 L132 200 L140 172 L128 146 L138 126 Z" fill="#2f6fb8" />
+      <path d="M152 116 L160 130 L150 150 L164 176 L176 200 L156 200 L146 172 L138 148 L144 128 Z" fill="#4a90d9" />
+      <g fill="#9fd4ff">
+        <rect x="150" y="132" width="9" height="3" />
+        <rect x="144" y="156" width="10" height="3" />
+        <rect x="158" y="180" width="12" height="3" />
+      </g>
+      {/* glowing portal (right) */}
+      <g>
+        <rect x="246" y="84" width="38" height="66" fill="#8d94a8" />
+        <rect x="246" y="84" width="38" height="8" fill="#aab1c4" />
+        <path d="M246 92 L265 72 L284 92 Z" fill="#8d94a8" />
+        <rect x="253" y="96" width="24" height="54" fill="#7c5cd6" />
+        <rect x="258" y="102" width="14" height="48" fill="#a78bfa" />
+        <rect x="262" y="110" width="6" height="40" fill="#e9d5ff" />
+      </g>
+      <rect x="240" y="104" width="4" height="4" fill="#ffd43b" />
+      <rect x="288" y="120" width="4" height="4" fill="#ffd43b" />
+      {/* explorer on the riverbank: cap, scarf, backpack, lantern */}
+      <g>
+        <rect x="104" y="138" width="17" height="5" fill="#d64541" />
+        <rect x="112" y="132" width="13" height="7" fill="#d64541" />
+        <rect x="112" y="143" width="14" height="13" fill="#f2c79b" />
+        <rect x="108" y="155" width="22" height="6" fill="#ffd43b" />
+        <rect x="110" y="161" width="19" height="19" fill="#2a7a8c" />
+        <rect x="94" y="163" width="10" height="15" fill="#8a5a2b" />
+        <rect x="129" y="166" width="9" height="11" fill="#241947" />
+        <rect x="138" y="162" width="8" height="10" fill="#ffd43b" />
+        <rect x="140" y="164" width="4" height="5" fill="#fff3bf" />
+        <rect x="112" y="180" width="7" height="14" fill="#3a2a6e" />
+        <rect x="121" y="180" width="7" height="14" fill="#3a2a6e" />
+      </g>
+      {/* signpost + flowers + tufts */}
+      <rect x="198" y="158" width="5" height="24" fill="#4a3826" />
+      <rect x="188" y="158" width="24" height="8" fill="#8a5a2b" />
+      <g>
+        <rect x="30" y="176" width="4" height="4" fill="#ff7a7a" />
+        <rect x="86" y="186" width="4" height="4" fill="#ffd43b" />
+        <rect x="222" y="182" width="4" height="4" fill="#ff7a7a" />
+        <rect x="262" y="192" width="4" height="4" fill="#e9d5ff" />
+      </g>
+      {[14, 60, 96, 176, 240, 272].map((x) => (
+        <g key={x} fill="#2a7a4c">
+          <rect x={x} y="188" width="4" height="10" />
+          <rect x={x + 7} y="192" width="4" height="8" />
+          <rect x={x + 14} y="187" width="4" height="11" />
+        </g>
+      ))}
     </svg>
   );
 }
