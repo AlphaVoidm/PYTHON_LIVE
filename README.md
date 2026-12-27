@@ -45,6 +45,9 @@ engine once per browser session — after that, runs are warm. (Dev mode
 stays on webpack: Turbopack currently rejects `@next/mdx`'s loader
 options as non-serializable in Next 16.5 — verified twice; if you run
 dev on Windows it will feel far slower than the production build.)
+Measured on a lesson route: dev cold first hit ~30s vs production
+~0.02s server response — compile-on-demand is the whole difference.
+If lessons feel slow, you are almost certainly on the dev server.
 
 ## Documents
 

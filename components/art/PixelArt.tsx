@@ -68,49 +68,8 @@ export function PixelLandscape({ className }: { className?: string }) {
       {/* winding path from castle gate to foreground */}
       <path d="M198 150 L234 164 L254 188 L268 240 L242 240 L234 198 L214 170 Z" fill="#4a3a2a" />
       <path d="M210 153 L238 166 L254 190 L264 240 L252 240 L242 200 L222 172 Z" fill="#6b543a" />
-      {/* explorer beside the path (chunky v2, wizard system): cap, backpack, stick */}
-      <g>
-        {/* backpack + bedroll protruding left, clear of the torso */}
-        <rect x="180" y="182" width="15" height="6" fill="#d64541" />
-        <rect x="180" y="182" width="15" height="2" fill="#e86a5a" />
-        <rect x="181" y="188" width="13" height="30" fill="#8a5a2b" />
-        <rect x="181" y="188" width="13" height="6" fill="#a8743c" />
-        <rect x="191" y="188" width="3" height="30" fill="#6b4423" />
-        {/* walking stick: one continuous diagonal the hand grips */}
-        <rect x="214" y="202" width="5" height="7" fill="#7a5230" />
-        <rect x="217" y="209" width="5" height="7" fill="#7a5230" />
-        <rect x="220" y="216" width="5" height="7" fill="#7a5230" />
-        <rect x="223" y="223" width="5" height="9" fill="#654222" />
-        <rect x="214" y="202" width="2" height="14" fill="#9a6b40" />
-        {/* legs + boots */}
-        <rect x="196" y="208" width="8" height="13" fill="#21506b" />
-        <rect x="206" y="208" width="8" height="13" fill="#1a4059" />
-        <rect x="195" y="221" width="10" height="8" fill="#2b2118" />
-        <rect x="205" y="221" width="10" height="8" fill="#2b2118" />
-        <rect x="195" y="221" width="10" height="3" fill="#4a3826" />
-        <rect x="205" y="221" width="10" height="3" fill="#4a3826" />
-        {/* jacket: light / shade bands, belt */}
-        <rect x="193" y="190" width="22" height="19" fill="#2a7a8c" />
-        <rect x="193" y="190" width="6" height="19" fill="#3fa3b8" />
-        <rect x="210" y="190" width="5" height="19" fill="#1d5a68" />
-        <rect x="193" y="205" width="22" height="4" fill="#8a5a2b" />
-        <rect x="202" y="206" width="5" height="3" fill="#ffd43b" />
-        {/* arms: left down, right hand grips stick */}
-        <rect x="189" y="192" width="5" height="13" fill="#1d5a68" />
-        <rect x="213" y="194" width="6" height="6" fill="#2a7a8c" />
-        <rect x="215" y="200" width="5" height="6" fill="#f2c79b" />
-        {/* head: skin shade band, 2x3 dark eyes (small-figure face law) */}
-        <rect x="195" y="177" width="18" height="14" fill="#f2c79b" />
-        <rect x="209" y="177" width="4" height="14" fill="#eabd8f" />
-        <rect x="198" y="184" width="4" height="5" fill="#1b1136" />
-        <rect x="206" y="184" width="4" height="5" fill="#1b1136" />
-        {/* cap: crown, shade band, front brim, gold button */}
-        <rect x="194" y="169" width="20" height="9" fill="#d64541" />
-        <rect x="194" y="175" width="20" height="3" fill="#b23a36" />
-        <rect x="196" y="169" width="7" height="3" fill="#e86a5a" />
-        <rect x="209" y="177" width="11" height="4" fill="#b23a36" />
-        <rect x="202" y="166" width="5" height="4" fill="#ffd43b" />
-      </g>
+      {/* explorer: generated pixel sprite (agent-sprite-forge pilot, public/sprites/explorer.png) */}
+      <image href="/sprites/explorer.png" x={177} y={158} width={46} height={72} style={{ imageRendering: "pixelated" }} />
       {/* big tree (right): layered canopy clusters + highlights */}
       <g fill="#0d1f16">
         <rect x="796" y="118" width="11" height="72" />
@@ -402,54 +361,8 @@ export function PixelSidebarScene({ className }: { className?: string }) {
       </g>
       <rect x="240" y="104" width="4" height="4" fill="#ffd43b" />
       <rect x="288" y="120" width="4" height="4" fill="#ffd43b" />
-      {/* explorer on the riverbank (chunky v2): bedroll, backpack, scarf, lantern */}
-      <g>
-        {/* lantern arm + lantern protruding right */}
-        <rect x="128" y="152" width="10" height="6" fill="#2a7a8c" />
-        <rect x="136" y="150" width="6" height="8" fill="#f2c79b" />
-        <rect x="141" y="146" width="13" height="17" fill="#c9a227" />
-        <rect x="143" y="149" width="9" height="11" fill="#ffd43b" />
-        <rect x="146" y="151" width="4" height="7" fill="#fff3bf" />
-        <rect x="145" y="142" width="5" height="4" fill="#8a6a16" />
-        {/* backpack + bedroll protruding left */}
-        <rect x="88" y="140" width="17" height="7" fill="#d64541" />
-        <rect x="88" y="140" width="17" height="3" fill="#e86a5a" />
-        <rect x="90" y="147" width="13" height="25" fill="#8a5a2b" />
-        <rect x="90" y="147" width="13" height="5" fill="#a8743c" />
-        <rect x="100" y="147" width="3" height="25" fill="#6b4423" />
-        {/* legs + boots */}
-        <rect x="104" y="176" width="9" height="13" fill="#2c3a7a" />
-        <rect x="116" y="176" width="9" height="13" fill="#232f66" />
-        <rect x="102" y="189" width="12" height="7" fill="#2b2118" />
-        <rect x="115" y="189" width="12" height="7" fill="#2b2118" />
-        <rect x="102" y="189" width="12" height="3" fill="#4a3826" />
-        <rect x="115" y="189" width="12" height="3" fill="#4a3826" />
-        {/* jacket bands + gold scarf with tail */}
-        <rect x="100" y="150" width="28" height="27" fill="#2a7a8c" />
-        <rect x="100" y="150" width="8" height="27" fill="#3fa3b8" />
-        <rect x="120" y="150" width="8" height="27" fill="#1d5a68" />
-        <rect x="100" y="146" width="28" height="7" fill="#ffb020" />
-        <rect x="100" y="146" width="28" height="2" fill="#ffcf6b" />
-        <rect x="124" y="152" width="6" height="11" fill="#e0951a" />
-        {/* left arm down */}
-        <rect x="96" y="154" width="6" height="15" fill="#1d5a68" />
-        <rect x="97" y="169" width="5" height="5" fill="#f2c79b" />
-        {/* head: shade band, jewel eyes + catchlights, blush */}
-        <rect x="102" y="122" width="24" height="24" fill="#f2c79b" />
-        <rect x="120" y="122" width="6" height="24" fill="#eabd8f" />
-        <rect x="108" y="134" width="4" height="6" fill="#1b1136" />
-        <rect x="118" y="134" width="4" height="6" fill="#1b1136" />
-        <rect x="109" y="135" width="2" height="2" fill="#ffffff" />
-        <rect x="119" y="135" width="2" height="2" fill="#ffffff" />
-        <rect x="104" y="142" width="4" height="3" fill="#f0a38a" opacity="0.7" />
-        <rect x="121" y="142" width="4" height="3" fill="#f0a38a" opacity="0.7" />
-        {/* cap: crown, light band, front brim, gold button */}
-        <rect x="100" y="112" width="28" height="12" fill="#d64541" />
-        <rect x="100" y="112" width="28" height="4" fill="#e86a5a" />
-        <rect x="100" y="121" width="28" height="3" fill="#b23a36" />
-        <rect x="124" y="122" width="13" height="5" fill="#b23a36" />
-        <rect x="112" y="109" width="5" height="4" fill="#ffd43b" />
-      </g>
+      {/* explorer: generated pixel sprite, same asset as the hero landscape */}
+      <image href="/sprites/explorer.png" x={76} y={112} width={54} height={84} style={{ imageRendering: "pixelated" }} />
       {/* signpost + flowers + tufts */}
       <rect x="198" y="158" width="5" height="24" fill="#4a3826" />
       <rect x="188" y="158" width="24" height="8" fill="#8a5a2b" />
