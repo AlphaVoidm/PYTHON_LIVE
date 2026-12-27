@@ -80,24 +80,8 @@ export default function PixelWorkshop({ className }: { className?: string }) {
       <rect x="512" y="164" width="16" height="12" fill="#58d68d" />
       <rect x="540" y="176" width="16" height="12" fill="#58d68d" />
       <rect x="526" y="150" width="12" height="16" fill="#7ee2a8" />
-      {/* snake mascot on desk (chunky v2): banded coil, big head, forked tongue */}
-      <g>
-        <rect x="146" y="202" width="48" height="8" fill="#2a7a4c" />
-        <rect x="150" y="196" width="40" height="8" fill="#3fae6a" />
-        <rect x="158" y="196" width="7" height="8" fill="#58d68d" />
-        <rect x="172" y="196" width="7" height="8" fill="#58d68d" />
-        <rect x="176" y="186" width="16" height="12" fill="#3fae6a" />
-        <rect x="188" y="186" width="4" height="12" fill="#2a7a4c" />
-        <rect x="184" y="184" width="20" height="4" fill="#f4e9c8" />
-        <rect x="182" y="168" width="24" height="18" fill="#58d68d" />
-        <rect x="182" y="168" width="24" height="5" fill="#7ee2a8" />
-        <rect x="188" y="174" width="5" height="6" fill="#150d28" />
-        <rect x="189" y="175" width="2" height="2" fill="#ffffff" />
-        <rect x="202" y="178" width="3" height="3" fill="#150d28" />
-        <rect x="204" y="184" width="9" height="3" fill="#ff7a7a" />
-        <rect x="212" y="181" width="3" height="3" fill="#ff7a7a" />
-        <rect x="212" y="187" width="3" height="3" fill="#ff7a7a" />
-      </g>
+      {/* snake mascot: generated pixel sprite on the desk surface */}
+      <image href="/assets/bundle/snake.png" x={138} y={159} width={72} height={51} style={{ imageRendering: "pixelated" }} />
       {/* rug */}
       <rect x="140" y="306" width="360" height="28" fill="#2b2150" />
       <rect x="156" y="314" width="328" height="4" fill="#57468f" />

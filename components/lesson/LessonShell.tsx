@@ -14,7 +14,7 @@ import {
   Target,
   Terminal,
 } from "lucide-react";
-import { PixelLandscape, PixelWizard } from "@/components/art/PixelArt";
+import { PixelLandscape } from "@/components/art/PixelArt";
 import MiniConsole from "@/components/lab/MiniConsole";
 import { lessonId, useProgress } from "@/lib/progress";
 import { Button } from "@/components/ui/button";
@@ -262,8 +262,9 @@ export default function LessonShell({
           ) : null}
 
           <section aria-label="Key takeaways" className="pixel-panel overflow-hidden">
-            <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent">
-              ★ KEY TAKEAWAYS
+            <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent flex items-center gap-2">
+              <img src="/assets/bundle/gold-star.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
+              KEY TAKEAWAYS
             </header>
             <div className="p-4">
               <ObjectiveList objectives={objectives} done={done} compact />
@@ -276,7 +277,7 @@ export default function LessonShell({
               <HelpCircle size={15} aria-hidden /> QUICK CHECK
             </header>
             <div className="p-4 flex gap-4">
-              <PixelWizard className="w-24 h-auto shrink-0 self-center" />
+              <img src="/assets/bundle/wizard.gif" alt="" className="h-32 w-auto shrink-0 self-center" style={{ imageRendering: "pixelated" }} />
               <div>
                 <p className="text-sm leading-relaxed">
                   The wizard insists: <strong>predict first, then reveal.</strong>{" "}

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Loader2, Play } from "lucide-react";
-import { PixelComputer } from "@/components/art/PixelArt";
 import { usePyodide } from "@/lib/usePyodide";
 import { Button } from "@/components/ui/button";
 
@@ -128,7 +127,7 @@ export default function MiniConsole() {
             belong on the benches above.
           </p>
         </div>
-        <PixelComputer className="hidden sm:block w-36 h-auto shrink-0 self-center" />
+        <img src="/assets/bundle/crt-console.png" alt="" className="hidden sm:block w-36 h-auto shrink-0 self-center" style={{ imageRendering: "pixelated" }} />
       </div>
     </section>
   );

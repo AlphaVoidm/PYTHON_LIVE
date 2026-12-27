@@ -1,0 +1,99 @@
+{
+  "name": "pixel-python-dashboard-assets",
+  "version": "1.0.0",
+  "rendering": "pixelated",
+  "palette": {
+    "bg_primary": "#0D0A1A",
+    "bg_secondary": "#16112B",
+    "border": "#3A2D6B",
+    "parchment": "#EED4A6",
+    "terminal_green": "#3DF28B",
+    "gold": "#FFB84D",
+    "violet": "#A66CFF"
+  },
+  "components": {
+    "hero_walk": {
+      "type": "sprite_sheet",
+      "sprite": "sprites/hero_walk_strip.png",
+      "gif": "gifs/hero_walk.gif",
+      "frames": 4,
+      "frameWidth": 574,
+      "frameHeight": 1036,
+      "fps": 5.55,
+      "durationMs": 180,
+      "mirrorForLeft": true
+    },
+    "wizard_mentor": {
+      "type": "sprite_sheet",
+      "sprite": "sprites/wizard_mentor_strip.png",
+      "gif": "gifs/wizard_mentor.gif",
+      "frames": 4,
+      "frameWidth": 643,
+      "frameHeight": 983,
+      "fps": 2.8,
+      "states": {
+        "idle": 0,
+        "blink": 1,
+        "talk": 2,
+        "explain": 3
+      }
+    },
+    "crt_console": {
+      "type": "sprite_sheet",
+      "sprite": "sprites/crt_console_strip.png",
+      "gif": "gifs/crt_console.gif",
+      "frames": 4,
+      "frameWidth": 1042,
+      "frameHeight": 773,
+      "durationMs": 320
+    },
+    "green_dino": {
+      "type": "sprite_sheet",
+      "sprite": "sprites/green_dino_strip.png",
+      "gif": "gifs/green_dino.gif",
+      "frames": 4,
+      "frameWidth": 643,
+      "frameHeight": 816,
+      "durationMs": 280
+    },
+    "icons": {
+      "flame_streak": "icons/flame_streak.png",
+      "xp_diamond": "icons/xp_diamond.png",
+      "checkmark": "icons/checkmark.png",
+      "purple_lock": "icons/purple_lock.png",
+      "open_tome": "icons/open_tome.png",
+      "brown_spellbook": "icons/brown_spellbook.png",
+      "lightbulb": "icons/lightbulb.png",
+      "gold_star": "icons/gold_star.png",
+      "gear_settings": "icons/gear_settings.png",
+      "crossed_swords": "icons/crossed_swords.png",
+      "home": "icons/home.png",
+      "terminal_prompt": "icons/terminal_prompt.png"
+    },
+    "props": {
+      "parchment_scroll": "props/parchment_scroll.png",
+      "purple_portal": "props/purple_portal.png",
+      "treasure_chest": "props/treasure_chest.png",
+      "lit_torch": "props/lit_torch.png",
+      "pine_tree": "props/pine_tree.png"
+    },
+    "purple_portal_anim": {
+      "type": "sprite_sheet",
+      "sprite": "sprites/purple_portal_strip.png",
+      "gif": "gifs/purple_portal.gif",
+      "frames": 4,
+      "frameWidth": 541,
+      "frameHeight": 535,
+      "durationMs": 260
+    },
+    "lit_torch_anim": {
+      "type": "sprite_sheet",
+      "sprite": "sprites/lit_torch_strip.png",
+      "gif": "gifs/lit_torch.gif",
+      "frames": 4,
+      "frameWidth": 489,
+      "frameHeight": 521,
+      "durationMs": 200
+    }
+  }
+}

@@ -89,22 +89,10 @@ export function PixelLandscape({ className }: { className?: string }) {
       </g>
       <rect x="800" y="60" width="4" height="4" fill="#ffd43b" />
       <rect x="782" y="88" width="4" height="4" fill="#ffd43b" />
-      {/* small stepped pine (far left foreground) */}
-      <g fill="#123524">
-        <rect x="52" y="150" width="8" height="30" fill="#150d28" />
-        <rect x="36" y="138" width="40" height="12" />
-        <rect x="42" y="126" width="28" height="12" />
-        <rect x="49" y="114" width="14" height="12" />
-      </g>
-      <rect x="42" y="126" width="28" height="3" fill="#1d5c3a" />
-      {/* torch at right edge */}
-      <rect x="892" y="152" width="6" height="36" fill="#4a3826" />
-      <g className="animate-flame">
-        <rect x="888" y="134" width="14" height="18" fill="#ff9f5a" />
-        <rect x="891" y="128" width="8" height="10" fill="#ffd43b" />
-        <rect x="893" y="140" width="4" height="6" fill="#fff3bf" />
-      </g>
-      <rect x="882" y="170" width="26" height="18" fill="#ffd43b" opacity="0.1" />
+      {/* bundle pine tree sprite (far left foreground) */}
+      <image href="/assets/bundle/pine-tree.png" x={34} y={112} width={50} height={70} style={{ imageRendering: "pixelated" }} />
+      {/* bundle lit torch sprite (right edge) */}
+      <image href="/assets/bundle/lit-torch.png" x={886} y={142} width={42} height={44} style={{ imageRendering: "pixelated" }} />
       {/* bushes + grass tufts */}
       <rect x="300" y="196" width="30" height="11" fill="#174a2e" />
       <rect x="620" y="202" width="34" height="11" fill="#174a2e" />
@@ -350,15 +338,9 @@ export function PixelSidebarScene({ className }: { className?: string }) {
         <rect x="144" y="156" width="10" height="3" />
         <rect x="158" y="180" width="12" height="3" />
       </g>
-      {/* glowing portal (right) */}
-      <g>
-        <rect x="246" y="84" width="38" height="66" fill="#8d94a8" />
-        <rect x="246" y="84" width="38" height="8" fill="#aab1c4" />
-        <path d="M246 92 L265 72 L284 92 Z" fill="#8d94a8" />
-        <rect x="253" y="96" width="24" height="54" fill="#7c5cd6" />
-        <rect x="258" y="102" width="14" height="48" fill="#a78bfa" />
-        <rect x="262" y="110" width="6" height="40" fill="#e9d5ff" />
-      </g>
+      {/* generated portal sprite (pixel pipeline) + bundle treasure chest */}
+      <image href="/assets/bundle/purple-portal.png" x={214} y={70} width={80} height={82} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/treasure-chest.png" x={242} y={148} width={52} height={51} style={{ imageRendering: "pixelated" }} />
       <rect x="240" y="104" width="4" height="4" fill="#ffd43b" />
       <rect x="288" y="120" width="4" height="4" fill="#ffd43b" />
       {/* explorer: generated pixel sprite, same asset as the hero landscape */}

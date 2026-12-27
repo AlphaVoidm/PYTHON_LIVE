@@ -4,23 +4,19 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  Check,
   ChevronRight,
-  Coins,
   Home,
   Layers,
   Link2,
-  Lock,
   Map,
   Moon,
-  Settings,
   Terminal,
   Sun,
   Turtle,
   Zap,
 } from "lucide-react";
 import { useThemeMotion } from "@/app/providers";
-import { PixelAvatar, PixelDino, PixelSidebarScene } from "@/components/art/PixelArt";
+import { PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { lessonId, rankFor, RANKS, useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -28,7 +24,7 @@ import { cn } from "@/lib/utils";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Python Live home">
-      <PixelDino className="w-14 h-auto shrink-0" />
+      <img src="/assets/bundle/green-dino.png" alt="" className="h-11 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
       <span className="leading-none">
         <span className="block font-pixel text-[15px] tracking-wide">
           PYTHON<span className="text-[#4ade80]">LIVE</span>
@@ -87,14 +83,14 @@ export function TopBar() {
             className="hidden md:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold"
             title="Experience points: 100 per completed lesson"
           >
-            <Coins size={15} className="text-gold" aria-hidden />
+            <img src="/assets/bundle/xp-diamond.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
             {completed.length * 100} XP
           </span>
           <span
             className="hidden lg:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold"
             title={`Rank: ${rankFor(completed.length)}`}
           >
-            <PixelAvatar className="w-6 h-6 border border-line shrink-0" />
+            <img src="/assets/bundle/avatar.png" alt="" className="h-8 w-auto border border-line shrink-0" style={{ imageRendering: "pixelated" }} />
             Lv {completed.length + 1}
           </span>
           <div
@@ -153,7 +149,7 @@ export function TopBar() {
               title="Settings"
               className="pixel-press inline-flex items-center justify-center min-w-10 min-h-10 border-2 border-line bg-surface2 cursor-pointer"
             >
-              <Settings size={17} />
+              <img src="/assets/bundle/gear-settings.png" alt="" className="h-5 w-5" style={{ imageRendering: "pixelated" }} />
             </button>
             {settingsOpen ? (
               <>
@@ -279,7 +275,7 @@ export function RailNav() {
                           )}
                         >
                           {done ? (
-                            <Check size={15} strokeWidth={3.5} />
+                            <img src="/assets/bundle/checkmark.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
                           ) : (
                             (() => {
                               const Icon = LESSON_ICONS[lesson.slug] ?? Terminal;
@@ -300,7 +296,7 @@ export function RailNav() {
                         {isCurrent ? (
                           <ChevronRight size={16} className="text-accent shrink-0" aria-hidden />
                         ) : locked ? (
-                          <Lock size={15} className="text-muted shrink-0" aria-hidden />
+                          <img src="/assets/bundle/purple-lock.png" alt="" className="h-4 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
                         ) : null}
                       </Link>
                     </li>

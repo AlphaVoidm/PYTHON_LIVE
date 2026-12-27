@@ -1,5 +1,4 @@
 import type { MDXComponents } from "mdx/types";
-import { Lightbulb } from "lucide-react";
 import CodeLab from "@/components/lab/CodeLabLazy";
 import ExecutionViz from "@/components/viz/ExecutionViz";
 import MemoryViz from "@/components/viz/MemoryViz";
@@ -12,7 +11,7 @@ function BigIdea({ title = "THE BIG IDEA", children }: { title?: string; childre
   return (
     <aside aria-label={title} className="pixel-panel my-6 overflow-hidden">
       <header className="flex items-center gap-2 px-4 py-2.5 border-b-2 border-line bg-surface2">
-        <Lightbulb size={16} className="text-pyyellow" aria-hidden />
+        <img src="/assets/bundle/lightbulb.png" alt="" className="h-5 w-auto" style={{ imageRendering: "pixelated" }} />
         <span className="font-pixel text-[11px] tracking-wider text-pyyellow">{title}</span>
       </header>
       <div className="p-4 sm:p-5 font-display text-[1.05rem] leading-relaxed [&_p]:m-0">
