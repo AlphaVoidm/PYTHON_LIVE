@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+dist/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+# Regenerable: `npm run prepare:pyodide` (also runs on postinstall)
+public/pyodide/
+test-results/
+playwright-report/

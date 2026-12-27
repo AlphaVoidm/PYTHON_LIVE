@@ -1,0 +1,293 @@
+# Mutable objects change in place; immutable ones are replaced
+
+Lesson 1.2 left you with one sharp question. When code "changes" a value,
+two utterly different things can happen: the object itself can be edited
+(**mutation**), or a name can be re-tied to a different object
+(**rebinding**). Which one happens depends on the *kind* of object — and
+Python splits its built-in types into two camps that behave so
+differently that confusing them produces bugs that look like magic. This
+lesson draws the line precisely, shows you how to debug the classic
+aliasing bug, and sharpens your `is`/`==` handling into something you can
+bet code on.
+
+## Why this exists: the bug report that says "I didn't touch that variable"
+
+Here is a real shape of bug, miniaturised:
+
+```python
+today = ["gym"]
+finished = today        # meant: "here's a copy for later"
+finished.append("shop")
+print(today)            # ['gym', 'shop']  ← today was never touched!
+```
+
+The programmer's mental model said "finished is today's list, but a
+separate one." Python's model said "both names, one list." The gap
+between those models is where this lesson lives. By the end you will be
+able to look at *any* `+=`, append, or reassignment in Module 01's
+vocabulary and answer, mechanically: **same object edited, or new object
+bound?** — and predict who else notices.
+
+## The two camps
+
+An object is **mutable** if its contents can be changed after creation
+*without* changing its identity — same object, new state. An object is
+**immutable** if its state can never be changed at all; the only way to
+have a "changed" value is to build a new object and (usually) bind a name
+to it.
+
+The built-in types you have met split like this:
+
+- **Mutable:** `list`, `dict`, `set` — the container types designed for
+  editing in place.
+- **Immutable:** `int`, `float`, `str`, `tuple`, `bool`, `NoneType` —
+  numbers, text, and fixed-sequences.
+
+Two warnings before you memorise the list. First, mutability is a
+property of the *object*, not of a name: pointing an alias at an immutable
+object is harmless because nobody *can* edit it — the only operation
+available is rebinding your own name. Second, a `tuple` is immutable only
+in its own shell: a tuple *containing* a list freezes nothing about that
+list, as you will see in the lab.
+
+## The `+=` trap: one symbol, two mechanisms
+
+Augmented assignment looks uniform — `x += y` — but it dispatches on the
+object's type, and the two camps take opposite paths:
+
+- For a **list**, `nums += [3]` *extends the object in place* and rebinds
+  `nums` to… the very same object. Every alias sees the growth.
+- For an **int**, `count += 5` *cannot* edit `10`; it builds a new object
+  `15` and rebinds `count` to it. Aliases of the old `10` notice nothing,
+  because nothing about `10` changed — your name simply moved.
+
+Formally, `x += y` asks the object for its in-place-add operation; a list
+has one (extend yourself, return yourself), an int effectively falls back
+to ordinary addition (build a new int). The rebinding step always happens
+— for the list it rebinds the name to the object it already had. That is
+why `nums += [3]` and `nums.extend([3])` behave identically, while
+`nums = nums + [3]` — plain addition — builds a *new* list and leaves
+aliases behind. Same-looking code, opposite aliasing behaviour: this is
+the single most important distinction in this lesson.
+
+## Watch the verdicts
+
+<MutationViz />
+
+Freeze on the two `+=` steps (lines 3 and 6). In the first, the list card
+is *edited* and the yellow tags don't move. In the second, the int card
+is never edited — a *new* card appears and one tag hops to it. If you can
+say which of those two things happened on every line of any program you
+read, you have mastered this lesson's core skill.
+
+## `is` vs `==`: identity is not equality
+
+Lesson 1.2 introduced the pair; now the usage rules, because picking the
+wrong one is a genuine bug factory:
+
+- `a == b` — **equality**: do the referents have equal values? This is
+  the comparison for data. For lists it compares contents element by
+  element; for numbers, numeric value.
+- `a is b` — **identity**: do both names refer to the *same object*? This
+  is a question about aliasing, almost never about data. Its legitimate
+  everyday use is testing against `None` (`if x is None`), because
+  `None` is a singleton — there is only ever one `None` object.
+
+The trap: comparing literals with `is`, as in `x is 10`. CPython *may*
+share small immutable objects behind the scenes (it caches small integers
+and reuses some strings — an **implementation detail**, not a language
+guarantee), so `x is 10` might print `True` today and `False` after an
+innocent refactor changes how the values were produced. CPython even
+warns about it:
+
+```python
+# expected-warning — SyntaxWarning: "is" with a literal
+value = 10
+print(value is 10)   # SyntaxWarning; result is an implementation detail
+```
+
+**Rule:** values → `==`; `None` and true identity questions → `is`;
+literals → never `is`. (The docs use `is None` throughout; `== None`
+also works but can be fooled by objects with unusual equality — one more
+reason the idiom exists.)
+
+## The aliasing bug, debugged properly
+
+Return to the bug that opened the lesson, now with tools. The diagnosis
+procedure generalises to every "it changed and I didn't touch it" report:
+
+1. **Find the shared object.** Ask `is` questions: `today is finished`
+   would print `True` — one object, two names. The bug is never in the
+   append; it is in the binding that created the alias.
+2. **Decide what you meant.** If `finished` should be tomorrow's
+   *separate* list, break the alias at binding time with a real copy:
+   `finished = list(today)` (or `today.copy()`) builds a new list object
+   with the same contents — equal, not identical (`==` True, `is`
+   False). Mutating the copy then leaves `today` alone.
+3. **Know what a shallow copy does not do.** `list(today)` copies the
+   outer list only. If the list contains *another* list, both copies
+   still share the inner one — a preview of nested-structure behaviour
+   the collections module will treat properly.
+
+And the symmetric case: if sharing was *intended* — one list, many names,
+deliberately — then mutation-through-alias is a feature, and the fix for
+surprises is to rename honestly rather than copy defensively. Debugging
+aliasing is always: locate the shared object, then choose — share on
+purpose, or copy on purpose.
+
+## Try it: the verdict machine
+
+<CodeLab
+  title="Lab 1.3a — Who notices the += ?"
+  code={`nums = [1, 2]
+alias = nums
+nums += [3]
+print(nums)
+print(alias)
+count = 10
+shadow = count
+shadow += 5
+print(count, shadow)`}
+  expectedOutput={"[1, 2, 3]\n[1, 2, 3]\n10 15"}
+  successMessage="The list grew under both names; the integers went their separate ways. Same symbol, opposite mechanisms."
+  hint="For the list, += edits the shared object. For the int, += builds 15 and rebinds shadow only."
+/>
+
+<CodeLab
+  title="Lab 1.3b — The aliasing bug, fixed by you"
+  code={`# Goal: today's list stays ['gym']; finished gets its own 'shop' entry.
+today = ["gym"]
+finished = today
+finished.append("shop")
+print(today)
+print(finished)`}
+  expectedOutput={"['gym']\n['gym', 'shop']"}
+  successMessage="Fixed: today is untouched, finished has both entries — because finished is now its own object."
+  hint="Change the binding line so finished starts as a copy: list(today) or today.copy(). Don't touch the append."
+/>
+
+<CodeLab
+  title="Lab 1.3c — A tuple freezes its shell, not its contents"
+  code={`pair = (["locked"], 42)
+pair[0].append("changed")
+print(pair)
+print(pair[1])`}
+  expectedOutput={"(['locked', 'changed'], 42)\n42"}
+  hint="pair itself can't be reassigned element-wise — but pair[0] is a list, and lists can grow."
+/>
+
+<EqualityPlayground />
+
+## Check yourself
+
+<CheckExercise
+  title="Check 1.3a — += on a list, seen by an alias"
+  prompt="What does this print?"
+  code={`a = [1]
+b = a
+a += [2]
+print(b)`}
+  options={[
+    { id: "a", label: "[1] — aliases only see append(), not +=" },
+    { id: "b", label: "[1, 2]" },
+    { id: "c", label: "[2] — += replaced a's list" },
+    { id: "d", label: "An error — you can't += a list with an alias" },
+  ]}
+  correctId="b"
+  explanation="For lists, += extends the object in place (it is __iadd__: edit yourself, return yourself) and then rebinds a to that same object. b points at the same object, so b sees [1, 2]. Option a would be correct for a = a + [2], which builds a new list — the distinction between += and = + in one line."
+  correctExplanation="Right — [1, 2]. List += is in-place extension, so every alias grows too. Run Lab 1.3a and then change += to = a + [2] to feel the difference in your hands."
+/>
+
+<CheckExercise
+  title="Check 1.3b — += on a string"
+  prompt="What does this print?"
+  code={`word = "py"
+alias = word
+word += "thon"
+print(alias)
+print(word)`}
+  options={[
+    { id: "a", label: "python, then python" },
+    { id: "b", label: "py, then python" },
+    { id: "c", label: "python, then py" },
+    { id: "d", label: "An error — strings can't use +=" },
+  ]}
+  correctId="b"
+  explanation="Strings are immutable: 'py' cannot grow. word += 'thon' builds the new string 'python' and rebinds word to it. alias still refers to the original 'py' object, unchanged. Immutability means the object never changes — every 'modification' of an immutable is a new object plus a rebinding, and only the rebound name notices."
+  correctExplanation="Exactly — py, then python. Strings look mutable because rebinding is so convenient, but underneath, every += on a string is a new object. Same story as the int in the figure."
+/>
+
+<CheckExercise
+  title="Check 1.3c — Choosing the comparison"
+  prompt="You want to know whether a fetched result is missing. Which test is correct Python style (and why)?"
+  code={`result = fetch_something()   # returns None when missing
+if result ___ None:
+    print("missing")`}
+  options={[
+    { id: "a", label: "== — always use equality, never is" },
+    { id: "b", label: "is — None is a singleton; identity is the right question" },
+    { id: "c", label: "Either — they are interchangeable" },
+    { id: "d", label: "is 0 — None and 0 are the same idea" },
+  ]}
+  correctId="b"
+  explanation="None is a single, unique object in Python, so 'is None' reliably asks 'did we get the missing-value sentinel?' — and it cannot be fooled by objects whose == does something unexpected. == would work here too in practice, which makes option a tempting, but the language's idiom (used throughout the standard library and docs) is is None, precisely because identity is the true question being asked. Option d is simply wrong: None is its own object, not 0."
+  correctExplanation="Correct — is None. Identity against a singleton is exact and unfooolable; that is the one comparison is was made for. Values get ==, None gets is, literals never get is."
+/>
+
+## Misconceptions this lesson buries
+
+- **"Immutable means the name can't change."** Immutable means the
+  *object* can't change. Rebinding an immutable name is not just allowed,
+  it is the normal way immutable values "change".
+- **"+= always rebinds / always mutates."** It does both steps always;
+  whether anyone else *notices* depends on the object's camp. For lists,
+  the rebinding is to the same (edited) object.
+- **"Equal values are the same object."** Equality compares contents;
+  identity compares objects. Two distinct lists can be equal forever and
+  `is` will correctly say False.
+- **"A tuple is completely frozen."** Only the tuple's own slots are
+  fixed. A list inside a tuple remains fully mutable (Lab 1.3c).
+- **"Copying a list copies everything in it."** `list(x)` is shallow:
+  the outer container is new, the contents are shared. Nested surprises
+  live here; the collections module will give you the full treatment.
+
+## How this connects
+
+Module 01 now stands complete: execution order (1.1), names bound to
+objects (1.2), and the mutation/rebinding line plus identity-vs-equality
+(1.3). Every later Python idea plugs into this frame — functions will
+*bind parameters* to the objects you pass (same machinery, new scope);
+collections will be *mutable objects with methods* (this lesson's camps,
+with verbs); classes will define what mutation even means for your own
+types. When something surprising happens, you will know which of the
+three lessons' questions to ask first.
+
+## Review: the sentences to keep
+
+1. Mutable objects (list, dict, set) can be edited in place; immutable
+   ones (numbers, strings, tuples) can only be replaced by rebinding.
+2. `x += y` on a list edits the shared object — aliases see it. On an
+   int or string it builds a new object and rebinds `x` — aliases don't.
+3. `x = x + y` always builds anew for these types; `x += y` preserves
+   identity for mutables. The difference is observable — use it wisely.
+4. `==` asks about values; `is` asks about identity. Values → `==`,
+   `None` → `is`, literals → never `is`.
+5. Aliasing bugs are diagnosed with `is` and fixed at the binding:
+   share on purpose, or copy on purpose (`list(x)`, shallow).
+
+## Sources and further reading
+
+- Python Language Reference, *Data model* (objects, identity, and
+  special methods such as `__iadd__`) and *Simple statements*
+  (augmented assignment):
+  [docs.python.org/3/reference/datamodel.html](https://docs.python.org/3/reference/datamodel.html)
+  and [docs.python.org/3/reference/simple_stmts.html](https://docs.python.org/3/reference/simple_stmts.html)
+- Python Tutorial, *More on Lists* and *Tuples and Sequences*:
+  [docs.python.org/3/tutorial/datastructures.html](https://docs.python.org/3/tutorial/datastructures.html)
+- Glossary entries for *mutable* and *immutable*:
+  [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
+
+All code in this lesson was executed against CPython 3.13 in the labs
+above and re-verified automatically. The `is`-with-literal warning is
+CPython behaviour; the rule it teaches (never `is` literals) is course
+policy grounded in the language definition of identity.

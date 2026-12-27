@@ -1,0 +1,243 @@
+# Names are labels tied to objects — not boxes that hold values
+
+Ask a room of programmers what `x = 5` does and most will say "it puts 5
+in the box called x." That picture is wrong for Python, and the ways it
+is wrong are responsible for some of the most confusing bugs beginners (and
+plenty of professionals) ever meet. This lesson replaces the box with the
+correct picture — and once you have it, a whole family of mysteries
+suddenly becomes predictable.
+
+## Why this exists: "why did changing b change a?!"
+
+Consider this program. No tricks, no hidden state — and yet the last line
+surprises almost everyone the first time:
+
+```python
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)   # [1, 2, 3, 4]  ← a changed, though we only touched b
+```
+
+You cannot explain that output with boxes. With the correct model, it
+takes one sentence. That model is the subject of this lesson, and it is
+not a beginner simplification: it is Python's actual architecture, stated
+in the official data model — *every value in Python is an object, and
+names refer to objects*.
+
+## The model: objects live in storage, names point at them
+
+Three nouns, used precisely from here on:
+
+- An **object** is a value living in the program's storage. Every object
+  has a **type** (what it is: `int`, `str`, `list`, …), a **value** (what
+  it currently contains), and an **identity** (which specific object it
+  is, for its whole lifetime). Numbers, text, lists, functions, modules —
+  everything is an object.
+- A **name** is a label. Names live in a **namespace** — you can picture
+  it as a table mapping name → object for the current scope (at module
+  level, that table is what the rest of this lesson plays with).
+- **Binding** is the act of tying a name to an object in that table. A name
+  bound to nothing (never assigned) cannot be evaluated — that is the
+  `NameError` you met in lesson 1.1.
+
+The crucial consequence: **a name does not contain its object, and it does
+not have a type of its own.** When you write `print(type(x))`, `type`
+reports the type of the *object x currently refers to* — rebind `x` to a
+string and `type(x)` changes, because the label now points elsewhere.
+Python is dynamically typed precisely because types belong to objects,
+not to names.
+
+## Assignment, precisely
+
+An assignment statement `name = expression` does exactly two things, in
+this order:
+
+1. **Evaluate the right-hand side**, producing an object (possibly a
+   brand-new one, possibly an existing one).
+2. **Bind the name** to that object in the namespace, replacing any
+   previous binding for that name.
+
+Notice what is *not* in that list: copying. `b = a` evaluates `a` — which
+means "the object `a` refers to" — and binds `b` to **that same object**.
+Assignment never copies anything. For small values like numbers this is
+invisible; the moment objects can change, it becomes the whole story.
+
+## Aliasing: two names, one object
+
+When two names refer to one object they are **aliases** of each other,
+and the test for it is the `is` operator: `a is b` asks "do these names
+refer to the *same object*?" (identity), which is a different question
+from `a == b`, "do the objects they refer to have *equal values*?"
+(lesson 1.3 is devoted to this pair — for now, file the distinction).
+
+Aliasing has one dramatic consequence: **mutation through any alias is
+visible through all of them.** `b.append(4)` doesn't change `b`'s
+contents; it changes the *object*, and `a` was only ever pointing at that
+object. Conversely, **rebinding one alias leaves the others untouched**:
+`b = [9, 9]` unties `b` and ties it to a new object; `a` still points at
+the original. Two different verbs — mutate the object, rebind the name —
+with completely different blast radii. Confusing them is the root of
+about half of all "Python changed my variable behind my back" reports.
+
+## Watch the ties move
+
+<MemoryViz />
+
+Read the figure by its colours: yellow tags are names, blue cards are the
+objects themselves. Lines 2–3 (`b = a`, then `b.append(4)`) are the whole
+lesson in miniature: first the tags pile onto one card, then the card is
+edited — and line 5 prints the edited card, because that is what `a`
+*means*.
+
+## Names are not objects, and deleting proves it
+
+One more experiment cements the separation. `del b` removes the *binding*
+— it unties the label `b` from the namespace table. The object itself is
+untouched; if other names still point at it, it lives on. (When the last
+name pointing at an object goes away, CPython finds it unreachable and
+reclaims it — a garbage-collection detail you don't need yet, except for
+one warning: never store the number `id(obj)` and treat it as the object,
+because ids can be reused after an object is reclaimed. `id()` is a
+microscope for exploring identity in lessons like this one, not a tool
+for programs.)
+
+```python
+# expected-error — the final print raises NameError: b is unbound
+a = [1, 2]
+b = a
+del b
+print(a)          # [1, 2] — the object never noticed b existed
+print(b)          # NameError — the name is gone, the object is fine
+```
+
+## Try it: predict the ties
+
+<CodeLab
+  title="Lab 1.2a — Alias sees the mutation"
+  code={`a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+print(a is b)`}
+  expectedOutput={"[1, 2, 3, 4]\nTrue"}
+  hint="b = a binds the same list object. append edits that object, so a sees it too."
+/>
+
+<CodeLab
+  title="Lab 1.2b — Rebinding leaves the other name behind"
+  code={`a = [1, 2, 3]
+b = a
+b = [9, 9]
+print(a)
+print(b)
+print(a is b)`}
+  expectedOutput={"[1, 2, 3]\n[9, 9]\nFalse"}
+  successMessage="Three lines, exactly as predicted: a kept the original list, b moved to the new one."
+  hint="Rebinding b to a new list does not touch the object a refers to."
+/>
+
+## Check yourself
+
+<CheckExercise
+  title="Check 1.2a — Follow the object, not the name"
+  prompt="What does this print?"
+  code={`scores = [10, 20]
+backup = scores
+backup = [0, 0]
+print(scores)`}
+  options={[
+    { id: "a", label: "[0, 0]" },
+    { id: "b", label: "[10, 20]" },
+    { id: "c", label: "An error — backup and scores were linked" },
+    { id: "d", label: "[] — rebinding empties the old list" },
+  ]}
+  correctId="b"
+  explanation="backup = [0, 0] builds a new list and rebinds only the name backup. scores still refers to the original [10, 20] object, untouched. Rebinding a name never mutates — or even touches — the object it used to point at. (Option a would be right if line 3 had been backup[0] = 0 style mutation, or scores = backup.)"
+  correctExplanation="Right. Assignment after the first binding is just re-tying a label. scores never moved, so it still means [10, 20]."
+/>
+
+<CheckExercise
+  title="Check 1.2b — Equal is not identical"
+  prompt="What are the two results?"
+  code={`a = [1, 2]
+b = [1, 2]
+print(a == b)
+print(a is b)`}
+  options={[
+    { id: "a", label: "True, then True" },
+    { id: "b", label: "True, then False" },
+    { id: "c", label: "False, then True" },
+    { id: "d", label: "An error — lists can't be compared with ==" },
+  ]}
+  correctId="b"
+  explanation="Two separate [1, 2] constructions make two distinct list objects, so identity (is) is False. But == compares contents, and the contents match, so equality is True. Identity asks 'same object?'; equality asks 'same value?' — here they disagree, which is exactly why Python needs both operators."
+  correctExplanation="Exactly — same value, different objects. == said the contents match; is noticed there are two lists where one would do. Lesson 1.3 turns this pair into a precision instrument."
+/>
+
+<CheckExercise
+  title="Check 1.2c — Types belong to objects"
+  prompt="After these two lines, what is type(x)?"
+  code={`x = 42
+x = "now text"`}
+  options={[
+    { id: "a", label: "int — x's type was fixed at its first assignment" },
+    { id: "b", label: "str — x now refers to a string object" },
+    { id: "c", label: "A TypeError — a name can't change type" },
+    { id: "d", label: "Both — x holds an int and a str" },
+  ]}
+  correctId="b"
+  explanation="The name x has no type. First it was bound to an int object; the second assignment evaluated a string object and re-bound x to it. type(x) reports the type of whatever object x currently refers to — hence str. This is what 'dynamically typed' means: types travel with objects, not names."
+  correctExplanation="Right — str, because the label now points at a string. Names are fluid; objects carry their types with them. This is why the same name can hold a list on one line and a number three lines later without complaint."
+/>
+
+## Misconceptions this lesson buries
+
+- **"A variable is a box (or a memory slot) that contains its value."**
+  A name is a binding in a namespace table; the value is an object
+  elsewhere. Boxes invite exactly the wrong predictions about aliasing.
+- **"Assignment copies the value."** Assignment binds. `b = a` copies
+  nothing — it adds a second label to the same object. (Lesson 1.3 shows
+  how to make an actual copy when you need one.)
+- **"Changing b must change a, since they were equal."** Only *mutation*
+  is shared. Rebinding `b` is invisible to `a`.
+- **"The name has a type."** Objects have types; `type(x)` asks about the
+  current referent. Rebinding changes the answer without any error.
+- **"Deleting a name deletes the object."** `del` removes the binding.
+  The object survives as long as some name refers to it.
+
+## How this connects
+
+Lesson 1.1 gave you the choreography (evaluate, then act, in order);
+this lesson gave you the cast (names, objects, bindings). One question
+remains open, and it is the subject of lesson 1.3: when you *change*
+something — `b.append(4)`, `b += [4]`, `count += 1` — did the object
+itself change, or did a name quietly move to a different object? The
+answer depends on whether the object is **mutable**, and it is the last
+piece of the name–object model.
+
+## Review: the sentences to keep
+
+1. Everything is an object with a type, a value, and an identity.
+2. A name is a label bound in a namespace to an object; it contains
+   nothing and has no type of its own.
+3. Assignment evaluates the right-hand side, then binds the name to the
+   resulting object. It never copies.
+4. Two names bound to one object are aliases: mutation through one is
+   visible through the other; rebinding one is invisible to the other.
+5. `is` tests identity (same object); `==` tests equality (same value).
+   They are different questions with different answers.
+
+## Sources and further reading
+
+- Python Language Reference, *Data model* — objects, identity, and
+  references defined officially:
+  [docs.python.org/3/reference/datamodel.html](https://docs.python.org/3/reference/datamodel.html)
+- Python Tutorial, assignment and variables in *An Informal Introduction
+  to Python*:
+  [docs.python.org/3/tutorial/introduction.html](https://docs.python.org/3/tutorial/introduction.html)
+- Glossary entries for *object*, *name binding*, and *identity*:
+  [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
+
+All code in this lesson was executed against CPython 3.13 in the lab
+above and re-verified automatically.

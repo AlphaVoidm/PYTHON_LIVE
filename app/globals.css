@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Design tokens — Night Lab (canonical dark) + Daylight Bench (light).
+   Semantic tokens only; components must never hard-code raw colours. */
+:root {
+  --bg: #0a0e17;
+  --surface: #121a2a;
+  --surface-2: #182238;
+  --surface-3: #1f2c47;
+  --line: #2b3955;
+  --text: #e9eef8;
+  --muted: #a7b3cc;
+  --python-blue: #5ea9e6;
+  --python-blue-deep: #2b6cb0;
+  --python-yellow: #ffd43b;
+  --good: #4ade80;
+  --warn: #ffb020;
+  --bad: #ff7a7a;
+  --viz-object: #8fb8ff;
+  --viz-object-deep: #2b4c7e;
+  --viz-name: #ffd43b;
+  --viz-type: #c4b5fd;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f1e4;
+  --surface: #fffdf4;
+  --surface-2: #f1e9d2;
+  --surface-3: #e9dfc4;
+  --line: #d9cdb0;
+  --text: #1e2432;
+  --muted: #5a6378;
+  --python-blue: #2470b8;
+  --python-blue-deep: #1d5a94;
+  --python-yellow: #e8b900;
+  --good: #177245;
+  --warn: #8a5a00;
+  --bad: #b3261e;
+  --viz-object: #1d4ed8;
+  --viz-object-deep: #dbeafe;
+  --viz-name: #7a5e00;
+  --viz-type: #5b21b6;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-surface3: var(--surface-3);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-pyblue: var(--python-blue);
+  --color-pyblue-deep: var(--python-blue-deep);
+  --color-pyyellow: var(--python-yellow);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-pixel: "Silkscreen", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--python-yellow);
+  color: #1a1400;
+}
+
+/* Signature focus: yellow block ring everywhere (never remove without replacement) */
+:focus-visible {
+  outline: 3px solid var(--python-yellow);
+  outline-offset: 2px;
+}
+
+/* Pixel-crafted surfaces */
+.pixel-panel {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 5px 5px 0 0 var(--line);
+}
+.pixel-inset {
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  box-shadow: inset 3px 3px 0 0 rgba(0, 0, 0, 0.25);
+}
+[data-theme="light"] .pixel-inset {
+  box-shadow: inset 3px 3px 0 0 rgba(120, 100, 40, 0.12);
+}
+.pixel-clip {
+  clip-path: polygon(
+    8px 0, 100% 0, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 0 100%, 0 8px
+  );
+}
+.pixel-press {
+  box-shadow: 4px 4px 0 0 var(--line);
+  transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end);
+}
+.pixel-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--line);
+}
+
+.rendering-pixelated {
+  image-rendering: pixelated;
+}
+
+/* Reduced motion system: toggle + media query both land here */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Subtle stepped animations for pixel chrome */
+@keyframes lamp-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.72; }
+  94% { opacity: 1; }
+  97% { opacity: 0.85; }
+}
+.animate-lamp { animation: lamp-flicker 4.2s steps(1, end) infinite; }
+
+@keyframes blink-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-caret { animation: blink-caret 1.1s steps(1, end) infinite; }
+
+@keyframes pop-in {
+  from { transform: scale(0.92); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+.animate-pop { animation: pop-in 160ms steps(3, end); }

@@ -1,0 +1,278 @@
+# A program is a sequence the machine walks through
+
+Every Python program you will ever write — from a six-line greeting to a
+million-line application — is, at heart, this: a text file the interpreter
+reads and **executes one statement at a time, from top to bottom**. This
+lesson makes that vague sentence precise, because almost every beginner
+confusion ("why did it print that?", "why did it stop there?", "why did
+nothing print at all?") becomes easy once the execution model is clear.
+
+## Why this exists: the machine has no understanding, only steps
+
+When you run a program, nothing in the computer *understands your intent*.
+There is no reader who skims your file, spots the pattern, and decides what
+you probably meant. Instead, an interpreter program (CPython, in this
+course's case) follows a fixed, mechanical procedure. Learning to predict
+a program means learning to simulate that procedure in your head — and
+that is a skill, not a talent. By the end of this lesson you will be able
+to walk a short program line by line and say, before running it, exactly
+what appears on the console and in what order.
+
+## The core idea: expressions produce values, statements do things
+
+Python source is made of two kinds of text, and telling them apart is the
+first real skill of reading code.
+
+An **expression** is a piece of code that *evaluates to a value*: `3 + 4`
+evaluates to `7`, `"Aisha"` evaluates to the string Aisha, `name` evaluates
+to whatever object the name currently refers to (lesson 1.2 makes that
+precise). Expressions can be combined and nested: `len("hello") + 1`
+evaluates to `6`.
+
+A **statement** is a complete instruction the interpreter executes: it
+*does* something — prints, assigns, decides — rather than producing a
+value you can plug into a larger expression. `print(name)` is a statement
+(for reasons that are about to matter), and so is `age = 17`.
+
+The distinction matters because of one fact beginners trip over constantly:
+evaluating an expression you are not inside a statement does **nothing
+visible**. In a script, the line `3 + 4` on its own is quietly evaluated
+and the `7` thrown away. No output, no error, no effect. (In the
+interactive prompt — the REPL — Python helpfully *shows* you the value of
+expressions you type, which is exactly why the REPL feels "smarter". It
+isn't: it's the timing of the display that differs, and lesson 1.1's model
+covers both.)
+
+## What actually happens, step by step
+
+When you run a Python file, three things happen in order:
+
+1. **The source is compiled.** The whole file is translated into an
+   internal form (bytecode, in CPython). This is a *CPython implementation
+   detail* — the Python language itself promises the execution behaviour
+   below, not the bytecode — but it has one visible consequence we will
+   exploit in a moment: the entire file must be *grammatically* valid
+   before the first line runs.
+2. **Statements execute top to bottom.** Each statement runs to completion
+   before the next begins. Inside a statement, expressions are evaluated
+   (innermost calls and operations first), and only then does the
+   statement's action happen.
+3. **Output appears as a side effect.** `print` doesn't return the text to
+   anyone; it writes it to the console (the stream called *stdout*). When
+   the last statement finishes, the program ends. If a statement raises an
+   **error**, execution stops at that statement — later lines never run.
+
+That "top to bottom" is the default, not an absolute law of nature:
+later modules teach statements (*conditionals*, *loops*) whose whole job
+is to change which line runs next. But even then, the interpreter is
+always executing one statement at a time, following rules you can
+predict. There is no parallelism hiding in a simple script.
+
+## Watch it happen
+
+The figure below is the program from the lesson plan, run slowly. Step
+through it and watch three things move together: which line is executing,
+what the console shows, and which names are bound so far.
+
+<ExecutionViz />
+
+Notice the pattern: **assignment lines are silent, print lines speak.**
+Half of reading code is knowing which lines are even capable of producing
+output.
+
+## print(), dissected
+
+`print` is not a keyword or a statement form — it is a built-in
+**function** you call with arguments. Knowing that explains three facts
+that otherwise look like magic:
+
+- `print` evaluates its arguments first, converts each one to text, joins
+  them with a single space (`sep=" "` by default), writes the result to
+  the console, and finishes it with a newline (`end="\n"` by default).
+- Because it is a function call, `print(...)` is technically an
+  *expression* whose value is **`None`** — the "no value" sentinel Python
+  uses everywhere. So `print(print("hi"))` prints `hi`, then prints the
+  `None` that the inner call returned. Try it in the lab below; this is
+  the single best way to convince yourself that print is a function.
+- Its spacing and newline defaults can be changed (`sep`, `end`), which
+  proves they *are* defaults of a function, not fixed laws of the language.
+
+```python
+print("a", "b", "c", sep="-")   # a-b-c
+print("same line", end=" ")
+print("continues here")        # same line continues here
+```
+
+## Two kinds of failure, two different moments
+
+Errors split cleanly by *when* they are caught, and the difference is
+visible in output:
+
+- A **syntax error** means the file couldn't even be compiled — the
+  grammar is broken somewhere. Because step 1 compiles the *whole* file
+  before executing anything, a syntax error on the last line means the
+  first line never runs either. No partial output. Guaranteed.
+- A **runtime error** (the interpreter calls these *exceptions*) happens
+  while a statement executes: looking up a name that doesn't exist, adding
+  incompatible values, and so on. Everything before the failing statement
+  has already happened — output printed, names bound — and then execution
+  stops dead at that line.
+
+```python
+# expected-error
+print("This prints fine...")   # runtime error demo in the lab below
+print(undefined_name)          # NameError: execution stops here
+print("never reached")
+```
+
+```python
+# expected-error
+print("Does this print?")      # NO — syntax error below stops everything
+value = (1 +
+print(value)
+```
+
+Keep those two shapes in mind and half of all "impossible" debugging
+stories evaporate: *did anything print?* tells you which kind of failure
+you have before you read a single error message.
+
+## Try it: predictions first, then the machine
+
+<CodeLab
+  title="Lab 1.1a — Predict, then run"
+  code={`print("3 + 4")
+print(3 + 4)
+print("3" + "4")
+print(print("inner"))`}
+  expectedOutput={"3 + 4\n7\n34\ninner\nNone"}
+  successMessage="All four lines — including the inner/None pair. You now know print is a function."
+  hint="One of these lines concatenates text instead of adding numbers, and one prints the value None."
+/>
+
+<CodeLab
+  title="Lab 1.1b — sep and end are yours to change"
+  code={`print("a", "b", "c", sep="-")
+print("no new line", end="! ")
+print("same line")`}
+  expectedOutput={"a-b-c\nno new line! same line"}
+  hint="sep joins the arguments; end replaces the newline after them."
+/>
+
+## Check yourself
+
+<CheckExercise
+  title="Check 1.1 — Reading order"
+  prompt="What does this program print, in order?"
+  code={`print("one")
+x = 5
+print("two")
+print(x)`}
+  options={[
+    { id: "a", label: "one, then two, then 5" },
+    { id: "b", label: "5, then one, then two" },
+    { id: "c", label: "one, then 5" },
+    { id: "d", label: "Nothing — assignments must print too" },
+  ]}
+  correctId="a"
+  explanation="Statements run top to bottom: 'one' prints, the assignment binds x silently, 'two' prints, then the value x refers to (5) prints. Option c forgets that x is printed on the last line; b reverses the order; d invents an output rule that doesn't exist."
+  correctExplanation="Top to bottom, assignment silent, prints in file order. That is the whole execution model in miniature — hold onto it, because every later lesson is this model plus one new twist."
+/>
+
+<CheckExercise
+  title="Check 1.2 — print returns None"
+  prompt="What does print(print('hi')) print?"
+  code={`print(print("hi"))`}
+  options={[
+    { id: "a", label: "hi" },
+    { id: "b", label: "hi, then None" },
+    { id: "c", label: "None, then hi" },
+    { id: "d", label: "An error — you can't nest print" },
+  ]}
+  correctId="b"
+  explanation="The inner print() runs first (expressions evaluate before the outer call): it prints hi and returns None. The outer print then prints that None. print is an ordinary function; nesting is allowed, and its return value is None."
+  correctExplanation="Right — and this is worth feeling in your fingers: run it in Lab 1.1a above. print is a function; functions return values; print's value is None. Whenever a line prints a mysterious None, an inner print() is almost always the culprit."
+/>
+
+<CheckExercise
+  title="Check 1.3 — Syntax error vs runtime error"
+  prompt="A script's first line is print('starting'), its last line has a missing closing parenthesis, and the middle is fine. You run it. What happens?"
+  options={[
+    { id: "a", label: "'starting' prints, then a SyntaxError stops the rest" },
+    { id: "b", label: "Nothing prints at all — a SyntaxError is reported" },
+    { id: "c", label: "Everything prints; parentheses are optional" },
+    { id: "d", label: "Python fixes the parenthesis and runs normally" },
+  ]}
+  correctId="b"
+  explanation="The whole file is compiled before any statement executes. A syntax error anywhere means no statement runs — not even line 1. Contrast a runtime error (e.g. an undefined name on line 3): there, lines 1–2 have already run and printed before execution stops."
+  correctExplanation="Exactly. Compilation precedes execution for the whole file, so syntax errors suppress all output. Runtime errors, by contrast, stop mid-flight with earlier output already visible — 'did anything print?' is your first diagnostic question."
+/>
+
+<CheckExercise
+  title="Check 1.4 — Expression with no statement"
+  prompt="This is the entire contents of a script you run. What appears on the console?"
+  code={`5 + 5`}
+  options={[
+    { id: "a", label: "10" },
+    { id: "b", label: "Nothing — the value is evaluated and discarded" },
+    { id: "c", label: "An error: expressions must be printed" },
+    { id: "d", label: "5 + 5" },
+  ]}
+  correctId="b"
+  explanation="The expression evaluates to 10, but in a script nothing displays expression values — only print() writes to the console. (In the interactive REPL you would see 10, because the REPL echoes expression results as a convenience.)"
+  correctExplanation="Correct. Expressions produce values; statements cause effects. A bare expression in a script evaluates and is forgotten — which is why real output always goes through print()."
+/>
+
+## Misconceptions this lesson buries
+
+- **"The computer reads my file and understands what I meant."** It
+  executes statements mechanically, top to bottom. There is no intent
+  layer to appeal to when output surprises you — there is only the order
+  you wrote.
+- **"print is a statement/keyword."** It is a built-in function. That one
+  fact explains `None` leaks, `sep`/`end`, and why you can pass it around
+  (later).
+- **"If the error is on the last line, earlier lines still print."**
+  True for runtime errors, false for syntax errors. Compilation of the
+  whole file comes first.
+- **"Every line produces output."** Assignment lines are silent. A program
+  can run to completion and print nothing at all — and that is often the
+  bug.
+- **"Semicolons separate my statements."** Newlines do that job. A
+  semicolon is an allowed separator for squeezing two simple statements
+  onto one line — legal, rarely readable, never required.
+
+## How this connects
+
+You now own the *choreography*: evaluate expressions, execute statements
+in order, watch output appear exactly when a `print` runs. Lesson 1.2
+zooms into the one thing this lesson deliberately left vague — when a line
+says `name = <expression>`, what is a *name*, what is the thing it refers
+to, and what happens when two names refer to the same thing? That model is
+the foundation under everything else in Python.
+
+## Review: the five sentences to keep
+
+1. A script is compiled whole, then executed statement by statement, top
+   to bottom.
+2. Expressions evaluate to values; statements perform actions. Bare
+   expressions in a script are evaluated and discarded.
+3. `print` is a function: it returns `None`, joins arguments with spaces,
+   and ends lines by default — all changeable.
+4. Syntax errors prevent *all* execution; runtime errors stop execution
+   *at* the failing statement, preserving earlier effects.
+5. Output happens only where `print` (or similar) runs — predict the
+   prints, and you predict the program.
+
+## Sources and further reading
+
+- Python Tutorial, *An Informal Introduction to Python* and *Using
+  Python* — the official narrative tour of exactly this execution model:
+  [docs.python.org/3/tutorial/introduction.html](https://docs.python.org/3/tutorial/introduction.html)
+- Built-in `print()` reference (parameters `sep` and `end`):
+  [docs.python.org/3/library/functions.html#print](https://docs.python.org/3/library/functions.html#print)
+- Glossary entries for *expression*, *statement*, and *None*:
+  [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
+
+All code in this lesson was executed against CPython 3.13 (via the lab
+above) and re-verified automatically; statements about bytecode are
+labelled as CPython implementation details, not language guarantees.
