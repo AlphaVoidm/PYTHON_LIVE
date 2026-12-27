@@ -6,6 +6,17 @@ import MutationViz, { EqualityPlayground } from "@/components/viz/MutationViz";
 import { CheckExercise } from "@/components/exercises/Exercises";
 import type { ReactNode } from "react";
 
+/** Wrap a viz figure so the Visualize tab can scroll to the first one. */
+function Sectioned({
+  section,
+  children,
+}: {
+  section: string;
+  children: ReactNode;
+}) {
+  return <div data-lesson-section={section}>{children}</div>;
+}
+
 /** Reference-style "big idea" callout: one sentence to carry away. */
 function BigIdea({ title = "THE BIG IDEA", children }: { title?: string; children: ReactNode }) {
   return (
@@ -81,11 +92,31 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     hr: () => <hr className="my-10 border-t-2 border-dashed border-line" />,
     CodeLab,
-    ExecutionViz,
-    MemoryViz,
-    MutationViz,
-    EqualityPlayground,
-    CheckExercise,
+    ExecutionViz: () => (
+      <Sectioned section="visualize">
+        <ExecutionViz />
+      </Sectioned>
+    ),
+    MemoryViz: () => (
+      <Sectioned section="visualize">
+        <MemoryViz />
+      </Sectioned>
+    ),
+    MutationViz: () => (
+      <Sectioned section="visualize">
+        <MutationViz />
+      </Sectioned>
+    ),
+    EqualityPlayground: (props) => (
+      <Sectioned section="visualize">
+        <EqualityPlayground {...props} />
+      </Sectioned>
+    ),
+    CheckExercise: (props) => (
+      <Sectioned section="practice">
+        <CheckExercise {...props} />
+      </Sectioned>
+    ),
     BigIdea,
     ...components,
   };

@@ -20,79 +20,14 @@ export function PixelLandscape({ className }: { className?: string }) {
       shapeRendering="crispEdges"
       preserveAspectRatio="xMidYMid slice"
     >
-      {/* night sky: close-valued stepped bands (soft, not stripy) */}
-      <rect x="0" y="0" width="960" height="240" fill="#1a1236" />
-      <rect x="0" y="0" width="960" height="78" fill="#1f1742" />
-      <rect x="0" y="66" width="960" height="52" fill="#271c52" />
-      <rect x="0" y="106" width="960" height="40" fill="#2f2263" />
-      {stars.map(([x, y, sz], i) => (
-        <rect key={i} x={x} y={y} width={sz} height={sz} fill="#cfe0ff" opacity={i % 3 === 0 ? 0.5 : 0.9} />
-      ))}
-      {/* pixel clouds drifting near the moon */}
-      <g fill="#3a2a6e">
-        <rect x="700" y="46" width="64" height="10" />
-        <rect x="712" y="38" width="36" height="10" />
-        <rect x="560" y="72" width="52" height="9" />
-        <rect x="572" y="65" width="28" height="9" />
-      </g>
-      {/* pixel moon */}
-      <g fill="#f4e9c8">
-        <rect x="836" y="20" width="46" height="46" />
-        <rect x="830" y="30" width="58" height="26" />
-        <rect x="842" y="14" width="34" height="58" />
-      </g>
-      <rect x="848" y="32" width="8" height="8" fill="#e2d3a2" />
-      <rect x="864" y="46" width="6" height="6" fill="#e2d3a2" />
-      {/* layered hills (stepped silhouettes) */}
-      <path d="M0 158 L120 128 L260 146 L420 118 L580 142 L760 124 L960 140 L960 240 L0 240 Z" fill="#2c2154" />
-      <path d="M0 182 L180 158 L360 176 L560 154 L760 176 L960 162 L960 240 L0 240 Z" fill="#211946" />
-      <path d="M0 204 L960 192 L960 240 L0 240 Z" fill="#1a1236" />
-      {/* castle on the left hill (clear of the lesson parchment) */}
-      <g fill="#0f0a24">
-        <rect x="138" y="92" width="16" height="56" />
-        <rect x="135" y="84" width="22" height="10" />
-        <rect x="138" y="84" width="4" height="5" fill="#2c2154" />
-        <rect x="146" y="84" width="4" height="5" fill="#2c2154" />
-        <rect x="158" y="102" width="30" height="46" />
-        <rect x="161" y="94" width="24" height="10" />
-        <rect x="192" y="98" width="15" height="50" />
-        <rect x="189" y="90" width="21" height="10" />
-        <rect x="173" y="126" width="11" height="22" fill="#05030f" />
-        <rect x="176" y="121" width="5" height="6" fill="#05030f" />
-      </g>
-      <rect x="144" y="104" width="4" height="8" fill="#ffd43b" />
-      <rect x="169" y="110" width="4" height="7" fill="#ffd43b" />
-      <rect x="198" y="110" width="4" height="8" fill="#ffd43b" />
-      <rect x="177" y="82" width="3" height="14" fill="#0f0a24" />
-      <rect x="180" y="82" width="11" height="6" fill="#ff7a7a" />
-      {/* winding path from castle gate to foreground */}
-      <path d="M198 150 L234 164 L254 188 L268 240 L242 240 L234 198 L214 170 Z" fill="#4a3a2a" />
-      <path d="M210 153 L238 166 L254 190 L264 240 L252 240 L242 200 L222 172 Z" fill="#6b543a" />
+      {/* painted night-landscape plate (generated, pixel-finished) — sky, castle, path, moon, pine are in the plate */}
+      <image href="/assets/bundle/landscape-plate.png" x={0} y={0} width={960} height={240} preserveAspectRatio="xMidYMid slice" style={{ imageRendering: "pixelated" }} />
       {/* explorer: generated pixel sprite (agent-sprite-forge pilot, public/sprites/explorer.png) */}
-      <image href="/sprites/explorer.png" x={177} y={158} width={46} height={72} style={{ imageRendering: "pixelated" }} />
-      {/* big tree (right): layered canopy clusters + highlights */}
-      <g fill="#0d1f16">
-        <rect x="796" y="118" width="11" height="72" />
-        <path d="M796 150 L772 128 L778 122 L800 142 Z" fill="#0d1f16" />
-        <path d="M807 146 L830 126 L836 132 L812 154 Z" fill="#0d1f16" />
-        <rect x="756" y="98" width="92" height="18" />
-        <rect x="764" y="82" width="76" height="18" />
-        <rect x="778" y="66" width="48" height="18" />
-        <rect x="790" y="56" width="24" height="12" />
-      </g>
-      <g fill="#1d5c3a">
-        <rect x="764" y="82" width="76" height="6" />
-        <rect x="778" y="66" width="48" height="5" />
-        <rect x="790" y="56" width="24" height="4" />
-        <rect x="770" y="98" width="18" height="5" />
-        <rect x="816" y="96" width="22" height="5" />
-      </g>
-      <rect x="800" y="60" width="4" height="4" fill="#ffd43b" />
-      <rect x="782" y="88" width="4" height="4" fill="#ffd43b" />
+      <image href="/sprites/explorer.png" x={185} y={160} width={46} height={72} style={{ imageRendering: "pixelated" }} />
       {/* bundle pine tree sprite (far left foreground) */}
-      <image href="/assets/bundle/pine-tree.png" x={34} y={112} width={50} height={70} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/pine-tree.png" x={48} y={150} width={44} height={62} style={{ imageRendering: "pixelated" }} />
       {/* bundle lit torch sprite (right edge) */}
-      <image href="/assets/bundle/lit-torch.png" x={886} y={142} width={42} height={44} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/lit-torch.png" x={868} y={178} width={30} height={32} style={{ imageRendering: "pixelated" }} />
       {/* bushes + grass tufts */}
       <rect x="300" y="196" width="30" height="11" fill="#174a2e" />
       <rect x="620" y="202" width="34" height="11" fill="#174a2e" />
