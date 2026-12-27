@@ -16,6 +16,26 @@ Development remains gated: no expansion beyond the slice until the user
 tests and accepts it. See `docs/reviews/MODULE_01_SLICE_REPORT.md` for
 verification results and known limitations.
 
+## Run locally
+
+Requires Node 22 (see `.nvmrc`):
+
+```bash
+git checkout arena/2282eea6-python-live
+npm run setup   # clean install: removes stale node_modules, runs npm ci,
+                # copies the Pyodide runtime into public/pyodide/
+npm run dev     # http://localhost:3000
+```
+
+**Troubleshooting — `ENOTEMPTY … rmdir '.../node_modules/@swc/helpers/esm'`:**
+a previous install was interrupted and left a half-written `node_modules`
+that npm cannot replace. Stop any running dev server, then run
+`npm run setup` (or manually: `rm -rf node_modules && npm ci`). If a
+file is still locked (common on Windows with editors/antivirus, or a
+still-running `node` process), close those and retry; as a last resort
+rename the folder (`mv node_modules node_modules-old`) and run
+`npm ci`, or restart the Codespace/environment.
+
 ## Documents
 
 - [`docs/PROJECT_VISION.md`](docs/PROJECT_VISION.md) — the master vision:
@@ -45,8 +65,8 @@ verification results and known limitations.
   [`docs/design/FIRST_MILESTONE_PROPOSAL.md`](docs/design/FIRST_MILESTONE_PROPOSAL.md)
   — design-system direction (colour/type/spacing/components/theme,
   skill rules applied) and the proposed first vertical-slice milestone
-  (Module 01, Lessons 1.1–1.3) with decisions D1–D6. **Awaiting user
-  approval — no app scaffolded, no lessons written yet.** Approved
+  (Module 01, Lessons 1.1–1.3) with decisions D1–D6 — approved and
+  implemented as the vertical slice (see Status above). Approved
   design skills installed under `.agents/skills/` (see
   [`docs/phase1/SKILL_INSTALL_ADDENDUM.md`](docs/phase1/SKILL_INSTALL_ADDENDUM.md)).
 

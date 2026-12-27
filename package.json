@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verify:lessons": "python3 scripts/verify-lessons.py",
+    "setup": "node scripts/clean-install.mjs",
     "prepare:pyodide": "node scripts/copy-pyodide.mjs",
     "postinstall": "node scripts/copy-pyodide.mjs"
   },
