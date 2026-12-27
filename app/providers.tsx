@@ -9,7 +9,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import gsap from "gsap";
 
 type Theme = "night" | "day";
 type MotionPref = "full" | "reduced";
@@ -68,23 +67,25 @@ export default function Providers({ children }: { children: ReactNode }) {
     } catch {}
   }, [motion]);
 
-  // Lenis smooth scrolling, GSAP-ticker driven, only in full-motion mode.
+  // Lenis smooth scrolling on a plain rAF loop, only in full-motion mode. (No GSAP in the root bundle.)
   useEffect(() => {
     if (motion !== "full") return;
-    let rafId: (time: number) => void;
+    let rafId = 0;
     let cancelled = false;
     (async () => {
       const { default: Lenis } = await import("lenis");
       if (cancelled) return;
       const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
       lenisRef.current = lenis;
-      rafId = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(rafId);
-      gsap.ticker.lagSmoothing(0);
+      const loop = (time: number) => {
+        lenis.raf(time);
+        rafId = requestAnimationFrame(loop);
+      };
+      rafId = requestAnimationFrame(loop);
     })();
     return () => {
       cancelled = true;
-      if (rafId) gsap.ticker.remove(rafId);
+      cancelAnimationFrame(rafId);
       lenisRef.current?.destroy();
       lenisRef.current = null;
     };

@@ -95,29 +95,6 @@ export default function CodeLab({
   const [status, setStatus] = useState<Status>("idle");
   const [usePlainEditor, setUsePlainEditor] = useState(false);
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [editorMounted, setEditorMounted] = useState(false);
-  // Mount Monaco only when the bench approaches the viewport: pages carry
-  // 2-3 labs, and three editor instances parsing up front is the main
-  // first-render cost. rootMargin mounts it well before it is visible.
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setEditorMounted(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setEditorMounted(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "600px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   const { run, stop, warmup, running } = usePyodide();
   const { theme } = useThemeMotion();
 
@@ -186,7 +163,6 @@ export default function CodeLab({
 
   return (
     <section
-      ref={sectionRef}
       aria-label={title}
       data-lesson-section="code"
       className="pixel-panel my-6 overflow-hidden"
@@ -231,13 +207,6 @@ export default function CodeLab({
             spellCheck={false}
             className="w-full min-h-44 bg-surface2 p-4 font-mono text-[15px] leading-relaxed text-text outline-none resize-y"
           />
-        ) : !editorMounted ? (
-          <div className="h-[260px] bg-surface2 grid place-items-center">
-            <p className="flex items-center gap-2.5 text-muted font-display text-sm">
-              <Loader2 size={18} className="animate-spin" aria-hidden />
-              Warming up the bench…
-            </p>
-          </div>
         ) : (
           <Editor
             height="260px"

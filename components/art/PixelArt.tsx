@@ -68,15 +68,45 @@ export function PixelLandscape({ className }: { className?: string }) {
       {/* winding path from castle gate to foreground */}
       <path d="M198 150 L234 164 L254 188 L268 240 L242 240 L234 198 L214 170 Z" fill="#4a3a2a" />
       <path d="M210 153 L238 166 L254 190 L264 240 L252 240 L242 200 L222 172 Z" fill="#6b543a" />
-      {/* explorer beside the path, fully clear of the parchment footprint */}
+      {/* explorer beside the path (chunky v2, wizard system): cap, backpack, stick */}
       <g>
-        <rect x="194" y="176" width="13" height="8" fill="#d64541" />
-        <rect x="192" y="184" width="17" height="4" fill="#d64541" />
-        <rect x="194" y="188" width="13" height="12" fill="#f2c79b" />
-        <rect x="192" y="200" width="17" height="15" fill="#3b6ea5" />
-        <rect x="194" y="215" width="6" height="13" fill="#2b2118" />
-        <rect x="203" y="215" width="6" height="13" fill="#2b2118" />
-        <rect x="209" y="202" width="11" height="4" fill="#8a6a42" />
+        {/* backpack protruding left */}
+        <rect x="185" y="192" width="11" height="26" fill="#8a5a2b" />
+        <rect x="185" y="192" width="11" height="6" fill="#a8743c" />
+        <rect x="193" y="192" width="3" height="26" fill="#6b4423" />
+        {/* walking stick protruding right-down */}
+        <rect x="214" y="202" width="4" height="7" fill="#6b4423" />
+        <rect x="217" y="209" width="4" height="7" fill="#6b4423" />
+        <rect x="220" y="216" width="4" height="8" fill="#6b4423" />
+        <rect x="223" y="224" width="4" height="8" fill="#54371c" />
+        {/* legs + boots */}
+        <rect x="196" y="208" width="8" height="13" fill="#21506b" />
+        <rect x="206" y="208" width="8" height="13" fill="#1a4059" />
+        <rect x="195" y="221" width="10" height="8" fill="#2b2118" />
+        <rect x="205" y="221" width="10" height="8" fill="#2b2118" />
+        <rect x="195" y="221" width="10" height="3" fill="#4a3826" />
+        <rect x="205" y="221" width="10" height="3" fill="#4a3826" />
+        {/* jacket: light / shade bands, belt */}
+        <rect x="193" y="190" width="22" height="19" fill="#2a7a8c" />
+        <rect x="193" y="190" width="6" height="19" fill="#3fa3b8" />
+        <rect x="210" y="190" width="5" height="19" fill="#1d5a68" />
+        <rect x="193" y="205" width="22" height="4" fill="#8a5a2b" />
+        <rect x="202" y="206" width="5" height="3" fill="#ffd43b" />
+        {/* arms: left down, right hand grips stick */}
+        <rect x="189" y="192" width="5" height="13" fill="#1d5a68" />
+        <rect x="213" y="194" width="6" height="6" fill="#2a7a8c" />
+        <rect x="215" y="200" width="5" height="6" fill="#f2c79b" />
+        {/* head: skin shade band, 2x3 dark eyes (small-figure face law) */}
+        <rect x="195" y="177" width="18" height="14" fill="#f2c79b" />
+        <rect x="209" y="177" width="4" height="14" fill="#eabd8f" />
+        <rect x="199" y="185" width="3" height="4" fill="#1b1136" />
+        <rect x="207" y="185" width="3" height="4" fill="#1b1136" />
+        {/* cap: crown, shade band, front brim, gold button */}
+        <rect x="194" y="169" width="20" height="9" fill="#d64541" />
+        <rect x="194" y="175" width="20" height="3" fill="#b23a36" />
+        <rect x="196" y="169" width="7" height="3" fill="#e86a5a" />
+        <rect x="209" y="177" width="11" height="4" fill="#b23a36" />
+        <rect x="202" y="166" width="5" height="4" fill="#ffd43b" />
       </g>
       {/* big tree (right): layered canopy clusters + highlights */}
       <g fill="#0d1f16">
@@ -220,31 +250,42 @@ export function PixelWizard({ className }: { className?: string }) {
   );
 }
 
-/** Tiny hero portrait for the level chip: spiky red hair, hoodie (32x32). */
+/** Hero portrait for the level chip: spiky hair, shaded hoodie (32x32, wizard system). */
 export function PixelAvatar({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true" shapeRendering="crispEdges">
       <rect x="0" y="0" width="32" height="32" fill="#2b2150" />
-      {/* spiky hair */}
+      {/* spiky hair: dark outline row, base red, orange top-lights */}
+      <rect x="5" y="5" width="22" height="2" fill="#150d28" />
       <g fill="#d64541">
-        <rect x="7" y="6" width="18" height="7" />
-        <rect x="5" y="3" width="6" height="5" />
-        <rect x="12" y="1" width="6" height="6" />
+        <rect x="6" y="6" width="20" height="6" />
+        <rect x="4" y="3" width="6" height="5" />
+        <rect x="11" y="1" width="7" height="6" />
         <rect x="20" y="2" width="6" height="5" />
       </g>
-      <rect x="9" y="4" width="5" height="3" fill="#e86a3a" />
+      <rect x="5" y="3" width="6" height="2" fill="#150d28" />
+      <rect x="12" y="1" width="7" height="2" fill="#150d28" />
+      <rect x="21" y="2" width="6" height="2" fill="#150d28" />
+      <rect x="8" y="4" width="5" height="3" fill="#e86a3a" />
       <rect x="18" y="3" width="5" height="3" fill="#e86a3a" />
-      {/* face */}
-      <rect x="7" y="10" width="18" height="13" fill="#f2c79b" />
-      <rect x="10" y="15" width="4" height="5" fill="#1b1136" />
-      <rect x="19" y="15" width="4" height="5" fill="#1b1136" />
+      <rect x="6" y="10" width="20" height="2" fill="#b23a36" />
+      {/* face: outline columns, shade band, jewel eyes with catchlights, blush — no mouth */}
+      <rect x="6" y="11" width="1" height="14" fill="#150d28" />
+      <rect x="25" y="11" width="1" height="14" fill="#150d28" />
+      <rect x="7" y="11" width="18" height="14" fill="#f2c79b" />
+      <rect x="21" y="11" width="4" height="14" fill="#eabd8f" />
+      <rect x="10" y="15" width="4" height="6" fill="#1b1136" />
+      <rect x="19" y="15" width="4" height="6" fill="#1b1136" />
       <rect x="11" y="16" width="2" height="2" fill="#ffffff" />
       <rect x="20" y="16" width="2" height="2" fill="#ffffff" />
-      <rect x="13" y="20" width="7" height="2" fill="#b3552e" />
-      <rect x="8" y="24" width="16" height="8" fill="#2f6fed" />
-      <rect x="8" y="24" width="16" height="2" fill="#5b4396" />
-      <rect x="14" y="26" width="2" height="3" fill="#ffffff" />
-      <rect x="17" y="26" width="2" height="3" fill="#ffffff" />
+      <rect x="8" y="20" width="3" height="2" fill="#f0a38a" opacity="0.8" />
+      <rect x="22" y="20" width="3" height="2" fill="#f0a38a" opacity="0.8" />
+      {/* neck + shaded hoodie with zipper */}
+      <rect x="13" y="25" width="6" height="3" fill="#eabd8f" />
+      <rect x="6" y="27" width="20" height="5" fill="#2f6fed" />
+      <rect x="21" y="27" width="5" height="5" fill="#2456c4" />
+      <rect x="6" y="27" width="20" height="1" fill="#5b8ff5" />
+      <rect x="15" y="27" width="2" height="5" fill="#dbe7ff" />
     </svg>
   );
 }
@@ -358,19 +399,53 @@ export function PixelSidebarScene({ className }: { className?: string }) {
       </g>
       <rect x="240" y="104" width="4" height="4" fill="#ffd43b" />
       <rect x="288" y="120" width="4" height="4" fill="#ffd43b" />
-      {/* explorer on the riverbank: cap, scarf, backpack, lantern */}
+      {/* explorer on the riverbank (chunky v2): bedroll, backpack, scarf, lantern */}
       <g>
-        <rect x="104" y="138" width="17" height="5" fill="#d64541" />
-        <rect x="112" y="132" width="13" height="7" fill="#d64541" />
-        <rect x="112" y="143" width="14" height="13" fill="#f2c79b" />
-        <rect x="108" y="155" width="22" height="6" fill="#ffd43b" />
-        <rect x="110" y="161" width="19" height="19" fill="#2a7a8c" />
-        <rect x="94" y="163" width="10" height="15" fill="#8a5a2b" />
-        <rect x="129" y="166" width="9" height="11" fill="#241947" />
-        <rect x="138" y="162" width="8" height="10" fill="#ffd43b" />
-        <rect x="140" y="164" width="4" height="5" fill="#fff3bf" />
-        <rect x="112" y="180" width="7" height="14" fill="#3a2a6e" />
-        <rect x="121" y="180" width="7" height="14" fill="#3a2a6e" />
+        {/* lantern arm + lantern protruding right */}
+        <rect x="128" y="152" width="10" height="6" fill="#2a7a8c" />
+        <rect x="136" y="150" width="6" height="8" fill="#f2c79b" />
+        <rect x="141" y="146" width="13" height="17" fill="#c9a227" />
+        <rect x="143" y="149" width="9" height="11" fill="#ffd43b" />
+        <rect x="146" y="151" width="4" height="7" fill="#fff3bf" />
+        <rect x="145" y="142" width="5" height="4" fill="#8a6a16" />
+        {/* backpack + bedroll protruding left */}
+        <rect x="88" y="140" width="17" height="7" fill="#d64541" />
+        <rect x="88" y="140" width="17" height="3" fill="#e86a5a" />
+        <rect x="90" y="147" width="13" height="25" fill="#8a5a2b" />
+        <rect x="90" y="147" width="13" height="5" fill="#a8743c" />
+        <rect x="100" y="147" width="3" height="25" fill="#6b4423" />
+        {/* legs + boots */}
+        <rect x="104" y="176" width="9" height="13" fill="#2c3a7a" />
+        <rect x="116" y="176" width="9" height="13" fill="#232f66" />
+        <rect x="102" y="189" width="12" height="7" fill="#2b2118" />
+        <rect x="115" y="189" width="12" height="7" fill="#2b2118" />
+        <rect x="102" y="189" width="12" height="3" fill="#4a3826" />
+        <rect x="115" y="189" width="12" height="3" fill="#4a3826" />
+        {/* jacket bands + gold scarf with tail */}
+        <rect x="100" y="150" width="28" height="27" fill="#2a7a8c" />
+        <rect x="100" y="150" width="8" height="27" fill="#3fa3b8" />
+        <rect x="120" y="150" width="8" height="27" fill="#1d5a68" />
+        <rect x="100" y="146" width="28" height="7" fill="#ffb020" />
+        <rect x="100" y="146" width="28" height="2" fill="#ffcf6b" />
+        <rect x="124" y="152" width="6" height="11" fill="#e0951a" />
+        {/* left arm down */}
+        <rect x="96" y="154" width="6" height="15" fill="#1d5a68" />
+        <rect x="97" y="169" width="5" height="5" fill="#f2c79b" />
+        {/* head: shade band, jewel eyes + catchlights, blush */}
+        <rect x="102" y="122" width="24" height="24" fill="#f2c79b" />
+        <rect x="120" y="122" width="6" height="24" fill="#eabd8f" />
+        <rect x="108" y="134" width="4" height="6" fill="#1b1136" />
+        <rect x="118" y="134" width="4" height="6" fill="#1b1136" />
+        <rect x="109" y="135" width="2" height="2" fill="#ffffff" />
+        <rect x="119" y="135" width="2" height="2" fill="#ffffff" />
+        <rect x="104" y="142" width="4" height="3" fill="#f0a38a" opacity="0.7" />
+        <rect x="121" y="142" width="4" height="3" fill="#f0a38a" opacity="0.7" />
+        {/* cap: crown, light band, front brim, gold button */}
+        <rect x="100" y="112" width="28" height="12" fill="#d64541" />
+        <rect x="100" y="112" width="28" height="4" fill="#e86a5a" />
+        <rect x="100" y="121" width="28" height="3" fill="#b23a36" />
+        <rect x="124" y="122" width="13" height="5" fill="#b23a36" />
+        <rect x="112" y="109" width="5" height="4" fill="#ffd43b" />
       </g>
       {/* signpost + flowers + tufts */}
       <rect x="198" y="158" width="5" height="24" fill="#4a3826" />
@@ -388,6 +463,45 @@ export function PixelSidebarScene({ className }: { className?: string }) {
           <rect x={x + 14} y="187" width="4" height="11" />
         </g>
       ))}
+    </svg>
+  );
+}
+
+/** Green dino mascot for the header lockup (reference logo character, 72x56). */
+export function PixelDino({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 72 56" className={className} aria-hidden="true" shapeRendering="crispEdges">
+      {/* silhouette backing = crisp dark outline */}
+      <rect x="14" y="13" width="54" height="30" fill="#0b2013" />
+      <rect x="5" y="27" width="33" height="31" fill="#0b2013" />
+      {/* gold back spikes */}
+      <g fill="#ffd43b">
+        <rect x="6" y="14" width="8" height="10" />
+        <rect x="15" y="6" width="9" height="12" />
+        <rect x="26" y="2" width="9" height="12" />
+        <rect x="38" y="4" width="8" height="11" />
+        <rect x="49" y="8" width="7" height="10" />
+      </g>
+      <rect x="26" y="2" width="9" height="3" fill="#ffe3a3" />
+      {/* neck + shade + cream belly front */}
+      <rect x="8" y="30" width="26" height="26" fill="#3fae6a" />
+      <rect x="29" y="30" width="5" height="26" fill="#2a7a4c" />
+      <rect x="29" y="40" width="7" height="16" fill="#f4e9c8" />
+      <rect x="29" y="53" width="7" height="3" fill="#e2d3a2" />
+      {/* head: light crown band, snout, cream jaw */}
+      <rect x="16" y="15" width="50" height="26" fill="#3fae6a" />
+      <rect x="16" y="15" width="50" height="6" fill="#58d68d" />
+      <rect x="50" y="25" width="16" height="16" fill="#58d68d" />
+      <rect x="42" y="37" width="24" height="7" fill="#f4e9c8" />
+      <rect x="42" y="41" width="24" height="3" fill="#e2d3a2" />
+      {/* cheek + brow */}
+      <rect x="34" y="28" width="10" height="8" fill="#7ee2a8" />
+      <rect x="41" y="18" width="14" height="4" fill="#1d5c3a" />
+      {/* eye with catchlight, nostril, smile line */}
+      <rect x="44" y="22" width="7" height="9" fill="#150d28" />
+      <rect x="46" y="24" width="3" height="3" fill="#ffffff" />
+      <rect x="60" y="30" width="4" height="4" fill="#150d28" />
+      <rect x="52" y="37" width="13" height="3" fill="#1d5c3a" />
     </svg>
   );
 }

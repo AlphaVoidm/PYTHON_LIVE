@@ -13,7 +13,7 @@ export default function HomePage() {
       <section
         data-reveal
         aria-label="Python Live in a pixel night landscape"
-        className="pixel-panel relative overflow-hidden mb-6 h-52 sm:h-64"
+        className="pixel-panel relative overflow-hidden mb-6 h-64 sm:h-80"
       >
         <PixelLandscape className="absolute inset-0 h-full w-full" />
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 border-2 border-line bg-surface/90 px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] tracking-wider text-accent">

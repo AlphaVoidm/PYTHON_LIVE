@@ -20,7 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useThemeMotion } from "@/app/providers";
-import { PixelAvatar, PixelSidebarScene } from "@/components/art/PixelArt";
+import { PixelAvatar, PixelDino, PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { lessonId, rankFor, RANKS, useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -28,15 +28,10 @@ import { cn } from "@/lib/utils";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Python Live home">
-      <span
-        aria-hidden
-        className="grid place-items-center w-9 h-9 border-2 border-line bg-accent-deep text-white font-pixel text-lg pixel-press"
-      >
-        &gt;_
-      </span>
+      <PixelDino className="w-11 h-auto shrink-0" />
       <span className="leading-none">
         <span className="block font-pixel text-[15px] tracking-wide">
-          PYTHON<span className="text-accent">LIVE</span>
+          PYTHON<span className="text-[#4ade80]">LIVE</span>
         </span>
         <span className="block text-[11px] text-muted mt-1 font-display">
           a pixel workshop for Python

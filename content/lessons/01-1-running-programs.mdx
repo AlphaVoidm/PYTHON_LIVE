@@ -1,22 +1,185 @@
 # A program is a sequence the machine walks through
 
-Every Python program you will ever write — from a six-line greeting to a
-million-line application — is, at heart, this: a text file the interpreter
-reads and **executes one statement at a time, from top to bottom**. This
-lesson makes that vague sentence precise, because almost every beginner
-confusion ("why did it print that?", "why did it stop there?", "why did
-nothing print at all?") becomes easy once the execution model is clear.
+Before you write a line of Python, four questions deserve straight
+answers: *What is a program? What is a programming language? How does the
+machine actually understand the text you type? And what is this Python
+thing everyone keeps recommending?* Nothing in this course assumes you
+already know them — so we start there, build up properly, and only then
+run code. By the end of the lesson you will know not just what to type,
+but what the machine does with it, step by step.
+
+## Before any code: programs, languages, and the machine
+
+### A program is a list of instructions the computer follows exactly
+
+A **program** is a set of instructions — steps — written down so a
+computer can carry them out: add these numbers, show that text, store
+this value, repeat. Programming, at bottom, is simply *entering
+instructions for the computer to perform* (Sweigart, *Automate the Boring
+Stuff*, Introduction). Three facts about computers follow from that one
+definition, and they explain almost everything you'll see in this course:
+
+- A computer does **exactly** what the instructions say — literally,
+  every time, with no understanding of what you *meant*. There is no
+  reader in the machine who skims your steps, spots the pattern, and
+  improvises. If a step is missing, the result is wrong or the work
+  stops; the machine does not fill gaps for you.
+- A computer is **extremely fast at simple steps**. Modern processors
+  carry out billions of elementary operations per second. Programs feel
+  powerful not because any single step is clever, but because millions of
+  trivial steps, followed exactly, add up to real work.
+- **Order is meaning.** "Add the tip, then show the total" and "Show the
+  total, then add the tip" are different instructions with different
+  results. Most beginner bugs are not exotic — they are the right steps
+  in the wrong order, or a step that was never written.
+
+Keep the recipe analogy if it helps, with one correction: a human cook
+can interpret, substitute, and recover from a vague step. A computer
+cannot. It follows the list.
+
+### A programming language is how humans write those instructions
+
+Here is the problem: the central processor (the **CPU**, your computer's
+brain chip) does not read English, and it does not read Python either. At
+the lowest level, a CPU executes **machine code** — binary instructions
+made of 0s and 1s, hard-wired to that chip's design. Writing raw machine
+code by hand is possible the way carving letters into stone is possible:
+technically, and agonizingly. So programmers invented better notations,
+in levels:
+
+- **Assembly language** replaces each binary instruction with a short
+  mnemonic (`ADD`, `MOV`, …). More readable — but still one-to-one with a
+  specific chip family, and still punishing to write.
+- **High-level languages** (Python, JavaScript, Java, C, and friends)
+  let you write instructions in a notation much closer to human thought:
+  named values, readable operations, structure. The price of that
+  readability is that *something must translate your text into machine
+  code the CPU can run*. That translator is the heart of the next
+  section.
+
+Every high-level language has **syntax** — strict rules for what counts
+as a valid arrangement of symbols (Sweigart's definition is the plain
+one: the rules for writing code considered valid in that language).
+Break the rules and the translator refuses the text. You will meet
+Python's syntax gradually, always attached to a meaning, never as a
+spelling list.
+
+### How the machine understands your Python: translate first, then execute
+
+There are two classic translation strategies:
+
+- A **compiler** translates your *entire* program ahead of time into a
+  native machine-code executable for a specific processor. C and C++
+  work this way: compile once, then run the resulting binary directly.
+- An **interpreter** reads your program and carries it out — translating
+  and executing as it goes, rather than producing a standalone binary.
+
+CPython — the standard Python implementation this course runs — is a
+deliberate hybrid of the two (Lutz, *Learning Python*, ch. 2, "How Python
+Runs Programs"; Ceder, *The Quick Python Book*, §1.3.1):
+
+1. Your **source code** — plain text in a `.py` file — is first
+   **compiled to bytecode**: a lower-level, compact instruction set
+   designed to be portable (the same bytecode runs on any machine with a
+   compatible Python) but *not* native machine code. When Python imports
+   a module it caches this bytecode in `__pycache__` (`.pyc` files) so it
+   isn't recompiled next run; when you run a script directly, the
+   compilation happens in memory.
+2. The bytecode is then **executed by the Python Virtual Machine (PVM)** —
+   really, as Lutz puts it, "just a big code loop that iterates through
+   your byte code instructions, one by one, to carry out their
+   operations." Each bytecode instruction is performed by the interpreter
+   program, which *itself* is native machine code running on your CPU.
+
+Two consequences worth knowing now. First, this is a **CPython
+implementation detail**: the Python language itself promises the
+*behaviour* (statements run in order, names refer to objects), not the
+bytecode machinery underneath. Other implementations (PyPy with its
+just-in-time compiler, for instance) may translate further toward native
+code for speed; your programs must not depend on the difference. Second,
+this design is why Python is slower than C at raw loop-crunching — every
+bytecode step costs interpreter overhead — yet perfectly fast for most
+real work, because heavy lifting (file I/O, graphics, number crunching)
+is immediately dispatched to compiled C code inside the interpreter and
+its libraries (Lutz, ch. 1). Speed-of-*development* is Python's famous
+trade, and for a learner it is the right one: you get feedback instantly
+instead of waiting for compiles.
+
+### What Python is — and why this course uses it
+
+"Python" names two connected things (Sweigart): a **programming
+language** with its syntax rules, and the **interpreter software** that
+reads source written in that language and performs its instructions.
+A few orientation facts, so the name stops being magic:
+
+- Python was created by **Guido van Rossum** and first released in
+  **1991**. The name comes from the British comedy group **Monty
+  Python** — not from the snake. It is stewarded today by the Python
+  Software Foundation and a large open-source community.
+- It is **general-purpose**: the same language builds websites, automates
+  office drudgery, drives games and robots, and runs much of modern data
+  science and AI (Lutz, ch. 1, surveys the breadth).
+- It prioritises **readability and programmer productivity**: code is
+  meant to read almost like structured English, which is exactly why it
+  is the world's most-taught first language — and exactly why it suits a
+  course whose method is *predict, run, compare*.
+- Its known trade-offs are equally clear: execution speed (see above)
+  and strong dynamic behaviour — values carry their types, names do not,
+  a fact lesson 1.2 makes precise. You are learning the trade-offs with
+  eyes open, not discovering them later as surprises.
+
+### Two ways to run Python: scripts and the interactive prompt
+
+You will run Python in two modes, and telling them apart early prevents
+a classic confusion ("it worked at the prompt but not in my file"):
+
+- **Script mode:** code lives in a file. Python compiles the whole file,
+  then executes it top to bottom. Values of bare expressions are *not*
+  shown — only explicit output appears. This lesson's labs work this
+  way, because scripts are how real programs run.
+- **Interactive mode (the REPL — Read, Eval, Print, Loop):** you type one
+  entry at the `>>>` prompt, it runs immediately, and if you typed an
+  expression the interpreter *echoes* its value as a convenience. No
+  bytecode file is saved for prompt entries (Lutz, ch. 2). This site's
+  bottom console is a REPL; the labs are script mode. Same language,
+  same interpreter — different display manners.
+
+```text
+>>> 3 + 4
+7
+>>> print("hi")
+hi
+>>> x = 5
+>>> x
+5
+```
+
+Notice in the transcript: `3 + 4` *echoed* `7` because the REPL shows
+expression results. In a script, that same line would evaluate silently
+and show nothing — a distinction the rest of this lesson turns into a
+precise rule.
+
+### How this course will work
+
+You now hold the full chain: *you write instructions → Python translates
+them → an interpreter loop performs them on the machine → effects you can
+observe.* Everything after this point in Module 01 is about making that
+chain predictable: first the execution *order* (this lesson), then what
+names and objects *are* (1.2), then which objects can change (1.3). The
+method never changes: **predict first, then run, then explain any
+difference.** Errors are not failures in this course — they are the
+machine reporting, precisely and immediately, which instruction it could
+not perform. Learning to read them is a core skill, starting below.
 
 ## Why this exists: the machine has no understanding, only steps
 
-When you run a program, nothing in the computer *understands your intent*.
-There is no reader who skims your file, spots the pattern, and decides what
-you probably meant. Instead, an interpreter program (CPython, in this
-course's case) follows a fixed, mechanical procedure. Learning to predict
-a program means learning to simulate that procedure in your head — and
-that is a skill, not a talent. By the end of this lesson you will be able
-to walk a short program line by line and say, before running it, exactly
-what appears on the console and in what order.
+You now know *who* executes your instructions: an interpreter program
+(CPython here) following a fixed, mechanical procedure — a big loop
+performing one instruction at a time. Learning to predict a program
+means learning to simulate that loop in your head, and that is a trainable
+skill, not a talent. By the end of this lesson you will be able to walk a
+short program line by line and say, before running it, exactly what
+appears on the console and in what order.
 
 <BigIdea>
   Python doesn't understand your program — it **executes** it, one statement at
@@ -52,12 +215,11 @@ covers both.)
 
 When you run a Python file, three things happen in order:
 
-1. **The source is compiled.** The whole file is translated into an
-   internal form (bytecode, in CPython). This is a *CPython implementation
-   detail* — the Python language itself promises the execution behaviour
-   below, not the bytecode — but it has one visible consequence we will
-   exploit in a moment: the entire file must be *grammatically* valid
-   before the first line runs.
+1. **The source is compiled.** As you saw above, CPython translates the
+   whole file into bytecode before executing anything (a *CPython
+   implementation detail* — the language promises the behaviour below,
+   not the bytecode). One visible consequence, exploited below: the
+   entire file must be *grammatically* valid before the first line runs.
 2. **Statements execute top to bottom.** Each statement runs to completion
    before the next begins. Inside a statement, expressions are evaluated
    (innermost calls and operations first), and only then does the
@@ -123,6 +285,22 @@ visible in output:
   has already happened — output printed, names bound — and then execution
   stops dead at that line.
 
+- A **semantic error** (often called a *logic error*) is different in
+  kind: the machine detects nothing, because nothing is wrong with the
+  *code* — only with the *plan*. The program compiles, runs to
+  completion, and calmly does the wrong thing, because every instruction
+  was perfectly valid and perfectly followed. No translator can save you
+  here; only thinking can.
+
+```python
+# You meant to add a 5-unit tip to a 10-unit bill.
+bill = 10
+tip = 5
+total = bill - tip   # runs perfectly — and prints 5. Wrong plan, no error.
+print(total)
+```
+
+
 ```python
 # expected-error
 print("This prints fine...")   # runtime error demo in the lab below
@@ -137,8 +315,9 @@ value = (1 +
 print(value)
 ```
 
-Keep those two shapes in mind and half of all "impossible" debugging
-stories evaporate: *did anything print?* tells you which kind of failure
+Keep those two machine-detected shapes in mind — and remember the
+third kind makes no noise at all — and half of all "impossible"
+debugging stories evaporate: *did anything print?* tells you which kind of failure
 you have before you read a single error message.
 
 ## Try it: predictions first, then the machine
@@ -229,6 +408,15 @@ print(x)`}
 
 ## Misconceptions this lesson buries
 
+- **"Python runs directly on the CPU, like machine code."** CPython
+  compiles your source to bytecode, and an interpreter loop performs
+  those bytecode instructions; the CPU itself only ever runs native
+  machine code. That translation chain is also why *syntax* errors can
+  stop a program before line 1 executes.
+- **"The REPL is a different, friendlier Python."** Same language, same
+  interpreter. The REPL executes entry-by-entry and echoes expression
+  values as a convenience; a script compiles whole and shows only real
+  output. Behaviour identical, display different.
 - **"The computer reads my file and understands what I meant."** It
   executes statements mechanically, top to bottom. There is no intent
   layer to appeal to when output surprises you — there is only the order
@@ -255,17 +443,23 @@ says `name = <expression>`, what is a *name*, what is the thing it refers
 to, and what happens when two names refer to the same thing? That model is
 the foundation under everything else in Python.
 
-## Review: the five sentences to keep
+## Review: the six sentences to keep
 
-1. A script is compiled whole, then executed statement by statement, top
+1. A program is instructions for a machine that follows them exactly:
+   Python source is translated to bytecode, and an interpreter loop
+   performs those instructions — the CPU itself runs only native
+   machine code.
+2. A script is compiled whole, then executed statement by statement, top
    to bottom.
-2. Expressions evaluate to values; statements perform actions. Bare
-   expressions in a script are evaluated and discarded.
-3. `print` is a function: it returns `None`, joins arguments with spaces,
+3. Expressions evaluate to values; statements perform actions. Bare
+   expressions in a script are evaluated and discarded (the REPL echoes
+   them instead — its only magic).
+4. `print` is a function: it returns `None`, joins arguments with spaces,
    and ends lines by default — all changeable.
-4. Syntax errors prevent *all* execution; runtime errors stop execution
-   *at* the failing statement, preserving earlier effects.
-5. Output happens only where `print` (or similar) runs — predict the
+5. Syntax errors prevent *all* execution; runtime errors stop execution
+   *at* the failing statement, preserving earlier effects; semantic
+   errors pass silently and do the wrong thing.
+6. Output happens only where `print` (or similar) runs — predict the
    prints, and you predict the program.
 
 ## Sources and further reading
@@ -277,6 +471,16 @@ the foundation under everything else in Python.
   [docs.python.org/3/library/functions.html#print](https://docs.python.org/3/library/functions.html#print)
 - Glossary entries for *expression*, *statement*, and *None*:
   [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
+- Lutz, *Learning Python* (B9), ch. 1 (breadth and speed trade-offs) and
+  ch. 2, "How Python Runs Programs" (source → bytecode → PVM loop,
+  `__pycache__`, interactive mode) — local copy verified.
+- Ceder, *The Quick Python Book* (B5), ch. 1, "About Python" (§1.3
+  strengths and limits; §1.3.1 on bytecode-vs-native speed) — local copy
+  verified.
+- Sweigart, *Automate the Boring Stuff with Python* (B7), Introduction
+  ("What Is Programming?", "What Is Python?") — local copy verified.
+- Python Tutorial, *Using Python* (invoking the interpreter, script vs
+  interactive use): [docs.python.org/3/tutorial/using.html](https://docs.python.org/3/tutorial/using.html)
 
 All code in this lesson was executed against CPython 3.13 (via the lab
 above) and re-verified automatically; statements about bytecode are
