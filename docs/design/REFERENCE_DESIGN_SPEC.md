@@ -178,3 +178,10 @@ Verified against 3x-cropped screenshots of the user's three crops (`workshop-fix
 - **Dead tabs fixed:** Visualize and Practice had no `[data-lesson-section]` targets (MDX-rendered components). `mdx-components.tsx` now wraps viz figures (`visualize`) and checks (`practice`) in sectioned divs. Browser-verified click test: Visualize 0->2702px, Practice ->4783px, Code ->3866px, each landing its target in view.
 - **Upload check:** fetched branch + main — no newer bundle than `pixel-python-components-bundle.zip` (2fab4b5) exists in git; everything in it is now integrated. Remaining bundle pieces in reserve: hero_walk animation, flame streak (awaits truthful streak data), sprite strips/GIFs for portal/torch/dino/CRT if animation is wanted in scenes.
 - User's self-assessment noted: ~75% of reference reached; remaining deltas are polish-grade (sidebar scene still composed rects under sprites, plate moon is small, rect grass tufts over painted foreground).
+
+- Round 7 addendum: user's newest upload `Gemini_Generated_Image (1).jpeg` (painted
+  pixel-art enchanted library grove, 2688x1512) pixel-finished to
+  `public/assets/bundle/library-grove.png` (1024x192, 56-colour, 90KB) and placed as
+  the Learning Path (`/curriculum`) hero banner plate — same painted-plate treatment
+  as the home hero. Master kept at `pixel_chars/landscape/raw/library-grove-master.jpg`.
+  Screenshot: `docs/reviews/screenshots/curriculum-grove.png`.
