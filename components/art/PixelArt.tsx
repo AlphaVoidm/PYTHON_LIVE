@@ -42,11 +42,11 @@ export function PixelSidebarScene({ className }: { className?: string }) {
       {/* painted plate: castle hill, meadow, path, trees, crescent moon */}
       <image href="/assets/bundle/sidebar-plate.png" x={0} y={0} width={300} height={200} preserveAspectRatio="xMidYMid slice" />
       {/* explorer: generated pixel sprite, on the painted path */}
-      <image href="/sprites/explorer.png" x={96} y={108} width={50} height={78} style={{ imageRendering: "pixelated" }} />
+      <image href="/sprites/explorer.png" x={100} y={110} width={48} height={75} style={{ imageRendering: "pixelated" }} />
       {/* generated portal sprite in the right-hand clearing */}
-      <image href="/assets/bundle/purple-portal.png" x={208} y={84} width={78} height={80} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/purple-portal.png" x={206} y={80} width={74} height={76} style={{ imageRendering: "pixelated" }} />
       {/* bundle treasure chest at the portal's base */}
-      <image href="/assets/bundle/treasure-chest.png" x={240} y={154} width={44} height={43} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/treasure-chest.png" x={248} y={150} width={40} height={39} style={{ imageRendering: "pixelated" }} />
     </svg>
   );
 }

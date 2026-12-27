@@ -208,3 +208,27 @@ Verified against 3x-cropped screenshots of the user's three crops (`workshop-fix
   sheets (bases/hairstyles/concept) kept in the zip for a future avatar picker;
   explorer sprite untouched (user-rated). Screenshots: home.png, workshop.png,
   sidebar-scene.png, lesson-footer.png.
+
+- Round 9 (profile + UX audit): user asked for a local profile/character from the
+  new zip, following the site design, and an audit so every button has a logical
+  purpose or is discarded. Honest finding on the zip: `hairstyles_6_grid.png`
+  actually contains the library-grove painting (pixel-identical), and
+  `base_bodies_4_skin_tones.png` is one character in 8 walk poses (identical skin
+  sampled in all cells) — so tones/styles were DERIVED from the provided base:
+  skin pixels remapped to 4 tones, hair flood-mask (§ head zone, eyes safe)
+  recolored to 6 styles, shipped as layered `public/assets/creator/base-{0..3}.png`
+  + `hair-{0..5}.png` (paper-doll stack). `concept_idle_se.png` is a 3x3 icon
+  sheet (gem/lock/scroll/sparkle/brush+tunic/backpack/lantern/magnifier) — banked
+  in the zip, not placed (no purposeful slot yet). Profile (`lib/profile.ts`):
+  name/skin/hair in localStorage, instant save; header Lv chip is now the profile
+  button with the composed avatar (generated `avatar.png` discarded); ProfileModal
+  (name, tone swatches, hair head-crops, Lv/XP/streak stats) rendered via portal
+  (header backdrop-filter broke fixed centering — caught in screenshots). Gear
+  popover: duplicate Motion/Theme rows discarded (header toggles remain the single
+  source); now character summary -> modal, two-step Reset progress, device note.
+  Locked rail lessons no longer navigate (aria-disabled, tabIndex -1, click
+  prevented, cursor-not-allowed) — lock affordance now matches behaviour.
+  Sidebar scene: regenerated plate v2 with edge margins (castle/moon inset,
+  wide empty clearing) after user reported cropping; verified at 1536px and
+  1280px — nothing touches an edge. Screenshots: profile.png, gear-popover.png,
+  home.png, sidebar-scene.png.

@@ -78,6 +78,11 @@ export function useProgress() {
   };
 }
 
+/** Erase all local progress (completed lessons + streak days). */
+export function resetProgress() {
+  write({ completed: [], activityDays: [] });
+}
+
 export function lessonId(moduleSlug: string, lessonSlug: string) {
   return `${moduleSlug}/${lessonSlug}`;
 }

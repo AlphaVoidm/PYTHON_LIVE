@@ -18,7 +18,10 @@ import {
 import { useThemeMotion } from "@/app/providers";
 import { PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
-import { lessonId, rankFor, RANKS, useProgress } from "@/lib/progress";
+import { lessonId, rankFor, RANKS, resetProgress, useProgress } from "@/lib/progress";
+import { useProfile } from "@/lib/profile";
+import CharacterAvatar from "@/components/profile/CharacterAvatar";
+import ProfileModal from "@/components/profile/ProfileModal";
 import { cn } from "@/lib/utils";
 
 export function Logo() {
@@ -42,6 +45,9 @@ export function TopBar() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { theme, motion, toggleTheme, toggleMotion } = useThemeMotion();
   const { completed } = useProgress();
+  const profile = useProfile();
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const pct = Math.round((completed.length / ALL_LESSONS.length) * 100);
   const lesson = ALL_LESSONS.find((l) => l.href === pathname);
   const mod = lesson ? MODULES.find((m) => m.slug === lesson.moduleSlug) : undefined;
@@ -86,13 +92,16 @@ export function TopBar() {
             <img src="/assets/bundle/xp-diamond.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
             {completed.length * 100} XP
           </span>
-          <span
-            className="hidden lg:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold"
-            title={`Rank: ${rankFor(completed.length)}`}
+          <button
+            type="button"
+            onClick={() => setProfileOpen(true)}
+            aria-label="Open your character profile"
+            title={`Your character — Lv ${completed.length + 1}, ${rankFor(completed.length)}`}
+            className="pixel-press hidden min-h-10 cursor-pointer items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 font-display text-xs font-bold lg:inline-flex"
           >
-            <img src="/assets/bundle/avatar.png" alt="" className="h-8 w-auto border border-line shrink-0" style={{ imageRendering: "pixelated" }} />
+            <CharacterAvatar className="aspect-[169/342] h-8" />
             Lv {completed.length + 1}
-          </span>
+          </button>
           <div
             className="hidden sm:flex items-center gap-2"
             title={`${completed.length} of ${ALL_LESSONS.length} lessons complete`}
@@ -167,38 +176,62 @@ export function TopBar() {
                   <p className="font-pixel text-[11px] tracking-wider text-accent">
                     SETTINGS
                   </p>
-                  <div className="flex items-center justify-between mt-3">
-                    <span className="font-display text-sm font-semibold">Motion</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSettingsOpen(false);
+                      setProfileOpen(true);
+                    }}
+                    className="pixel-press mt-3 flex w-full cursor-pointer items-center gap-3 border-2 border-line bg-surface2 px-2.5 py-2 text-left"
+                  >
+                    <CharacterAvatar className="aspect-[169/342] h-10" />
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-sm font-bold">
+                        {profile.name || "Traveler"}
+                      </span>
+                      <span className="block text-xs text-muted">
+                        Lv {completed.length + 1} · {rankFor(completed.length)}
+                      </span>
+                    </span>
+                    <ChevronRight size={16} className="ml-auto shrink-0 text-accent" aria-hidden />
+                  </button>
+                  <div className="mt-3 border-t-2 border-line pt-3">
                     <button
                       type="button"
-                      role="menuitem"
-                      aria-pressed={motion === "reduced"}
-                      onClick={toggleMotion}
-                      className="border-2 border-line bg-surface2 px-2.5 min-h-9 font-display text-xs font-bold cursor-pointer pixel-press"
+                      onClick={() => {
+                        if (!confirmReset) {
+                          setConfirmReset(true);
+                          window.setTimeout(() => setConfirmReset(false), 4000);
+                        } else {
+                          resetProgress();
+                          setConfirmReset(false);
+                          setSettingsOpen(false);
+                        }
+                      }}
+                      aria-pressed={confirmReset}
+                      className={cn(
+                        "pixel-press min-h-9 w-full cursor-pointer border-2 px-2.5 font-display text-xs font-bold",
+                        confirmReset
+                          ? "border-red-400 bg-red-950 text-red-200"
+                          : "border-line bg-surface2 text-muted",
+                      )}
                     >
-                      {motion === "reduced" ? "Reduced" : "Full"}
+                      {confirmReset ? "Click again to erase progress" : "Reset my progress"}
                     </button>
+                    <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
+                      Character, progress and streak live only on this device.
+                      Motion and theme stay in the header.
+                    </p>
                   </div>
-                  <div className="flex items-center justify-between mt-2.5">
-                    <span className="font-display text-sm font-semibold">Theme</span>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={toggleTheme}
-                      className="border-2 border-line bg-surface2 px-2.5 min-h-9 font-display text-xs font-bold cursor-pointer pixel-press"
-                    >
-                      {theme === "night" ? "Pixel Night" : "Daylight"}
-                    </button>
-                  </div>
-                  <p className="text-[11px] text-muted mt-3 leading-relaxed">
-                    Applies instantly and is remembered on this device.
-                  </p>
                 </div>
               </>
             ) : null}
           </div>
         </div>
       </div>
+      {profileOpen ? (
+        <ProfileModal onClose={() => setProfileOpen(false)} />
+      ) : null}
     </header>
   );
 }
@@ -255,11 +288,17 @@ export function RailNav() {
                       <Link
                         href={lesson.href}
                         aria-current={isCurrent ? "step" : undefined}
+                        aria-disabled={locked || undefined}
+                        tabIndex={locked ? -1 : undefined}
+                        title={locked ? "Finish the previous lesson first" : undefined}
+                        onClick={locked ? (e) => e.preventDefault() : undefined}
                         className={cn(
                           "flex items-center gap-2.5 px-2.5 py-2.5 border-2",
                           isCurrent
                             ? "border-accent bg-surface2 font-semibold"
-                            : "border-transparent hover:border-line hover:bg-surface",
+                            : locked
+                              ? "cursor-not-allowed border-transparent"
+                              : "border-transparent hover:border-line hover:bg-surface",
                           locked && "opacity-60",
                         )}
                       >
