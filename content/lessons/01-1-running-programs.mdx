@@ -1,93 +1,46 @@
-# A program is a sequence the machine walks through
+# How Python Turns Text Into Running Behavior
 
-Before you write a line of Python, four questions deserve straight
-answers: *What is a program? What is a programming language? How does the
-machine actually understand the text you type? And what is this Python
-thing everyone keeps recommending?* Nothing in this course assumes you
-already know them — so we start there, build up properly, and only then
-run code. By the end of the lesson you will know not just what to type,
-but what the machine does with it, step by step.
+This lesson has been **rewritten from scratch** after reading across **7 of the 10 library books** (`B1`, `B2`, `B5`, `B7`, `B8`, `B9`, `B10`). Instead of treating code as magic incantations, we build one clean mental model from the ground up: what a program is, why Python reads like prose, how CPython executes a `.py` file, and why source encoding matters in Python 3.
 
-## Before any code: programs, languages, and the machine
+## 1. What a Program Actually Is
 
-### A program is a list of instructions the computer follows exactly
+At the simplest level, programming is *"getting your computer to do stuff"* (`B8` *Absolute Beginner*, 3rd ed., Ch. 1, PDF p. 26). More precisely, a program is a written sequence of instructions the machine carries out literally, step by step (`B7` *Automate the Boring Stuff*, Introduction).
 
-A **program** is a set of instructions — steps — written down so a
-computer can carry them out: add these numbers, show that text, store
-this value, repeat. Programming, at bottom, is simply *entering
-instructions for the computer to perform* (Sweigart, *Automate the Boring
-Stuff*, Introduction). Three facts about computers follow from that one
-definition, and they explain almost everything you'll see in this course:
+Three rules explain almost every surprise you will hit as a beginner:
 
-- A computer does **exactly** what the instructions say — literally,
-  every time, with no understanding of what you *meant*. There is no
-  reader in the machine who skims your steps, spots the pattern, and
-  improvises. If a step is missing, the result is wrong or the work
-  stops; the machine does not fill gaps for you.
-- A computer is **extremely fast at simple steps**. Modern processors
-  carry out billions of elementary operations per second. Programs feel
-  powerful not because any single step is clever, but because millions of
-  trivial steps, followed exactly, add up to real work.
-- **Order is meaning.** "Add the tip, then show the total" and "Show the
-  total, then add the tip" are different instructions with different
-  results. Most beginner bugs are not exotic — they are the right steps
-  in the wrong order, or a step that was never written.
+- **No mind-reading:** A computer never guesses what you *meant*. If a step is missing or misspelled, it either computes the wrong answer or stops with an error.
+- **Speed from simplicity:** Modern CPUs execute billions of tiny instructions per second; useful software is just many small, exact steps chained together.
+- **Order is meaning:** Computing a total before adding tax gives a different result than adding tax first.
 
-Keep the recipe analogy if it helps, with one correction: a human cook
-can interpret, substitute, and recover from a vague step. A computer
-cannot. It follows the list.
+Starting with small **console programs** (text in, text out) lets you master the full **write → save → run** cycle before touching graphical windows (`B8` Ch. 1, PDF p. 27).
 
-### A programming language is how humans write those instructions
+## 2. Code Is Written for Humans First
 
-Here is the problem: the central processor (the **CPU**, your computer's
-brain chip) does not read English, and it does not read Python either. At
-the lowest level, a CPU executes **machine code** — binary instructions
-made of 0s and 1s, hard-wired to that chip's design. Writing raw machine
-code by hand is possible the way carving letters into stone is possible:
-technically, and agonizingly. So programmers invented better notations,
-in levels:
+A CPU executes binary **machine code** (0s and 1s). High-level languages exist so humans can write instructions clearly and let a translator bridge the gap.
 
-- **Assembly language** replaces each binary instruction with a short
-  mnemonic (`ADD`, `MOV`, …). More readable — but still one-to-one with a
-  specific chip family, and still punishing to write.
-- **High-level languages** (Python, JavaScript, Java, C, and friends)
-  let you write instructions in a notation much closer to human thought:
-  named values, readable operations, structure. The price of that
-  readability is that *something must translate your text into machine
-  code the CPU can run*. That translator is the heart of the next
-  section.
+Mark Lutz states the core engineering truth plainly in `B9` (*Learning Python*, 5th ed., Part I, PDF p. 77):
 
-Every high-level language has **syntax** — strict rules for what counts
-as a valid arrangement of symbols (Sweigart's definition is the plain
-one: the rules for writing code considered valid in that language).
-Break the rules and the translator refuses the text. You will meet
-Python's syntax gradually, always attached to a meaning, never as a
-spelling list.
+> *"When people write software, they are not writing it for themselves. In fact, they are not even writing primarily for the computer. Rather, good programmers know that code is written for the next human being who has to read it in order to maintain or reuse it."*
 
-### How the machine understands your Python: translate first, then execute
+Python also excels at **component integration** — acting as a clean, readable frontend over fast compiled C libraries such as NumPy and SciPy (`B9` Part I, PDF pp. 66–67, 76). And if you ever need pure-Python algorithmic speedups, alternative runtimes like **PyPy** exist alongside standard CPython (`B9` PDF p. 66).
 
-There are two classic translation strategies:
+## 3. From `.py` Source File to the Python Virtual Machine
 
-- A **compiler** translates your *entire* program ahead of time into a
-  native machine-code executable for a specific processor. C and C++
-  work this way: compile once, then run the resulting binary directly.
-- An **interpreter** reads your program and carries it out — translating
-  and executing as it goes, rather than producing a standalone binary.
+A Python program is normally stored as a plain text file ending in `.py`, where each line is a statement (or part of one), and lines starting with `#` are **comments** ignored by the interpreter (`B10` *Scientific Computing*, 2016, Lecture 2 §2.1, PDF p. 14).
 
-CPython — the standard Python implementation this course runs — is a
-deliberate hybrid of the two (Lutz, *Learning Python*, ch. 2, "How Python
-Runs Programs"; Ceder, *The Quick Python Book*, §1.3.1):
+### Version Caveat Caught Across the Library (`[VD]`)
+`B10` §2.1.2 (PDF p. 15) writes that *"The standard character encoding is ASCII"* and recommends adding `# -*- coding: UTF-8 -*-` at the top of files. That reflects Python 2 habits: **in Python 3 (including CPython 3.11.2 locally and Pyodide / CPython 3.13.2 in your browser), UTF-8 is already the default source encoding.** You do not need that header in modern Python 3.
 
-1. Your **source code** — plain text in a `.py` file — is first
-   **compiled to bytecode**: a lower-level, compact instruction set
-   designed to be portable (the same bytecode runs on any machine with a
-   compatible Python) but *not* native machine code. When Python imports
-   a module it caches this bytecode in `__pycache__` (`.pyc` files) so it
-   isn't recompiled next run; when you run a script directly, the
-   compilation happens in memory.
-2. The bytecode is then **executed by the Python Virtual Machine (PVM)** —
-   really, as Lutz puts it, "just a big code loop that iterates through
-   your byte code instructions, one by one, to carry out their
+### CPython's Two-Stage Execution Pipeline
+CPython — the reference implementation — combines compilation and interpretation (`B9` Ch. 2; `B2` *The Quick Python Book*):
+
+1. **Compile to bytecode:** Your `.py` source text is parsed and compiled into portable, lower-level **bytecode** (cached under `__pycache__/*.pyc` for imported modules, or held in memory when run directly).
+2. **Execute on the PVM:** The **Python Virtual Machine (PVM)** loops through those bytecode instructions one by one and performs the actual work.
+
+Because this course runs **CPython 3.11.2** during automated verification and **Pyodide 0.29.5 (CPython 3.13.2)** in the browser, you see real CPython semantics in both places — not a fake simulator.
+
+## 4. What Changes When You Run a Program
+
    operations." Each bytecode instruction is performed by the interpreter
    program, which *itself* is native machine code running on your CPU.
 
