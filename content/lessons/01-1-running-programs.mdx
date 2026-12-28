@@ -1,45 +1,65 @@
 # How Python Turns Text Into Running Behavior
 
-This lesson has been **rewritten from scratch** after reading across **7 of the 10 library books** (`B1`, `B2`, `B5`, `B7`, `B8`, `B9`, `B10`). Instead of treating code as magic incantations, we build one clean mental model from the ground up: what a program is, why Python reads like prose, how CPython executes a `.py` file, and why source encoding matters in Python 3.
+This lesson synthesizes verified passages from **all 10 books in the library** (`B1`–`B10`) into a single, complete guide to what a program is, how Python actually executes your code, how you run it interactively vs from `.py` files, and why version awareness matters from day one.
+
+---
 
 ## 1. What a Program Actually Is
 
-At the simplest level, programming is *"getting your computer to do stuff"* (`B8` *Absolute Beginner*, 3rd ed., Ch. 1, PDF p. 26). More precisely, a program is a written sequence of instructions the machine carries out literally, step by step (`B7` *Automate the Boring Stuff*, Introduction).
+At its simplest, programming is *"getting your computer to do stuff"* (`B8`, *Absolute Beginner*, 3rd ed., Ch. 1, PDF p. 26). More precisely, a program is a written sequence of instructions the machine carries out literally, step by step (`B7`, *Automate the Boring Stuff*, Intro, PDF p. 34).
 
-Three rules explain almost every surprise you will hit as a beginner:
+Three rules explain almost every surprise beginners hit:
 
-- **No mind-reading:** A computer never guesses what you *meant*. If a step is missing or misspelled, it either computes the wrong answer or stops with an error.
-- **Speed from simplicity:** Modern CPUs execute billions of tiny instructions per second; useful software is just many small, exact steps chained together.
-- **Order is meaning:** Computing a total before adding tax gives a different result than adding tax first.
+- **No mind-reading:** A computer never guesses what you *meant*. Missing or misspelled steps produce wrong results or stop execution immediately.
+- **Speed from simplicity:** Modern processors execute billions of tiny instructions per second; useful software is just many small, exact steps chained together.
+- **Order is meaning:** Computing a total before adding tax produces a different answer than adding tax first.
 
-Starting with small **console programs** (text in, text out) lets you master the full **write → save → run** cycle before touching graphical windows (`B8` Ch. 1, PDF p. 27).
+Both `B8` (Ch. 1, PDF p. 27) and `B7` (Ch. 1, PDF p. 34) start with **console / text programs** rather than graphical windows: mastering the plain **write → save → run** cycle removes UI distraction so you can see exactly how input becomes output.
 
-## 2. Code Is Written for Humans First
+---
+
+## 2. Why Code Is Written for Humans First
 
 A CPU executes binary **machine code** (0s and 1s). High-level languages exist so humans can write instructions clearly and let a translator bridge the gap.
 
-Mark Lutz states the core engineering truth plainly in `B9` (*Learning Python*, 5th ed., Part I, PDF p. 77):
+Mark Lutz states the core engineering principle in `B9` (*Learning Python*, 5th ed., Part I, PDF p. 77):
 
 > *"When people write software, they are not writing it for themselves. In fact, they are not even writing primarily for the computer. Rather, good programmers know that code is written for the next human being who has to read it in order to maintain or reuse it."*
 
-Python also excels at **component integration** — acting as a clean, readable frontend over fast compiled C libraries such as NumPy and SciPy (`B9` Part I, PDF pp. 66–67, 76). And if you ever need pure-Python algorithmic speedups, alternative runtimes like **PyPy** exist alongside standard CPython (`B9` PDF p. 66).
+That readability focus explains why Python emphasizes clean structure and explicit conventions — from readable formatting (`B3`, *Effective Python*, 2nd ed., Ch. 1 Item 4, PDF pp. 34–37) to its consistent **data model** where operators map to predictable special methods such as `__add__`, `__lt__`, and `__abs__` (`B5`, *Fluent Python*, 2nd ed., Ch. 1 Table 1-2, PDF pp. 43–44).
 
-## 3. From `.py` Source File to the Python Virtual Machine
+Python also thrives as a **component-integration language**: clean, high-level Python code acts as a frontend over fast compiled C libraries such as NumPy and SciPy (`B9`, Part I, PDF pp. 66–67, 76). Where pure-Python algorithmic loops dominate, alternative implementations like **PyPy** can accelerate execution dramatically over standard CPython (`B9`, PDF p. 66).
 
-A Python program is normally stored as a plain text file ending in `.py`, where each line is a statement (or part of one), and lines starting with `#` are **comments** ignored by the interpreter (`B10` *Scientific Computing*, 2016, Lecture 2 §2.1, PDF p. 14).
+---
 
-### Version Caveat Caught Across the Library (`[VD]`)
-`B10` §2.1.2 (PDF p. 15) writes that *"The standard character encoding is ASCII"* and recommends adding `# -*- coding: UTF-8 -*-` at the top of files. That reflects Python 2 habits: **in Python 3 (including CPython 3.11.2 locally and Pyodide / CPython 3.13.2 in your browser), UTF-8 is already the default source encoding.** You do not need that header in modern Python 3.
+## 3. Interactive Shell vs. `.py` Script Files
 
-### CPython's Two-Stage Execution Pipeline
-CPython — the reference implementation — combines compilation and interpretation (`B9` Ch. 2; `B2` *The Quick Python Book*):
+Across the library, two workflows cover nearly all Python work:
 
-1. **Compile to bytecode:** Your `.py` source text is parsed and compiled into portable, lower-level **bytecode** (cached under `__pycache__/*.pyc` for imported modules, or held in memory when run directly).
-2. **Execute on the PVM:** The **Python Virtual Machine (PVM)** loops through those bytecode instructions one by one and performs the actual work.
+1. **Interactive shell (REPL):** Type a statement, press Enter, and see the result immediately (`B6`, *Learning Scientific Programming*, 2nd ed., Ch. 2.1, PDF p. 21; `B7`, Ch. 1, PDF p. 34). Ideal for testing a single expression or checking how a function behaves.
+2. **Script files (`.py`):** Store a sequence of statements in a plain text file ending in `.py` (`B10`, *Scientific Computing*, 2016, Lecture 2 §2.1, PDF p. 14). Every line is a statement (or part of one), except `#` **comments**, which Python ignores. Run it from a terminal or editor — for example `python3 hello_world.py` (`B1`, *Python Crash Course*, 3rd ed., Ch. 1, PDF pp. 39–40).
 
-Because this course runs **CPython 3.11.2** during automated verification and **Pyodide 0.29.5 (CPython 3.13.2)** in the browser, you see real CPython semantics in both places — not a fake simulator.
+On Windows, macOS, and Linux, `python` vs `python3` depends on how your environment configured `PATH` (`B1`, Ch. 1, PDF pp. 39, 45; `B6`, Ch. 1.3, PDF p. 19). Note `B6`'s practical warning: **never delete or modify a system-bundled Python on macOS**, because the operating system depends on it.
 
-## 4. What Changes When You Run a Program
+---
+
+## 4. CPython's Two-Stage Execution Pipeline
+
+CPython — the reference Python implementation — combines compilation and interpretation (`B9`, Ch. 2; `B2`, *The Quick Python Book*, 4th ed., PDF pp. 28–29, 33):
+
+1. **Compile to bytecode:** Your `.py` source text is parsed and compiled into portable, lower-level **bytecode** (cached under `__pycache__/*.pyc` for imported modules, or held in memory when a script runs directly).
+2. **Execute on the PVM:** The **Python Virtual Machine (PVM)** loops through those bytecode instructions one by one and executes them.
+
+### Library Cross-Check: Python Versions & Source Encoding (`[VD]`)
+Reading across all 10 books surfaces three real version differences you must keep straight:
+
+- **Python 2 is dead:** `B6` (Ch. 1.2.2, PDF p. 18) notes Python 2 reached **end of life on 1 January 2020** — no updates, no official support, and not backward-compatible with Python 3.
+- **UTF-8 is the Python 3 default:** `B10` (Lecture 2 §2.1.2, PDF p. 15) writes that *"The standard character encoding is ASCII"* and recommends `# -*- coding: UTF-8 -*-`. That is a Python 2 habit; **Python 3 already defaults to UTF-8**.
+- **Runtime gap in this course:** `B2` (4th ed., PDF p. 29) targets **Python 3.13** while noting hosted notebooks like Colab may run **3.11**. Likewise, this course verifies lessons locally on **CPython 3.11.2** and runs interactively in your browser via **Pyodide 0.29.5 (CPython 3.13.2)**.
+
+*(For reference across the remaining books: `B4`, *Python Cookbook*, 3rd ed., 2013, PDF pp. 17–18, provides Python 3.3-era task recipes that we verify against modern Python 3.11/3.13 before adopting.)*
+
+## 5. What Changes When You Run a Program
 
    operations." Each bytecode instruction is performed by the interpreter
    program, which *itself* is native machine code running on your CPU.
