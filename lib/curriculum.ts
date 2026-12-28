@@ -207,6 +207,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "errors",
+    order: 6,
+    title: "Errors and robustness: exceptions done properly",
+    tagline: "try/except, validation & debugging",
+    description:
+      "Handle failure deliberately: exception hierarchy, try/except/else/finally, EAFP vs LBYL, custom exceptions, boundary validation, and systematic traceback debugging.",
+    lessons: [
+      lesson(
+        "errors",
+        1,
+        "exceptions-and-try-except",
+        "try/except/else/finally",
+        "Exceptions and try/except/else/finally",
+        "Exception hierarchy, specific catches, keeping try blocks small, and EAFP vs LBYL.",
+      ),
+      lesson(
+        "errors",
+        2,
+        "custom-exceptions-and-validation",
+        "Custom exceptions",
+        "Custom exceptions, validation, and defensive design",
+        "Raising informative errors, domain exception classes, and validating at system boundaries.",
+      ),
+      lesson(
+        "errors",
+        3,
+        "traceback-debugging-workflow",
+        "Debugging workflow",
+        "Traceback-driven debugging workflow",
+        "Reading tracebacks bottom-up, the five-step debugging loop, and proving fixes.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

@@ -1,0 +1,54 @@
+# Traceback-driven debugging workflow
+
+Professional developers do not guess why code failed — they read the
+**traceback**, isolate the smallest failing case, form a hypothesis, test
+it, and prove the fix.
+
+<BigIdea>
+  Always read a Python traceback **from the bottom up**: the last line gives
+  the **exception type and message**; the frames above show the exact call
+  stack leading to that line.
+</BigIdea>
+
+## The five-step debugging loop
+
+1. **Reproduce** reliably with the exact input that fails.
+2. **Isolate** the smallest snippet that still triggers the bug.
+3. **Locate** the first line where actual state diverges from expected state.
+4. **Fix** the root cause (not just the symptom).
+5. **Prove** the fix with a test case covering the failure and edge cases.
+
+## Quick inspection tools
+
+- **`print(f"{var=}")`** (Python 3.8+) prints both name and `repr(var)`.
+- **`assert condition, message`** verifies internal invariants during development.
+- **`traceback.format_exc()`** captures a formatted traceback for logging.
+
+## Lab 6.3 — Diagnose a real chained bug
+
+<CodeLab
+  id="lab-6-3-debugging"
+  title="Reading exceptions and verifying fixes with assertions"
+  starterCode={`def average(values):
+    if not values:
+        raise ValueError("Cannot average an empty sequence")
+    return sum(values) / len(values)
+
+# Prove both normal and edge behavior
+assert average([10, 20, 30]) == 20.0
+try:
+    average([])
+except ValueError as err:
+    print("Caught expected error:", err)
+print("All checks passed!")`}
+/>
+
+## Common mistakes
+
+- Reading only the top line of a traceback and missing the actual exception type at the bottom.
+- Changing three lines at once without isolating which change fixed the bug.
+- Using `assert` for production input validation (Python `-O` strips asserts!).
+
+## Sources & verification notes
+
+- Synthesized from `B1` Ch.1–2 (traceback pedagogy, L3), `B7` Ch.11 (debugging), `B3` Ch.9, and Python 3.13 Standard Library (`traceback`, `[LG]`).

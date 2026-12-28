@@ -1,0 +1,89 @@
+# Exceptions and `try`/`except`/`else`/`finally`
+
+Errors are not signs of failure — they are Python's structured way of
+reporting that a precondition or operation could not complete. Learning to
+handle exceptions deliberately separates fragile scripts from reliable
+production software.
+
+<BigIdea>
+  Catch only the **specific exception types** you actually know how to handle.
+  Never write bare `except:` or swallow errors silently with `pass`.
+</BigIdea>
+
+## The exception hierarchy
+
+Every built-in runtime error inherits from `Exception` (which inherits from
+`BaseException`). System-exiting signals like `KeyboardInterrupt` and
+`SystemExit` inherit directly from `BaseException` — another reason never
+to catch `BaseException` or bare `except:`.
+
+Common everyday exceptions:
+- `ValueError`: right type, invalid value (`int("abc")`)
+- `TypeError`: wrong type (`"a" + 1`)
+- `KeyError` / `IndexError`: missing dict key or out-of-range index
+- `ZeroDivisionError`: division or modulo by zero
+- `FileNotFoundError`: missing file path
+
+## Full `try` / `except` / `else` / `finally` anatomy
+
+Each clause has one exact job:
+
+```python
+def parse_ratio(num_text, den_text):
+    try:
+        ratio = int(num_text) / int(den_text)
+    except ValueError:
+        return "Invalid integer input"
+    except ZeroDivisionError:
+        return "Denominator cannot be zero"
+    else:
+        return f"Ratio = {ratio:.2f}"
+    finally:
+        pass  # Cleanup always runs (files, locks, connections)
+
+print(parse_ratio("10", "4"))
+print(parse_ratio("10", "0"))
+print(parse_ratio("ten", "2"))
+```
+
+**Why put the success code in `else`?** Only the line(s) that can actually
+raise the expected error sit inside `try`. That prevents accidentally
+catching an unrelated bug from later code.
+
+## EAFP vs LBYL
+
+- **LBYL (Look Before You Leap):** check preconditions first (`if key in d:`).
+- **EAFP (Easier to Ask for Forgiveness than Permission):** try the operation
+  and catch the exception (`try: return d[key] except KeyError: ...`).
+
+Python favors **EAFP** when the happy path is common and checks would be
+verbose or racy (like checking if a file exists before opening it).
+
+## Lab 6.1 — Handle specific exceptions cleanly
+
+<CodeLab
+  id="lab-6-1-exceptions"
+  title="try/except/else/finally and exception chaining"
+  starterCode={`def safe_divide(a, b):
+    try:
+        result = a / b
+    except TypeError:
+        return "Operands must be numbers"
+    except ZeroDivisionError:
+        return "Cannot divide by zero"
+    else:
+        return result
+
+for pair in [(10, 2), (10, 0), ("10", 2)]:
+    print(pair, "->", safe_divide(*pair))`}
+/>
+
+## Common mistakes
+
+- Bare `except:` swallowing `KeyboardInterrupt` and real bugs.
+- Wrapping 50 lines in one giant `try:` block.
+- Using `except Exception: pass` to hide failures instead of logging or re-raising.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.14, `B7` Ch.8/11, `B3` Ch.8, and Python 3.13 Tutorial §8 (`[LG]`).

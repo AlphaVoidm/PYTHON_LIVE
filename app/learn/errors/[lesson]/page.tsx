@@ -1,0 +1,64 @@
+import type { ComponentType } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getAdjacent, getLesson, getModule } from "@/lib/curriculum";
+import LessonShell from "@/components/lesson/LessonShell";
+import { ERRORS_COPY } from "./lesson-copy";
+
+type MDXModule = { default: ComponentType<Record<string, unknown>> };
+
+const CONTENT_LOADERS: Record<string, () => Promise<MDXModule>> = {
+  "exceptions-and-try-except": () =>
+    import("@/content/lessons/06-1-exceptions-and-try-except.mdx"),
+  "custom-exceptions-and-validation": () =>
+    import("@/content/lessons/06-2-custom-exceptions-and-validation.mdx"),
+  "traceback-debugging-workflow": () =>
+    import("@/content/lessons/06-3-traceback-debugging-workflow.mdx"),
+};
+
+export function generateStaticParams() {
+  return Object.keys(CONTENT_LOADERS).map((lesson) => ({ lesson }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lesson: string }>;
+}): Promise<Metadata> {
+  const { lesson } = await params;
+  const meta = getLesson("errors", lesson);
+  if (!meta) return {};
+  return { title: `${meta.title} — Python Live`, description: meta.summary };
+}
+
+export default async function LessonPage({
+  params,
+}: {
+  params: Promise<{ lesson: string }>;
+}) {
+  const { lesson } = await params;
+  const meta = getLesson("errors", lesson);
+  const loader = CONTENT_LOADERS[lesson];
+  const copy = ERRORS_COPY[lesson];
+  if (!meta || !loader || !copy) notFound();
+
+  const mod = getModule(meta.moduleSlug)!;
+  const { prev, next } = getAdjacent(meta);
+  const Content = (await loader()).default;
+
+  return (
+    <LessonShell
+      eyebrow={`MODULE 06 · LESSON 6.${meta.order}`}
+      moduleTitle={mod.title}
+      title={meta.title}
+      objectives={copy.objectives}
+      prerequisites={copy.prerequisites}
+      moduleSlug={meta.moduleSlug}
+      lessonSlug={meta.slug}
+      prev={prev ? { href: prev.href, label: prev.shortTitle } : undefined}
+      next={next ? { href: next.href, label: next.shortTitle } : undefined}
+    >
+      <Content />
+    </LessonShell>
+  );
+}
