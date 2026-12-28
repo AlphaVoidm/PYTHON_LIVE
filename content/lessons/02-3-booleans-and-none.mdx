@@ -12,6 +12,12 @@ logic bugs, you need three tightly connected concepts: the **`bool`** type,
   values.
 </BigIdea>
 
+## Verified Library Insights
+
+- **`True`/`False` are customized `1` and `0` (`B9`, *Learning Python*, 5th ed., PDF pp. 21, 39):** `bool('spam')` evaluates to `True`, and `None` is Python's dedicated empty-placeholder singleton. `B9` also highlights why chained comparisons like `1 == 2 < 3` behave as `(1 == 2) and (2 < 3)` (`False`) rather than comparing `False` (`0`) against `3`.
+- **Always use `is None` / `is not None` (`B3` Item 5; PEP 8):** Test identity against the `None` singleton with `is`, never `==`.
+- **Empty values are falsy:** `0`, `0.0`, `""`, `[]`, `{}`, `set()`, `()`, and `None` all evaluate to `False` in boolean contexts — be explicit (`if x is not None:`) whenever `0` or `""` is a valid value you must keep.
+
 ## `bool` and `int`: the subclass quirk explained
 
 In early Python (before version 2.3), there was no separate `bool` type —
