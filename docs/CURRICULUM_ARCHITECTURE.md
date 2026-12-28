@@ -277,3 +277,23 @@ for the M01 boundary (and fragments noted inline). Everything from M02 on
 is a *design with named source candidates*, to be earned chapter-by-chapter
 before build. That sequencing — whole map first, proof slice second,
 module gates always — is the change this round makes permanent.
+
+---
+
+## Alignment with `roadmap.sh` Python Roadmap (User Reference, Round 23)
+
+| roadmap.sh Area | Topics | Mapped PYTHON_LIVE Module |
+|---|---|---|
+| **Learn the Basics** | Basic syntax, variables & data types, type casting | M01, M02 *(implemented)* |
+| **Learn the Basics** | Lists, tuples, sets, dictionaries, hash tables | M03 *(implemented)* |
+| **Learn the Basics** | Conditionals, loops | M04 (Control Flow) |
+| **Learn the Basics** | Functions, builtin functions, recursion | M05 (Functions & Scope) |
+| **Learn the Basics** | Exceptions | M06 (Errors & Robustness) |
+| **Advanced Core** | Modules, package managers (`pip`, `uv`, `Poetry`, `Conda`, `pyproject.toml`), environments (`venv`, `pyenv`, `Pipenv`) | M08 (Modules & Packaging) |
+| **OOP & Data Model** | Classes, inheritance, methods, dunder/special methods | M09 (Classes & Data Model) |
+| **Paradigms & Idioms** | Iterators, comprehensions, generator expressions, lambdas, decorators, context managers | M10 (Iteration, Generators & Functional) + M07 (`with` context managers) |
+| **Quality & Tooling** | Static typing (`typing`, `mypy`, `pyright`, `Pydantic`), formatting (`ruff`, `black`), testing (`unittest`, `pytest`, `doctest`, `tox`), docs (`Sphinx`) | M11 (Testing, Quality & Maintainability) |
+| **Data Structures & Algorithms** | Arrays/linked lists, heaps/stacks/queues, BST, sorting algorithms | Applied / Electives (post-Core) |
+| **Text / Automation** | Regular expressions (`re`) | Applied Automation Track |
+| **Concurrency** | GIL, threading, multiprocessing, `asyncio` | Electives (Concurrency) |
+| **Web Frameworks** | FastAPI, Django, Flask, Dash | Applied Web Track (post-Core) |
