@@ -1,0 +1,31 @@
+# Decorators and custom context managers
+
+**Decorators** wrap functions to add reusable cross-cutting behavior (timing, caching, logging) without modifying the wrapped body (`B5` Ch. 9; `B3` Item 26). **Context managers** guarantee cleanup on both normal return and exceptions (`with` statements, `contextlib.contextmanager`).
+
+<BigIdea>
+  Always preserve wrapped metadata with **`@functools.wraps(fn)`** inside decorators so `__name__` and docstrings stay intact (`B3` Item 26).
+</BigIdea>
+
+```python
+# check: m10-3-decorator
+from functools import wraps
+
+def double_result(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        return fn(*args, **kwargs) * 2
+    return wrapper
+
+@double_result
+def add(x: int, y: int) -> int:
+    return x + y
+
+assert add(3, 4) == 14
+assert add.__name__ == "add"
+print(add(3, 4), add.__name__)
+```
+
+## Cross-library references
+- **`B3`** (*Effective Python*, 2nd ed.): Item 26 (*Define Function Decorators with `functools.wraps`*), Item 66 (*`contextlib` and `with`*)
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 9 (*Decorators and Closures*), Ch. 18 (*`with`, `match`, and `else` Blocks*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 9 (*Metaprogramming*)

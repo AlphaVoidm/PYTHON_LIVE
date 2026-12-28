@@ -1,0 +1,23 @@
+# Composing pipelines with `itertools`
+
+The standard library's `itertools` module provides fast, C-implemented building blocks for lazy iteration (`B3` Item 36; `B4` Ch. 4.7–4.12): `islice`, `chain`, `groupby`, `zip_longest`, `pairwise`, and `batched` (added in Python 3.12 — note our local CPython 3.11.2 check keeps examples 3.11+ compatible).
+
+<BigIdea>
+  Compose small lazy stages (`chain`, `islice`, generator expressions) instead of allocating intermediate lists at every step.
+</BigIdea>
+
+```python
+# check: m10-2-itertools
+from itertools import chain, islice
+
+a = [1, 2, 3]
+b = [4, 5, 6]
+combined = list(islice(chain(a, b), 4))
+assert combined == [1, 2, 3, 4]
+print(combined)
+```
+
+## Cross-library references
+- **`B3`** (*Effective Python*, 2nd ed.): Item 36 (*Consider `itertools` for Working with Iterators and Generators*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 4 (*Iterators and Generators*)
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 17 (*Iterators & Generators*)

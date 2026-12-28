@@ -1,0 +1,37 @@
+# Dataclasses, special (dunder) methods, and equality
+
+Most Python classes that simply hold structured data do not need hand-written `__init__`, `__repr__`, and `__eq__` boilerplate. The standard library's **`@dataclass`** decorator (`B5` Ch. 5; `B3` Item 37) generates all three cleanly while keeping full type clarity.
+
+<BigIdea>
+  Special methods (`__repr__`, `__eq__`, `__len__`, `__add__`) plug your custom classes directly into Python's **data model** (`B5` Ch. 1 Table 1-2) so built-in operators and functions work naturally.
+</BigIdea>
+
+## Clean data records with `@dataclass`
+
+```python
+# check: m09-2-dataclass
+from dataclasses import dataclass, field
+
+@dataclass(frozen=True)
+class Point:
+    x: float
+    y: float
+    tags: tuple[str, ...] = field(default_factory=tuple)
+
+p1 = Point(3.0, 4.0)
+p2 = Point(3.0, 4.0)
+assert p1 == p2
+assert repr(p1) == "Point(x=3.0, y=4.0, tags=())"
+print(p1)
+```
+
+Setting `frozen=True` makes instances immutable and hashable (when all fields are hashable), allowing them to live safely inside `set`s and as `dict` keys.
+
+## `__repr__` vs `__str__`
+- **`__repr__`** is for developers and debugging — ideally unambiguous and resembling valid Python (`B3` Item 75).
+- **`__str__`** is for end users — readable display output via `print()` and `str()`.
+
+## Cross-library references
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 1 (*Python Data Model*), Ch. 5 (*Data Class Builders*)
+- **`B3`** (*Effective Python*, 2nd ed.): Item 75 (*Use `repr` Strings for Debugging Output*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 8 (*Classes and Objects*)

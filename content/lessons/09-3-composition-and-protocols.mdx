@@ -1,0 +1,47 @@
+# Composition, inheritance, and duck typing / protocols
+
+Favor **composition ("has-a")** over deep **inheritance ("is-a")** hierarchies (`B3` Item 40–41; `B5` Ch. 13–14). In Python, shared behavior often needs no base class at all — **duck typing** and **`typing.Protocol`** let unrelated classes satisfy the same interface.
+
+<BigIdea>
+  If an object implements the expected methods or attributes, Python functions can use it directly — **`Protocol`** adds optional static checking without forcing inheritance.
+</BigIdea>
+
+## Composition + `Protocol` example
+
+```python
+# check: m09-3-protocol
+from typing import Protocol
+
+class Summarizable(Protocol):
+    def summary(self) -> str: ...
+
+class Order:
+    def __init__(self, order_id: str, total: float) -> None:
+        self.order_id = order_id
+        self.total = total
+
+    def summary(self) -> str:
+        return f"Order {self.order_id}: ${self.total:.2f}"
+
+class Shipment:
+    def __init__(self, order: Order, carrier: str) -> None:
+        self.order = order          # composition: Shipment HAS an Order
+        self.carrier = carrier
+
+    def summary(self) -> str:
+        return f"{self.order.summary()} via {self.carrier}"
+
+def format_report(items: list[Summarizable]) -> list[str]:
+    return [item.summary() for item in items]
+
+o = Order("A-10", 42.5)
+s = Shipment(o, "DHL")
+out = format_report([o, s])
+assert out == ["Order A-10: $42.50", "Order A-10: $42.50 via DHL"]
+print(out)
+```
+
+## Cross-library references
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 13 (*Interfaces, Protocols, and ABCs*)
+- **`B3`** (*Effective Python*, 2nd ed.): Items 40–43 (*Inheritance & Mix-ins*)
+- **`B9`** (*Learning Python*, 5th ed.): Ch. 30–31 (*OOP and Delegation*)

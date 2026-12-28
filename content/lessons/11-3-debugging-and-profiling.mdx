@@ -1,0 +1,20 @@
+# Debugging, profiling, and performance basics
+
+Measure before optimizing (`B3` Item 70; `B4` Ch. 14). When a bug slips past tests, combine bottom-up traceback reading, minimal reproductions, `logging` (not scattered `print`s), and `pdb` / `timeit`.
+
+<BigIdea>
+  Correctness first, clarity second, speed third — and always verify performance claims with real measurements (`timeit` / `cProfile`).
+</BigIdea>
+
+```python
+# check: m11-3-profiling
+import timeit
+
+list_comp_time = timeit.timeit("[i * i for i in range(100)]", number=200)
+assert list_comp_time >= 0
+print(f"200 runs completed in {list_comp_time:.4f}s")
+```
+
+## Cross-library references
+- **`B3`** (*Effective Python*, 2nd ed.): Items 70–75 (*Profile Before Optimizing*, *Debug with `pdb`*, *`repr` Strings*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 14.13 (*Profiling and Timing Your Program*)

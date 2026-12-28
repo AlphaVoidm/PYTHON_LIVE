@@ -1,0 +1,46 @@
+# Classes, instances, `self`, and attributes
+
+Object-oriented programming in Python lets you bundle **data (state)** and **behavior (methods)** inside custom types. Rather than forcing every problem into deep class hierarchies, Pythonic OOP starts with small, readable classes backed by the same object-and-reference model from Module 01.
+
+<BigIdea>
+  A **class** is a blueprint and callable factory. Calling `Account("Ada", 100)` creates a new **instance**, passes it as `self` into `__init__`, and binds attributes directly onto that instance's `__dict__`.
+</BigIdea>
+
+## Class attributes vs instance attributes
+
+A classic bug happens when a mutable object (like a `list`) is placed directly on the class body instead of inside `__init__`. Every instance then shares that one list (`B9` Ch. 26–29; `B3` Item 37):
+
+```python
+# check: m09-1-instances
+class Wallet:
+    currency = "USD"  # shared immutable class attribute
+
+    def __init__(self, owner: str, balance: float = 0.0) -> None:
+        self.owner = owner        # per-instance attribute
+        self.balance = balance
+        self.history: list[float] = []  # fresh list per instance
+
+    def deposit(self, amount: float) -> None:
+        if amount <= 0:
+            raise ValueError("Deposit must be positive")
+        self.balance += amount
+        self.history.append(amount)
+
+ada = Wallet("Ada", 50.0)
+bob = Wallet("Bob")
+ada.deposit(25.0)
+assert ada.balance == 75.0
+assert bob.history == []
+assert ada.currency == bob.currency == "USD"
+print(ada.owner, ada.balance, bob.balance)
+```
+
+## Properties for validated access
+
+Instead of writing Java-style `get_x()` / `set_x()` methods up front, start with plain attributes. When you later need validation or computed values without breaking callers, wrap the attribute with `@property` (`B3` Item 44; `B5` Ch. 22).
+
+## Cross-library references
+- **`B1`** (*Python Crash Course*, 3rd ed.): Ch. 9 (*Classes*)
+- **`B3`** (*Effective Python*, 2nd ed.): Items 37–44 (*Classes and Interfaces*)
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 11 (*A Pythonic Object*)
+- **`B9`** (*Learning Python*, 5th ed.): Part VI (*Classes and OOP*)

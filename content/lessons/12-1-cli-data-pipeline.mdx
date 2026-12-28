@@ -1,0 +1,29 @@
+# Designing a real CLI data pipeline
+
+The capstone brings every module together: structured dataclasses (`M09`), lazy generators (`M10`), strict boundary validation (`M06`), CSV/JSON I/O (`M07`), clean package layout (`M08`), and automated tests (`M11`).
+
+<BigIdea>
+  Keep pure business logic separated from I/O (files, network, `input()`/`print()`). Pure functions are trivial to test, reuse, and reason about.
+</BigIdea>
+
+```python
+# check: m12-1-pipeline
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Sale:
+    item: str
+    qty: int
+    unit_price: float
+
+def summarize_sales(sales: list[Sale]) -> dict[str, float]:
+    totals: dict[str, float] = {}
+    for sale in sales:
+        totals[sale.item] = totals.get(sale.item, 0.0) + sale.qty * sale.unit_price
+    return totals
+
+sample = [Sale("book", 2, 15.0), Sale("pen", 3, 2.0), Sale("book", 1, 15.0)]
+out = summarize_sales(sample)
+assert out == {"book": 45.0, "pen": 6.0}
+print(out)
+```

@@ -1,0 +1,22 @@
+# Type hints, `mypy`/`pyright`, and static checks
+
+Type annotations document function contracts right in the signature without changing runtime execution (`B5` Ch. 8 & 15; `B3` Item 90). Tools like `mypy`, `pyright`, and `ruff` catch mismatched types, unused imports, and subtle `None` bugs before code ever runs.
+
+<BigIdea>
+  Python remains dynamically typed at runtime — type hints are checked **statically** by external tools and read by humans and IDEs.
+</BigIdea>
+
+```python
+# check: m11-2-typing
+def greet(name: str, excited: bool = False) -> str:
+    suffix = "!" if excited else "."
+    return f"Hello, {name}{suffix}"
+
+assert greet("Ada") == "Hello, Ada."
+assert greet("Ada", excited=True) == "Hello, Ada!"
+print(greet("Ada", True))
+```
+
+## Cross-library references
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 8 (*Type Hints in Functions*), Ch. 15 (*More About Type Hints*)
+- **`B3`** (*Effective Python*, 2nd ed.): Item 90 (*Consider Static Analysis via typing to Obviate Bugs*)

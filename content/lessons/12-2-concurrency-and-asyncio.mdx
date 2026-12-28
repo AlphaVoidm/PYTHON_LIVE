@@ -1,0 +1,31 @@
+# Asynchronous I/O and concurrency overview
+
+When programs wait on network calls or slow I/O, Python offers three distinct models (`B4` Ch. 12; `B5` Ch. 19–21; `B3` Items 52–64):
+1. **`threading`:** good for blocking I/O; bound by the GIL for CPU-heavy Python bytecode in classic CPython.
+2. **`multiprocessing`:** separate processes for CPU-bound work across multiple cores.
+3. **`asyncio`:** cooperative single-threaded event loop for high-concurrency network I/O using `async` / `await`.
+
+<BigIdea>
+  Choose **`asyncio`** or **`threading`** for I/O-bound waiting, and **`multiprocessing`** (or compiled C/NumPy extensions) for CPU-bound computation.
+</BigIdea>
+
+```python
+# check: m12-2-asyncio
+import asyncio
+
+async def compute(x: int) -> int:
+    await asyncio.sleep(0)
+    return x * 2
+
+async def main() -> list[int]:
+    return await asyncio.gather(compute(2), compute(5), compute(10))
+
+results = asyncio.run(main())
+assert results == [4, 10, 20]
+print(results)
+```
+
+## Cross-library references
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 19–21 (*Concurrency Models, Concurrent Executors, Asynchronous Programming*)
+- **`B3`** (*Effective Python*, 2nd ed.): Items 52–64 (*Concurrency and Parallelism*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 12 (*Concurrency*)

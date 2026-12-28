@@ -309,6 +309,142 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "oop",
+    order: 9,
+    title: "Object-oriented Python",
+    tagline: "classes, dataclasses & Protocols",
+    description:
+      "Design clean custom types: classes vs instances, @property, @dataclass and dunder methods, composition over inheritance, and structural typing with Protocol.",
+    lessons: [
+      lesson(
+        "oop",
+        1,
+        "classes-and-instances",
+        "Classes & instances",
+        "Classes, instances, self, and attributes",
+        "Class vs instance attributes, avoiding shared mutable state, and @property.",
+      ),
+      lesson(
+        "oop",
+        2,
+        "dataclasses-and-dunders",
+        "Dataclasses & dunders",
+        "Dataclasses, special (dunder) methods, and equality",
+        "Frozen @dataclass records, __repr__ vs __str__, and Python's data model.",
+      ),
+      lesson(
+        "oop",
+        3,
+        "composition-and-protocols",
+        "Composition & Protocol",
+        "Composition, inheritance, and duck typing / protocols",
+        "Favoring composition over deep inheritance and structural typing with Protocol.",
+      ),
+    ],
+  },
+  {
+    slug: "iteration",
+    order: 10,
+    title: "Iteration, generators, and decorators",
+    tagline: "yield, itertools & wraps",
+    description:
+      "Write memory-flat lazy pipelines with generators and itertools, and reuse cross-cutting behavior cleanly with decorators and context managers.",
+    lessons: [
+      lesson(
+        "iteration",
+        1,
+        "iterators-and-generators",
+        "Generators & yield",
+        "Iterators, generators, and lazy evaluation",
+        "Iterable vs iterator protocol, generator functions, and single-use caveats.",
+      ),
+      lesson(
+        "iteration",
+        2,
+        "itertools-and-pipelines",
+        "itertools pipelines",
+        "Composing pipelines with itertools",
+        "Lazy composition with chain, islice, and generator expressions.",
+      ),
+      lesson(
+        "iteration",
+        3,
+        "context-managers-and-decorators",
+        "Decorators & with",
+        "Decorators and custom context managers",
+        "Preserving metadata with functools.wraps and guaranteeing cleanup with contextlib.",
+      ),
+    ],
+  },
+  {
+    slug: "testing",
+    order: 11,
+    title: "Testing, typing, and performance",
+    tagline: "pytest, mypy & profiling",
+    description:
+      "Build confidence before shipping: Arrange-Act-Assert unit tests, static type hints, and disciplined debugging/profiling.",
+    lessons: [
+      lesson(
+        "testing",
+        1,
+        "unit-testing-and-pytest",
+        "Testing & pytest",
+        "Writing reliable tests with unittest and pytest",
+        "Arrange-Act-Assert tests, edge cases, and exception assertions.",
+      ),
+      lesson(
+        "testing",
+        2,
+        "type-hints-and-static-checks",
+        "Type hints",
+        "Type hints, mypy/pyright, and static checks",
+        "Static annotations vs runtime dynamism, mypy, pyright, and ruff.",
+      ),
+      lesson(
+        "testing",
+        3,
+        "debugging-and-profiling",
+        "Profiling & debug",
+        "Debugging, profiling, and performance basics",
+        "Measuring with timeit/cProfile before optimizing.",
+      ),
+    ],
+  },
+  {
+    slug: "capstone",
+    order: 12,
+    title: "Capstone, concurrency, and next steps",
+    tagline: "pipeline, asyncio & roadmap",
+    description:
+      "Combine every module into a testable data pipeline, survey threading/multiprocessing/asyncio, and map out elective tracks.",
+    lessons: [
+      lesson(
+        "capstone",
+        1,
+        "cli-data-pipeline",
+        "CLI data pipeline",
+        "Designing a real CLI data pipeline",
+        "Separating pure business logic from I/O with dataclasses and summaries.",
+      ),
+      lesson(
+        "capstone",
+        2,
+        "concurrency-and-asyncio",
+        "Concurrency & asyncio",
+        "Asynchronous I/O and concurrency overview",
+        "Choosing between threading, multiprocessing, and asyncio.",
+      ),
+      lesson(
+        "capstone",
+        3,
+        "roadmap-and-electives",
+        "Roadmap & electives",
+        "Roadmap completion: electives & next steps",
+        "Full 12-module summary and next elective tracks.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

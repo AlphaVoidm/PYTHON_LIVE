@@ -1,0 +1,30 @@
+# Writing reliable tests with `unittest` and `pytest`
+
+Testing turns "it worked once when I ran it" into repeatable proof (`B1` Ch. 11; `B3` Items 76–79). Python ships `unittest` in the standard library, while `pytest` is the industry-standard runner that lets you write plain `assert` functions with rich failure diffs.
+
+<BigIdea>
+  Every test follows **Arrange → Act → Assert**: build known inputs, call the unit under test, and verify both normal outputs and edge/error cases.
+</BigIdea>
+
+```python
+# check: m11-1-testing
+def clamp(value: float, low: float, high: float) -> float:
+    if low > high:
+        raise ValueError("low must be <= high")
+    return max(low, min(high, value))
+
+assert clamp(5, 0, 10) == 5
+assert clamp(-3, 0, 10) == 0
+assert clamp(99, 0, 10) == 10
+try:
+    clamp(1, 10, 0)
+    raise AssertionError("Expected ValueError")
+except ValueError:
+    pass
+print("All clamp checks passed.")
+```
+
+## Cross-library references
+- **`B1`** (*Python Crash Course*, 3rd ed.): Ch. 11 (*Testing Your Code*)
+- **`B3`** (*Effective Python*, 2nd ed.): Items 76–79 (*Testing and Debugging*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 14 (*Testing, Debugging, and Exceptions*)

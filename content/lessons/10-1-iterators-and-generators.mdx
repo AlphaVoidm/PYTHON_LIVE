@@ -1,0 +1,28 @@
+# Iterators, generators, and lazy evaluation
+
+Lists hold every item in memory at once. **Generators** yield one item at a time on demand — keeping memory flat even over millions of rows (`B3` Item 30–31; `B5` Ch. 17; `B4` Ch. 4).
+
+<BigIdea>
+  An **iterable** supports `iter(obj)` and returns an **iterator** implementing `next(it)`. A generator function (using `yield`) creates an iterator automatically and suspends its local frame between yields.
+</BigIdea>
+
+## Generator pipeline example
+
+```python
+# check: m10-1-generator
+def squares_up_to(n: int):
+    for i in range(n):
+        yield i * i
+
+evens = (x for x in squares_up_to(8) if x % 2 == 0)
+result = list(evens)
+assert result == [0, 4, 16, 36]
+print(result)
+```
+
+Remember: a generator iterator is **single-use**. Once exhausted, iterating it again yields nothing (`B3` Item 31).
+
+## Cross-library references
+- **`B3`** (*Effective Python*, 2nd ed.): Items 30–31 (*Consider Generators Instead of Returning Lists*)
+- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 4 (*Iterators and Generators*)
+- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 17 (*Iterators, Generators, and Classic Coroutines*)
