@@ -1,16 +1,10 @@
-# Names are labels tied to objects — not boxes that hold values
+# Names Are Labels Tied to Objects — Not Boxes That Hold Values
 
-Ask a room of programmers what `x = 5` does and most will say "it puts 5
-in the box called x." That picture is wrong for Python, and the ways it
-is wrong are responsible for some of the most confusing bugs beginners (and
-plenty of professionals) ever meet. This lesson replaces the box with the
-correct picture — and once you have it, a whole family of mysteries
-suddenly becomes predictable.
+Ask a room of programmers what `x = 5` does and most will say *"it puts `5` in a box called `x`."* That box model fails in Python and causes one of the most confusing bugs beginners and experienced developers alike hit. This lesson rebuilds the correct mental model from the ground up, citing verified pages across the library (`B1`, `B2`, `B5`, `B6`, `B7`, `B8`, `B9`, `B10`).
 
-## Why this exists: "why did changing b change a?!"
+## Why This Matters: "Why Did Changing `b` Change `a`?!"
 
-Consider this program. No tricks, no hidden state — and yet the last line
-surprises almost everyone the first time:
+Consider this four-line program. There are no tricks and no hidden state — yet the output surprises almost everyone the first time:
 
 ```python
 a = [1, 2, 3]
@@ -19,10 +13,18 @@ b.append(4)
 print(a)   # [1, 2, 3, 4]  ← a changed, though we only touched b
 ```
 
-You cannot explain that output with boxes. With the correct model, it
-takes one sentence. That model is the subject of this lesson, and it is
-not a beginner simplification: it is Python's actual architecture, stated
-in the official data model — *every value in Python is an object, and
+Boxes cannot explain that output. Python's real object model explains it in one sentence: **every value in Python is an object, and assignment binds a name (a label) to that object rather than copying it into a box.**
+
+## What the Library Books Actually Show
+
+- **Objects exist first; names point to them (`B6`, Ch. 2.2, PDF p. 29):** When you write `a = 3` and `b = -0.5`, Python creates an `int` object (`3`) and assigns the name `a` to it, then creates a `float` object (`-0.5`) and assigns `b` to it. If an expression result like `a * b` is not assigned to any name, it is discarded after display.
+- **Types live on objects, not on names (`B10`, Lecture 2, PDF p. 18):** Calling `type(x)` inspects the object currently bound to `x`. Reassigning `x = 1` binds `x` to an `int` object instead of a `float` — the name itself has no fixed type. Reading a name that has never been bound raises `NameError`.
+- **Naming rules & tracebacks (`B1`, Ch. 2, PDF pp. 54–55; `B8`, Ch. 2, PDF p. 57):** You can rebind a variable at any time and Python tracks its current value, while illegal names trigger errors. If you misspell a variable name (e.g. `mesage` instead of `message`), Python emits a **traceback** showing where execution failed.
+- **Modern error messages (`B2`, 4th ed., Ch. 2, PDF p. 51):** Python 3.11+ and 3.13 provide far clearer caret (`^`) syntax and name error messages — including `SyntaxError: incomplete input` when parentheses are left unclosed.
+- **Values, expressions, and `None` (`B7`, Ch. 1, PDF pp. 47–48; `B9`, PDF pp. 20–21):** Python reduces expressions step by step according to operator precedence down to a single object value. `None` is Python's built-in placeholder object when you explicitly want "no value yet."
+- **Readability & namespace discipline (`B6`, Ch. 2.2, PDF p. 28; `B10`, PDF p. 17):** Use `import math` (keeping names like `math.cos` inside their module namespace) rather than wildcard imports that risk silent name collisions, and use `help()` to inspect built-in docstrings directly.
+
+> **Source note:** For `B5` (*Fluent Python*, 2nd ed.), Ch. 6 ("Object References, Mutability, and Recycling") is the canonical deep-dive on label-vs-box semantics; `B3` (*Effective Python*, 2nd ed.) and `B4` (*Python Cookbook*, 3rd ed.) build on this reference model when discussing mutable defaults and object copying.
 names refer to objects*.
 
 <BigIdea>
