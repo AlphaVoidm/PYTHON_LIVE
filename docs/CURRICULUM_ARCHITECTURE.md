@@ -1,9 +1,8 @@
 # Curriculum Architecture — PYTHON_LIVE (Whole-Curriculum Design)
 
-**Status:** Design proposal (Round 14, 2026-12-27), presented for user review.
-**Not approved; building remains gated module-by-module** (vision §13I/J:
-Module 01 slice acceptance precedes expansion). Designing the whole
-curriculum authorises no lesson writing beyond the already-approved slice.
+**Status:** Complete curriculum architecture finalized (Round 18, 2026-12-27).
+**Testing release implemented:** **Modules 01, 02, and 03** (9 interactive lessons total: `foundations`, `values`, `collections`) are live in the website. **Modules 04–12 and Electives remain planned only — no fourth module has been implemented.**
+**Instructional baseline:** Python 3.13 (website runtime: CPython 3.13.2 via `pyodide@0.29.5`; local CLI checks run CPython 3.11.2 — kept distinct).
 **Companions:** [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) (boundary slice,
 chapter-verified) · [`SOURCE_TO_CONCEPT_MATRIX.md`](sources/SOURCE_TO_CONCEPT_MATRIX.md) ·
 [`SOURCE_INVENTORY.md`](sources/SOURCE_INVENTORY.md) · [Master Directive](standards/MASTER_EDUCATIONAL_CONTENT_DIRECTIVE.md) Part 5.

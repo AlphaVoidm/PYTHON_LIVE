@@ -1,0 +1,87 @@
+# Dictionaries, sets, and hashability: fast lookup by key
+
+Lists and tuples look things up by **position**. Dictionaries (**`dict`**)
+and sets (**`set`**) look things up by **value/key** in average **O(1)** time
+using a hash table. That speed comes with one strict rule: keys and set
+members must be **hashable**.
+
+<BigIdea>
+  An object is **hashable** if it has a hash value that **never changes**
+  during its lifetime and can be compared for equality with other objects.
+  That is why immutable built-ins (`int`, `str`, `tuple` of hashables) can be
+  dict keys, while mutable ones (`list`, `dict`, `set`) cannot.
+</BigIdea>
+
+## Dictionaries (`dict`): mapping keys to values
+
+Since Python 3.7 (guaranteed by the language specification), dictionaries
+preserve insertion order:
+
+```python
+scores = {"Aisha": 92, "Omar": 85}
+scores["Lina"] = 97
+print(scores.get("Zaid", 0))   # safe lookup with default: 0
+```
+
+Prefer `.get(key, default)` when a key may be absent; use `scores[key]` when
+a missing key should raise `KeyError`.
+
+## Sets (`set`): unique unordered membership
+
+Sets store unique elements and support fast membership tests (`x in s`) and
+mathematical set algebra:
+
+- Union: `a | b`
+- Intersection: `a & b`
+- Difference: `a - b`
+- Symmetric difference: `a ^ b`
+
+Careful: `{}` creates an **empty `dict`**, not an empty `set`. Use `set()`
+for an empty set.
+
+## Hashability: what can be a dict key or set member?
+
+Python's hash table places each key in a bucket determined by `hash(key)`. If
+a mutable list were allowed as a key and later changed, its hash would no
+longer match its bucket and Python could never find it again.
+
+- **Hashable:** `int`, `float`, `str`, `bytes`, `bool`, `None`, `frozenset`,
+  and a `tuple` **only if all its elements are also hashable**.
+- **Unhashable (raises `TypeError`):** `list`, `dict`, `set`, and any
+  `tuple` containing one (e.g., `([1, 2], "a")`).
+
+## Lab 3.3 — Dicts, sets, and hashability errors
+
+<CodeLab
+  id="lab-3-3-dicts-sets"
+  title="Safe dict lookups, set algebra, and hashability"
+  starterCode={`inventory = {"apples": 5, "pears": 2}
+print("apples:", inventory["apples"])
+print("mangoes:", inventory.get("mangoes", 0))
+
+team_a = {"Aisha", "Omar", "Lina"}
+team_b = {"Omar", "Zaid", "Lina"}
+print("both: ", team_a & team_b)
+print("all:  ", team_a | team_b)
+print("onlyA:", team_a - team_b)
+
+# Valid tuple key (all elements hashable)
+grid = {(0, 1): "start"}
+print("tuple key:", grid[(0, 1)])
+
+# Invalid tuple key (contains a list)
+try:
+    bad = {([0, 1],): "nope"}
+except TypeError as err:
+    print("unhashable:", err)`}
+/>
+
+## Common mistakes
+
+- Writing `empty = {}` thinking it creates a `set` (it creates a `dict`).
+- Trying to use a `list` or a `tuple` containing a `list` as a dict key or set member.
+- Using `d[key]` without checking membership or using `.get()` when missing keys are normal.
+
+## Sources & verification notes
+
+- Synthesized from `B2` Ch.3 (*What is Hashable*, L2 skim) & Ch.6 (L3), `B5` §5.6–5.8 / Ch.7 (candidate owner), and Python 3.13 Data Model (`__hash__`, `__eq__`, `[LG]`).

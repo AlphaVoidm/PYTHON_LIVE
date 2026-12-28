@@ -1,0 +1,120 @@
+# Numbers and operators: exact integers, binary floats, and floor division
+
+Module 01 taught you *how* Python runs code and binds names to objects.
+Now you examine the first family of objects Python hands you: **numbers**.
+Integers and floating-point numbers look interchangeable in arithmetic
+class, yet inside Python they behave very differently — and ignoring that
+difference is responsible for classic bugs in finance, geometry, and loops.
+
+<BigIdea>
+  Python `int` values are **exact and arbitrary-precision**. Python `float`
+  values are **64-bit IEEE 754 binary approximations** — fast, huge in range,
+  and unable to represent most decimal fractions like `0.1` exactly.
+</BigIdea>
+
+## Integers (`int`): exact to any size
+
+Unlike C or Java, Python integers do not silently overflow a 32-bit or
+64-bit slot. If you compute `2 ** 100`, Python simply allocates enough
+bytes to store the exact answer:
+
+```python
+big = 2 ** 100
+print(big)
+print(type(big))
+```
+
+Underscores improve readability in large literals without changing value:
+`1_000_000 == 1000000` is `True`.
+
+## Division: `/`, `//`, and `%`
+
+Python separates true division from floor division:
+
+- **`/` (true division):** **always returns a `float`**, even when the
+  result is a whole number (`6 / 2` evaluates to `3.0`, not `3`).
+- **`//` (floor division):** rounds *down* toward negative infinity. Crucially,
+  **`//` does not always return an `int`**: if both operands are `int`, the
+  result is `int`; if **either** operand is `float`, the result is `float`
+  (`7.0 // 2` is `3.0`).
+- **`%` (modulo / remainder):** pairs with `//` so that
+  `(a // b) * b + (a % b) == a` holds for integers.
+
+Watch negative numbers carefully: `-7 // 2` is `-4` (floor toward `-∞`),
+*not* `-3` (truncation toward zero).
+
+## Floating-point (`float`): the `0.1 + 0.2` surprise
+
+In base 10, `1/3` cannot be written in finite digits (`0.3333...`). In base
+2 (binary), `1/10` (`0.1`) cannot be written in finite bits either — it is
+a repeating binary fraction. Python stores the nearest 53-bit significand
+approximation:
+
+```python
+print(0.1 + 0.2)
+print((0.1 + 0.2) == 0.3)
+```
+
+Printed `0.1` is a *rounded display* of the stored binary value. You can
+inspect the exact stored fraction with `float.hex()` or `fractions.Fraction`:
+
+```python
+from fractions import Fraction
+print(float.hex(0.1))
+print(Fraction(0.1))
+```
+
+### How to handle floats safely
+
+1. **Comparing floats:** use `math.isclose(a, b)` instead of `a == b`.
+2. **Exact decimal math (money, taxes):** use `decimal.Decimal("0.1")`
+   (pass a **string**, not a float literal, so no binary rounding happens first).
+3. **Exact rational math:** use `fractions.Fraction(1, 10)`.
+4. **Display rounding:** `round(x, 2)` is for presentation, not fixing
+   underlying binary representation error.
+
+## Predict the output
+
+```python
+print(7 / 2)
+print(7 // 2)
+print(7.0 // 2)
+print(-7 // 2)
+```
+
+Answers: `3.5`, `3`, `3.0`, `-4`.
+
+## Lab 2.1 — Explore division and float precision
+
+Run this lab in the editor, then modify it to test `Decimal("0.1") + Decimal("0.2") == Decimal("0.3")`:
+
+<CodeLab
+  id="lab-2-1-numbers"
+  title="Exact ints, floor division, and binary float drift"
+  starterCode={`import math
+from decimal import Decimal
+from fractions import Fraction
+
+print("true div:", 6 / 2, type(6 / 2).__name__)
+print("floor int:", 7 // 2, type(7 // 2).__name__)
+print("floor float:", 7.0 // 2, type(7.0 // 2).__name__)
+print("negative floor:", -7 // 2, "remainder:", -7 % 2)
+
+print("0.1 + 0.2 =", 0.1 + 0.2)
+print("== 0.3 ?", (0.1 + 0.2) == 0.3)
+print("isclose ?", math.isclose(0.1 + 0.2, 0.3))
+print("Decimal ?", Decimal("0.1") + Decimal("0.2") == Decimal("0.3"))
+print("Fraction:", Fraction(1, 10) + Fraction(2, 10))`}
+/>
+
+## Common mistakes
+
+- Assuming `6 / 2` gives an `int` (it gives `3.0`).
+- Assuming `a // b` always returns an `int` (it returns `float` when either operand is `float`).
+- Comparing accumulated floats with `==` instead of `math.isclose()`.
+- Passing a float to `Decimal(0.1)` instead of a string `Decimal("0.1")`.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.3–4 (modern baseline, L3), `B7` Ch.1 (eval traces, L3), and Python 3.13 Tutorial ch.15 (*Floating-Point Arithmetic*, verified against `docs.python.org`).
+- Rounding and `//` semantics are language guarantees `[LG]` verified under Python 3.13 / Pyodide 0.29.5.

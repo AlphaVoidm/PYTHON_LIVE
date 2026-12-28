@@ -1,0 +1,85 @@
+# Tuples, packing, and relative immutability
+
+A **`tuple`** looks like a list with parentheses, but its job is different:
+it represents a **fixed record of heterogeneous fields** (like coordinates
+`(x, y)` or a row `("Aisha", 17)`), and its own slots can never be rebound.
+
+<BigIdea>
+  A tuple is **immutable in its own slots**: you cannot add, remove, or
+  replace which object a slot points to. However, if a slot points to a
+  **mutable** object (such as a `list`), that inner object can still mutate.
+  This is called **relative immutability**.
+</BigIdea>
+
+## Packing and unpacking
+
+Commas — not parentheses — create a tuple:
+
+```python
+point = 3, 4            # tuple packing
+x, y = point            # tuple unpacking
+print(x, y)             # 3 4
+```
+
+Starred unpacking captures any remaining elements into a `list`:
+
+```python
+first, *middle, last = (10, 20, 30, 40, 50)
+print(first, middle, last)  # 10 [20, 30, 40] 50
+```
+
+Watch the single-element tuple syntax: `(42)` is just the integer `42`; a
+one-element tuple requires a trailing comma: `(42,)`.
+
+## Relative immutability & the `t[1] += [...]` puzzle
+
+A tuple holding a list can be changed *through* the list:
+
+```python
+record = ("team", [1, 2])
+record[1].append(3)
+print(record)  # ('team', [1, 2, 3])
+```
+
+And here is the famous `+=` edge case from `B2` Ch.6: if you run
+`record[1] += [4]`, Python **both** mutates the list in place (adding `4`)
+**and** raises `TypeError: 'tuple' object does not support item assignment`
+because `+=` still attempts to write the reference back into the tuple slot!
+
+Use `.append()` or `.extend()` when you intentionally want to mutate a list
+inside a container — and better yet, avoid putting mutable objects inside
+tuples unless you have a clear reason.
+
+## Lab 3.2 — Unpack tuples and observe relative immutability
+
+<CodeLab
+  id="lab-3-2-tuples"
+  title="Packing, unpacking, and the tuple += edge case"
+  starterCode={`single_int = (42)
+single_tuple = (42,)
+print(type(single_int).__name__, type(single_tuple).__name__)
+
+coords = (12.5, 48.2)
+lat, lon = coords
+print(f"lat={lat}, lon={lon}")
+
+box = ("items", [10, 20])
+box[1].append(30)
+print("after append:", box)
+
+try:
+    box[1] += [40]
+except TypeError as err:
+    print("caught TypeError:", err)
+print("after failed +=:", box)  # list STILL mutated!`}
+/>
+
+## Common mistakes
+
+- Forgetting the trailing comma in a 1-tuple `(x,)`.
+- Assuming "tuple = completely frozen forever" when it holds mutable items.
+- Ignoring the `+=` dual-effect trap on a list stored inside a tuple.
+
+## Sources & verification notes
+
+- Synthesized from `B2` Ch.6 (Ex.6-6 `+=` asymmetry & relative immutability, L3), `B5` §5.8 (tuples, L3), and Python 3.13 Data Model (`[LG]`).

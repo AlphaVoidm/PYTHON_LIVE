@@ -1,0 +1,109 @@
+# Strings as immutable sequences and explicit type conversions
+
+Text in Python is stored as **`str`** — an immutable sequence of Unicode
+characters. Every string operation that appears to "edit" text actually
+builds and returns a **brand-new string object**, leaving the original
+completely untouched.
+
+<BigIdea>
+  Strings are **immutable Unicode sequences**. Methods like `.upper()` or
+  `.replace()` never modify the original string — if you do not rebind a name
+  to the return value, the new string is immediately discarded.
+</BigIdea>
+
+## Indexing and slicing
+
+Characters are numbered from `0` on the left and `-1` on the right:
+
+```python
+word = "Python"
+print(word[0], word[-1])    # P n
+print(word[0:3])            # Pyt (stop index is excluded)
+print(word[::-1])           # nohtyP (reversed new string)
+```
+
+Slices **never** raise `IndexError` when out of range — Python clamps them
+gracefully (`word[0:99]` is `"Python"`). Single indexing (`word[99]`) *does*
+raise `IndexError`.
+
+## Why string "mutation" silently does nothing
+
+A classic beginner bug:
+
+```python
+name = "aisha"
+name.upper()
+print(name)     # still 'aisha'!
+```
+
+Because `str` is immutable, `name.upper()` returns a *new* string `"AISHA"`
+and leaves `name` bound to `"aisha"`. To keep the change, you must rebind:
+
+```python
+name = "aisha"
+name = name.upper()
+print(name)     # 'AISHA'
+```
+
+## f-strings (formatted string literals)
+
+f-strings evaluate expressions directly inside `{}` and format them cleanly:
+
+```python
+item = "apples"
+count = 3
+price = 1.5
+print(f"{count} {item} cost {count * price:.2f}")
+```
+
+Format specifiers like `:.2f` control display width and decimal places
+without altering the underlying numeric object.
+
+## Explicit type conversions
+
+Python is **strongly typed**: it refuses to guess what `"3" + 4` means and
+raises `TypeError`. You convert explicitly using constructor calls:
+
+- `int("42")` → `42` (raises `ValueError` on `"3.14"` or `"abc"`)
+- `float("3.14")` → `3.14`
+- `str(42)` → `"42"`
+- `int(3.9)` → `3` (truncates toward zero — does *not* round!)
+
+Notice the difference: `int(-3.9)` is `-3` (truncation), whereas `-3.9 // 1`
+is `-4.0` (floor division).
+
+## Lab 2.2 — Slice, format, and debug conversions
+
+<CodeLab
+  id="lab-2-2-strings"
+  title="Immutable strings, f-strings, and safe conversion"
+  starterCode={`text = "  python live  "
+cleaned = text.strip().title()
+print("original:", repr(text))
+print("cleaned: ", repr(cleaned))
+
+print("first 6:", cleaned[:6])
+print("last 4: ", cleaned[-4:])
+
+raw = "128"
+print("converted:", int(raw) + 2)
+print("int(3.9):", int(3.9), "int(-3.9):", int(-3.9))`}
+/>
+
+## Debugging challenge
+
+Why does this snippet fail, and how do you fix it?
+
+```python
+# expected-error — TypeError: str + int
+age_text = "21"
+print("Next year: " + (age_text + 1))
+```
+
+Fix: convert `age_text` with `int(age_text)` before adding `1`, then format
+with an f-string: `print(f"Next year: {int(age_text) + 1}")`.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.3/6 (modern string baseline), `B1` Ch.2 (1st ed. — string methods & deliberate-error pedagogy, L3), and Python 3.13 Standard Library (`str` methods).
+- Strong typing, immutability, and slicing semantics are language guarantees `[LG]`.

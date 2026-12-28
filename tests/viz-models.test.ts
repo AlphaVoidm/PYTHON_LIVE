@@ -87,14 +87,20 @@ describe("viz truth models", () => {
 });
 
 describe("curriculum registry", () => {
-  it("has exactly Module 01's three lessons in order", () => {
+  it("has Modules 01-03 (nine lessons) in order", () => {
     expect(ALL_LESSONS.map((l) => l.slug)).toEqual([
       "running-programs",
       "names-and-objects",
       "mutable-and-immutable",
+      "numbers-and-operators",
+      "strings-and-conversions",
+      "booleans-and-none",
+      "lists-and-copying",
+      "tuples-and-immutability",
+      "dicts-sets-and-hashability",
     ]);
     for (const lesson of ALL_LESSONS) {
-      expect(lesson.href).toBe(`/learn/foundations/${lesson.slug}`);
+      expect(lesson.href).toBe(`/learn/${lesson.moduleSlug}/${lesson.slug}`);
     }
   });
 });

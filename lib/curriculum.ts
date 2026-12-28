@@ -71,6 +71,74 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "values",
+    order: 2,
+    title: "Values and types: numbers, strings, truth",
+    tagline: "Numbers, strings, bools & None",
+    description:
+      "Make Python's core value types explicit: exact integers vs IEEE 754 floats, floor division, immutable Unicode strings, f-strings, explicit conversions, truthiness, short-circuit logic, and None.",
+    lessons: [
+      lesson(
+        "values",
+        1,
+        "numbers-and-operators",
+        "Numbers & operators",
+        "Numbers and operators: exact integers, binary floats, and floor division",
+        "Why Python ints never overflow, why // depends on operand types, and how to handle binary float drift safely.",
+      ),
+      lesson(
+        "values",
+        2,
+        "strings-and-conversions",
+        "Strings & conversions",
+        "Strings as immutable sequences and explicit type conversions",
+        "Indexing, slicing, why string methods return new strings, f-strings, and explicit int/float/str conversions.",
+      ),
+      lesson(
+        "values",
+        3,
+        "booleans-and-none",
+        "Booleans & None",
+        "Booleans, truthiness, and None: making decisions honestly",
+        "The bool-is-subclass-of-int quirk, falsy vs truthy values, short-circuiting and/or, and testing None with is.",
+      ),
+    ],
+  },
+  {
+    slug: "collections",
+    order: 3,
+    title: "Collections: lists, tuples, dictionaries, sets",
+    tagline: "Containers, copying & hashability",
+    description:
+      "Master Python's working data structures: in-place mutation vs new objects, shallow vs deep copying, tuple packing and relative immutability, hash-table lookup, and what makes an object hashable.",
+    lessons: [
+      lesson(
+        "collections",
+        1,
+        "lists-and-copying",
+        "Lists & copying",
+        "Lists in depth: mutation methods, slicing, and shallow vs deep copying",
+        "In-place methods that return None, slice replacement, and why nested lists need copy.deepcopy().",
+      ),
+      lesson(
+        "collections",
+        2,
+        "tuples-and-immutability",
+        "Tuples & immutability",
+        "Tuples, packing, and relative immutability",
+        "Packing/unpacking, single-element tuple commas, and the classic tuple += edge case on inner mutable objects.",
+      ),
+      lesson(
+        "collections",
+        3,
+        "dicts-sets-and-hashability",
+        "Dicts, sets & hashability",
+        "Dictionaries, sets, and hashability: fast lookup by key",
+        "Safe dict lookups, set algebra, empty {} vs set(), and why only hashable objects can be keys or set members.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

@@ -1,0 +1,100 @@
+# Booleans, truthiness, and None: making decisions honestly
+
+Every condition in Python reduces to a truth decision. To write clear,
+bug-free conditions you need three ideas: the **`bool`** type, **truthiness**
+rules for ordinary objects, and the **`None`** singleton.
+
+<BigIdea>
+  `bool` has only two instances (`True`, `False`). Although `bool` is a
+  subclass of `int` for historical compatibility, **booleans and integers are
+  not semantically interchangeable** — treat `True`/`False` strictly as truth
+  values.
+</BigIdea>
+
+## `bool` and `int`: the subclass quirk
+
+In Python, `isinstance(True, int)` is `True`, and `True + True` evaluates to
+`2`. This exists purely for backwards compatibility with pre-`bool` Python.
+In readable, professional Python, **never do arithmetic on booleans** when an
+explicit expression (`sum(1 for x in items if x > 0)`) or `int()` conversion
+makes intent unmistakable.
+
+## Truthiness: what counts as `False`?
+
+In a boolean context (`if x:`, `bool(x)`), Python classifies these values as
+**falsy**:
+
+- `False` and `None`
+- Zero numeric values: `0`, `0.0`, `0j`
+- Empty collections and text: `""`, `[]`, `()`, `{}`, `set()`
+
+Almost everything else is **truthy** — including non-empty strings like
+`"False"` or `"0"`! That catches beginners constantly:
+
+```python
+print(bool("False"))   # True — non-empty string!
+print(bool(""))        # False — empty string
+print(bool([0]))       # True — list has length 1
+```
+
+## Short-circuit logic: `and`, `or`, `not`
+
+`and` and `or` do **not** always return `True` or `False` — they return the
+actual operand that decided the outcome, stopping as soon as the result is
+known:
+
+- `a and b` returns `a` if `a` is falsy, else `b`.
+- `a or b` returns `a` if `a` is truthy, else `b`.
+- `not a` always returns a `bool` (`True` or `False`).
+
+This lets you guard expensive or unsafe operations:
+`if count != 0 and total / count > 10:` never divides by zero.
+
+## `None`: representing absence
+
+`None` is Python's single unique object representing "no value here" (for
+example, the implicit return value of `print()` or any function without a
+`return` statement). Always test against `None` with identity:
+
+```python
+result = print("hello")
+print(result is None)      # True
+print(result is not None)  # False
+```
+
+Why `is None` instead of `== None`? Because `None` is a singleton `[LG]`,
+and custom classes can override `==` in surprising ways, whereas `is` checks
+object identity directly.
+
+## Lab 2.3 — Truthiness and short-circuiting
+
+<CodeLab
+  id="lab-2-3-bools"
+  title="Truthiness traps, short-circuiting, and None"
+  starterCode={`for sample in [0, 1, "", "False", [], [0], None]:
+    print(f"{sample!r:>8} -> bool: {bool(sample)}")
+
+# Short-circuit returns the deciding operand
+name = ""
+display = name or "Guest"
+print("display:", display)
+
+# Safe guard against division by zero
+total, count = 100, 0
+print("safe check:", count != 0 and total / count > 10)
+
+# None identity
+ret = print("side effect")
+print("print returned None?", ret is None)`}
+/>
+
+## Common mistakes
+
+- Checking `if user_input == "False":` vs mistakenly thinking `bool("False")` is `False`.
+- Writing `if x == None:` instead of `if x is None:`.
+- Writing `if flag == True:` instead of `if flag:`.
+- Treating `True` and `1` as interchangeable in business logic.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.4 (modern baseline, `None` singleton, L3), `B7` Ch.1–2 (truthiness & eval traces, L3/L2), and Python 3.13 Data Model (`datamodel.html`, `[LG]`).
