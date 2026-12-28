@@ -23,5 +23,9 @@ A lesson passes only when it satisfies **all** of:
 | `03-2-tuples-and-immutability` | 412 | **FAIL (too thin)** | Missing tuple-vs-list design rule (record vs homogeneous collection), unpacking error trace, step-by-step bytecode-level view of `box[1] += [40]` |
 | `03-3-dicts-sets-and-hashability` | 468 | **FAIL (too thin)** | Missing hash-bucket explanation of *why* mutables break lookup, `==` vs `hash()` contract, `dict` vs `set` vs `frozenset` selection table, `KeyError` debugging |
 
+## Pass 2 Closure (Round 21 `d8ec2fd` + Verification Loop)
+
+All 6 lessons in M02 and M03 were expanded (2,926 → **4,791 words** total) and audited via cold-read quote verification: **46/46 items `FOUND`** across all 9 lessons (M01–M03), `scripts/verify-lessons.py` **45/45 passed**, `tsc --noEmit` **0 errors**, `vitest run` **9/9 passed**.
+
 ## Honest Source-Page Coverage Statement
 We **do not** claim that every page of all 10 uploaded books (7,128 PDF pages) has been reviewed. This quality loop validates synthesis strictly against our **verified L3/L2 chapters** (`B5` Ch.2/4/§5.6–5.8, `B2` Ch.6 + Ch.1/3 skims, `B7` Ch.1 + Ch.2 opening, `B1` Ch.1–2) and official Python 3.13 documentation (`D1–D5`). `B3`/`B4`/`B6`/`B8` remain L1-outlined pending module-by-module reads, `B10` remains licence-pending, and `B9` remains provenance-blocked.
