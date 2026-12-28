@@ -30,11 +30,11 @@ chapter is at L3. L4 is never inferred from sampling.
 | B7 | *Automate the Boring Stuff*, 2nd ed. — **matches** | ✅ (inventory) | ✅ Brief + detailed contents (PDF pp.9–22) | ✅ Ch.1 "Python Basics" full (printed pp.1–20 / PDF pp.45–64), Ch.2 opening (printed pp.21–22) | ✅ Ch.1 (analysis file) | ❌ |
 | B1 | *Python Crash Course* — local copy is **1st ed.** despite filename (approved = 3rd ed.) | ✅ (inventory; mismatch verified from copyright page) | ✅ Brief contents (PDF pp.10–11) + detailed contents start (PDF p.12) | ✅ Ch.1 "Getting Started" (printed pp.1–18 / PDF pp.36–51), Ch.2 "Variables and Simple Data Types" (printed pp.19–36 / PDF pp.52–69) | ✅ Ch.1–2 (analysis file) | ❌ |
 | B9 | *Learning Python*, 5th ed. (additional; **provenance hold** on local file) | ✅ (inventory: edition/ISBN match; watermarks recorded) | ⛔ Deferred — local file under provenance hold; TOC not used as pilot evidence | ⛔ Blocked (prior-session spot-checks of Ch.1–2 execution topics are recorded in `CONTENT_AUDIT.md`; **not relied on** for pilot claims) | ⛔ Blocked | ❌ |
-| B3 | *Effective Python* — local copy is **2nd ed.** (approved = 3rd ed.) | ✅ (inventory; mismatch verified) | ❌ Not yet inspected | ❌ | ❌ | ❌ |
-| B4 | *Python Cookbook*, 3rd ed. (2013) — matches, Python-3.3-era | ✅ (inventory) | ⚠️ Chapter scope recorded in inventory from TOC (pre-registry) — re-verify at L1 pass | ❌ | ❌ | ❌ |
-| B6 | *Learning Scientific Programming with Python*, 2nd ed. — matches | ✅ (inventory) | ❌ Not yet inspected | ❌ | ❌ | ❌ |
-| B8 | *Python Programming for the Absolute Beginner*, 3rd ed. (2010) — matches, Python-3.1-era | ✅ (inventory) | ❌ Not yet inspected | ❌ | ❌ | ❌ |
-| B10 | *Introduction to Scientific Computing in Python* (Johansson lecture notes, 2016) — licence to verify | ✅ (inventory) | ⚠️ Contents listing recorded in inventory (pre-registry) — re-verify at L1 pass | ❌ | ❌ | ❌ |
+| B3 | *Effective Python* — local copy is **2nd ed.** (approved = 3rd ed.) | ✅ (inventory; mismatch verified) | ✅ Full 9-chapter PDF outline inspected (469 PDF pp., Round 15) | ❌ | ❌ | ❌ |
+| B4 | *Python Cookbook*, 3rd ed. (2013) — matches, Python-3.3-era | ✅ (inventory) | ✅ Full 11-chapter PDF outline inspected (706 PDF pp., Round 15) | ❌ | ❌ | ❌ |
+| B6 | *Learning Scientific Programming with Python*, 2nd ed. — matches | ✅ (inventory) | ✅ Full 10-chapter + App. A PDF outline inspected (571 PDF pp., Round 15) | ❌ | ❌ | ❌ |
+| B8 | *Python Programming for the Absolute Beginner*, 3rd ed. (2010) — matches, Python-3.1-era | ✅ (inventory) | ✅ Full 12-chapter PDF outline inspected (480 PDF pp., Round 15) | ❌ | ❌ | ❌ |
+| B10 | *Introduction to Scientific Computing in Python* (Johansson lecture notes, 2016) — licence to verify | ✅ (inventory) | ✅ Full 9-lecture PDF outline inspected (177 PDF pp., Round 15; reference-only pending licence) | ❌ | ❌ | ❌ |
 
 ## Documentation sources D1–D7
 
