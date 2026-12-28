@@ -241,6 +241,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "files",
+    order: 7,
+    title: "Files and structured data",
+    tagline: "with, pathlib, CSV & JSON",
+    description:
+      "Persist and exchange data safely: explicit UTF-8 encodings, context managers, streaming reads, cross-platform pathlib, CSV DictReader, and JSON serialization.",
+    lessons: [
+      lesson(
+        "files",
+        1,
+        "files-encodings-and-with",
+        "Files & with",
+        "Opening files, encodings, and with context managers",
+        "Safe file handles, UTF-8 encoding, streaming lines, and file modes.",
+      ),
+      lesson(
+        "files",
+        2,
+        "paths-with-pathlib",
+        "pathlib",
+        "Modern paths with pathlib",
+        "Cross-platform Path joining, extensions with .with_suffix(), and browser-FS caveats.",
+      ),
+      lesson(
+        "files",
+        3,
+        "csv-json-and-serialization",
+        "CSV & JSON",
+        "CSV, JSON, and structured data serialization",
+        "JSON round-trips and type limits, plus safe quoted CSV parsing with DictReader.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

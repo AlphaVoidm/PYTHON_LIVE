@@ -1,0 +1,67 @@
+# Modern paths with `pathlib`
+
+Older Python scripts glued file paths together with string concatenation and
+`os.path.join`. Modern Python uses **`pathlib.Path`** — an object-oriented
+path API that handles Windows/POSIX separators cleanly and makes common
+operations readable.
+
+<BigIdea>
+  Use **`pathlib.Path`** instead of raw strings for filesystem paths. Join
+  segments with the **`/`** operator — it is readable, safe, and
+  cross-platform.
+</BigIdea>
+
+## Constructing and inspecting `Path` objects
+
+```python
+from pathlib import Path
+
+p = Path("projects") / "python_live" / "report.csv"
+print("name:  ", p.name)
+print("stem:  ", p.stem)
+print("suffix:", p.suffix)
+print("parent:", p.parent)
+print("parts: ", p.parts)
+```
+
+Notice `.with_suffix(".json")` swaps an extension without fragile string
+slicing:
+
+```python
+from pathlib import Path
+print(Path("data/users.csv").with_suffix(".json"))
+```
+
+## Pyodide / browser sandbox caveat
+
+In the browser (`pyodide@0.29.5`), `Path` works against an **in-memory
+virtual filesystem** — it does **not** touch your real computer's hard
+drive. In local CPython, `p.read_text(encoding="utf-8")` and
+`p.write_text(..., encoding="utf-8")` operate on the real filesystem.
+
+## Lab 7.2 — Manipulate paths with `pathlib`
+
+<CodeLab
+  id="lab-7-2-pathlib"
+  title="Cross-platform path joining and extension transforms"
+  starterCode={`from pathlib import Path
+
+base = Path("app") / "data"
+csv_path = base / "metrics.csv"
+json_path = csv_path.with_suffix(".json")
+
+print("csv:   ", csv_path)
+print("json:  ", json_path)
+print("name:  ", csv_path.name)
+print("stem:  ", csv_path.stem)
+print("parent:", csv_path.parent)`}
+/>
+
+## Common mistakes
+
+- Concatenating paths with `"/"` strings (`folder + "/" + file`).
+- Changing extensions with `.replace(".csv", ".json")` (breaks if `.csv` appears in a folder name — use `.with_suffix()`!).
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.12 (modern `pathlib`), Python 3.13 Standard Library (`pathlib`, `[LG]`). Note: local `B1` 1st ed. predates modern `pathlib`.

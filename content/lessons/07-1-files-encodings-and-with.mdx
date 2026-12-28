@@ -1,0 +1,79 @@
+# Opening files, encodings, and `with` context managers
+
+Programs that only live in memory lose everything the moment they exit.
+Working with files introduces two responsibilities that matter in every
+production system: **closing OS handles reliably** and **declaring text
+encoding explicitly**.
+
+<BigIdea>
+  Always open files with a **`with` context manager** and always pass
+  **`encoding="utf-8"`** for text files. `with` guarantees the file is closed
+  even if an exception fires inside the block.
+</BigIdea>
+
+## Reading and writing with `with`
+
+```python
+import io
+
+# Using StringIO so this runs identically in any environment (including Pyodide)
+buf = io.StringIO()
+buf.write("alpha\nbeta\ngamma\n")
+buf.seek(0)
+
+with buf as f:
+    for line in f:
+        print(line.strip())
+```
+
+On real files, the pattern is identical:
+
+```python
+# with open("notes.txt", mode="r", encoding="utf-8") as f:
+#     for line in f:
+#         process(line.strip())
+```
+
+## Streaming vs reading everything at once
+
+- **`f.read()`**: loads the *entire* file into one string — fine for small
+  configs, dangerous for multi-gigabyte logs.
+- **`for line in f:`**: streams **one line at a time** in constant memory.
+- **`f.readlines()`**: loads every line into a `list` — rarely needed when
+  direct iteration works.
+
+## Common file modes
+
+- `"r"` — read (default; fails with `FileNotFoundError` if missing)
+- `"w"` — write (**truncates** existing content!)
+- `"a"` — append to the end
+- `"x"` — exclusive create (fails if file already exists)
+- `"rb"` / `"wb"` — binary bytes (no encoding/decoding)
+
+## Lab 7.1 — Stream lines and parse structured text
+
+<CodeLab
+  id="lab-7-1-files"
+  title="Streaming text lines with context managers"
+  starterCode={`import io
+
+sample = io.StringIO("INFO started\\nWARN low memory\\nERROR disk full\\n")
+counts = {}
+
+with sample as f:
+    for line in f:
+        level, _msg = line.strip().split(" ", 1)
+        counts[level] = counts.get(level, 0) + 1
+
+print("counts:", counts)`}
+/>
+
+## Common mistakes
+
+- Forgetting `encoding="utf-8"` (breaks across Windows/Linux/macOS locales).
+- Opening a file with `"w"` and accidentally wiping existing data.
+- Calling `f = open(...)` without `with` (leaks file descriptors on error).
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.12–13, `B7` Ch.9, and Python 3.13 Tutorial §7.2 (`[LG]`).

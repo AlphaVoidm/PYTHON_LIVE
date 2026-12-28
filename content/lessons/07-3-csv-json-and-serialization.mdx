@@ -1,0 +1,72 @@
+# CSV, JSON, and structured data serialization
+
+Most real programs exchange structured data rather than raw prose. Python's
+standard library includes rock-solid **`csv`** and **`json`** modules.
+
+<BigIdea>
+  Use **`json`** for nested, typed data exchange across languages and APIs.
+  Use **`csv`** for flat tabular spreadsheets. Never parse CSV by calling
+  `.split(",")` — quoted fields containing commas will break it immediately.
+</BigIdea>
+
+## JSON round-trips and type limits
+
+JSON supports objects (`dict`), arrays (`list`), strings, numbers, booleans,
+and `null` (`None`). It does **not** natively have `set`, `tuple`, or
+`datetime`:
+
+```python
+import json
+
+payload = {"user": "Aisha", "scores": [92, 97], "active": True}
+raw = json.dumps(payload, indent=2)
+print(raw)
+
+restored = json.loads(raw)
+print("restored:", restored["user"], restored["scores"])
+```
+
+## CSV with `csv.DictReader`
+
+`DictReader` maps each row to a `dict` keyed by the header line, making code
+resilient to column reordering:
+
+```python
+import csv
+import io
+
+csv_text = 'name,city,score\nAisha,"Cairo, EG",92\nOmar,Alexandria,85\n'
+rows = list(csv.DictReader(io.StringIO(csv_text)))
+for row in rows:
+    print(row["name"], "->", row["city"], int(row["score"]))
+```
+
+Notice `"Cairo, EG"` stayed intact as a single field — `.split(",")` would
+have shattered that row.
+
+## Lab 7.3 — Round-trip JSON and parse quoted CSV
+
+<CodeLab
+  id="lab-7-3-csv-json"
+  title="JSON serialization and safe CSV DictReader parsing"
+  starterCode={`import csv
+import io
+import json
+
+csv_text = 'name,role,score\\nAisha,"Lead, Core",95\\nOmar,Backend,88\\n'
+records = [
+    {"name": r["name"], "role": r["role"], "score": int(r["score"])}
+    for r in csv.DictReader(io.StringIO(csv_text))
+]
+print(json.dumps(records, indent=2))`}
+/>
+
+## Common mistakes
+
+- Parsing CSV lines with `line.split(",")`.
+- Forgetting that CSV values always come back as **`str`** (convert numbers explicitly).
+- Assuming `json.dumps()` supports `set` or `datetime` without custom conversion.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.20–21, `B7` Ch.16 (CSV/JSON), and Python 3.13 Standard Library (`csv`, `json`, `[LG]`).
