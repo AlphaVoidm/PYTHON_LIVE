@@ -1,18 +1,18 @@
-# Strings as immutable sequences and explicit type conversions
+# Strings as Immutable Sequences, Formatting, `bytes` vs `str`, and Conversions
 
-Text in Python is stored as **`str`** — an **immutable sequence of Unicode
-code points**. Every string operation that looks like it "edits" text
-actually builds and returns a **brand-new string object**, leaving the
-original completely untouched. This connects directly back to Module 01:
-because strings are immutable, aliasing a string is always safe — nobody can
-change it out from under you.
+Text in Python is stored as **`str`** — an **immutable sequence of Unicode code points**. Every operation that looks like it "edits" text (`.title()`, `.upper()`, `.strip()`, `.replace()`) actually constructs and returns a **brand-new string object**, leaving the original untouched. Because strings are immutable, aliasing a string is always safe.
 
 <BigIdea>
-  Strings are **immutable Unicode sequences**. Methods like `.upper()`,
-  `.strip()`, or `.replace()` never modify the original string — if you do
-  not rebind a name to the return value, the new string is immediately
-  discarded.
+  Strings are **immutable Unicode sequences**. Methods like `.title()`, `.upper()`, `.strip()`, and `.replace()` never modify the original string — if you do not bind a name to the return value, the new string is immediately discarded.
 </BigIdea>
+
+## Verified Library Insights Across the Books
+
+- **Case methods & concatenation (`B1`, Ch. 2, PDF pp. 57–58):** `name = "ada lovelace"; name.title()` returns `"Ada Lovelace"`. Combining separate text values uses `+` (or, far cleaner for templates, f-strings).
+- **Adjacent literal concatenation (`B6`, Ch. 2.3, PDF p. 41):** Two string literals placed next to each other are joined at compile time — `'one ' 'two' ' three'` evaluates to `'one two three'`. Useful for wrapping long strings across lines cleanly inside parentheses.
+- **`str` vs `bytes` are NOT interchangeable (`B3`, Item 3, PDF pp. 31–32):** You can compare `str` to `str` and `bytes` to `bytes`, but `'red' > b'blue'` raises `TypeError`. Worse, `'red %s' % b'blue'` calls `__repr__` and silently outputs `"red b'blue'"`. Always decode `bytes` to `str` at input boundaries and encode `str` to `bytes` at output boundaries.
+- **Formatting tools (`B3`, Item 4, PDF pp. 39–40):** Built-in `format(1234.5678, ',.2f')` yields `'1,234.57'` (thousands separator + 2 decimals); `format('my string', '^20s')` centers text in a 20-char field. To print a literal brace inside `str.format()` or an f-string, double it (`{{` / `}}`).
+- **Raw strings for patterns (`B4`, Ch. 2, PDF pp. 61–62):** Prefix regex literals with `r'...'` (e.g. `r'\d+/\d+/\d+'`) so backslashes are passed straight to `re.compile()` instead of being interpreted as string escapes.
 
 ## Indexing and slicing anatomy
 
