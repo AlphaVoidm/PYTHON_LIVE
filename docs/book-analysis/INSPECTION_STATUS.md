@@ -33,7 +33,7 @@ chapter is at L3. L4 is never inferred from sampling.
 | B3 | *Effective Python* — local copy is **2nd ed.** (approved = 3rd ed.) | ✅ (inventory; mismatch verified) | ✅ **Full 10-chapter, 90-item PDF outline** (469 PDF pp., Round 28 — Ch.10 Collaboration added!) | ❌ (chapter-text L2 pending) | ❌ | ❌ |
 | B4 | *Python Cookbook*, 3rd ed. (2013) — matches, Python-3.3-era | ✅ (inventory) | ✅ **Full 15-chapter + App. A PDF outline** (706 PDF pp., Round 29 — Ch.12–15 added!) | ❌ (chapter-text L2 pending) | ❌ | ❌ |
 | B6 | *Learning Scientific Programming with Python*, 2nd ed. — matches | ✅ (inventory) | ✅ **Full 10-chapter + App. A–C + Glossary PDF outline** (571 PDF pp., Round 30) | ❌ (chapter-text L2 pending) | ❌ | ❌ |
-| B8 | *Python Programming for the Absolute Beginner*, 3rd ed. (2010) — matches, Python-3.1-era | ✅ (inventory) | ✅ Full 12-chapter PDF outline inspected (480 PDF pp., Round 15) | ❌ | ❌ | ❌ |
+| B8 | *Python Programming for the Absolute Beginner*, 3rd ed. (2010) — matches, Python-3.1-era | ✅ (inventory) | ✅ **Full 12-chapter + App. A–B + Index PDF outline** (480 PDF pp., Round 31) | ❌ (chapter-text L2 pending) | ❌ | ❌ |
 | B10 | *Introduction to Scientific Computing in Python* (Johansson lecture notes, 2016) — **user-authorized working source (2026-12-27)** | ✅ (inventory) | ✅ Full 9-lecture PDF outline inspected (177 PDF pp., Round 15) | ⏳ Ready for L2 inspection | ❌ | ❌ |
 
 ## Documentation sources D1–D7
