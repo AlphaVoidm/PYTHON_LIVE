@@ -102,15 +102,53 @@ print(total)
 print(total == 1.0)
 ```
 
-### Rounding: banker's rounding (half-to-even)
+### Rounding: banker's rounding, negative `ndigits`, and `quantize()`
 
-Python's `round()` uses **round-half-to-even** (standard in numerical analysis
-to avoid upward bias over large datasets):
+Python's `round()` uses **round-half-to-even** (Banker's rounding, avoiding
+upward bias across large datasets) and also accepts **negative `ndigits`**
+to round to tens, hundreds, or thousands:
 
 ```python
 print(round(2.5), round(3.5))   # 2 4  (both round to nearest even!)
 print(round(2.675, 2))          # 2.67 (because 2.675 is stored slightly BELOW 2.675!)
+print(round(1627731, -3))       # 1628000 (negative ndigits!)
 ```
+
+For exact billing where `round()` could turn a tiny charge like `0.0041`
+into `0.00`, **`Decimal.quantize()`** gives explicit rounding control:
+
+```python
+from decimal import Decimal, ROUND_UP, localcontext
+
+small_cost = Decimal("0.05") * Decimal("5") / Decimal("60")
+print(small_cost.quantize(Decimal("0.01"), rounding=ROUND_UP))  # 0.01
+
+with localcontext() as ctx:
+    ctx.prec = 12
+    print(Decimal("1") / Decimal("3"))
+```
+
+### Operator precedence & numbers as objects
+
+Notice one subtle precedence trap: **`**` is right-associative**:
+`2 ** 2 ** 3` evaluates as `2 ** (2 ** 3) == 256`, **not** `(2 ** 2) ** 3 == 64`.
+
+And because every number in Python is an **object**, numbers carry methods
+and attributes — and built-ins like `abs()` are polymorphic:
+
+```python
+print((3847298893721407).bit_length())  # 52 bits
+z = 3 + 4j
+print(z.real, z.imag, abs(z))           # 3.0 4.0 5.0 (complex modulus)
+```
+
+### Engineering domain rule: `float` vs `Decimal`
+
+- **Science, engineering, graphics:** use native **`float`** — hardware speed
+  and ~15–17 significant digits exceed almost all physical measurements.
+- **Finance, invoices, exact base-10:** use **`Decimal("...")`** (28 decimal
+  digits default; always pass a **string**, never a float literal like
+  `Decimal(1.45)` which captures `1.44999999999999995559...`).
 
 ### Engineering rules for numbers
 
@@ -184,5 +222,5 @@ Fix: use `math.isclose(price * qty, 0.3)` for floating-point checks, or use
 ## Sources & verification notes
 
 - Synthesized from `B5` Ch.3–4 (modern Python 3.13 baseline, L3), `B7` Ch.1 (step-reduction eval traces, L3), and Python 3.13 Tutorial ch.15 (*Floating-Point Arithmetic*, verified against `docs.python.org`).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Item 69 (`decimal` when precision is paramount, PDF p.342) · `B4` Ch.3 (*Numbers, Dates, and Times*, PDF p.101) · `B6` Ch.2 & Ch.10 (scientific numeric/float stability, PDF pp.21, 503) · `B9` Part II (*Types and Operations*, global PDF p.143).
+- **Verified deep chapter-text readings (Round 36, `docs/book-analysis/M02-CHAPTER-READINGS.md`):** `B3` Item 69 (PDF pp.342–344: 28-digit default, `Decimal('1.45')` vs `Decimal(1.45)`, `quantize(ROUND_UP)`) · `B4` Ch.3.1–3.2 (PDF pp.101–104: negative `ndigits`, `localcontext()`, float-vs-Decimal domain rule) · `B6` Ch.2.2 (PDF pp.25–27: right-associative `**`, `bit_length()`, polymorphic `abs()` on complex numbers).
 - Division, modulo, `round()`, and float-comparison rules are language guarantees `[LG]` verified under Python 3.13 / Pyodide 0.29.5.
