@@ -1,0 +1,90 @@
+# Defining and calling functions: signatures, arguments, and contracts
+
+Functions are the fundamental unit of abstraction in Python. A well-designed
+function lets a reader understand *what* it does from its name, signature,
+and docstring — without reading every line inside.
+
+<BigIdea>
+  Every function call creates a **fresh local namespace**, binds parameter
+  names to the passed argument objects, runs the body, and returns a single
+  object (implicitly **`None`** if no `return` runs).
+</BigIdea>
+
+## Parameters vs arguments, positional vs keyword
+
+- **Parameters** are the names in the `def` header.
+- **Arguments** are the actual objects passed at the call site.
+
+```python
+def greet(name, greeting="Hello"):
+    """Return a formatted greeting for name."""
+    return f"{greeting}, {name}!"
+
+print(greet("Aisha"))                       # positional + default
+print(greet("Omar", greeting="Welcome"))    # keyword argument
+```
+
+## Flexible signatures: `*args` and `**kwargs`
+
+- `*args` collects extra **positional** arguments into a **`tuple`**.
+- `**kwargs` collects extra **keyword** arguments into a **`dict`**.
+
+```python
+def log(level, *messages, **meta):
+    joined = " ".join(messages)
+    return f"[{level}] {joined} | meta={meta}"
+
+print(log("INFO", "server", "started", port=8000))
+```
+
+## Explicit API contracts: `/` and `*`
+
+In production libraries, you can lock down how callers pass arguments:
+- Parameters **before `/`** are **positional-only**.
+- Parameters **after `*`** are **keyword-only** (great for boolean flags so
+  callers cannot write mysterious `send(msg, True, False)`!).
+
+```python
+def send_email(recipient, /, *, urgent=False):
+    tag = "[URGENT] " if urgent else ""
+    return f"{tag}To {recipient}"
+
+print(send_email("aisha@example.com", urgent=True))
+```
+
+## Return values and implicit `None`
+
+A function without a `return` statement — or with a bare `return` — always
+returns **`None`**. Returning multiple values (`return lat, lon`) actually
+returns a single **`tuple`** that callers unpack.
+
+## Lab 5.1 — Build clean function signatures
+
+<CodeLab
+  id="lab-5-1-functions"
+  title="Positional/keyword arguments, *args/**kwargs, and keyword-only flags"
+  starterCode={`def format_report(title, /, *items, uppercase=False):
+    header = title.upper() if uppercase else title
+    lines = [f"=== {header} ==="]
+    for i, item in enumerate(items, start=1):
+        lines.append(f"{i}. {item}")
+    return "\n".join(lines)
+
+print(format_report("tasks", "read", "code", "test", uppercase=True))
+
+def stats(numbers):
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+
+lo, hi, avg = stats([10, 20, 30])
+print(f"min={lo}, max={hi}, avg={avg}")`}
+/>
+
+## Common mistakes
+
+- Forgetting `return` (so the caller receives `None`).
+- Putting `print()` inside a computation function instead of returning the value (makes it impossible to reuse or test).
+- Accepting confusing positional boolean flags instead of keyword-only parameters after `*`.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.9, `B7` Ch.3, `B3` Ch.3 (functions), and Python 3.13 Tutorial §4.8 (`[LG]`, `[VD]` positional-only `/` 3.8+).

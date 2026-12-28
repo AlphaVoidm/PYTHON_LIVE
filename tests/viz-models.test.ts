@@ -87,7 +87,7 @@ describe("viz truth models", () => {
 });
 
 describe("curriculum registry", () => {
-  it("has Modules 01-04 (twelve lessons) in order", () => {
+  it("has Modules 01-05 (fifteen lessons) in order", () => {
     expect(ALL_LESSONS.map((l) => l.slug)).toEqual([
       "running-programs",
       "names-and-objects",
@@ -101,6 +101,9 @@ describe("curriculum registry", () => {
       "conditionals-and-match",
       "loops-and-iteration",
       "comprehensions-and-loop-hazards",
+      "defining-and-calling",
+      "scope-legb-and-closures",
+      "call-by-sharing-and-mutable-defaults",
     ]);
     for (const lesson of ALL_LESSONS) {
       expect(lesson.href).toBe(`/learn/${lesson.moduleSlug}/${lesson.slug}`);

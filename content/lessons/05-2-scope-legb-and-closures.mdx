@@ -1,0 +1,102 @@
+# Scope, LEGB resolution, and closures
+
+When Python sees a name inside a function, where does it look? It follows
+one strict, predictable four-step search order called **LEGB**. Understanding
+LEGB eliminates `UnboundLocalError`, makes nested functions and closures
+crystal clear, and explains why avoiding mutable global state is a core
+professional habit.
+
+<BigIdea>
+  Python resolves names in **LEGB** order: **L**ocal → **E**nclosing →
+  **G**lobal → **B**uilt-in. Any assignment to a name inside a function
+  marks that name **local for the entire function body** at compile time.
+</BigIdea>
+
+## Tracing LEGB
+
+```python
+x = "global"
+
+def outer():
+    x = "enclosing"
+    def inner():
+        x = "local"
+        return x
+    return inner(), x
+
+print(outer(), x)   # ('local', 'enclosing') global
+```
+
+If `inner()` does not assign to `x`, Python walks outward: Enclosing →
+Global → Built-in (`len`, `print`, `sum`).
+
+## The `UnboundLocalError` trap
+
+Because Python decides which names are local when compiling the function
+(not line by line at runtime), this fails:
+
+```python
+# expected-error — UnboundLocalError
+count = 0
+
+def bump():
+    count += 1   # Python sees assignment -> count is LOCAL, read before set!
+
+bump()
+```
+
+**Best fix:** pass `count` in as a parameter and **return** the new value
+instead of mutating a global variable (`global count` hides dependencies and
+breaks testability).
+
+## Closures: functions that remember their enclosing scope
+
+When an inner function references a variable from its enclosing function and
+is returned, Python keeps that enclosing variable alive in a **closure cell**:
+
+```python
+def make_multiplier(factor):
+    def multiply(n):
+        return n * factor
+    return multiply
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+print(double(5), triple(5))   # 10 15
+```
+
+Use `nonlocal` inside a closure only when you deliberately need to rebind an
+enclosing variable.
+
+## Lab 5.2 — Experiment with LEGB and closures
+
+<CodeLab
+  id="lab-5-2-scope"
+  title="LEGB resolution, closures, and nonlocal counters"
+  starterCode={`def make_counter(start=0):
+    count = start
+    def next_value():
+        nonlocal count
+        count += 1
+        return count
+    return next_value
+
+c1 = make_counter()
+c2 = make_counter(100)
+print(c1(), c1(), c1())
+print(c2(), c2())
+
+# Late-binding fix: capture i via default parameter
+funcs = [lambda i=i: i * i for i in range(4)]
+print([f() for f in funcs])`}
+/>
+
+## Common mistakes
+
+- Shadowing built-ins (`list = [1, 2, 3]` or `sum = 0`) and wondering why `list()` later raises `TypeError`.
+- Reaching for `global` instead of parameters and return values.
+- Creating lambdas/closures inside a loop without capturing the loop variable (late-binding trap).
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.9, `B2` Ch.6/closures, `B3` Ch.3, and Python 3.13 Language Reference (`executionmodel.html`, `[LG]`).

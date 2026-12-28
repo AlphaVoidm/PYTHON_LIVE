@@ -173,6 +173,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "functions",
+    order: 5,
+    title: "Functions: abstraction with scope",
+    tagline: "Signatures, LEGB & defaults",
+    description:
+      "Design reusable functions with clear contracts: positional/keyword/*args/**kwargs, / and * separators, LEGB scope, closures, call by sharing, mutable default traps, and recursion.",
+    lessons: [
+      lesson(
+        "functions",
+        1,
+        "defining-and-calling",
+        "Defining & calling",
+        "Defining and calling functions: signatures, arguments, and contracts",
+        "Parameters vs arguments, *args/**kwargs, positional-only / and keyword-only *, and implicit None returns.",
+      ),
+      lesson(
+        "functions",
+        2,
+        "scope-legb-and-closures",
+        "Scope & closures",
+        "Scope, LEGB resolution, and closures",
+        "Local/Enclosing/Global/Built-in lookup, UnboundLocalError, avoiding globals, nonlocal, and closures.",
+      ),
+      lesson(
+        "functions",
+        3,
+        "call-by-sharing-and-mutable-defaults",
+        "Defaults & recursion",
+        "Call by sharing, mutable default arguments, and recursion",
+        "Why items=[] leaks across calls, the None sentinel fix, defensive copying, and recursion basics.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

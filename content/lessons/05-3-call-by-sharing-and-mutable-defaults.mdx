@@ -1,0 +1,100 @@
+# Call by sharing, mutable default arguments, and recursion
+
+Module 01 showed that assignment binds names to objects without copying.
+Function calls work the **exact same way** — a model called **call by
+sharing**. Mastering it immediately explains Python's single most famous
+beginner-to-intermediate bug: the **mutable default argument trap**.
+
+<BigIdea>
+  Default argument values are evaluated **once when `def` executes**, not
+  each time the function is called. If a default is a mutable object like
+  `[]`, **every call shares that same list**.
+</BigIdea>
+
+## Call by sharing
+
+When you call `add_item(my_list, "book")`, the parameter binds to the **same
+object** as `my_list` (no copy is made):
+- If the function **mutates** the parameter (`.append()`), the caller sees it.
+- If the function **rebinds** the parameter (`items = items + [x]`), the
+  caller does not.
+
+## The mutable default argument trap (`items=[]`)
+
+```python
+# BUG: the default list is created ONCE at def time!
+def append_buggy(value, items=[]):
+    items.append(value)
+    return items
+
+print(append_buggy("a"))   # ['a']
+print(append_buggy("b"))   # ['a', 'b']  <-- leaked from previous call!
+```
+
+**Canonical fix `[CV]`:** Use `None` as the sentinel default and create a
+fresh list inside the function body:
+
+```python
+def append_safe(value, items=None):
+    if items is None:
+        items = []
+    items.append(value)
+    return items
+
+print(append_safe("a"))   # ['a']
+print(append_safe("b"))   # ['b']  <-- fresh list every time!
+```
+
+## Recursion: base case + smaller subproblem
+
+A recursive function calls itself on a strictly smaller input until it hits
+a **base case** that stops the chain:
+
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))   # 120
+```
+
+Without a base case, Python stops at its recursion limit with
+`RecursionError`. For simple linear loops, prefer iteration — Python does
+not perform tail-call optimization `[CP]`.
+
+## Lab 5.3 — Reproduce and fix mutable defaults, plus recursion
+
+<CodeLab
+  id="lab-5-3-defaults"
+  title="Call by sharing, None sentinel defaults, and recursion"
+  starterCode={`def add_tag(tag, tags=None):
+    if tags is None:
+        tags = []
+    tags.append(tag)
+    return tags
+
+print(add_tag("python"))
+print(add_tag("web"))
+
+existing = ["core"]
+print(add_tag("docs", existing))
+print("caller saw mutation:", existing)
+
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print([fib(i) for i in range(8)])`}
+/>
+
+## Common mistakes
+
+- Using `[]`, `{}`, or `set()` as a default parameter value.
+- Mutating a caller's input list unexpectedly when returning a new result was expected (use defensive `list(items)` when needed).
+- Writing a recursive function without a reachable base case.
+
+## Sources & verification notes
+
+- Synthesized from `B2` Ch.6 (call by sharing, HauntedBus/TwilightBus defensive copying, L3), `B5` Ch.9, `B3` Ch.3, and Python 3.13 Tutorial §4.8.1 (`[LG]`).
