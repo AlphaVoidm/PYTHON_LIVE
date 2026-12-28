@@ -184,4 +184,5 @@ Fix: use `math.isclose(price * qty, 0.3)` for floating-point checks, or use
 ## Sources & verification notes
 
 - Synthesized from `B5` Ch.3–4 (modern Python 3.13 baseline, L3), `B7` Ch.1 (step-reduction eval traces, L3), and Python 3.13 Tutorial ch.15 (*Floating-Point Arithmetic*, verified against `docs.python.org`).
+- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Item 69 (`decimal` when precision is paramount, PDF p.342) · `B4` Ch.3 (*Numbers, Dates, and Times*, PDF p.101) · `B6` Ch.2 & Ch.10 (scientific numeric/float stability, PDF pp.21, 503) · `B9` Part II (*Types and Operations*, global PDF p.143).
 - Division, modulo, `round()`, and float-comparison rules are language guarantees `[LG]` verified under Python 3.13 / Pyodide 0.29.5.
