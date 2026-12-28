@@ -1,18 +1,10 @@
-# Mutable objects change in place; immutable ones are replaced
+# Mutable Objects Change in Place; Immutable Ones Are Replaced
 
-Lesson 1.2 left you with one sharp question. When code "changes" a value,
-two utterly different things can happen: the object itself can be edited
-(**mutation**), or a name can be re-tied to a different object
-(**rebinding**). Which one happens depends on the *kind* of object — and
-Python splits its built-in types into two camps that behave so
-differently that confusing them produces bugs that look like magic. This
-lesson draws the line precisely, shows you how to debug the classic
-aliasing bug, and sharpens your `is`/`==` handling into something you can
-bet code on.
+Lesson 1.2 established that **names are labels tied to objects**. That leads straight to one sharp question: when code "changes" a value, does it edit the existing object in place (**mutation**), or tie the name to a brand-new object (**rebinding**)? Python divides its built-in types into two camps — **mutable** (like `list`, `dict`, `set`, `bytearray`) and **immutable** (like `int`, `float`, `str`, `tuple`, `bytes`) — and confusing them causes subtle aliasing bugs.
 
-## Why this exists: the bug report that says "I didn't touch that variable"
+## Why This Matters: Shared References & Nested Mutation
 
-Here is a real shape of bug, miniaturised:
+Here is the classic aliasing bug in four lines:
 
 ```python
 today = ["gym"]
@@ -21,12 +13,15 @@ finished.append("shop")
 print(today)            # ['gym', 'shop']  ← today was never touched!
 ```
 
-The programmer's mental model said "finished is today's list, but a
-separate one." Python's model said "both names, one list." The gap
-between those models is where this lesson lives. By the end you will be
-able to look at *any* `+=`, append, or reassignment in Module 01's
-vocabulary and answer, mechanically: **same object edited, or new object
-bound?** — and predict who else notices.
+And the exact same mechanism shows up with nested containers (`B6`, *Learning Scientific Programming*, 2nd ed., Ch. 2.4, PDF p. 57):
+
+- Strings cannot be altered in place, whereas **lists are mutable** — reassigning `list1[2] = 2.72` mutates `list1` directly.
+- If `list2` contains `list1` as an item, `list2` immediately reflects the change too, because it stores a **reference** to `list1` rather than a private copy.
+- Even an **immutable tuple** can hold a mutable list inside it — e.g. `(10, 'alpha', [1, 2, 99])` (`B5`, *Fluent Python*, 2nd ed., PDF p. 70): the tuple's references cannot be swapped, but the referenced list can still be mutated in place.
+
+*(Also keep Python 3 division semantics clear when testing numeric immutables: `B9`, *Learning Python*, 5th ed., PDF pp. 40–41 notes that `/` always returns a `float` in Python 3, while `//` performs floor division.)*
+
+By the end of this lesson you will be able to look at any `+=`, `.append()`, or reassignment and answer mechanically: **same object edited in place, or new object bound?** — and predict every alias that sees the change.
 
 <BigIdea>
   When code "changes" a value, either the object is **edited in place**
