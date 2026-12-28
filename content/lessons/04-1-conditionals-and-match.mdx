@@ -1,0 +1,158 @@
+# Conditionals, guard clauses, and structural pattern matching (`match`)
+
+Programs become genuinely useful the moment they can make **decisions** based
+on live data. In this lecture you learn how Python evaluates branches from
+top to bottom, how to structure nested conditions so they stay readable at
+production scale, how chained comparisons work under the hood, and how
+Python 3.10+ **`match`/`case`** compares to `if`/`elif`/`else`.
+
+<BigIdea>
+  An `if`/`elif`/`else` chain evaluates **at most one branch** — the *first*
+  condition that evaluates to truthy. Order matters: overlapping conditions
+  put the most specific case **first**, and guard clauses keep the happy
+  path flat.
+</BigIdea>
+
+## How `if`/`elif`/`else` executes
+
+```python
+score = 84
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "F"
+
+print(grade)   # B
+```
+
+Trace it line by line:
+1. `score >= 90` is `84 >= 90` → `False`. Skip.
+2. `score >= 80` is `84 >= 80` → `True`. Run `grade = "B"`.
+3. **All remaining `elif`/`else` branches are skipped immediately.**
+
+**Classic ordering bug:** If you put `score >= 70` *before* `score >= 90`,
+then `score = 95` matches `>= 70` first and receives `"C"`!
+
+## Chained comparisons (a Python superpower)
+
+In most languages, `0 < x < 10` is a bug. In Python, it is **exact
+mathematical notation** — equivalent to `(0 < x) and (x < 10)` except that
+`x` is evaluated **only once**:
+
+```python
+x = 7
+print(0 < x < 10)       # True
+print(1 <= x <= 7)      # True
+print(10 > x > 20)      # False
+```
+
+That also catches a subtle trap: `1 == 1 == True` is `True` because
+`(1 == 1) and (1 == True)` is `True`. Keep chained comparisons to natural
+ordering chains (`a < b < c`).
+
+## Guard clauses: flatten nested `if` pyramids
+
+Deeply nested `if` statements force readers to hold four conditions in their
+head at once. **Guard clauses** handle invalid or edge cases early and exit:
+
+```python
+# Hard to read: arrow-shaped nesting
+def process_nested(user, active):
+    if user is not None:
+        if active:
+            return f"Welcome, {user}"
+    return "Access denied"
+
+# Clean: flat guard clauses
+def process(user, active):
+    if user is None or not active:
+        return "Access denied"
+    return f"Welcome, {user}"
+
+print(process("Aisha", True))
+print(process(None, True))
+```
+
+## Conditional expressions (ternary operator)
+
+When choosing between two simple values, Python's inline conditional reads
+like English:
+
+```python
+age = 20
+status = "adult" if age >= 18 else "minor"
+print(status)
+```
+
+**Engineering rule `[CV]`:** Use conditional expressions only for short,
+clear value choices — never nest two of them on one line.
+
+## Structural pattern matching (`match`/`case`, Python 3.10+)
+
+`match` is not just a C-style `switch`. It inspects the **shape and
+contents** of data (tuples, lists, dicts, classes) and binds variables in one
+readable step:
+
+```python
+def describe_command(cmd):
+    match cmd:
+        case ("move", x, y):
+            return f"Moving to ({x}, {y})"
+        case ("quit",):
+            return "Shutting down"
+        case _:
+            return f"Unknown command: {cmd!r}"
+
+print(describe_command(("move", 3, 5)))
+print(describe_command(("quit",)))
+print(describe_command(("jump",)))
+```
+
+`_` is the wildcard fallback — it matches anything without binding a name.
+
+## Lab 4.1 — Order branches, chain comparisons, and use `match`
+
+<CodeLab
+  id="lab-4-1-conditionals"
+  title="Branch ordering, chained comparisons, and match/case"
+  starterCode={`for score in [95, 84, 72, 50]:
+    if score >= 90:
+        grade = "A"
+    elif score >= 80:
+        grade = "B"
+    elif score >= 70:
+        grade = "C"
+    else:
+        grade = "F"
+    print(score, "->", grade)
+
+x = 5
+print("0 < x < 10:", 0 < x < 10)
+
+def handle_event(event):
+    match event:
+        case ("click", px, py) if px >= 0 and py >= 0:
+            return f"Click at ({px}, {py})"
+        case ("key", name):
+            return f"Key pressed: {name}"
+        case _:
+            return "Ignored"
+
+print(handle_event(("click", 10, 20)))
+print(handle_event(("key", "Enter")))`}
+/>
+
+## Common mistakes
+
+- Putting a broad condition (`>= 70`) before a narrow one (`>= 90`).
+- Writing `if a == 1 or 2:` — Python parses that as `(a == 1) or (2)`, which is **always truthy**! Write `if a in (1, 2):`.
+- Using `==` instead of `is` when checking for `None`.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.8 (control flow & `match`), `B7` Ch.2 (flow control), `B3` Ch.1 (Pythonic thinking), and Python 3.13 Language Reference (`compound_stmts.html#the-match-statement`, `[LG]`, `[VD]` 3.10+).

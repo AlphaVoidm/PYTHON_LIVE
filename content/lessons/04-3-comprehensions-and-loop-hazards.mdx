@@ -1,0 +1,95 @@
+# Comprehensions, generator expressions, and loop hazards
+
+Once you are comfortable writing `for` loops, you will see one pattern
+everywhere: *start with an empty collection, loop over input, optionally
+filter, transform each item, and append.* Python provides **comprehensions**
+to express that pattern in one clear, declarative line — and **generator
+expressions** to do it lazily without building a full list in memory.
+
+<BigIdea>
+  A **comprehension** is a concise, readable way to transform and filter an
+  iterable into a new `list`, `dict`, or `set`. When a comprehension becomes
+  hard to read at a glance, **switch back to a normal `for` loop**.
+</BigIdea>
+
+## List, dict, and set comprehensions
+
+```python
+nums = [1, 2, 3, 4, 5, 6]
+
+# List comprehension: transform + filter
+even_squares = [n * n for n in nums if n % 2 == 0]
+print("list:", even_squares)
+
+# Dict comprehension
+square_map = {n: n * n for n in nums}
+print("dict:", square_map)
+
+# Set comprehension (deduplicates automatically)
+remainders = {n % 3 for n in nums}
+print("set:", remainders)
+```
+
+Compare `even_squares` with the equivalent `for` loop — they produce the
+exact same list, and the comprehension expresses **what** you want instead
+of boilerplate `.append()` mechanics.
+
+## Readability limits: when *not* to use a comprehension
+
+Avoid stacking three `for` clauses or deeply nested conditionals inside a
+comprehension. If a line takes more than 5 seconds for another developer to
+parse, write a plain `for` loop with named variables.
+
+## Generator expressions: lazy memory-saving preview
+
+Replace the square brackets `[...]` with parentheses `(...)` and you get a
+**generator expression** — it computes **one item at a time** instead of
+allocating the entire result list in memory:
+
+```python
+total = sum(n * n for n in range(1_000_000))
+print("sum of squares:", total)
+```
+
+You will study iterators and generators deeply in Module 10. For now, notice
+how passing a generator expression directly to `sum()`, `any()`, `all()`, or
+`max()` saves megabytes of memory cleanly.
+
+## Classic loop hazards
+
+1. **Off-by-one errors:** `range(1, 5)` yields `1, 2, 3, 4` (stops **before** `5`).
+2. **Mutating a list while iterating over it:** Always iterate over a copy
+   or build a new list with a comprehension.
+3. **Accumulating into the wrong scope:** Reset per-iteration counters
+   *inside* the outer loop, not before it.
+
+## Lab 4.3 — Build comprehensions and spot lazy sums
+
+<CodeLab
+  id="lab-4-3-comprehensions"
+  title="List/dict/set comprehensions and generator expressions"
+  starterCode={`words = ["Python", "live", "Code", "data", "python"]
+
+# Normalize and deduplicate using a set comprehension
+unique_lower = {w.lower() for w in words}
+print("unique:", sorted(unique_lower))
+
+# Map word -> length
+lengths = {w.lower(): len(w) for w in words}
+print("lengths:", lengths)
+
+# Lazy sum without building a list
+print("sum 0..99:", sum(n for n in range(100)))
+print("any > 5 chars:", any(len(w) > 5 for w in words))
+print("all non-empty:", all(len(w) > 0 for w in words))`}
+/>
+
+## Common mistakes
+
+- Using a list comprehension purely for side effects like `[print(x) for x in items]` (wastes memory building a list of `None`s — use a `for` loop!).
+- Writing nested 3-level comprehensions that nobody can debug.
+- Forgetting that `range(n)` ends at `n - 1`.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.8, `B3` Ch.4 (comprehensions/generators), `B2` Ch.2, and Python 3.13 Tutorial §5.1.3 (`[LG]`).

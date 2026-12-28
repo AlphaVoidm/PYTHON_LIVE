@@ -1,0 +1,125 @@
+# Loops and iteration: `for`, `while`, `enumerate`, `zip`, and `else`
+
+Loops turn a single decision or calculation into automation over thousands
+or millions of items. In this lecture you learn **when to choose `for` vs
+`while`**, how to iterate cleanly with `range()`, `enumerate()`, and `zip()`
+instead of manual index counters, how `break` and `continue` alter flow, and
+how Python's famously misunderstood **`for...else` / `while...else`** works.
+
+<BigIdea>
+  Use **`for`** when iterating over a known sequence or iterable. Use
+  **`while`** when repeating until a condition becomes false and you do not
+  know in advance how many steps it will take.
+</BigIdea>
+
+## `for` loops iterate over *items*, not indices
+
+In C or older languages, loops look like `for (i = 0; i < len; i++)`.
+In Python, **`for` iterates directly over the elements**:
+
+```python
+languages = ["Python", "Rust", "Go"]
+for lang in languages:
+    print(lang)
+```
+
+When you need **both** the index and the item, use **`enumerate()`**:
+
+```python
+languages = ["Python", "Rust", "Go"]
+for idx, lang in enumerate(languages, start=1):
+    print(f"{idx}. {lang}")
+```
+
+When you need to walk **two or more sequences in parallel**, use **`zip()`**:
+
+```python
+names = ["Aisha", "Omar", "Lina"]
+scores = [92, 85, 97]
+for name, score in zip(names, scores):
+    print(f"{name}: {score}")
+```
+
+**Watch out:** `zip()` stops at the **shortest** sequence. In Python 3.10+,
+pass `strict=True` when unequal lengths indicate a bug:
+`zip(names, scores, strict=True)`.
+
+## `range(start, stop, step)` is lazy
+
+`range(1_000_000)` does **not** build a million-element list in memory. It
+stores only `start`, `stop`, and `step` and computes each number on demand:
+
+```python
+print(list(range(5)))           # [0, 1, 2, 3, 4]
+print(list(range(2, 10, 2)))    # [2, 4, 6, 8]
+print(list(range(5, 0, -1)))    # [5, 4, 3, 2, 1]
+```
+
+## `while` loops and termination guarantees
+
+Every `while` loop needs **three things** to avoid running forever:
+1. **Initialization** of state before the loop.
+2. **Condition** that can eventually become `False`.
+3. **Progress** inside the loop body that moves state closer to stopping.
+
+```python
+countdown = 3
+while countdown > 0:
+    print(countdown)
+    countdown -= 1
+print("Liftoff!")
+```
+
+## `break`, `continue`, and the `for...else` clause
+
+- **`break`** exits the **innermost** loop immediately.
+- **`continue`** skips the rest of the current iteration and jumps to the next.
+- **`else`** on a loop runs **only if the loop finished normally without
+  hitting `break`**. (Read it mentally as *"if no break occurred"* — the
+  "search loop" pattern!)
+
+```python
+nums = [4, 8, 15, 16, 23, 42]
+target = 15
+
+for n in nums:
+    if n == target:
+        print(f"Found {target}")
+        break
+else:
+    print(f"{target} not found")
+```
+
+## Lab 4.2 — Practice `enumerate`, `zip`, `while`, and `for...else`
+
+<CodeLab
+  id="lab-4-2-loops"
+  title="Pythonic iteration with enumerate, zip, and for...else"
+  starterCode={`items = ["map", "lantern", "rope"]
+for idx, item in enumerate(items, start=1):
+    print(f"Slot {idx}: {item}")
+
+players = ["Aisha", "Omar"]
+hp = [100, 75]
+for p, h in zip(players, hp, strict=True):
+    print(f"{p} has {h} HP")
+
+# Search with for...else
+for target in [15, 99]:
+    for n in [4, 8, 15, 16]:
+        if n == target:
+            print(f"Found {target}")
+            break
+    else:
+        print(f"Missing {target}")`}
+/>
+
+## Common mistakes
+
+- Writing `for i in range(len(items)):` instead of `for item in items:` or `enumerate(items)`.
+- Forgetting to update the loop variable inside a `while` loop (infinite loop).
+- Thinking `for...else` runs when the loop is empty only (it runs whenever no `break` occurs).
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.8, `B7` Ch.2, `B8` Ch.3–4 (loop motivation), and Python 3.13 Tutorial §4.2–4.4 (`[LG]`, `[VD]` `zip(strict=True)` 3.10+).

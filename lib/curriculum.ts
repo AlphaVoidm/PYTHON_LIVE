@@ -139,6 +139,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "control-flow",
+    order: 4,
+    title: "Control flow: decisions and repetition",
+    tagline: "Branches, loops & comprehensions",
+    description:
+      "Write programs that branch and repeat cleanly: if/elif/else, guard clauses, chained comparisons, match/case, for/while with enumerate/zip/else, comprehensions, and loop hazards.",
+    lessons: [
+      lesson(
+        "control-flow",
+        1,
+        "conditionals-and-match",
+        "Conditionals & match",
+        "Conditionals, guard clauses, and structural pattern matching (match)",
+        "Branch ordering, chained comparisons, flat guard clauses, ternary expressions, and Python 3.10+ match/case.",
+      ),
+      lesson(
+        "control-flow",
+        2,
+        "loops-and-iteration",
+        "Loops & iteration",
+        "Loops and iteration: for, while, enumerate, zip, and else",
+        "Choosing for vs while, lazy range(), enumerate(), zip(strict=True), break/continue, and for...else.",
+      ),
+      lesson(
+        "control-flow",
+        3,
+        "comprehensions-and-loop-hazards",
+        "Comprehensions",
+        "Comprehensions, generator expressions, and loop hazards",
+        "List/dict/set comprehensions, readability limits, lazy generator expressions, and classic loop bugs.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);
