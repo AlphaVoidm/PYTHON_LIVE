@@ -1,34 +1,45 @@
 # Strings as immutable sequences and explicit type conversions
 
-Text in Python is stored as **`str`** — an immutable sequence of Unicode
-characters. Every string operation that appears to "edit" text actually
-builds and returns a **brand-new string object**, leaving the original
-completely untouched.
+Text in Python is stored as **`str`** — an **immutable sequence of Unicode
+code points**. Every string operation that looks like it "edits" text
+actually builds and returns a **brand-new string object**, leaving the
+original completely untouched. This connects directly back to Module 01:
+because strings are immutable, aliasing a string is always safe — nobody can
+change it out from under you.
 
 <BigIdea>
-  Strings are **immutable Unicode sequences**. Methods like `.upper()` or
-  `.replace()` never modify the original string — if you do not rebind a name
-  to the return value, the new string is immediately discarded.
+  Strings are **immutable Unicode sequences**. Methods like `.upper()`,
+  `.strip()`, or `.replace()` never modify the original string — if you do
+  not rebind a name to the return value, the new string is immediately
+  discarded.
 </BigIdea>
 
-## Indexing and slicing
+## Indexing and slicing anatomy
 
-Characters are numbered from `0` on the left and `-1` on the right:
+Every character has both a non-negative index from the left (`0, 1, 2, ...`)
+and a negative index from the right (`..., -2, -1`):
 
 ```python
 word = "Python"
 print(word[0], word[-1])    # P n
-print(word[0:3])            # Pyt (stop index is excluded)
+print(word[0:3])            # Pyt (stop index is EXCLUDED)
+print(word[2:])             # thon (to the end)
+print(word[::2])            # Pto (step 2)
 print(word[::-1])           # nohtyP (reversed new string)
 ```
 
-Slices **never** raise `IndexError` when out of range — Python clamps them
-gracefully (`word[0:99]` is `"Python"`). Single indexing (`word[99]`) *does*
-raise `IndexError`.
+**Why is the stop index excluded?** Half-open ranges `[start, stop)` make
+two properties hold cleanly:
+1. Length of `word[a:b]` is simply `b - a` (when both are in bounds).
+2. Adjacent slices split cleanly with no overlap and no gap:
+   `word[:3] + word[3:] == word`.
+
+**Indexing vs slicing out of bounds:** Single indexing (`word[99]`) raises
+`IndexError`. Slicing (`word[0:99]`) **clamps silently** and returns `"Python"`.
 
 ## Why string "mutation" silently does nothing
 
-A classic beginner bug:
+This is one of the most frequent early bugs in Python:
 
 ```python
 name = "aisha"
@@ -36,8 +47,13 @@ name.upper()
 print(name)     # still 'aisha'!
 ```
 
-Because `str` is immutable, `name.upper()` returns a *new* string `"AISHA"`
-and leaves `name` bound to `"aisha"`. To keep the change, you must rebind:
+Trace what happened in memory (Module 01 model):
+1. `name` points to the string object `"aisha"`.
+2. `name.upper()` creates a **new** object `"AISHA"` and returns it.
+3. Nothing binds a name to `"AISHA"`, so it is discarded.
+4. `name` still points to `"aisha"`.
+
+To keep the result, rebind:
 
 ```python
 name = "aisha"
@@ -45,34 +61,53 @@ name = name.upper()
 print(name)     # 'AISHA'
 ```
 
+## `str()` vs `repr()`: human view vs programmer view
+
+- **`str(x)`** (what `print(x)` uses): clean, human-readable text.
+- **`repr(x)`**: unambiguous programmer/debugging view — shows quotes,
+  leading/trailing spaces, and escape sequences (`\n`, `\t`).
+
+```python
+raw = "  hello\n"
+print(str(raw))
+print(repr(raw))   # '  hello\n'
+```
+
+When debugging a string comparison that "should have matched", **always print
+`repr()`** — invisible trailing spaces or newlines immediately become visible.
+
 ## f-strings (formatted string literals)
 
-f-strings evaluate expressions directly inside `{}` and format them cleanly:
+f-strings evaluate expressions inside `{}` directly at runtime and support
+concise format specifiers:
 
 ```python
 item = "apples"
 count = 3
 price = 1.5
 print(f"{count} {item} cost {count * price:.2f}")
+print(f"debug: {item=}, {count=}")
 ```
 
-Format specifiers like `:.2f` control display width and decimal places
-without altering the underlying numeric object.
+Using `{var=}` (Python 3.8+) prints both the expression name and its `repr()`,
+making quick debugging effortless.
 
-## Explicit type conversions
+## Explicit type conversions and `ValueError` vs `TypeError`
 
 Python is **strongly typed**: it refuses to guess what `"3" + 4` means and
-raises `TypeError`. You convert explicitly using constructor calls:
+raises **`TypeError`** (wrong *type* of operand). Converting explicitly with
+constructor calls can raise **`ValueError`** (right type, bad *content*):
 
-- `int("42")` → `42` (raises `ValueError` on `"3.14"` or `"abc"`)
-- `float("3.14")` → `3.14`
-- `str(42)` → `"42"`
-- `int(3.9)` → `3` (truncates toward zero — does *not* round!)
+| Expression | Result / Exception | Why |
+|---|---|---|
+| `int("42")` | `42` | Valid integer text |
+| `int("3.14")` | `ValueError` | `"3.14"` is not a base-10 integer string |
+| `float("3.14")` | `3.14` | Valid float text |
+| `int(3.9)` | `3` | Truncates toward zero (does **not** round!) |
+| `int(-3.9)` | `-3` | Truncates toward zero (compare `-3.9 // 1 == -4.0`) |
+| `"3" + 4` | `TypeError` | Cannot concatenate `str` and `int` |
 
-Notice the difference: `int(-3.9)` is `-3` (truncation), whereas `-3.9 // 1`
-is `-4.0` (floor division).
-
-## Lab 2.2 — Slice, format, and debug conversions
+## Lab 2.2 — Slice, inspect with `repr()`, format, and convert
 
 <CodeLab
   id="lab-2-2-strings"
@@ -84,6 +119,7 @@ print("cleaned: ", repr(cleaned))
 
 print("first 6:", cleaned[:6])
 print("last 4: ", cleaned[-4:])
+print("rejoined:", cleaned[:6] + cleaned[6:])
 
 raw = "128"
 print("converted:", int(raw) + 2)
@@ -100,10 +136,20 @@ age_text = "21"
 print("Next year: " + (age_text + 1))
 ```
 
-Fix: convert `age_text` with `int(age_text)` before adding `1`, then format
-with an f-string: `print(f"Next year: {int(age_text) + 1}")`.
+**Trace:** Python evaluates the innermost expression first (`age_text + 1`).
+Because `age_text` is a `str` and `1` is an `int`, Python raises `TypeError`.
+
+**Fix:** convert `age_text` with `int(age_text)` before adding `1`, then use
+an f-string: `print(f"Next year: {int(age_text) + 1}")`.
+
+## Common mistakes
+
+- Forgetting to rebind after calling `.strip()`, `.lower()`, `.replace()`, or `.upper()`.
+- Expecting `int("3.14")` to work (use `int(float("3.14"))` if truncation is intended).
+- Debugging whitespace bugs with `print(s)` instead of `print(repr(s))`.
+- Forgetting that slice stop indices are excluded (`s[0:3]` has length 3, not 4).
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.3/6 (modern string baseline), `B1` Ch.2 (1st ed. — string methods & deliberate-error pedagogy, L3), and Python 3.13 Standard Library (`str` methods).
-- Strong typing, immutability, and slicing semantics are language guarantees `[LG]`.
+- Synthesized from `B5` Ch.3/6 (modern Python 3.13 string baseline), `B1` Ch.2 (1st ed. — string methods & deliberate-error pedagogy, L3), and Python 3.13 Standard Library (`str` methods).
+- Strong typing, immutability, slicing, and `str`/`repr` semantics are language guarantees `[LG]`.

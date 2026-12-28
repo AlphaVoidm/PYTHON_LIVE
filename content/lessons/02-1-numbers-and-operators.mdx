@@ -2,9 +2,11 @@
 
 Module 01 taught you *how* Python runs code and binds names to objects.
 Now you examine the first family of objects Python hands you: **numbers**.
-Integers and floating-point numbers look interchangeable in arithmetic
-class, yet inside Python they behave very differently — and ignoring that
-difference is responsible for classic bugs in finance, geometry, and loops.
+In everyday math, `6`, `6.0`, and `0.1 + 0.2` look like slightly different
+spellings of the same idea. Inside Python — and inside every production
+system handling money, measurements, timestamps, or geometry — they obey
+different rules. Understanding those rules now prevents bugs that survive
+casual testing and explode in production.
 
 <BigIdea>
   Python `int` values are **exact and arbitrary-precision**. Python `float`
@@ -12,11 +14,18 @@ difference is responsible for classic bugs in finance, geometry, and loops.
   and unable to represent most decimal fractions like `0.1` exactly.
 </BigIdea>
 
-## Integers (`int`): exact to any size
+## Why Python separates `int` and `float`
 
-Unlike C or Java, Python integers do not silently overflow a 32-bit or
-64-bit slot. If you compute `2 ** 100`, Python simply allocates enough
-bytes to store the exact answer:
+Hardware CPUs have ultra-fast instructions for 64-bit IEEE 754 floating-point
+arithmetic, which represents roughly 15–17 significant decimal digits across
+an enormous range (`~1e-308` to `~1.8e+308`). That makes `float` ideal for
+scientific computing, graphics, and physics.
+
+Exact counting, indexing, cryptography, and discrete math cannot tolerate
+rounding. So Python implements `int` in software as an **arbitrary-precision
+integer**: it never silently wraps around at 32 or 64 bits. When you compute
+`2 ** 100`, Python simply allocates enough bytes to hold the exact 31-digit
+result:
 
 ```python
 big = 2 ** 100
@@ -24,39 +33,56 @@ print(big)
 print(type(big))
 ```
 
-Underscores improve readability in large literals without changing value:
+Readability tip: Python ignores underscores inside numeric literals, so
 `1_000_000 == 1000000` is `True`.
 
-## Division: `/`, `//`, and `%`
+## Division: `/`, `//`, and `%` — and the type rule
 
-Python separates true division from floor division:
+Python intentionally separates **true division** from **floor division** so
+that a division expression never silently changes meaning when numbers happen
+to divide evenly:
 
-- **`/` (true division):** **always returns a `float`**, even when the
-  result is a whole number (`6 / 2` evaluates to `3.0`, not `3`).
-- **`//` (floor division):** rounds *down* toward negative infinity. Crucially,
-  **`//` does not always return an `int`**: if both operands are `int`, the
-  result is `int`; if **either** operand is `float`, the result is `float`
-  (`7.0 // 2` is `3.0`).
-- **`%` (modulo / remainder):** pairs with `//` so that
-  `(a // b) * b + (a % b) == a` holds for integers.
+| Expression | Result | Result Type | Why |
+|---|---|---|---|
+| `6 / 2` | `3.0` | `float` | `/` **always** returns `float` `[LG]` |
+| `7 / 2` | `3.5` | `float` | True mathematical quotient |
+| `7 // 2` | `3` | `int` | Both operands are `int` → `int` |
+| `7.0 // 2` | `3.0` | `float` | Either operand is `float` → `float` |
+| `-7 // 2` | `-4` | `int` | Floor rounds toward **−∞**, not toward zero |
+| `-7 % 2` | `1` | `int` | Matches `//` so `(-4)*2 + 1 == -7` |
 
-Watch negative numbers carefully: `-7 // 2` is `-4` (floor toward `-∞`),
-*not* `-3` (truncation toward zero).
+**Common misconception:** "`//` always returns an integer." **False.** It
+returns an `int` only when *both* operands are `int`; if either operand is a
+`float`, the result is a `float` (whose value is floored to an integer).
+
+**Step-by-step trace for negative floor/modulo:**
+1. Exact quotient: `-7 / 2 == -3.5`
+2. Floor toward `−∞`: largest integer `<= -3.5` is `-4`
+3. Remainder rule `(a // b) * b + (a % b) == a`: `(-4) * 2 + r == -7` → `r == 1`
+
+This guarantee is one of Python's cleanest design choices: it makes clock
+wraparound (`(hour - 3) % 24`) and array ring buffers work cleanly without
+special-casing negative numbers.
 
 ## Floating-point (`float`): the `0.1 + 0.2` surprise
 
-In base 10, `1/3` cannot be written in finite digits (`0.3333...`). In base
-2 (binary), `1/10` (`0.1`) cannot be written in finite bits either — it is
-a repeating binary fraction. Python stores the nearest 53-bit significand
-approximation:
+In base 10, `1/3` cannot be written in a finite number of digits (`0.3333...`).
+In base 2 (binary), **`1/10` (`0.1`) cannot be written in a finite number of
+bits** — it is a repeating binary fraction:
+
+`0.0001100110011001100110011...₂`
+
+Because a 64-bit IEEE 754 float only has a **53-bit significand**, Python
+must round that repeating fraction when storing it:
 
 ```python
 print(0.1 + 0.2)
 print((0.1 + 0.2) == 0.3)
 ```
 
-Printed `0.1` is a *rounded display* of the stored binary value. You can
-inspect the exact stored fraction with `float.hex()` or `fractions.Fraction`:
+Why does `print(0.1)` still show `0.1`? Because Python displays the **shortest
+decimal string that rounds back to the same stored binary float**. To see the
+*actual* stored value, use `float.hex()` or `fractions.Fraction`:
 
 ```python
 from fractions import Fraction
@@ -64,29 +90,55 @@ print(float.hex(0.1))
 print(Fraction(0.1))
 ```
 
-### How to handle floats safely
+### Accumulation drift in loops
 
-1. **Comparing floats:** use `math.isclose(a, b)` instead of `a == b`.
-2. **Exact decimal math (money, taxes):** use `decimal.Decimal("0.1")`
-   (pass a **string**, not a float literal, so no binary rounding happens first).
-3. **Exact rational math:** use `fractions.Fraction(1, 10)`.
-4. **Display rounding:** `round(x, 2)` is for presentation, not fixing
-   underlying binary representation error.
+A tiny error of `~1e-17` looks harmless once, but repeating it grows:
+
+```python
+total = 0.0
+for _ in range(10):
+    total += 0.1
+print(total)
+print(total == 1.0)
+```
+
+### Rounding: banker's rounding (half-to-even)
+
+Python's `round()` uses **round-half-to-even** (standard in numerical analysis
+to avoid upward bias over large datasets):
+
+```python
+print(round(2.5), round(3.5))   # 2 4  (both round to nearest even!)
+print(round(2.675, 2))          # 2.67 (because 2.675 is stored slightly BELOW 2.675!)
+```
+
+### Engineering rules for numbers
+
+| Use Case | Right Tool | Why |
+|---|---|---|
+| Comparing floats for near-equality | `math.isclose(a, b)` | Accounts for relative/absolute tolerance |
+| Money, invoices, taxes | `decimal.Decimal("0.1")` | Exact base-10 arithmetic (pass a **string**, never a float literal!) |
+| Exact rational ratios | `fractions.Fraction(1, 10)` | Exact numerator/denominator arithmetic |
+| Display formatting | `f"{x:.2f}"` or `round(x, 2)` | Presentation only — never fixes stored binary error |
 
 ## Predict the output
+
+Before running, trace each line by hand:
 
 ```python
 print(7 / 2)
 print(7 // 2)
 print(7.0 // 2)
 print(-7 // 2)
+print(round(2.5), round(3.5))
 ```
 
-Answers: `3.5`, `3`, `3.0`, `-4`.
+Answers: `3.5`, `3`, `3.0`, `-4`, `2 4`.
 
-## Lab 2.1 — Explore division and float precision
+## Lab 2.1 — Explore division, float drift, and exact arithmetic
 
-Run this lab in the editor, then modify it to test `Decimal("0.1") + Decimal("0.2") == Decimal("0.3")`:
+Run the lab, then modify it to test `Decimal(0.1)` (float argument) vs
+`Decimal("0.1")` (string argument) and see why the string matters:
 
 <CodeLab
   id="lab-2-1-numbers"
@@ -107,14 +159,29 @@ print("Decimal ?", Decimal("0.1") + Decimal("0.2") == Decimal("0.3"))
 print("Fraction:", Fraction(1, 10) + Fraction(2, 10))`}
 />
 
+## Debugging challenge
+
+Why does this invoice check unexpectedly fail?
+
+```python
+# expected-warning — illustrates exact float comparison bug
+price = 0.1
+qty = 3
+print(price * qty == 0.3)   # False!
+```
+
+Fix: use `math.isclose(price * qty, 0.3)` for floating-point checks, or use
+`Decimal("0.1") * 3 == Decimal("0.3")` for currency.
+
 ## Common mistakes
 
 - Assuming `6 / 2` gives an `int` (it gives `3.0`).
 - Assuming `a // b` always returns an `int` (it returns `float` when either operand is `float`).
 - Comparing accumulated floats with `==` instead of `math.isclose()`.
 - Passing a float to `Decimal(0.1)` instead of a string `Decimal("0.1")`.
+- Expecting `round(2.675, 2)` to always return `2.68`.
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.3–4 (modern baseline, L3), `B7` Ch.1 (eval traces, L3), and Python 3.13 Tutorial ch.15 (*Floating-Point Arithmetic*, verified against `docs.python.org`).
-- Rounding and `//` semantics are language guarantees `[LG]` verified under Python 3.13 / Pyodide 0.29.5.
+- Synthesized from `B5` Ch.3–4 (modern Python 3.13 baseline, L3), `B7` Ch.1 (step-reduction eval traces, L3), and Python 3.13 Tutorial ch.15 (*Floating-Point Arithmetic*, verified against `docs.python.org`).
+- Division, modulo, `round()`, and float-comparison rules are language guarantees `[LG]` verified under Python 3.13 / Pyodide 0.29.5.

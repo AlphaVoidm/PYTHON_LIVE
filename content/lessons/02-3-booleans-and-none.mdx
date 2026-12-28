@@ -1,8 +1,9 @@
 # Booleans, truthiness, and None: making decisions honestly
 
-Every condition in Python reduces to a truth decision. To write clear,
-bug-free conditions you need three ideas: the **`bool`** type, **truthiness**
-rules for ordinary objects, and the **`None`** singleton.
+Every condition in Python — in `if`, `while`, assertions, and filters —
+reduces to a truth decision. To read and write conditions without subtle
+logic bugs, you need three tightly connected concepts: the **`bool`** type,
+**truthiness** rules for ordinary objects, and the **`None`** singleton.
 
 <BigIdea>
   `bool` has only two instances (`True`, `False`). Although `bool` is a
@@ -11,25 +12,38 @@ rules for ordinary objects, and the **`None`** singleton.
   values.
 </BigIdea>
 
-## `bool` and `int`: the subclass quirk
+## `bool` and `int`: the subclass quirk explained
 
-In Python, `isinstance(True, int)` is `True`, and `True + True` evaluates to
-`2`. This exists purely for backwards compatibility with pre-`bool` Python.
-In readable, professional Python, **never do arithmetic on booleans** when an
-explicit expression (`sum(1 for x in items if x > 0)`) or `int()` conversion
-makes intent unmistakable.
+In early Python (before version 2.3), there was no separate `bool` type —
+functions returned `1` and `0`. When `bool` was added, it was made a subclass
+of `int` so existing code kept working:
+
+```python
+print(isinstance(True, int))   # True
+print(True == 1, False == 0)   # True True
+print(True + True)             # 2  <-- legal, but poor style!
+```
+
+**Engineering convention `[CV]`:** Never rely on `bool` behaving like an
+integer in ordinary code. Write `sum(1 for x in items if x > 0)` instead of
+`sum(x > 0 for x in items)` when clarity matters to a team, and never test
+`if count is True:`.
 
 ## Truthiness: what counts as `False`?
 
-In a boolean context (`if x:`, `bool(x)`), Python classifies these values as
-**falsy**:
+In a boolean context (`if x:`, `bool(x)`), Python follows one simple rule:
+**empty or zero means falsy; almost everything else means truthy.**
 
-- `False` and `None`
-- Zero numeric values: `0`, `0.0`, `0j`
-- Empty collections and text: `""`, `[]`, `()`, `{}`, `set()`
+| Category | Falsy Values (`bool(x) is False`) | Truthy Examples (`bool(x) is True`) |
+|---|---|---|
+| Booleans & None | `False`, `None` | `True` |
+| Numbers | `0`, `0.0`, `0j` | `1`, `-1`, `0.0001` |
+| Text | `""` | `"hello"`, `" "`, `"False"`, `"0"` |
+| Collections | `[]`, `()`, `{}`, `set()` | `[0]`, `[""]`, `{"a": 1}` |
 
-Almost everything else is **truthy** — including non-empty strings like
-`"False"` or `"0"`! That catches beginners constantly:
+**Classic misconception:** "`"False"` is falsy because it spells False."
+**False.** `"False"` is a non-empty string of length 5, so `bool("False")` is
+`True`. Likewise, `[0]` is a list of length 1, so `bool([0])` is `True`.
 
 ```python
 print(bool("False"))   # True — non-empty string!
@@ -39,22 +53,32 @@ print(bool([0]))       # True — list has length 1
 
 ## Short-circuit logic: `and`, `or`, `not`
 
-`and` and `or` do **not** always return `True` or `False` — they return the
-actual operand that decided the outcome, stopping as soon as the result is
-known:
+In Python, `and` and `or` do **not** always return `True` or `False`. They
+evaluate left-to-right, **stop as soon as the outcome is decided**, and
+return the **actual operand that decided it**:
 
-- `a and b` returns `a` if `a` is falsy, else `b`.
-- `a or b` returns `a` if `a` is truthy, else `b`.
-- `not a` always returns a `bool` (`True` or `False`).
+| Expression | Step 1 | Step 2 | Returned Value |
+|---|---|---|---|
+| `"" or "Guest"` | `""` is falsy → continue | evaluate `"Guest"` | `"Guest"` |
+| `"Aisha" or "Guest"` | `"Aisha"` is truthy → **stop** | skipped | `"Aisha"` |
+| `0 and (1 / 0)` | `0` is falsy → **stop** | skipped (no ZeroDivisionError!) | `0` |
+| `1 and "ok"` | `1` is truthy → continue | evaluate `"ok"` | `"ok"` |
+| `not ""` | `""` is falsy | invert | `True` (`bool`) |
 
-This lets you guard expensive or unsafe operations:
-`if count != 0 and total / count > 10:` never divides by zero.
+This powers two everyday patterns:
+1. **Default fallback:** `display = username or "Guest"`
+2. **Safety guard:** `if count != 0 and total / count > 10:`
 
-## `None`: representing absence
+**Subtle trap with `or`:** If `0` is a *valid* value (for example, a score or
+count of `0`), writing `score = user_score or 100` will overwrite `0` with
+`100`! Use an explicit `None` check instead:
+`score = 100 if user_score is None else user_score`.
 
-`None` is Python's single unique object representing "no value here" (for
-example, the implicit return value of `print()` or any function without a
-`return` statement). Always test against `None` with identity:
+## `None`: representing absence cleanly
+
+`None` is Python's unique singleton object representing "no value here."
+Functions without an explicit `return` statement (including `print()`)
+return `None`.
 
 ```python
 result = print("hello")
@@ -62,11 +86,13 @@ print(result is None)      # True
 print(result is not None)  # False
 ```
 
-Why `is None` instead of `== None`? Because `None` is a singleton `[LG]`,
-and custom classes can override `==` in surprising ways, whereas `is` checks
-object identity directly.
+**Why `is None` instead of `== None`?**
+1. `None` is guaranteed to be a single unique object `[LG]`.
+2. Custom classes (such as NumPy arrays or pandas objects) can override `==`
+   to return non-boolean values or raise errors, whereas `is` checks identity
+   directly and can never be fooled.
 
-## Lab 2.3 — Truthiness and short-circuiting
+## Lab 2.3 — Truthiness, short-circuiting, and `None` guards
 
 <CodeLab
   id="lab-2-3-bools"
@@ -79,6 +105,11 @@ name = ""
 display = name or "Guest"
 print("display:", display)
 
+# Careful: 0 is falsy!
+user_score = 0
+print("wrong fallback:", user_score or 100)
+print("right fallback:", 100 if user_score is None else user_score)
+
 # Safe guard against division by zero
 total, count = 100, 0
 print("safe check:", count != 0 and total / count > 10)
@@ -88,12 +119,26 @@ ret = print("side effect")
 print("print returned None?", ret is None)`}
 />
 
+## Debugging challenge
+
+Why does this guard accidentally reject a valid zero balance?
+
+```python
+balance = 0
+if not balance:
+    print("missing balance")
+```
+
+**Fix:** distinguish `0` from `None` explicitly:
+`if balance is None:` prints `"missing balance"` only when no balance was
+provided, while accepting `0` as a valid number.
+
 ## Common mistakes
 
-- Checking `if user_input == "False":` vs mistakenly thinking `bool("False")` is `False`.
+- Assuming `bool("False")` or `bool("0")` is `False`.
+- Using `x or default` when `0`, `""`, or `False` is a legitimate value.
 - Writing `if x == None:` instead of `if x is None:`.
 - Writing `if flag == True:` instead of `if flag:`.
-- Treating `True` and `1` as interchangeable in business logic.
 
 ## Sources & verification notes
 

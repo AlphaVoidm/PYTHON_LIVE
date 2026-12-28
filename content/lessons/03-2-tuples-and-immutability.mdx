@@ -1,8 +1,9 @@
 # Tuples, packing, and relative immutability
 
-A **`tuple`** looks like a list with parentheses, but its job is different:
-it represents a **fixed record of heterogeneous fields** (like coordinates
-`(x, y)` or a row `("Aisha", 17)`), and its own slots can never be rebound.
+A **`tuple`** looks like a list with parentheses, yet it serves a distinct
+design role in Python: **a list is a homogeneous collection whose length
+changes; a tuple is an immutable record of fixed fields** (like coordinates
+`(lat, lon)` or a database row `("Aisha", 17)`).
 
 <BigIdea>
   A tuple is **immutable in its own slots**: you cannot add, remove, or
@@ -11,9 +12,18 @@ it represents a **fixed record of heterogeneous fields** (like coordinates
   This is called **relative immutability**.
 </BigIdea>
 
-## Packing and unpacking
+## Tuple vs list: choosing the right container
 
-Commas — not parentheses — create a tuple:
+| Question | Choose `list` | Choose `tuple` |
+|---|---|---|
+| Are items the same kind (e.g., scores, names)? | Yes | Usually no |
+| Does the order/position carry *field meaning* (e.g., `(x, y)`)? | No | Yes |
+| Will you append, remove, or sort items? | Yes | No |
+| Do you need it as a dict key or set member? | No (unhashable) | Yes (if all items hashable) |
+
+## Packing, unpacking, and the 1-tuple comma
+
+In Python, **commas — not parentheses — create a tuple**:
 
 ```python
 point = 3, 4            # tuple packing
@@ -21,19 +31,24 @@ x, y = point            # tuple unpacking
 print(x, y)             # 3 4
 ```
 
-Starred unpacking captures any remaining elements into a `list`:
+Starred unpacking captures zero or more remaining items into a **`list`**:
 
 ```python
 first, *middle, last = (10, 20, 30, 40, 50)
 print(first, middle, last)  # 10 [20, 30, 40] 50
 ```
 
-Watch the single-element tuple syntax: `(42)` is just the integer `42`; a
-one-element tuple requires a trailing comma: `(42,)`.
+And the single-element tuple trap: `(42)` is just the integer `42`. A
+one-element tuple **requires a trailing comma**: `(42,)`.
 
-## Relative immutability & the `t[1] += [...]` puzzle
+```python
+print(type((42)).__name__)    # int
+print(type((42,)).__name__)   # tuple
+```
 
-A tuple holding a list can be changed *through* the list:
+## Relative immutability: the shell is frozen, the contents aren't
+
+A tuple holding a mutable `list` can change *through* that list:
 
 ```python
 record = ("team", [1, 2])
@@ -41,16 +56,30 @@ record[1].append(3)
 print(record)  # ('team', [1, 2, 3])
 ```
 
-And here is the famous `+=` edge case from `B2` Ch.6: if you run
-`record[1] += [4]`, Python **both** mutates the list in place (adding `4`)
-**and** raises `TypeError: 'tuple' object does not support item assignment`
-because `+=` still attempts to write the reference back into the tuple slot!
+The tuple's slot 1 **still points to the exact same `list` object**. Only
+the contents inside that `list` changed.
 
-Use `.append()` or `.extend()` when you intentionally want to mutate a list
-inside a container — and better yet, avoid putting mutable objects inside
-tuples unless you have a clear reason.
+## The famous `box[1] += [40]` puzzle (step by step)
 
-## Lab 3.2 — Unpack tuples and observe relative immutability
+What happens if you execute `box[1] += [40]` on `box = ("items", [10, 20])`?
+Both of these happen in sequence:
+
+1. `box[1]` evaluates to the inner `list` `[10, 20]`.
+2. `+=` calls `list.__iadd__`, which **mutates the list in place** to
+   `[10, 20, 40]` and returns that same list.
+3. Python tries to **assign the return value back into `box[1]`** (because
+   `+=` always performs the target-rebinding step `[LG]`).
+4. Tuples forbid item assignment, so Python raises
+   **`TypeError: 'tuple' object does not support item assignment`**.
+
+**Result:** the exception fires *and* the list inside the tuple **is already
+mutated**!
+
+**Takeaway:** avoid storing mutable objects inside tuples unless you have a
+clear reason; if you must mutate an inner list, call `.append()` or
+`.extend()` directly so the intent is unambiguous.
+
+## Lab 3.2 — Unpack tuples and trace the `+=` dual effect
 
 <CodeLab
   id="lab-3-2-tuples"
@@ -62,6 +91,9 @@ print(type(single_int).__name__, type(single_tuple).__name__)
 coords = (12.5, 48.2)
 lat, lon = coords
 print(f"lat={lat}, lon={lon}")
+
+a, *rest, b = (1, 2, 3, 4, 5)
+print("unpacked:", a, rest, b)
 
 box = ("items", [10, 20])
 box[1].append(30)
@@ -77,7 +109,8 @@ print("after failed +=:", box)  # list STILL mutated!`}
 ## Common mistakes
 
 - Forgetting the trailing comma in a 1-tuple `(x,)`.
-- Assuming "tuple = completely frozen forever" when it holds mutable items.
+- Unpacking with the wrong number of targets (`a, b = (1, 2, 3)` raises `ValueError: too many values to unpack`).
+- Assuming "tuple = deeply immutable forever" when it holds a mutable list or dict.
 - Ignoring the `+=` dual-effect trap on a list stored inside a tuple.
 
 ## Sources & verification notes

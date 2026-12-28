@@ -1,21 +1,29 @@
 # Dictionaries, sets, and hashability: fast lookup by key
 
-Lists and tuples look things up by **position**. Dictionaries (**`dict`**)
-and sets (**`set`**) look things up by **value/key** in average **O(1)** time
-using a hash table. That speed comes with one strict rule: keys and set
+Lists and tuples look things up by **position** (`items[0]`). Dictionaries
+(**`dict`**) and sets (**`set`**) look things up by **key/value** in average
+**O(1)** time using a **hash table** — whether the collection has 10 items
+or 10,000,000. That speed comes with one strict contract: keys and set
 members must be **hashable**.
 
 <BigIdea>
   An object is **hashable** if it has a hash value that **never changes**
   during its lifetime and can be compared for equality with other objects.
-  That is why immutable built-ins (`int`, `str`, `tuple` of hashables) can be
-  dict keys, while mutable ones (`list`, `dict`, `set`) cannot.
+  Equal objects **must** have equal hashes (`a == b` ⇒ `hash(a) == hash(b)`).
 </BigIdea>
 
-## Dictionaries (`dict`): mapping keys to values
+## Choosing the right container: `dict` vs `set` vs `frozenset`
 
-Since Python 3.7 (guaranteed by the language specification), dictionaries
-preserve insertion order:
+| Container | Stores | Mutable? | Ordered? | Common Use Case |
+|---|---|---|---|---|
+| `dict` | `key: value` pairs | Yes | Insertion-ordered (`[LG]` 3.7+) | Records, caches, counters, indexes |
+| `set` | Unique elements | Yes | Unordered | Deduplication, fast `x in s`, set algebra |
+| `frozenset` | Unique elements | **No** | Unordered | Set usable as a `dict` key or inside another `set` |
+
+## Dictionaries (`dict`): safe lookups and updates
+
+Since Python 3.7, dictionaries preserve **insertion order** as a language
+guarantee `[LG]`.
 
 ```python
 scores = {"Aisha": 92, "Omar": 85}
@@ -23,32 +31,51 @@ scores["Lina"] = 97
 print(scores.get("Zaid", 0))   # safe lookup with default: 0
 ```
 
-Prefer `.get(key, default)` when a key may be absent; use `scores[key]` when
-a missing key should raise `KeyError`.
+**When to use `d[k]` vs `d.get(k, default)`:**
+- Use `d[k]` when a missing key is a **bug** you want to catch loudly with
+  `KeyError`.
+- Use `d.get(k, default)` when a missing key is a **normal case** with a
+  sensible fallback (like `0` for a counter).
 
-## Sets (`set`): unique unordered membership
+Iterating cleanly over pairs:
 
-Sets store unique elements and support fast membership tests (`x in s`) and
-mathematical set algebra:
+```python
+scores = {"Aisha": 92, "Omar": 85, "Lina": 97}
+for name, score in scores.items():
+    print(f"{name}: {score}")
+```
 
-- Union: `a | b`
-- Intersection: `a & b`
-- Difference: `a - b`
-- Symmetric difference: `a ^ b`
+## Sets (`set`): unique membership and set algebra
 
-Careful: `{}` creates an **empty `dict`**, not an empty `set`. Use `set()`
-for an empty set.
+Sets eliminate duplicates automatically and turn slow linear scans
+(`x in huge_list` → O(n)) into instant hash lookups (`x in huge_set` → O(1)):
 
-## Hashability: what can be a dict key or set member?
+| Operator | Method | Meaning |
+|---|---|---|
+| `a \| b` | `a.union(b)` | In `a`, `b`, or both |
+| `a & b` | `a.intersection(b)` | In **both** `a` and `b` |
+| `a - b` | `a.difference(b)` | In `a` but **not** `b` |
+| `a ^ b` | `a.symmetric_difference(b)` | In exactly one of `a` or `b` |
 
-Python's hash table places each key in a bucket determined by `hash(key)`. If
-a mutable list were allowed as a key and later changed, its hash would no
-longer match its bucket and Python could never find it again.
+**Classic trap:** `{}` creates an **empty `dict`**, never an empty `set`.
+Always write `set()` for an empty set.
 
+## Why mutable objects cannot be hashable
+
+Think of a hash table as a row of numbered lockers:
+1. When you insert `key`, Python computes `bucket = hash(key) % num_buckets`
+   and places the key in that locker.
+2. When you look up `key` later, Python recomputes `hash(key) % num_buckets`
+   and checks **only that one locker**.
+3. If a mutable `list` were allowed as a key and later mutated (`k.append(9)`),
+   its hash would change — Python would look in the **wrong locker** and lose
+   the key forever.
+
+Therefore:
 - **Hashable:** `int`, `float`, `str`, `bytes`, `bool`, `None`, `frozenset`,
-  and a `tuple` **only if all its elements are also hashable**.
+  and a `tuple` **only if every element inside it is also hashable**.
 - **Unhashable (raises `TypeError`):** `list`, `dict`, `set`, and any
-  `tuple` containing one (e.g., `([1, 2], "a")`).
+  `tuple` containing one (for example, `([1, 2], "a")`).
 
 ## Lab 3.3 — Dicts, sets, and hashability errors
 
@@ -59,11 +86,15 @@ longer match its bucket and Python could never find it again.
 print("apples:", inventory["apples"])
 print("mangoes:", inventory.get("mangoes", 0))
 
+print("type({}):   ", type({}).__name__)
+print("type(set()):", type(set()).__name__)
+
 team_a = {"Aisha", "Omar", "Lina"}
 team_b = {"Omar", "Zaid", "Lina"}
 print("both: ", team_a & team_b)
 print("all:  ", team_a | team_b)
 print("onlyA:", team_a - team_b)
+print("sym:  ", team_a ^ team_b)
 
 # Valid tuple key (all elements hashable)
 grid = {(0, 1): "start"}
@@ -80,7 +111,8 @@ except TypeError as err:
 
 - Writing `empty = {}` thinking it creates a `set` (it creates a `dict`).
 - Trying to use a `list` or a `tuple` containing a `list` as a dict key or set member.
-- Using `d[key]` without checking membership or using `.get()` when missing keys are normal.
+- Using `d[key]` without handling missing keys when absence is expected.
+- Using `list` instead of `set` for repeated membership checks (`if x in seen:`) inside large loops.
 
 ## Sources & verification notes
 
