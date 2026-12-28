@@ -1,0 +1,68 @@
+# Imports, `sys.modules`, and module namespaces
+
+Every `.py` file in Python is a **module** with its own global namespace.
+When you `import` a module, Python does three exact things: searches for it
+on `sys.path`, executes it **once**, and caches the resulting module object
+in **`sys.modules`** so subsequent imports are instant references.
+
+<BigIdea>
+  Every module is a **singleton object cached in `sys.modules`**. Importing
+  it in ten different files executes its top-level code **only once**.
+</BigIdea>
+
+## Choosing the cleanest import style
+
+- **`import math`** — clearest origin (`math.sqrt(9)`). Best for stdlib and
+  large modules.
+- **`from pathlib import Path`** — clean when importing a specific class or
+  function used frequently.
+- **`import json as j`** — reserve aliases for widely accepted conventions
+  (`import numpy as np`, `import pandas as pd`).
+- **Avoid `from module import *`** — pollutes your namespace and hides where
+  names came from, making bugs and linters much harder to manage.
+
+## Inspecting module namespaces and caching
+
+```python
+import math
+import sys
+
+print("cached in sys.modules?", "math" in sys.modules)
+print("same object?", sys.modules["math"] is math)
+print("module name:", math.__name__)
+```
+
+## Breaking circular imports
+
+If `a.py` imports `b.py` at top level and `b.py` imports `a.py` at top level,
+one sees a half-initialized module and raises `ImportError` /
+`AttributeError`. Fix it cleanly by:
+1. Moving shared types/helpers into a third module `common.py` (best fix).
+2. Reordering imports inside a function only as a targeted last resort.
+
+## Lab 8.1 — Inspect `sys.modules` and module attributes
+
+<CodeLab
+  id="lab-8-1-imports"
+  title="Module caching, __name__, and clean imports"
+  starterCode={`import math
+import sys
+from collections import Counter
+
+print("math cached:", "math" in sys.modules)
+print("same ref:   ", sys.modules["math"] is math)
+print("Counter mod:", Counter.__module__)
+
+counts = Counter(["py", "js", "py", "rs", "py"])
+print("top 2:", counts.most_common(2))`}
+/>
+
+## Common mistakes
+
+- Using `from module import *` in application code.
+- Naming your own script `random.py` or `json.py` (shadows the standard library!).
+- Doing heavy I/O or network calls at module import time.
+
+## Sources & verification notes
+
+- Synthesized from `B5` Ch.10–11, `B3` Ch.10 Item 88 (circular imports), `B9` Part V (modules & namespaces), and Python 3.13 Tutorial §6 (`[LG]`).

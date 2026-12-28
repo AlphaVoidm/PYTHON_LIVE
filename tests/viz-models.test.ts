@@ -87,7 +87,7 @@ describe("viz truth models", () => {
 });
 
 describe("curriculum registry", () => {
-  it("has Modules 01-07 (twenty-one lessons) in order", () => {
+  it("has Modules 01-08 (twenty-four lessons) in order", () => {
     expect(ALL_LESSONS.map((l) => l.slug)).toEqual([
       "running-programs",
       "names-and-objects",
@@ -110,6 +110,9 @@ describe("curriculum registry", () => {
       "files-encodings-and-with",
       "paths-with-pathlib",
       "csv-json-and-serialization",
+      "imports-and-namespaces",
+      "packages-and-main-guard",
+      "environments-and-packaging",
     ]);
     for (const lesson of ALL_LESSONS) {
       expect(lesson.href).toBe(`/learn/${lesson.moduleSlug}/${lesson.slug}`);

@@ -275,6 +275,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "modules",
+    order: 8,
+    title: "Modules, packages, and program structure",
+    tagline: "imports, __main__, venv & pyproject",
+    description:
+      "Organize real Python projects: sys.modules caching, clean imports, breaking circular dependencies, src/ package layout, if __name__ == '__main__', virtualenvs, and pyproject.toml.",
+    lessons: [
+      lesson(
+        "modules",
+        1,
+        "imports-and-namespaces",
+        "Imports & sys.modules",
+        "Imports, sys.modules, and module namespaces",
+        "How imports execute once and cache, clean import styles, and breaking circular imports.",
+      ),
+      lesson(
+        "modules",
+        2,
+        "packages-and-main-guard",
+        "Packages & __main__",
+        "Packages, __init__.py, and if __name__ == '__main__':",
+        "Standard src/ package layout, public exports, and guarded script entrypoints.",
+      ),
+      lesson(
+        "modules",
+        3,
+        "environments-and-packaging",
+        "Envs & packaging",
+        "Virtual environments, pyproject.toml, and dependency hygiene",
+        "venv, pip, uv, Poetry, Conda, and unified pyproject.toml project configuration.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

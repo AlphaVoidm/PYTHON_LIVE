@@ -1,0 +1,72 @@
+# Packages, `__init__.py`, and `if __name__ == "__main__":`
+
+A **package** is simply a directory containing Python modules (and usually
+an `__init__.py` file that defines its public API). Together with the
+`if __name__ == "__main__":` guard, packages let you organize growing code
+into clean, importable, testable libraries.
+
+<BigIdea>
+  When a file runs directly (`python app.py`), Python sets `__name__` to
+  **`"__main__"`**. When it is imported, Python sets `__name__` to the
+  **module's import path**. Guard runnable code so imports never trigger side
+  effects.
+</BigIdea>
+
+## Standard package layout
+
+```text
+my_project/
+├── pyproject.toml
+├── src/
+│   └── my_pkg/
+│       ├── __init__.py      # public exports (__all__)
+│       ├── core.py
+│       └── cli.py
+└── tests/
+    └── test_core.py
+```
+
+The **`src/` layout** prevents accidentally importing an uninstalled local
+folder instead of the installed package during testing.
+
+## Why `if __name__ == "__main__":` matters
+
+```python
+def add(a, b):
+    return a + b
+
+def main():
+    print("2 + 3 =", add(2, 3))
+
+if __name__ == "__main__":
+    main()
+```
+
+Now both `python calc.py` **and** `from calc import add` work cleanly —
+tests can import `add` without running `main()`.
+
+## Lab 8.2 — Test `__name__` and clean `main()` entrypoints
+
+<CodeLab
+  id="lab-8-2-packages"
+  title="Using __name__ == '__main__' cleanly"
+  starterCode={`print("current __name__:", __name__)
+
+def summarize(items):
+    return {"count": len(items), "unique": len(set(items))}
+
+def main():
+    print(summarize(["a", "b", "a", "c"]))
+
+if __name__ == "__main__":
+    main()`}
+/>
+
+## Common mistakes
+
+- Running script logic directly at top level without `if __name__ == "__main__":`.
+- Putting huge amounts of business logic inside `__init__.py` (keep it focused on re-exports).
+
+## Sources & verification notes
+
+- Synthesized from `B3` Ch.10 Items 85–86, `B4` Ch.10 (modules & packages), `B5` Ch.10, and Python 3.13 Tutorial §6.4 (`[LG]`).
