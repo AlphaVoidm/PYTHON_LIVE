@@ -4,7 +4,7 @@ Module 01's first two lessons established that names bind to objects and that as
 copies. The remaining question is what an object *allows*: `int`, `str`, `tuple` and `frozenset` can
 never change (`+=` rebinds); `list`, `dict`, `set` and most instances can. That single property
 decides whether copying matters, whether an object can be a dict key, and whether a function can
-accidentally change its caller's data. `B9` Ch. 6 (PDF pp. 235–236) and Ch. 16 (PDF pp. 576–577),
+accidentally change its caller's data. `B9` Ch. 6 (PDF pp. 235–236) and Ch. 18 (PDF pp. 576–577),
 `B2` Ch. 6 (PDF pp. 335–338), `B5` §7.4 (PDF pp. 157–158) and `B5` §2 (PDF p. 108) supply the
 rules.
 
@@ -25,7 +25,7 @@ in-place efficiency — which is why you must know which one you are holding.
 | A shallow copy duplicates only the outer container and fills it with references to the same items | `B2` Ch. 6, PDF p. 335 | Appending to the copy is safe; mutating a shared item is not |
 | `+=` on a mutable item mutates it in place (visible through aliases); `+=` on a tuple builds a new tuple and rebinds | `B2` p. 337 | One operator, two semantics |
 | `deepcopy` handles recursive structures (a bus that can hold itself) | `B2` p. 338 | Naive recursion breaks |
-| Immutable arguments act like pass-by-value; mutable arguments act like pass-by-pointer | `B9` Ch. 16, PDF p. 576 | Argument-passing model |
+| Immutable arguments act like pass-by-value; mutable arguments act like pass-by-pointer | `B9` Ch. 18, PDF p. 576 | Argument-passing model |
 | `a = 2` inside a function only rebinds a local; `b[0] = 'spam'` changes the caller's list | `B9` p. 577 | The two-line rule |
 | Any immutable, hashable object can be a dict key; `bytearray`, `list`, `set`, `dict` cannot; `tuple` only sometimes | `B5` §7.4, PDF p. 158 | The key table, verbatim |
 | `tuple` is hashable only if every element is | `B5` p. 158 | `('tom', [1, 2])` is unhashable |
@@ -409,7 +409,7 @@ not becomes unhashable (`__hash__ = None`) and silently stops working as a dict 
   and the `l2[2] += (10, 11)` rebinding: `B2` Ch. 6, PDF pp. 335–337. `copy`/`deepcopy` on arbitrary
   objects and the self-referential `Bus`: `B2` p. 338.
 * Immutable arguments "effectively by value", mutable arguments "effectively by pointer", and the
-  `changer(a, b)` demonstration: `B9` Ch. 16, PDF pp. 576–577.
+  `changer(a, b)` demonstration: `B9` Ch. 18 ("Arguments"), PDF pp. 576–577.
 * "Any object that is immutable and hashable can be used as a key", the full type table, and the
   quick-check exercise: `B5` §7.4, PDF pp. 157–158. The `frozenset`/`tuple` consequences: `B5`
   p. 158.

@@ -4,7 +4,7 @@ Both features look like magic and are in fact the same trick twice: **the interp
 a dunder method you defined**. `with` calls `__enter__`/`__exit__`; `@decorator` calls a
 function that takes your function and returns a replacement. Once you see the mechanism you
 stop needing the syntax diagram (`B2` Ch. 18 "Context Managers and else Blocks", PDF
-pp. 924–960; `B9` Ch. 34 "Exception Objects" and Ch. 39 "Decorators", PDF pp. 1200–1220 and
+pp. 924–960; `B9` Ch. 34 "Exception Objects" and Ch. 36 "Decorators", PDF pp. 1200–1220 and
 1450–1500; `B4` Ch. 9 "Metaprogramming", PDF pp. 347–414).
 
 <BigIdea>
@@ -22,8 +22,8 @@ a function and returns a callable; `@dec` above `def f` is exactly `f = dec(f)`.
 | `__exit__` is invoked on the **context manager object**, not on whatever `__enter__` returned, and it runs however the block exits | `B2` Ch. 18, PDF p. 930 | That is the entire cleanup guarantee |
 | The `as` clause is optional; some managers return `None` because there is nothing useful to bind | `B2` Ch. 18, PDF p. 930 | `with suppress(FileNotFoundError):` has no target |
 | Context managers are "almost as important as the subroutine itself" because they do setup **and** teardown | `B2` Ch. 18, PDF p. 924 (Hettinger epigraph) | The reason `with` is not just shorter syntax |
-| `try/finally` is the general, explicit way to guarantee termination actions; `with` is the same job, less code | `B9` Ch. 34, PDF p. 1200 | Know both; use `with` |
-| Files are closed on garbage collection "if still open", but *when* is hard to be sure of | `B9` Ch. 34, PDF p. 1200 | Never rely on the garbage collector for cleanup |
+| `try/finally` is the general, explicit way to guarantee termination actions; `with` is the same job, less code | `B9` Ch. 36, PDF p. 1200 | Know both; use `with` |
+| Files are closed on garbage collection "if still open", but *when* is hard to be sure of | `B9` Ch. 36, PDF p. 1200 | Never rely on the garbage collector for cleanup |
 | `__enter__`/`__exit__` are the protocol behind `with`; `contextlib.contextmanager` builds a manager from a generator | `B2` Ch. 18 | Two ways to write one |
 | Decorators are applied at definition time — `@dec` runs *before* the function is ever called | `B4` Ch. 9, `B9` Ch. 39 | Explains why import-time errors appear at import |
 

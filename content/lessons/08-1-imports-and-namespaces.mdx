@@ -5,9 +5,8 @@ first import of a module runs its top-level code and stores the resulting module
 `sys.modules`; every later import in that process finds the cached object and binds a name to it.
 Everything surprising about imports — "why didn't my change take effect?", "why did the module
 run twice?", "why is there a circular-import error?" — follows from that
-(`B4` Ch. 10 "Modules and Packages", PDF pp. 415–454; `B9` Ch. 22–24 "Modules", PDF
-pp. 690–760; `B5` Ch. 10 "Modules and scoping rules", PDF pp. 208–234; `B2` Ch. 15? on the
-import system).
+(`B4` Ch. 10 "Modules and Packages", PDF pp. 415–454; `B9` Ch. 21–24 "Modules", PDF
+pp. 681–793; `B5` Ch. 10 "Modules and scoping rules", PDF pp. 208–234).
 
 <BigIdea>
 `import pkg.mod` executes `pkg/mod.py` **once per process**, stores the module object in
@@ -258,6 +257,6 @@ packaging (Lesson 8.3), not `sys.path.append`.
   PDF pp. 415 and 439.
 * Package layout, `__init__.py`, subpackages: `B4` Recipe 10.1, PDF p. 415.
 * Module/scope rules, import forms, top-level execution: `B5` Ch. 10, PDF pp. 208–234;
-  `B9` Ch. 22–24, PDF pp. 690–760.
+  `B9` Ch. 21–24, PDF pp. 681–793.
 * Verified on CPython 3.11.2; `sys.modules`, `sys.path` and import semantics are identical in
   3.13/Pyodide (with a virtual filesystem in the browser).

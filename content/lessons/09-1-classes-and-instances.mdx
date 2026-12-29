@@ -21,7 +21,7 @@ processed.
 | `__init__` is the *constructor hook*: Python calls it automatically for every new instance, passing the new object as `self` | `B9` Ch. 26, PDF p. 843 | You never call `__init__` yourself; you call the class |
 | Double-underscore "dunder" methods are **operator overloading** hooks Python runs implicitly; they are optional, and if omitted the operation is simply unsupported | `B9` Ch. 26, PDF p. 843 | Explains `len()`, `+`, `==`, `print()` on your own types |
 | Class attributes are **shared** by every instance; assignment through `self.name = …` creates a *per-instance* attribute that shadows the class one | `B9` Ch. 28 "Class Coding Details", PDF p. 914 | The root cause of the shared-list bug |
-| Methods are ordinary functions created by `def` inside the class body; they are bound at attribute lookup, which is why `self` is passed automatically | `B9` Ch. 28, PDF p. 914 | `obj.method` vs `Class.method(obj)` |
+| Methods are ordinary functions created by `def` inside the class body; they are bound at attribute lookup, which is why `self` is passed automatically | `B9` Ch. 29, PDF p. 914 | `obj.method` vs `Class.method(obj)` |
 | Instances get their own namespace (`self.__dict__`); class bodies create the class namespace; module globals are a third namespace above them | `B5` Ch. 15, PDF p. 361 (Listing 15.3) | Explains LEGB inside methods |
 | `__priv` names are **name-mangled** to `_ClassName__priv`, so subclasses cannot accidentally read private superclass state | `B5` Ch. 15, PDF p. 361 | Real encapsulation story in Python |
 | A first class is just `__init__` + methods that read `self.<attr>` (`Car.get_descriptive_name`) | `B1` Ch. 9, PDF p. 200 | Start here, not with hierarchies |
@@ -367,7 +367,7 @@ and once the class attribute is gone, the instances genuinely have no `items`.
 * Class/instance basics, `__init__` as constructor hook, dunder methods as operator
   overloading: `B9` Ch. 26, PDF p. 843.
 * Class attributes shared, instance attributes shadowing, methods as functions:
-  `B9` Ch. 28, PDF p. 914.
+  `B9` Ch. 29, PDF p. 914.
 * Instance/class/superclass namespaces and name mangling with a runnable listing:
   `B5` Ch. 15, PDF p. 361 (Listing 15.3).
 * First-class walkthrough of `__init__`, `self`, and a method reading `self.<attr>`:

@@ -19,12 +19,12 @@ guard.
 
 | Insight | Where it is stated | Why it matters |
 |---|---|---|
-| `except` clauses are focused handlers: they catch only exceptions raised while the `try` block runs — but that block can call arbitrarily deep code | `B9` Ch. 33, PDF p. 1147 | "Catch too much" is a design decision, not an accident |
-| An empty `except:` matches all (or all remaining) exceptions | `B9` Ch. 33, PDF p. 1147 | Almost always wrong in library code |
-| Exceptions are matched to handlers by **superclass relationships** | `B9` Ch. 33, PDF p. 1147 | `except Exception` catches nearly everything, in order |
-| `else` exists so you can tell "no exception happened" without a flag; moving that code into `try` would guard it too | `B9` Ch. 33, PDF p. 1150 | The precise reason `else` is not cosmetic |
-| In 3.x the `except … as V` name is **deleted** at the end of the block (in 2.x it lingered) | `B9` Ch. 33, PDF p. 1150 | Why `err` is unbound afterwards |
-| `finally` runs on both paths; after an exception it runs, then the exception **propagates** — execution does not resume below the `try` | `B9` Ch. 33, PDF p. 1153 | Cleanup without swallowing |
+| `except` clauses are focused handlers: they catch only exceptions raised while the `try` block runs — but that block can call arbitrarily deep code | `B9` Ch. 34, PDF p. 1147 | "Catch too much" is a design decision, not an accident |
+| An empty `except:` matches all (or all remaining) exceptions | `B9` Ch. 34, PDF p. 1147 | Almost always wrong in library code |
+| Exceptions are matched to handlers by **superclass relationships** | `B9` Ch. 34, PDF p. 1147 | `except Exception` catches nearly everything, in order |
+| `else` exists so you can tell "no exception happened" without a flag; moving that code into `try` would guard it too | `B9` Ch. 34, PDF p. 1150 | The precise reason `else` is not cosmetic |
+| In 3.x the `except … as V` name is **deleted** at the end of the block (in 2.x it lingered) | `B9` Ch. 34, PDF p. 1150 | Why `err` is unbound afterwards |
+| `finally` runs on both paths; after an exception it runs, then the exception **propagates** — execution does not resume below the `try` | `B9` Ch. 34, PDF p. 1153 | Cleanup without swallowing |
 | Exceptions handle unusual circumstances generally, not just errors; user-defined exceptions are first class | `B5` Ch. 14, PDF p. 313 | Exceptions are an API, not a patch |
 
 ## The four clauses
@@ -352,7 +352,7 @@ becomes loud at the exact line that is wrong.
 ## Sources & verification notes
 
 * Clause-by-clause semantics, superclass matching, empty `except`, the `else` motivation, the
-  3.x deletion of `except … as` names, `finally` + propagation: `B9` Ch. 33, PDF pp. 1147–1153.
+  3.x deletion of `except … as` names, `finally` + propagation: `B9` Ch. 34, PDF pp. 1147–1153.
 * Exceptions as a language feature, user-defined exceptions: `B5` Ch. 14, PDF p. 313.
 * Testing/debugging exception behaviour: `B4` Ch. 14, PDF pp. 583–614.
 * Verified by `scripts/verify-lessons.py` on CPython 3.11.2; `raise ... from` (3.0+) and

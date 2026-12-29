@@ -2,7 +2,7 @@
 
 Three models, one decision tree. `B2` Ch. 20–22 (PDF pp. 1032–1188) demonstrates all three
 implementing the *same* spinner program, then runs the GIL experiment; `B3` Items 53, 61–64
-(PDF pp. 290–316) gives the engineering rules; `B4` Ch. 12 (PDF pp. 491–520) covers
+(PDF pp. 290–316) gives the engineering rules; `B4` Ch. 12 "Concurrency" (PDF pp. 503–556) covers
 `Thread`/`Queue`/`Lock`. The conclusion they reach together:
 
 <BigIdea>
@@ -405,8 +405,8 @@ threads and stop pretending.
   `debug=True` on `asyncio.run`: `B3` Item 62, PDF pp. 310–313; Item 63, PDF pp. 312–315.
 * `concurrent.futures` for true parallelism given the GIL: `B3` Item 64, PDF p. 315. Threads for
   blocking I/O and not for parallelism: `B3` Item 53.
-* `ThreadPoolExecutor`, `ProcessPoolExecutor`, `queue.Queue`, `Lock`: `B4` Ch. 12,
-  PDF pp. 491–520.
+* `ThreadPoolExecutor`, `ProcessPoolExecutor`, `queue.Queue`, `Lock`: `B4` Ch. 12
+  "Concurrency", PDF pp. 503–556.
 * Every block above runs under `scripts/verify-lessons.py` on CPython 3.11.2 (the process-pool
   block included) — timings are illustrative of that machine, and the *ratios*, not the absolute
   seconds, are the lesson.

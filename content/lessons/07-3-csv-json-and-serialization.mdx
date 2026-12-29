@@ -4,7 +4,7 @@ Serialisation is "turn structures into a format, and back again". The trap is th
 is never exact unless you designed it that way: CSV has no types, JSON has no tuples or dates,
 and `pickle` is exact — but can only be read by code that trusts you
 (`B4` Recipes 6.1–6.8 "Data Encoding and Processing", PDF pp. 193–234; `B9` Ch. 9, PDF p. 343;
-`B3` Items on `json`/`pickle` trade-offs, PDF p. 232; `B7` Ch. 16, PDF pp. 380–410).
+`B3` Items on `json`/`pickle` trade-offs, PDF p. 232; `B7` Ch. 9 and Ch. 16, PDF pp. 243–272 and 413–430).
 
 <BigIdea>
 **CSV** = rows of strings, best for spreadsheets and interchange with non-Python tools.
@@ -338,6 +338,7 @@ where you convert.
 * CSV/newline interaction and encoding errors: `B4` Recipes 5.x–6.x, PDF p. 161.
 * Pickle's binary requirement, protocol versions, text vs binary: `B9` Ch. 9, PDF p. 343.
 * JSON as the portable object format: `B9` Ch. 9, PDF p. 343; `B4` Ch. 6, PDF pp. 193–234.
-* Practical file-format reading/writing: `B7` Ch. 16, PDF pp. 380–410.
+* Practical file-format reading/writing: `B7` Ch. 9 "Reading and Writing Files" (PDF pp. 243–272)
+  and Ch. 16 "Working with CSV Files and JSON Data" (PDF pp. 413–430).
 * All blocks executed by `scripts/verify-lessons.py` on CPython 3.11.2; `csv`, `json` and
   `pickle` behave the same in 3.13/Pyodide, where the virtual filesystem replaces the disk.

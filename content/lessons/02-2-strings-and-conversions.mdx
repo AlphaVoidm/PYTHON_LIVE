@@ -2,7 +2,7 @@
 
 A `str` is a sequence of Unicode code points with no encoding attached; a `bytes` is a sequence of
 integers 0–255. `B9` Ch. 7 (PDF pp. 243–291) covers the sequence mechanics, Ch. 37
-(PDF pp. 1222–1268) covers the Unicode model and conversions; `B2` Ch. 16 (PDF p. 536) explains
+(PDF pp. 1222–1268) covers the Unicode model and conversions; `B2` Ch. 11 (PDF p. 536) explains
 the `repr`/`str` split; `B5` §16.3 (PDF p. 373) explains raw strings.
 
 <BigIdea>
@@ -23,7 +23,7 @@ and an <strong>encoding</strong> that maps one to the other. Every
 | `sys.getdefaultencoding()` is `utf-8`; `bytes(S)` raises `TypeError: string argument without an encoding`; `str(B)` gives `"b'spam'"` — a *print* string, not a conversion | `B9` p. 1230 | `len(str(b'spam')) == 7`, `len(b'spam'.decode()) == 4` |
 | `'AÄBèC'` is 5 chars but 5 bytes in latin-1 and 7 in UTF-8; writing text returns the **character** count | `B9` p. 1252 | Byte length ≠ character length |
 | Text-mode reads must decode; binary files in text mode raise `UnicodeDecodeError` (`charmap` codec, byte 0x90) | `B9` p. 1253 | Open binaries `'rb'` |
-| `repr()` is for developers (what the REPL shows), `str()` is for users (what `print()` shows) | `B2` Ch. 16, PDF p. 536 | Debug output vs UI output |
+| `repr()` is for developers (what the REPL shows), `str()` is for users (what `print()` shows) | `B2` Ch. 11, PDF p. 536 | Debug output vs UI output |
 | Raw strings (`r'\d'`) stop backslash-escape processing — required for regex and Windows paths | `B5` §16.3, PDF p. 373 | `'\d'` is not a regex |
 | `int("42")`, `str(42)`, `float("1.234E-10")` are the prescribed conversions; `int`/`float` are faster **and safer** than `eval` | `B9` pp. 257–258 | Never `eval` user input |
 
@@ -353,7 +353,8 @@ parse decimals with `float` or `Decimal`, then convert.
 * `'AÄBèC'` = 5 chars / 5 latin-1 bytes / 7 UTF-8 bytes, and `write()` returning the character
   count: `B9` p. 1252. `charmap` `UnicodeDecodeError` from reading a binary in text mode:
   `B9` p. 1253. Pickles are always bytes, even at protocol 0: `B9` p. 1262.
-* `repr()` = developer view, `str()` = user view: `B2` Ch. 16, PDF p. 536.
+* `repr()` = developer view, `str()` = user view: `B2` Ch. 11 ("A Pythonic Object"),
+  PDF p. 536.
 * Raw strings for regex patterns: `B5` §16.3, PDF p. 373.
 * Every block above executes on CPython 3.11.2 via `scripts/verify-lessons.py`; the
   `expected-error` block is asserted to raise exactly `TypeError`.

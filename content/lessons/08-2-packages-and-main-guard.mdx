@@ -3,8 +3,8 @@
 A package is a directory that Python treats as an importable module; a module is a file. The
 `__main__` guard is what lets the *same file* be both an importable library and a runnable
 script without running its code twice (`B4` Recipes 10.1–10.6 "Modules and Packages", PDF
-pp. 415–440; `B5` Ch. 11 "Python programs", PDF pp. 235–259; `B9` Ch. 24 "Module Packages",
-PDF pp. 730–760; `B3` Items 82–84 on module organisation and docstrings).
+pp. 415–440; `B5` Ch. 11 "Python programs", PDF pp. 235–259; `B9` Ch. 23–24 "Module Packages",
+PDF pp. 739–793; `B3` Items 82–84 on module organisation and docstrings).
 
 <BigIdea>
 `python -m package.module` runs a module **as** `__main__`, with the package root on
@@ -357,6 +357,7 @@ reason the guard exists.
   imports, namespace packages (PEP 420), reload behaviour: `B4` Recipes 10.1–10.6,
   PDF pp. 415–424.
 * Program structure, `__name__` guard, argument passing: `B5` Ch. 11, PDF pp. 235–259.
-* Module packages and imports: `B9` Ch. 24, PDF pp. 730–760.
+* Module packages and imports: `B9` Ch. 22–24 ("Modules: The Big Picture" through "Module
+  Packages"), PDF pp. 721–793.
 * Verified on CPython 3.11.2; the lab writes a real package into a temporary directory and
   imports it, so nothing in the repository is modified.

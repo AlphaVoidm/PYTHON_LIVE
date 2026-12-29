@@ -4,7 +4,7 @@ A file is a stream of **bytes on disk**. Text mode is a *decoding layer* Python 
 that stream, and every "weird characters" or "line endings doubled" bug lives at that boundary.
 `with` is what guarantees the layer gets flushed and closed (`B4` Recipes 5.1–5.4 "Files and
 I/O", PDF pp. 160–175; `B9` Ch. 9 "Files" and Ch. 37 "Unicode", PDF pp. 1254–1260; `B5`
-Ch. 13 "Reading and writing files", PDF pp. 288–312; `B7` Ch. 9, PDF pp. 225–250).
+Ch. 13 "Reading and writing files", PDF pp. 288–312; `B7` Ch. 7, PDF pp. 225–250).
 
 <BigIdea>
 `open(path, "r")` returns a text stream that decodes bytes using an encoding (UTF-8 by default
@@ -23,7 +23,7 @@ read/write goes through a buffer that must be flushed — `with` is how you guar
 | Reading in binary shows the real bytes — including `\r\n` — while text mode translates line endings | `B9` Ch. 37, PDF p. 1254 | Diagnose line-ending bugs |
 | `sys.getdefaultencoding()` returns the *interpreter* default (`utf-8`), which is not the same as the *locale* default used by `open()` on some systems | `B9` Ch. 37, PDF p. 1254 | Pass `encoding=` to be safe |
 | A UTF-8 file saved by Notepad may carry a 3-byte **BOM** that appears as `\ufeff` in the first string you read | `B9` Ch. 37, PDF pp. 1254–1255 | The classic "invisible character" bug |
-| Binary mode is required for non-text data (packed structs, images) | `B9` Ch. 9, PDF p. 176 | Never decode binary as text |
+| Binary mode is required for non-text data (packed structs, images) | `B9` Ch. 4, PDF p. 176 | Never decode binary as text |
 
 ## Text mode is a decoding layer
 

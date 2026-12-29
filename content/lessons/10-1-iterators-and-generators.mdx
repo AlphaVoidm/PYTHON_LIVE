@@ -22,9 +22,9 @@ created by calling a function that contains `yield` — and it can only be consu
 | `for` loops and every other iteration context use the iteration protocol; if the object lacks it, iteration falls back to repeated indexing | `B9` Ch. 20, PDF p. 645 | Why old sequence-like objects still loop |
 | A function containing `yield` is compiled as a generator: calling it returns an object with an automatic `__next__` | `B9` Ch. 20, PDF p. 645 | No `while True` bookkeeping needed |
 | `return` inside a generator (or falling off the end) terminates generation by raising `StopIteration` after normal function-exit actions | `B9` Ch. 20, PDF p. 645 | `return` is legal in a generator; its value lands on the exception |
-| On a generator object, `G.__iter__() is G` — the generator is its own iterator | `B9` Ch. 21, PDF p. 954 | `iter(gen) is gen`; a list is *not* its own iterator |
-| A class can define `__iter__` as a generator method, which shortens the explicit `__next__` version by several lines | `B9` Ch. 21, PDF p. 956 | `squares()` in 7 lines instead of 11 |
-| Because each call to `__iter__` creates a fresh generator, the `__iter__` + `yield` style supports **multiple independent active iterators** automatically | `B9` Ch. 21, PDF p. 956 | Two loops over the same object do not interfere |
+| On a generator object, `G.__iter__() is G` — the generator is its own iterator | `B9` Ch. 30, PDF p. 954 | `iter(gen) is gen`; a list is *not* its own iterator |
+| A class can define `__iter__` as a generator method, which shortens the explicit `__next__` version by several lines | `B9` Ch. 30, PDF p. 956 | `squares()` in 7 lines instead of 11 |
+| Because each call to `__iter__` creates a fresh generator, the `__iter__` + `yield` style supports **multiple independent active iterators** automatically | `B9` Ch. 30, PDF p. 956 | Two loops over the same object do not interfere |
 | `send()` extends the generator protocol beyond `next()`; `yield` can receive a value | `B9` Ch. 20, PDF p. 648 | Basis for coroutines (Module 12) |
 | Generator expressions are lazy; `B2` uses them to stream "lazy sentences" instead of materialising text | `B2` Ch. 17, PDF p. 862 | Memory stays flat as input grows |
 
@@ -300,7 +300,7 @@ error.
 ## Sources & verification notes
 
 * Iteration protocol, generator compilation, `StopIteration` on `return`: `B9` Ch. 20,
-  PDF p. 645; `B9` Ch. 21, PDF p. 954.
+  PDF p. 645; `B9` Ch. 30, PDF p. 954.
 * `__iter__` + `yield` class shortcut and multiple active iterators: `B9` Ch. 21,
   PDF p. 956.
 * `send()` vs `next()` (extended generator protocol): `B9` Ch. 20, PDF p. 648.

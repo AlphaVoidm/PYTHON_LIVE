@@ -2,7 +2,7 @@
 
 `bool` is a subclass of `int` with exactly two instances; `None` is a single real object that means
 "no value here". Almost every `if` you write evaluates something that is *not* a `bool`, and almost
-every optional value in Python is `None`. `B9` Ch. 5 and Ch. 9 (PDF pp. 356–357, 433–436) state the
+every optional value in Python is `None`. `B9` Ch. 9 (PDF pp. 356–357) and Ch. 12 (PDF pp. 432–436) state the
 truth rules and the `bool` type; `B2` Ch. 1 (PDF p. 35) shows how custom truthiness works; `B5` §8.11
 (PDF pp. 178–179) covers the return-an-operand behaviour; `B7` Ch. 2 (PDF pp. 67–68) gives the
 truth tables.
@@ -357,8 +357,9 @@ print(validate(), validate(""), validate("  "), validate("ada"))
 * Detailed truth table, `None` as a real object, `[None] * 100` preallocation, `None` as the default
   return value: `B9` Ch. 9, PDF p. 357.
 * Six-point summary of Python booleans (all objects have a truth value, comparisons recursive,
-  `and`/`or` return operands, short-circuiting): `B9` Ch. 9, PDF p. 433. The `X = A or B or C or
-  None` idiom and the warning against `A and B or C`: `B9` p. 436.
+  `and`/`or` return operands, short-circuiting): `B9` Ch. 12 ("Truth Values and Boolean
+  Tests"), PDF p. 433. The `X = A or B or C or
+  None` idiom and the warning against `A and B or C` (the `if/else` ternary section): `B9` p. 436.
 * `and`/`or` return objects (first false / first true / last object): `B5` §8.11, PDF p. 179;
   falsy list including `0j`: `B5` p. 178.
 * `__bool__` then `__len__` fallback, default True: `B2` Ch. 1, PDF p. 35.

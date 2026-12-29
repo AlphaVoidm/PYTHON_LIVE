@@ -4,7 +4,7 @@
 iterable and return an iterable, without touching the data. Because both sides are lazy, you can
 chain them into pipelines that read one item at a time and never build an intermediate list.
 `B2` Ch. 17 (PDF pp. 876–895) catalogues them with the table that matters; `B3` Item 36
-(PDF pp. 141–167) frames them as "consider `itertools`" and `B4` Ch. 4 (PDF pp. 694+) shows them
+(PDF pp. 141–167) frames them as "consider `itertools`" and `B4` Ch. 4 (PDF pp. 131–158) shows them
 inside recipes.
 
 <BigIdea>
@@ -361,5 +361,7 @@ scalar.
 * `filterfalse`, `accumulate`, `product`, `permutations`, `combinations` as replacements for
   nested loops/comprehensions: `B3` Item 36, PDF pp. 141–167.
 * `itertools` API index entries used for cross-checking names: `B3` index, PDF p. 463.
+* Recipes for iterator pipelines (including `chain`, `islice` and generator flattening) live in
+  `B4` Ch. 4 "Iterators and Generators", PDF pp. 131–158.
 * `pairwise` requires 3.10+, `batched` requires 3.12 — the lesson ships a 3.11-compatible backport
   so every block also runs in the browser runtime. All blocks verified on CPython 3.11.2.
