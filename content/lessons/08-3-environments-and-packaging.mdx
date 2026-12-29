@@ -1,60 +1,286 @@
-# Virtual environments, `pyproject.toml`, and dependency hygiene
+# Virtual environments, `pip`, and packaging a project
 
-Installing third-party packages globally breaks as soon as two projects need
-different versions of the same library. Professional Python development
-isolates every project inside its own **virtual environment** and declares
-metadata and dependencies in **`pyproject.toml`**.
+A virtual environment is a directory holding its own interpreter link, its own `site-packages`
+and its own `pip`. It exists so that two projects can need two versions of the same library
+without touching the system Python. Packaging is how you describe those dependencies so someone
+else can reproduce them (`B5` Ch. 19 "Using Python libraries", PDF pp. 430–445; `B4` Ch. 10,
+PDF pp. 415–454; `B3` Items 82–84 on module layout and dependency hygiene; `B2` Preface on
+tooling).
 
 <BigIdea>
-  Use **one virtual environment per project** and declare dependencies in
-  **`pyproject.toml`**. Never install project dependencies into your system
-  Python.
+`python -m venv .venv` creates an isolated environment; activating it puts that environment's
+`python` and `pip` first on `PATH`. `pyproject.toml` declares what your project needs;
+a lock/requirements file pins the exact versions that were tested.
 </BigIdea>
 
-## Modern Python tooling landscape
+## Verified insights from the ten books
 
-| Tool | Purpose |
-|---|---|
-| `python -m venv .venv` | Built-in virtual environment creator |
-| `pip` | Standard package installer from PyPI |
-| `pyproject.toml` | Standard single config file for project metadata, tools, and dependencies (PEP 621) |
-| `uv` / `Poetry` / `Conda` | Modern fast package/env managers (`uv` for speed, `Poetry` for libraries, `Conda` for scientific binaries) |
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `pip` is often a separate OS package (Debian/Ubuntu split it out) even when Python is installed | `B5` §19.5, PDF p. 437 | Explains `No module named pip` |
+| `--user` installs into the user site directory when you cannot or should not modify the system interpreter | `B5` §19.5.1, PDF p. 437 | The no-root escape hatch |
+| A venv activation script is platform-specific: `Scripts/activate.bat` on Windows, `source bin/activate` on Unix/macOS | `B5` §19.5, PDF p. 438 | Copy-paste from the wrong OS fails |
+| Inside an active venv, `pip` is a standalone command bound to that environment's interpreter | `B5` §19.5, PDF p. 438 | "Which pip?" answered by the prompt |
+| The Python used to create the venv is the default interpreter for it, every time it is activated | `B5` §19.5, PDF p. 438 | Version pinning starts at creation |
+| Notebook environments (Colab) usually preinstall common libraries and accept `! pip install ...` | `B5` §19.5, PDF p. 437 | Different rules in hosted notebooks |
+| A package's modules must be importable, documented and side-effect free at import | `B3` Items 82–84 | Packaging quality is module quality |
 
-## Example minimal `pyproject.toml`
+## Creating and using an environment
 
 ```text
-[project]
-name = "python-live-demo"
-version = "0.1.0"
-requires-python = ">=3.13"
-dependencies = []
+# POSIX
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install requests
+python -m pip freeze > requirements.txt
+deactivate
 
-[tool.ruff]
-line-length = 100
+# Windows (cmd)
+py -m venv .venv
+.venv\Scripts\activate.bat
+py -m pip install requests
 ```
 
-Notice how `pyproject.toml` unifies project metadata, dependencies, and
-formatter/linter configuration (`ruff`, `pytest`, `mypy`) in one file.
+```python
+import sys
+import os
+import site
 
-## Lab 8.3 — Inspect runtime environment via `sys`
+print("interpreter:", sys.executable)
+print("version:", sys.version.split()[0])
+print("in a venv?", sys.prefix != sys.base_prefix)
+print("site-packages sample:", [p for p in site.getsitepackages()][:1])
+print("VIRTUAL_ENV:", os.environ.get("VIRTUAL_ENV", "(not set)"))
+```
+
+`sys.prefix != sys.base_prefix` is the reliable programmatic test for "am I in a venv?" — prompt
+formatting varies by shell and by tool, so never parse the prompt.
+
+## `pip` in practice
+
+```text
+python -m pip install "requests>=2.31,<3"        # version range
+python -m pip install -e .                       # editable install of the current project
+python -m pip list --outdated
+python -m pip show requests
+python -m pip freeze > requirements.txt          # exact versions that are installed
+python -m pip install -r requirements.txt        # reproduce them elsewhere
+python -m pip uninstall requests
+```
+
+Four habits that prevent most dependency pain:
+
+1. **Always `python -m pip`**, never bare `pip` — it guarantees the pip belonging to *this*
+   interpreter (`B5` p. 438 makes the same point about the active environment).
+2. **Pin what you tested.** `requests>=2.31` documents intent; `requirements.txt` from
+   `pip freeze` records reality.
+3. **One environment per project**, named `.venv` inside the project, and git-ignored.
+4. **Never `sudo pip install`.** It writes into the system interpreter and breaks OS tooling.
+
+## `pyproject.toml`: the modern project description
+
+```text
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myapp"
+version = "0.1.0"
+description = "A small, testable Python application"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31,<3",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
+
+[project.scripts]
+myapp = "myapp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+```
+
+```python
+import tomllib
+
+config = """
+[project]
+name = "myapp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31,<3"]
+"""
+
+data = tomllib.loads(config)
+print(data["project"]["name"], data["project"]["version"])
+print("deps:", data["project"]["dependencies"])
+print("python:", data["project"]["requires-python"])
+```
+
+`tomllib` (3.11+) reads TOML with no third-party dependency, which is why `pyproject.toml` is now
+the single source of truth for build system, metadata, dependencies and tool configuration.
+
+## Console scripts and entry points
+
+```text
+[project.scripts]
+myapp = "myapp.cli:main"
+```
+
+That single line creates a `myapp` command that imports `myapp.cli` and calls `main()`. The
+function should return an exit status; the wrapper converts it into the process exit code — the
+same contract as Lesson 8.2's `__main__` guard.
+
+```python
+def cli_main(argv=None):
+    argv = [] if argv is None else argv
+    if not argv:
+        return 2                       # usage error, non-zero
+    print("hello", argv[0])
+    return 0                           # success
+
+
+status = cli_main(["Ada"])
+print("exit status the wrapper would use:", status)
+```
+
+## Reproducibility: three levels
+
+| Level | File | Guarantees |
+|---|---|---|
+| Loose | `pyproject.toml` dependencies with ranges | Works with any compatible newer version |
+| Pinned | `requirements.txt` from `pip freeze` | Same versions, same day |
+| Fully locked | `pip-tools`/Poetry/uv lock files + hashes | Same versions **and** same artifacts |
+
+```python
+# A tiny, dependency-free checker for the common "missing dependency" failure
+import importlib.util
+
+required = ["json", "csv", "pathlib", "sqlite3"]
+missing = [name for name in required if importlib.util.find_spec(name) is None]
+print("missing stdlib modules:", missing or "none")
+
+for third_party in ("requests", "pandas", "numpy"):
+    available = importlib.util.find_spec(third_party) is not None
+    print(f"{third_party}: {'available' if available else 'not installed (pip install ...)'}")
+```
+
+`importlib.util.find_spec` is the correct "is this importable?" test — it does not execute the
+module (unlike `try: import x`).
+
+## Packaging the wider ecosystem
+
+```text
+pip install build
+python -m build            # produces dist/*.whl and dist/*.tar.gz
+python -m pip install dist/myapp-0.1.0-py3-none-any.whl
+twine upload dist/*        # publish to PyPI (needs credentials)
+```
+
+```python
+import sys
+import sysconfig
+
+print("purelib:", sysconfig.get_paths()["purelib"].split("/")[-2:])
+print("platform:", sysconfig.get_platform())
+print("implementation:", sys.implementation.name, sys.version_info[:2])
+print("wheels are tagged with these:", f"py3-none-{sysconfig.get_platform().split('-')[0]}")
+```
+
+A wheel's filename encodes compatibility (`myapp-0.1.0-py3-none-any.whl` = any Python 3, any
+platform). When you see a wheel that will not install, the tag is the reason.
+
+## Environments in the browser
+
+```python
+import sys
+
+print("this course's browser runtime is Pyodide (CPython compiled to WebAssembly)")
+print("sys.version:", sys.version.split()[0])
+print("pure Python packages work; native extensions need a Pyodide build")
+```
+
+Pyodide ships a large scientific stack (numpy, pandas, matplotlib). Packages with compiled
+extensions must be available as Pyodide wheels — the same tagging rule as above, with a different
+platform tag (`wasm32`).
+
+## Lab 8.3 — Inspect an environment, read a `pyproject.toml`, check imports
 
 <CodeLab
-  id="lab-8-3-env"
-  title="Checking Python version, platform, and module path"
-  starterCode={`import sys
+  id="lab-8-3-environments"
+  title="venv detection, tomllib, import availability"
+  starterCode={`import os, sys, site, sysconfig, tomllib, importlib.util
 
-print("Python version:", sys.version.split()[0])
-print("Platform:      ", sys.platform)
-print("Prefix:        ", sys.prefix)
-print("Is venv?       ", sys.prefix != sys.base_prefix)`}
+print("interpreter:", sys.executable.split("/")[-1])
+print("version:", sys.version.split()[0])
+print("in venv?", sys.prefix != sys.base_prefix)
+print("VIRTUAL_ENV:", os.environ.get("VIRTUAL_ENV", "(not set)"))
+print("purelib:", sysconfig.get_paths()["purelib"].split("/")[-1])
+
+config = """
+[project]
+name = "myapp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31,<3"]
+"""
+data = tomllib.loads(config)
+print("project:", data["project"]["name"], data["project"]["version"])
+print("deps:", data["project"]["dependencies"])
+
+for name in ("json", "csv", "sqlite3", "numpy", "requests"):
+    print(name, "importable:", importlib.util.find_spec(name) is not None)
+
+print("platform tag:", sysconfig.get_platform())
+print("implementation:", sys.implementation.name)`}
 />
+
+## Debugging challenge
+
+Two developers run the same command and get different results. Predict which environment each is
+using, from the evidence.
+
+```python
+# expected-error — ModuleNotFoundError: No module named 'mypkg'
+import sys
+import site
+
+print("executable:", sys.executable)
+print("in venv?", sys.prefix != sys.base_prefix)
+print("site-packages:", site.getsitepackages()[:1])
+
+import mypkg        # installed in the OTHER interpreter
+```
+
+The script was launched with the system `python3` while the package was installed into
+`.venv`. Nothing is broken — the wrong interpreter was used. The durable fixes are: always call
+`python -m pip` inside an activated environment, put the interpreter path in the shebang/CI
+config, and add an environment check to your test suite (`sys.prefix != sys.base_prefix`).
 
 ## Common mistakes
 
-- Installing everything into global system Python.
-- Committing the `.venv/` folder to Git (add `.venv/` to `.gitignore`!).
-- Pinning zero versions for production deployments.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `No module named pip` | pip not installed for this interpreter | `python -m ensurepip --upgrade` or install the OS package |
+| Installed a package, still `ModuleNotFoundError` | Different interpreter/venv | `python -m pip install ...`, check `sys.executable` |
+| Breaks system tools after `sudo pip install` | Wrote into the system interpreter | Use a venv; never `sudo pip` |
+| Works today, broken tomorrow | Unpinned dependencies | `pip freeze > requirements.txt`, lock files |
+| `import` finds a local file instead of the library | Name shadowing | Rename your module |
+| Teammate cannot reproduce | Different Python minor version | `requires-python` + a pinned interpreter |
 
 ## Sources & verification notes
 
-- Synthesized from `B3` Ch.10 Items 82–83, `B5` Ch.18, `roadmap.sh` Python roadmap, and Python 3.13 Standard Library (`venv`, `tomllib`).
+* `pip` availability across distributions, `--user` installs, venv activation on Windows vs
+  Unix, `pip` bound to the active environment, interpreter inherited from venv creation, Colab
+  preinstalls: `B5` §19.5–19.5.1, PDF pp. 437–438.
+* Module/package layout expectations for distributable code: `B4` Ch. 10, PDF pp. 415–454;
+  `B3` Items 82–84.
+* `tomllib` is standard from 3.11 (verified on CPython 3.11.2); `pyproject.toml` conventions are
+  PEP 518/621. `importlib.util.find_spec` is checked in the lab so the lesson never assumes a
+  third-party package is installed.

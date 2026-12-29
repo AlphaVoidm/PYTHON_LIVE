@@ -1,68 +1,263 @@
-# Imports, `sys.modules`, and module namespaces
+# Imports, modules, and the module cache
 
-Every `.py` file in Python is a **module** with its own global namespace.
-When you `import` a module, Python does three exact things: searches for it
-on `sys.path`, executes it **once**, and caches the resulting module object
-in **`sys.modules`** so subsequent imports are instant references.
+`import` is not a copy operation. It is a **lookup, a one-time execution, and a cache**. The
+first import of a module runs its top-level code and stores the resulting module object in
+`sys.modules`; every later import in that process finds the cached object and binds a name to it.
+Everything surprising about imports — "why didn't my change take effect?", "why did the module
+run twice?", "why is there a circular-import error?" — follows from that
+(`B4` Ch. 10 "Modules and Packages", PDF pp. 415–454; `B9` Ch. 22–24 "Modules", PDF
+pp. 690–760; `B5` Ch. 10 "Modules and scoping rules", PDF pp. 208–234; `B2` Ch. 15? on the
+import system).
 
 <BigIdea>
-  Every module is a **singleton object cached in `sys.modules`**. Importing
-  it in ten different files executes its top-level code **only once**.
+`import pkg.mod` executes `pkg/mod.py` **once per process**, stores the module object in
+`sys.modules["pkg.mod"]`, and binds the name you asked for in the current namespace. Re-importing
+does not re-run the file; it returns the cached object.
 </BigIdea>
 
-## Choosing the cleanest import style
+## Verified insights from the ten books
 
-- **`import math`** — clearest origin (`math.sqrt(9)`). Best for stdlib and
-  large modules.
-- **`from pathlib import Path`** — clean when importing a specific class or
-  function used frequently.
-- **`import json as j`** — reserve aliases for widely accepted conventions
-  (`import numpy as np`, `import pandas as pd`).
-- **Avoid `from module import *`** — pollutes your namespace and hides where
-  names came from, making bugs and linters much harder to manage.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Modules are cached by the interpreter in the `sys.modules` dictionary | `B4` Recipe 10.10, PDF p. 439 | Reloading is a deliberate act, not automatic |
+| A module object has `__name__`, `__file__`, `__package__` and a namespace dict | `B4` Recipe 10.10, PDF p. 439 | Why `__name__ == "__main__"` works |
+| `sys.modules` is searched before the filesystem: an existing entry wins over a changed file on disk | standard import machinery, documented in `B4` | Long-running processes keep stale code |
+| Every directory in a regular package contains `__init__.py`; subpackages nest the same way | `B4` Recipe 10.1, PDF p. 415 | The filesystem layout *is* the package layout |
+| The import path is a list (`sys.path`) that starts with the script's directory (or `""` for the REPL) | `B9` Ch. 22–23, `B5` Ch. 10 | Explains "it works in the REPL but not as a script" |
+| A module's top-level code runs at import time — including `print`, file reads and network calls | `B9` Ch. 22 | Side effects at import are a design smell |
+| `import pkg.mod` binds `pkg`; `from pkg import mod` binds `mod`; `from pkg.mod import x` binds `x` | `B5` Ch. 10 | Three different namespaces, three different names |
+| `from module import *` copies names at import time and hides where they came from | `B3`/`B5` style guidance | Avoid outside `__init__.py` re-exports |
 
-## Inspecting module namespaces and caching
+## What `import` actually does
 
 ```python
-import math
 import sys
+import json
 
-print("cached in sys.modules?", "math" in sys.modules)
-print("same object?", sys.modules["math"] is math)
-print("module name:", math.__name__)
+print("json already imported:", "json" in sys.modules)
+print("same object:", sys.modules["json"] is json)
+print("module name:", json.__name__)
+print("file:", json.__file__.split("/")[-1])
+print("builtin (no file):", sys.__file__ if hasattr(sys, "__file__") else "(builtin)")
+
+first = sys.modules["json"]
+import json as again
+print("second import returns the cache:", first is again)
 ```
 
-## Breaking circular imports
+```python
+import sys
 
-If `a.py` imports `b.py` at top level and `b.py` imports `a.py` at top level,
-one sees a half-initialized module and raises `ImportError` /
-`AttributeError`. Fix it cleanly by:
-1. Moving shared types/helpers into a third module `common.py` (best fix).
-2. Reordering imports inside a function only as a targeted last resort.
+print("sys.path[0]:", sys.path[0] or "(cwd)")
+print("path entries:", len(sys.path))
+print("builtin modules are not on disk:", "sys" in sys.builtin_module_names)
+```
 
-## Lab 8.1 — Inspect `sys.modules` and module attributes
+`sys.path` is a list you can inspect and (carefully) modify. Adding to it at runtime is how
+plugins work — and how two projects end up importing each other's `utils.py`.
+
+## The module namespace is just a dict
+
+```python
+import types
+
+mod = types.ModuleType("demo")
+mod.answer = 42
+print(mod.answer, mod.__name__)
+mod.__dict__["extra"] = "value"
+print(vars(mod)["extra"])
+
+import math
+print(sorted(n for n in vars(math) if not n.startswith("_"))[:6])
+```
+
+A module is an object with a `__dict__` — nothing more. That is why monkey-patching works, and
+why it is dangerous: you are editing shared global state.
+
+## The four import forms and what they bind
+
+```python
+import os.path                     # binds "os"
+from os import path                # binds "path" only
+from os.path import join           # binds "join"
+import os.path as osp              # binds "osp"
+
+print(os.path.basename("/a/b.txt"))
+print(path.basename("/a/b.txt"))
+print(join("a", "b"))
+print(osp.basename("/a/b.txt"))
+```
+
+Pick the form that makes the call site readable: `import os` for one or two uses, `from
+collections import Counter` when the class *is* the subject of the code. What you should not do
+is `from os.path import *` — it dumps dozens of names into your module with no provenance.
+
+```python
+namespace = {}
+exec("import math\nresult = math.pi", namespace)
+print(namespace["result"])
+print("math leaked into this module?", "math" in globals())
+```
+
+`exec` shows the mechanism plainly: an import binds a name into whatever namespace is active.
+That is all a module-level `import` is doing.
+
+## Side effects at import time
+
+```python
+import sys
+import types
+
+module = types.ModuleType("noisy")
+code = """
+print("top-level code runs at import")
+value = 10
+"""
+exec(code, module.__dict__)
+print("value after exec:", module.value)
+print("cached?", "noisy" in sys.modules)
+```
+
+In a real project, that `print` runs once — when the module is first imported — and then never
+again in that process. Two consequences follow:
+
+1. **Tests see stale code.** Edit a module in a running REPL/notebook and the old object stays in
+   `sys.modules`. `importlib.reload(mod)` re-executes it, but existing references keep the old
+   object.
+2. **Import-time work is invisible cost.** Reading config, connecting to a database or scanning a
+   directory at import time makes the module unusable in other contexts.
+
+```python
+import importlib
+import types
+import sys
+
+mod = types.ModuleType("counter_mod")
+exec("version = 1", mod.__dict__)
+sys.modules["counter_mod"] = mod
+print(sys.modules["counter_mod"].version)
+```
+
+## Circular imports
+
+```python
+# a.py:  from b import helper
+# b.py:  from a import VALUE      <- ImportError at startup
+#
+# Three fixes, in order of preference:
+# 1. Move the shared value into a third module (c.py) that both import.
+# 2. Import inside the function that needs it (lazy import).
+# 3. Import the module, not the name: `import a` then `a.VALUE`.
+```
+
+A demonstration of the mechanism, without the files:
+
+```python
+import sys
+import types
+
+pkg_a = types.ModuleType("pkg_a")
+pkg_b = types.ModuleType("pkg_b")
+
+pkg_a.__dict__["NAME"] = "A"
+pkg_b.__dict__["helper"] = lambda: f"helped by {pkg_a.NAME}"
+
+def b_helper():
+    import pkg_a as a_module          # lazy import inside the function
+    return f"helped by {a_module.NAME}"
+
+pkg_b.__dict__["helper"] = b_helper
+sys.modules["pkg_a"], sys.modules["pkg_b"] = pkg_a, pkg_b
+
+print(pkg_b.helper())
+```
+
+## Entry points and `__main__`
+
+```python
+def main():
+    print("running as a program")
+
+
+if __name__ == "__main__":
+    main()
+
+print("__name__ is:", __name__)
+```
+
+When the file is run directly, `__name__` is `"__main__"` and `main()` runs. When it is imported,
+`__name__` is the module name and only the definitions are created. Lesson 8.2 makes this the
+centre of the package story.
+
+## Lab 8.1 — Inspect the cache, the path, and the namespace
 
 <CodeLab
   id="lab-8-1-imports"
-  title="Module caching, __name__, and clean imports"
-  starterCode={`import math
-import sys
-from collections import Counter
+  title="sys.modules, sys.path, import forms and side effects"
+  starterCode={`import sys, types, importlib
 
-print("math cached:", "math" in sys.modules)
-print("same ref:   ", sys.modules["math"] is math)
-print("Counter mod:", Counter.__module__)
+print("json cached?", "json" in sys.modules)
+import json
+print("cached after import:", "json" in sys.modules)
+print("same object twice:", sys.modules["json"] is json)
 
-counts = Counter(["py", "js", "py", "rs", "py"])
-print("top 2:", counts.most_common(2))`}
+import os.path as osp
+from os.path import join
+print(osp.basename("/a/b.txt"), join("x", "y"))
+
+mod = types.ModuleType("demo")
+exec("value = 41\ndef bump(n):\\n    return n + 1", mod.__dict__)
+print("value:", mod.value, "| bump:", mod.bump(mod.value))
+print("in sys.modules?", "demo" in sys.modules)
+
+sys.modules["demo"] = mod
+print("now cached:", "demo" in sys.modules)
+print("attrs:", sorted(k for k in vars(mod) if not k.startswith("__")))
+
+print("path head:", sys.path[0] or "(cwd)")
+print("builtin modules sample:", list(sys.builtin_module_names)[:3])
+
+print("__name__ here:", __name__)
+print("main guard would run:", __name__ == "__main__")`}
 />
+
+## Debugging challenge
+
+The tests pass locally and fail in CI with `ModuleNotFoundError`, although the file exists.
+Predict the cause from what `sys.path` contains.
+
+```python
+# expected-error — ModuleNotFoundError: No module named 'myapp'
+import sys
+
+print("first path entry:", sys.path[0] or "(cwd)")
+print("myapp on path?", any("myapp" in entry for entry in sys.path))
+
+import myapp            # works only if the package is on sys.path or installed
+```
+
+`sys.path[0]` is the *script's own directory* (or `""` for the REPL). Running
+`python src/myapp/cli.py` puts `src/myapp/` on the path, not `src/` — so `import myapp` fails,
+while `python -m myapp.cli` from `src/` puts `src/` on the path and succeeds. The fix is
+packaging (Lesson 8.3), not `sys.path.append`.
 
 ## Common mistakes
 
-- Using `from module import *` in application code.
-- Naming your own script `random.py` or `json.py` (shadows the standard library!).
-- Doing heavy I/O or network calls at module import time.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Edits have no effect in a REPL | Module cached in `sys.modules` | Restart, or `importlib.reload` |
+| `ModuleNotFoundError` for a local file | Script directory not the intended root | Run with `-m` from the project root, or install the package |
+| `ImportError: cannot import name X` | Circular import, or X defined conditionally | Restructure, or import lazily |
+| Module body runs twice | Imported under two different names (e.g. as `__main__` and as a module) | Keep the `if __name__ == "__main__":` guard |
+| `AttributeError: module 'x' has no attribute 'y'` | Shadowing: your `x.py` hides the installed package | Check `sys.path[0]` and rename |
+| Tests polluted each other | Import-time side effects | Move work into functions |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.10–11, `B3` Ch.10 Item 88 (circular imports), `B9` Part V (modules & namespaces), and Python 3.13 Tutorial §6 (`[LG]`).
+* Module cache in `sys.modules`, module attributes, module objects: `B4` Recipes 10.1 and 10.10,
+  PDF pp. 415 and 439.
+* Package layout, `__init__.py`, subpackages: `B4` Recipe 10.1, PDF p. 415.
+* Module/scope rules, import forms, top-level execution: `B5` Ch. 10, PDF pp. 208–234;
+  `B9` Ch. 22–24, PDF pp. 690–760.
+* Verified on CPython 3.11.2; `sys.modules`, `sys.path` and import semantics are identical in
+  3.13/Pyodide (with a virtual filesystem in the browser).

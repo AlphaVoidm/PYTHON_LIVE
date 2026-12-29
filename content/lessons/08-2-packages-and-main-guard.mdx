@@ -1,72 +1,326 @@
-# Packages, `__init__.py`, and `if __name__ == "__main__":`
+# Packages, `__init__.py`, `__all__`, and the `__main__` guard
 
-A **package** is simply a directory containing Python modules (and usually
-an `__init__.py` file that defines its public API). Together with the
-`if __name__ == "__main__":` guard, packages let you organize growing code
-into clean, importable, testable libraries.
+A package is a directory that Python treats as an importable module; a module is a file. The
+`__main__` guard is what lets the *same file* be both an importable library and a runnable
+script without running its code twice (`B4` Recipes 10.1–10.6 "Modules and Packages", PDF
+pp. 415–440; `B5` Ch. 11 "Python programs", PDF pp. 235–259; `B9` Ch. 24 "Module Packages",
+PDF pp. 730–760; `B3` Items 82–84 on module organisation and docstrings).
 
 <BigIdea>
-  When a file runs directly (`python app.py`), Python sets `__name__` to
-  **`"__main__"`**. When it is imported, Python sets `__name__` to the
-  **module's import path**. Guard runnable code so imports never trigger side
-  effects.
+`python -m package.module` runs a module **as** `__main__`, with the package root on
+`sys.path`. The `if __name__ == "__main__":` guard means "run this only when executed directly,
+never on import" — it is the difference between a script and a library.
 </BigIdea>
 
-## Standard package layout
+## Verified insights from the ten books
 
-```text
-my_project/
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Every directory of a regular package contains `__init__.py`; nesting directories nests the namespace | `B4` Recipe 10.1, PDF p. 415 | The layout is the API |
+| `__all__` lists the names exported by `from module import *`; without it, every non-underscore name is exported | `B4` Recipe 10.2, PDF p. 417 | Explicit public surface |
+| `__all__ = []` exports nothing; an `AttributeError` is raised at import if `__all__` names something undefined | `B4` Recipe 10.2, PDF p. 417 | Typos in exports fail loudly |
+| Relative imports (`from . import x`, `from ..pkg import y`) exist for inside-package imports | `B4` Recipe 10.3, PDF p. 417 | No `sys.path` hacking |
+| Namespace packages (PEP 420) have **no** `__init__.py` and merge directories across the path — the module repr says `(namespace)` | `B4` Recipe 10.4, PDF p. 424 | Why a missing `__init__.py` sometimes still imports |
+| Reloading wipes the module dict and re-executes the source; existing references keep the old object, so it is a development tool, not a production one | `B4` Recipe 10.6, PDF p. 424 | Explains stale-object bugs |
+| `if __name__ == "__main__":` distinguishes "run as program" from "imported" | `B5` Ch. 11, PDF pp. 235–259 | The one-line entry-point guard |
+
+## The layout that works
+
+```
+project/
 ├── pyproject.toml
 ├── src/
-│   └── my_pkg/
-│       ├── __init__.py      # public exports (__all__)
-│       ├── core.py
-│       └── cli.py
+│   └── myapp/
+│       ├── __init__.py         # package marker + re-exports
+│       ├── __main__.py         # `python -m myapp`
+│       ├── cli.py              # argument parsing, calls service
+│       ├── service.py          # business logic, no I/O
+│       └── storage.py          # file/db access
 └── tests/
-    └── test_core.py
+    └── test_service.py
 ```
 
-The **`src/` layout** prevents accidentally importing an uninstalled local
-folder instead of the installed package during testing.
+Two conventions matter here: the `src/` layout (so `import myapp` cannot accidentally pick up the
+working directory instead of the installed package) and the `__main__.py` file (so
+`python -m myapp` has an entry point).
 
-## Why `if __name__ == "__main__":` matters
+```text
+# myapp/__init__.py — a thin, explicit public surface
+from .service import run
+from .storage import load
+
+__all__ = ["run", "load", "__version__"]
+__version__ = "0.1.0"
+```
+
+```text
+# myapp/__main__.py
+import sys
+from .cli import main
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
+```
+
+## `__init__.py`: what belongs in it
 
 ```python
+# A model __init__.py in miniature
+__all__ = ["add", "VERSION", "helper"]
+VERSION = "1.0"
+
 def add(a, b):
     return a + b
 
-def main():
-    print("2 + 3 =", add(2, 3))
+def helper():
+    return "internal-ish"
 
-if __name__ == "__main__":
-    main()
+def _private():
+    return "not exported"
 ```
 
-Now both `python calc.py` **and** `from calc import add` work cleanly —
-tests can import `add` without running `main()`.
+```python
+import types
 
-## Lab 8.2 — Test `__name__` and clean `main()` entrypoints
+pkg = types.ModuleType("pkg")
+exec("""
+__all__ = ["add", "VERSION"]
+VERSION = "1.0"
+def add(a, b):
+    return a + b
+def _private():
+    return "hidden"
+""", pkg.__dict__)
+
+print(pkg.add(1, 2), pkg.VERSION)
+print("exported names:", pkg.__all__)
+print("import * would bind:", [n for n in pkg.__all__])
+print("everything:", sorted(k for k in vars(pkg) if not k.startswith("__")))
+```
+
+Rules that keep an `__init__.py` healthy: keep it cheap (no I/O, no network), re-export the
+public API, define `__all__`, and never put application logic there.
+
+## Relative imports and the `__name__` trap
+
+```text
+# Inside myapp/service.py:
+#   from .storage import load      <- same package
+#   from ..shared import config    <- parent package
+#
+# Running the file directly:
+#   python myapp/service.py        -> ImportError: attempted relative import with no known parent
+#
+# Running it as a module:
+#   python -m myapp.service        -> works, __package__ == "myapp"
+```
+
+```python
+print("this script's __name__:", __name__)
+print("has a package?", (__package__ or "(none)")[:30])
+print("relative imports need a package, so this file is", "a package module" if __package__ else "a script")
+```
+
+Relative imports are resolved against `__package__`, which is empty when you run a file
+directly. That is the mechanical reason `python -m` is the right way to run package code.
+
+## The `__main__` guard, exactly
+
+```python
+def main(argv=None):
+    argv = [] if argv is None else argv
+    if not argv:
+        return "usage: prog <name>"
+    return f"hello {', '.join(argv)}"
+
+
+if __name__ == "__main__":
+    print(main(["Ada"]))
+    print("guard ran because __name__ ==", __name__)
+else:
+    print("imported as", __name__, "- guard did not run")
+
+
+# A module that imports this one sees only `main` (and this else-branch message).
+```
+
+```python
+import runpy
+import types
+import sys
+
+mod = types.ModuleType("greeter")
+mod.__dict__["main"] = lambda name: f"hi {name}"
+print("import style:", mod.main("Ada"))
+print("module __name__:", mod.__name__)
+```
+
+The guard is not decoration: without it, importing your module for a unit test executes the
+whole application, prints output, and possibly exits the process via `sys.exit()`.
+
+## Argument handling belongs behind the guard
+
+```python
+import sys
+
+
+def parse_args(argv):
+    flags = {"verbose": False, "name": None}
+    rest = []
+    for arg in argv:
+        if arg in ("-v", "--verbose"):
+            flags["verbose"] = True
+        elif flags["name"] is None:
+            flags["name"] = arg
+        else:
+            rest.append(arg)
+    return flags, rest
+
+
+def main(argv):
+    flags, rest = parse_args(argv)
+    if flags["verbose"]:
+        print("verbose on; extra args:", rest)
+    return f"hello {flags['name'] or 'world'}"
+
+
+if __name__ == "__main__":
+    sys.exit(0 if main(sys.argv[1:]) else 1)
+```
+
+`sys.exit(0)` on success, non-zero on failure — the convention every shell and CI system expects
+(Lesson 12.1 goes further with `argparse`).
+
+## Namespace packages
+
+```python
+import importlib.util
+import sys
+
+specs = [s for s in sys.path if s]
+print("path prefixes searchable:", len(specs))
+
+# A directory without __init__.py is a namespace package (PEP 420):
+#   plugins/
+#     vendor_a/  (no __init__.py)
+#       tool.py
+# Importing `plugins.vendor_a.tool` still works, and the repr shows `(namespace)`.
+```
+
+Namespace packages are how large distributions split one package across several wheels. In
+application code the safer default is a regular package with `__init__.py`, because a typo'd
+directory name then fails fast instead of silently becoming a namespace.
+
+## Reloading, honestly
+
+```python
+import importlib
+import types
+import sys
+
+mod = types.ModuleType("reload_demo")
+mod.__dict__["value"] = 1
+sys.modules["reload_demo"] = mod
+print("before:", sys.modules["reload_demo"].value)
+
+mod.__dict__["value"] = 2                  # simulate source change + re-execution
+print("after re-executing the body:", sys.modules["reload_demo"].value)
+
+# Real code: importlib.reload(module) wipes the dict and re-runs the source.
+# Existing references to the OLD module object keep the OLD values.
+print("reload is for development, not production (B4 Recipe 10.6)")
+```
+
+## Lab 8.2 — Build a package in a temporary directory
 
 <CodeLab
   id="lab-8-2-packages"
-  title="Using __name__ == '__main__' cleanly"
-  starterCode={`print("current __name__:", __name__)
+  title="__init__.py, __all__, __main__ guard, relative imports"
+  starterCode={`import os, sys, types, importlib
+from pathlib import Path
 
-def summarize(items):
-    return {"count": len(items), "unique": len(set(items))}
+root = Path(os.environ.get("TMPDIR", "/tmp")) / "pkg_demo"
+pkg = root / "myapp"
+pkg.mkdir(parents=True, exist_ok=True)
+
+(pkg / "__init__.py").write_text('__all__ = ["run"]\\nVERSION = "0.1"\\nfrom .service import run\\n')
+(pkg / "service.py").write_text('from .storage import load\\n\\ndef run(key):\\n    return f"loaded {load(key)}"\\n')
+(pkg / "storage.py").write_text('DATA = {"a": 1}\\n\\ndef load(key):\\n    return DATA[key]\\n')
+(pkg / "__main__.py").write_text('from .service import run\\n\\nif __name__ == "__main__":\\n    print(run("a"))\\n')
+
+sys.path.insert(0, str(root))
+import myapp
+print("version:", myapp.VERSION)
+print("exports:", myapp.__all__)
+print("run:", myapp.run("a"))
+
+try:
+    myapp.run("missing")
+except KeyError as err:
+    print("KeyError from inside the package:", err)
+
+print("package file:", Path(myapp.__file__).name)
+print("has __init__:", (pkg / "__init__.py").exists())
+sys.path.remove(str(root))
+
+print("guard demo:", __name__ == "__main__")`}
+/>
+
+## Debugging challenge
+
+The script works when run directly and explodes when imported by the test suite. Predict the
+traceback.
+
+```python
+import sys
+
 
 def main():
-    print(summarize(["a", "b", "a", "c"]))
+    print("doing work")
+    sys.exit(0)          # exits the INTERPRETER, even when imported
+
+
+try:
+    main()               # no __main__ guard: this runs on import
+except SystemExit as exit_signal:
+    print("SystemExit caught by the caller, status:", exit_signal.code)
+
+
+def main_returns_status():
+    print("doing work for real")
+    return 0             # a library returns a status instead of exiting
+
 
 if __name__ == "__main__":
-    main()`}
-/>
+    raise SystemExit(main_returns_status())
+print("imported cleanly: no exit, no work")
+```
+
+
+Run that file and the process ends inside `main()`; import it and the same thing happens, which
+is why a test suite importing the module "just stops". The fix is two changes, both shown above:
+`main()` returns a status instead of calling `sys.exit`, and only the `__main__` branch converts
+that status into an exit code. A library that calls `sys.exit` cannot be tested, imported, or
+reused.
 
 ## Common mistakes
 
-- Running script logic directly at top level without `if __name__ == "__main__":`.
-- Putting huge amounts of business logic inside `__init__.py` (keep it focused on re-exports).
+| Symptom | Cause | Fix |
+|---|---|---|
+| `ImportError: attempted relative import with no known parent package` | Ran the file directly | `python -m pkg.module` |
+| Tests kill the process | `sys.exit()` at import time | Guard it; return status codes |
+| `from pkg import *` brings in junk | No `__all__` | Define `__all__` |
+| `AttributeError` on `import *` | `__all__` names a missing symbol | Fix the list at import time |
+| Package imports but is empty | Missing `__init__.py`, became a namespace package | Add `__init__.py` |
+| Slow imports | Heavy work in `__init__.py` | Move to functions |
+| Stale behaviour in a notebook | Module cached | Restart kernel / `importlib.reload` |
 
 ## Sources & verification notes
 
-- Synthesized from `B3` Ch.10 Items 85–86, `B4` Ch.10 (modules & packages), `B5` Ch.10, and Python 3.13 Tutorial §6.4 (`[LG]`).
+* Package layout with `__init__.py`, `__all__` semantics and its `AttributeError`, relative
+  imports, namespace packages (PEP 420), reload behaviour: `B4` Recipes 10.1–10.6,
+  PDF pp. 415–424.
+* Program structure, `__name__` guard, argument passing: `B5` Ch. 11, PDF pp. 235–259.
+* Module packages and imports: `B9` Ch. 24, PDF pp. 730–760.
+* Verified on CPython 3.11.2; the lab writes a real package into a temporary directory and
+  imports it, so nothing in the repository is modified.
