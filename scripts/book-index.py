@@ -152,6 +152,18 @@ TOPICS: dict[str, tuple[str, list[tuple[str, float]]]] = {
     "m12-l3c": ("Web, automation & data formats", [
         ("requests", 3), ("http", 3), ("flask", 4), ("django", 4), ("selenium", 4),
         ("beautifulsoup", 4), ("scraping", 4), ("smtplib", 3), ("sqlite", 4)]),
+    "m13-l1": ("Arrays, deques, stacks & queues", [
+        ("deque", 5), ("heapq", 5), ("priority queue", 5), ("queue", 3), ("stack", 2),
+        ("array", 3), ("memoryview", 4), ("appendleft", 4), ("popleft", 4),
+        ("big-o", 4), ("complexity", 3), ("o(1)", 3), ("o(n)", 3)]),
+    "m13-l2": ("Hash tables, trees & recursion", [
+        ("hash table", 5), ("hashable", 4), ("bucket", 3), ("collision", 3),
+        ("bisect", 5), ("binary search", 5), ("recursion", 4), ("recursive", 3),
+        ("binary tree", 5), ("traversal", 3), ("memoiz", 4), ("recursion limit", 4)]),
+    "m13-l3": ("Sorting, searching & complexity", [
+        ("sorting", 4), ("sorted", 3), ("sort key", 4), ("stable sort", 5),
+        ("quicksort", 5), ("merge sort", 5), ("insertion sort", 4), ("timsort", 5),
+        ("time complexity", 4), ("big o", 4), ("bisect", 3), ("nlargest", 4)]),
     "m12-l3d": ("Performance, C extensions & internals", [
         ("cython", 5), ("ctypes", 4), ("c extension", 5), ("extension module", 4),
         ("bytecode", 4), ("dis", 2), ("cpython internals", 4), ("optimiz", 2)]),

@@ -29,10 +29,10 @@ export function Logo() {
     <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Python Live home">
       <img src="/assets/bundle/green-dino.png" alt="" className="h-11 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
       <span className="leading-none">
-        <span className="block font-pixel text-[15px] tracking-wide">
+        <span className="block font-pixel text-[15px] tracking-wide whitespace-nowrap">
           PYTHON<span className="text-[#4ade80]">LIVE</span>
         </span>
-        <span className="block text-[11px] text-muted mt-1 font-display">
+        <span className="hidden sm:block text-[11px] text-muted mt-1 font-display whitespace-nowrap">
           a pixel workshop for Python
         </span>
       </span>
@@ -75,24 +75,36 @@ export function TopBar() {
           >
             Book atlas
           </Link>
+          <Link
+            href="/roadmap"
+            className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
+          >
+            Roadmap
+          </Link>
         </nav>
         {lesson && mod ? (
           <nav
             aria-label="Breadcrumb"
-            className="hidden xl:flex items-center gap-1.5 ml-4 text-sm min-w-0 border-2 border-line bg-surface2 px-3 py-2"
+            className="hidden min-[1440px]:flex items-center gap-1.5 ml-4 text-sm min-w-0 max-w-[520px] border-2 border-line bg-surface2 px-3 py-2"
           >
-            <span className="text-accent font-display font-semibold truncate max-w-64">
+            <span
+              className="text-accent font-display font-semibold truncate min-w-0 shrink"
+              title={`Module ${mod.order}: ${mod.title}`}
+            >
               Module {mod.order}: {mod.title}
             </span>
             <ChevronRight size={15} className="text-muted shrink-0" aria-hidden />
-            <span className="font-display font-semibold truncate">
+            <span
+              className="font-display font-semibold truncate min-w-0 shrink"
+              title={`Lesson ${mod.order}.${lesson.order}: ${lesson.shortTitle}`}
+            >
               Lesson {mod.order}.{lesson.order}: {lesson.shortTitle}
             </span>
           </nav>
         ) : null}
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <span
-            className="hidden md:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold"
+            className="hidden xl:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold whitespace-nowrap"
             title="Experience points: 100 per completed lesson"
           >
             <img src="/assets/bundle/xp-diamond.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
@@ -109,11 +121,11 @@ export function TopBar() {
             Lv {completed.length + 1}
           </button>
           <div
-            className="hidden sm:flex items-center gap-2"
+            className="hidden lg:flex shrink-0 items-center gap-2"
             title={`${completed.length} of ${ALL_LESSONS.length} lessons complete`}
           >
             <div
-              className="w-24 h-3.5 border-2 border-line bg-surface2"
+              className="w-20 xl:w-24 h-3.5 border-2 border-line bg-surface2 shrink-0"
               role="progressbar"
               aria-valuenow={pct}
               aria-valuemin={0}
@@ -125,7 +137,7 @@ export function TopBar() {
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <span className="text-xs font-display text-muted">
+            <span className="text-xs font-display text-muted whitespace-nowrap">
               {completed.length}/{ALL_LESSONS.length}
             </span>
           </div>

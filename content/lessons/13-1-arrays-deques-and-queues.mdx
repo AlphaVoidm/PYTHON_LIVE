@@ -1,0 +1,566 @@
+# Arrays, deques, stacks and queues: choosing a container by its cost
+
+Every container in the standard library is a different bargain. A `list` is a dynamic array: index
+anywhere in O(1), append in amortised O(1), but insert or delete at the front in O(n) because every
+element has to shift. A `collections.deque` is a doubly-linked block structure: O(1) at **both**
+ends, O(n) in the middle. `array.array` stores raw machine numbers instead of Python object
+pointers, and `heapq` maintains a partially ordered list so the smallest item is always at index 0.
+Choosing wrong is not a style issue — it is an algorithmic slowdown that shows up as "Python is
+slow" (`B4` Recipes 1.3–1.4, PDF pp. 25–31; `B2` Ch. 2, PDF pp. 105–118; `B3` Item 73,
+PDF pp. 360–363).
+
+<BigIdea>
+Pick the container whose <em>expensive</em> operations you never call. `list` for indexing and
+appending, <code>deque</code> for both ends, a heap for "give me the smallest now", a
+<code>dict</code>/<code>set</code> for lookup by value — and measure before believing any of it.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Adding/popping at either end of a `deque` is **O(1)**; the same at the front of a `list` is O(N) | `B4` Recipe 1.3, PDF p. 25 | The whole reason `deque` exists |
+| `heapq.nlargest` / `nsmallest` return the N extremes without sorting everything, and accept `key=` | `B4` Recipe 1.4, PDF p. 25 | Top-10 of a million rows |
+| `array.array` stores a typecode + raw values; as of 3.10 it has **no in-place sort** — rebuild with `sorted`, or keep it sorted with `bisect.insort` | `B2` Ch. 2, PDF p. 117 | Compact numeric storage |
+| `memoryview` is a **shared-memory** view: slicing it copies no bytes | `B2` p. 117 | Slicing a big array for free |
+| `sorted()` returns a **new list** and accepts any iterable; `list.sort()` mutates and returns `None`; `key`/`reverse` are keyword-only | `B2` p. 105 | Two APIs, one sort |
+| `list.index` is linear; searching a sorted list with `bisect` is logarithmic | `B3` Item 72, PDF pp. 357–359 | 1 M-item search ≈ a 20-item scan |
+| Re-sorting on every insert is **superlinear**: 2× the data cost 2.9×, 3× cost 6.8×, 4× cost 11× the time | `B3` Item 73, PDF p. 362 | The measured cost of the wrong container |
+| `heapq` gives a priority queue: `heappush`/`heappop` keep the smallest item at `h[0]` | `B3` Item 73, PDF pp. 360–363 | Schedulers, Dijkstra, merging |
+| `OrderedDict` keeps insertion order by maintaining a doubly linked list internally | `B4` Recipe 1.2, PDF p. 31 | A node-based structure you already use |
+| Ordered dictionaries "keep keys redundantly in a linked list to support sequence operations", at a space and speed cost | `B9` Ch. 8, PDF p. 308 | Why `dict` beat `OrderedDict` on memory |
+
+## The wrong container, measured
+
+```python
+import timeit
+
+setup = "from collections import deque; d = list(range(2000)); q = deque(d)"
+
+list_front = timeit.timeit("d.insert(0, -1); d.pop(0)", setup=setup, number=2000)
+deque_ends = timeit.timeit("q.appendleft(-1); q.popleft()", setup=setup, number=2000)
+list_end = timeit.timeit("d.append(-1); d.pop()", setup=setup, number=2000)
+
+print(f"list at front : {list_front:.3f}s")
+print(f"deque at front: {deque_ends:.4f}s")
+print(f"list at end   : {list_end:.4f}s")
+print(f"front-of-list is {list_front / deque_ends:.0f}x the cost of deque")
+```
+
+The `list` version is doing 2 000 shifts of ~2 000 pointers *per operation*. That is the O(n) the
+books keep pointing at (`B4` p. 25), and it is why a queue built on `list.pop(0)` crawls.
+
+## Stack and queue, built from the right parts
+
+```python
+from collections import deque
+
+# LIFO: a list is already a perfect stack.
+stack = []
+for ch in "abc":
+    stack.append(ch)
+print("pop order:", [stack.pop() for _ in range(3)])
+
+# FIFO: a deque, never a list.
+queue = deque(["ada", "grace", "alan"])
+queue.append("edsger")
+print("served:", queue.popleft(), "| next:", queue[0], "| waiting:", len(queue))
+queue.appendleft("barbara")
+print("jumped the queue:", queue.popleft())
+print("is deque empty?", not queue, "| remaining:", list(queue))
+```
+
+```python
+from collections import deque
+
+GRID = [
+    "S..#",
+    ".#.#",
+    "...#",
+    "#..E",
+]
+
+
+def neighbours(r, c):
+    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        rr, cc = r + dr, c + dc
+        if 0 <= rr < len(GRID) and 0 <= cc < len(GRID[0]) and GRID[rr][cc] != "#":
+            yield rr, cc
+
+
+def bfs(start, goal):
+    queue = deque([(start, 0)])
+    seen = {start}
+    while queue:
+        (r, c), dist = queue.popleft()      # FIFO => shortest path first
+        if (r, c) == goal:
+            return dist
+        for nxt in neighbours(r, c):
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append((nxt, dist + 1))
+    return None
+
+
+def dfs(start, goal):
+    stack = [(start, 0)]
+    seen = set()
+    while stack:
+        (r, c), dist = stack.pop()          # LIFO => depth first
+        if (r, c) == goal:
+            return dist
+        if (r, c) in seen:
+            continue
+        seen.add((r, c))
+        for nxt in neighbours(r, c):
+            stack.append((nxt, dist + 1))
+    return None
+
+
+print("BFS shortest path:", bfs((0, 0), (3, 3)))
+print("DFS first path   :", dfs((0, 0), (3, 3)))
+```
+
+Same graph, same three lines of traversal, two different containers. BFS returns the shortest path
+because a `deque.popleft()` serves the oldest discovery first; DFS does not, because `pop()` serves
+the newest.
+
+## Linked lists: the structure `deque` is made of
+
+A list is a **contiguous** array of pointers: index 5 is one multiplication away, but inserting at the
+front moves every pointer. A linked list is the opposite trade: each item is a node holding a value
+and a reference to the next node, so joining a node at the front is O(1) and cheap, while reaching
+index 5 means following five references. That is precisely the trade `deque` makes internally (a
+doubly linked list of fixed-size blocks), and it is the structure `OrderedDict` uses to remember
+order without renumbering keys (`B4` Recipe 1.2, p. 31; `B9` Ch. 8, p. 308).
+
+```python
+class Node:
+    __slots__ = ("value", "next")
+
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+
+class LinkedList:
+    """Singly linked: O(1) prepend, O(n) index, no reallocation on growth."""
+
+    def __init__(self, items=()):
+        self.head = None
+        self.size = 0
+        for item in items:
+            self.prepend(item)
+
+    def prepend(self, value):
+        self.head = Node(value, self.head)
+        self.size += 1
+
+    def __iter__(self):
+        node = self.head
+        while node is not None:
+            yield node.value
+            node = node.next
+
+    def __len__(self):
+        return self.size
+
+    def __contains__(self, value):
+        return any(item == value for item in self)
+
+    def reverse(self):
+        prev, node = None, self.head
+        while node is not None:
+            node.next, prev, node = prev, node, node.next
+        self.head = prev
+        return self
+
+    def __repr__(self):
+        return f"LinkedList({list(self)!r})"
+
+
+ll = LinkedList([1, 2, 3])
+print(ll, "| len:", len(ll), "| 2 in ll:", 2 in ll, "| 9 in ll:", 9 in ll)
+ll.prepend(0)
+print("after prepend:", ll)
+print("reversed in place:", ll.reverse())
+print("iterating twice is fine:", list(ll), list(ll))
+```
+
+Two things to notice. First, `prepend` touches a single pointer — a `list.insert(0, x)` would have
+moved every element. Second, `reverse` is the classic three-pointer walk (`prev, node, node.next`),
+and the simultaneous-assignment form is what keeps it from losing the tail: the right-hand side is
+evaluated before any assignment happens.
+
+Building the list by prepending reverses the input order (`LinkedList([1, 2, 3])` iterates as
+`0, 3, 2, 1` above). That is not a bug, it is the cost of O(1) insertion without a tail pointer —
+and it is the reason `deque` also keeps a `tail` reference:
+
+```python
+class Node:
+    __slots__ = ("value", "next")
+
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+
+class DequeList:
+    """Singly linked list with a tail pointer: O(1) at both ends, O(n) in the middle."""
+
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.size = 0
+
+    def append(self, value):
+        node = Node(value)
+        if self.tail is None:
+            self.head = self.tail = node
+        else:
+            self.tail.next = node
+            self.tail = node
+        self.size += 1
+
+    def popleft(self):
+        if self.head is None:
+            raise IndexError("popleft from empty deque")
+        node = self.head
+        self.head = node.next
+        if self.head is None:
+            self.tail = None
+        self.size -= 1
+        return node.value
+
+    def __iter__(self):
+        node = self.head
+        while node is not None:
+            yield node.value
+            node = node.next
+
+    def __len__(self):
+        return self.size
+
+
+dq = DequeList()
+for item in ("a", "b", "c"):
+    dq.append(item)
+print("after appends:", list(dq))
+print("popleft:", dq.popleft(), "->", list(dq), "| len:", len(dq))
+try:
+    DequeList().popleft()
+except IndexError as err:
+    print("empty:", err)
+```
+
+Now the honest comparison, measured rather than asserted:
+
+```python
+import timeit
+from collections import deque
+
+
+class Node:
+    __slots__ = ("value", "next")
+
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.size = 0
+
+    def prepend(self, value):
+        self.head = Node(value, self.head)
+        self.size += 1
+
+
+def build_linked(n=2000):
+    ll = LinkedList()
+    for i in range(n):
+        ll.prepend(i)
+    return ll
+
+
+def build_list_front(n=2000):
+    out = []
+    for i in range(n):
+        out.insert(0, i)
+    return out
+
+
+def build_deque(n=2000):
+    d = deque()
+    for i in range(n):
+        d.appendleft(i)
+    return d
+
+
+for label, fn in (
+    ("linked prepend", build_linked),
+    ("list insert(0)", build_list_front),
+    ("deque appendleft", build_deque),
+):
+    print(f"{label:18} {timeit.timeit(fn, number=20):.4f}s")
+
+ll = build_linked(4)
+print("third node by hand:", ll.head.next.next.value, "(3 pointer hops)")
+numbers = [10, 20, 30, 40]
+print("list index 2      :", numbers[2], "(1 hop - but the front inserts cost O(n) each)")
+```
+
+Hand-written linked lists in pure Python lose to `list` and `deque` for almost every real workload,
+because each node is a Python object (allocation, refcount traffic, cache misses) while `deque`'s
+blocks are C arrays. Use the linked list to **understand** the trade; use `deque` to get it.
+
+## `array` and `memoryview`: when the numbers are the data
+
+```python
+from array import array
+import sys
+
+values = array("i", [3, 1, 4, 1, 5, 9, 2, 6])
+print(values, values.typecode, values.itemsize, "bytes/itemsize")
+print("array bytes:", sys.getsizeof(values), "| list bytes:", sys.getsizeof(list(values)))
+
+# array has no .sort() (3.10) — rebuild it, or keep it sorted with insort:
+sorted_values = array(values.typecode, sorted(values))
+print("sorted:", sorted_values)
+
+view = memoryview(values)
+slice_view = view[2:5]
+slice_list = values[2:5]
+print("memoryview slice:", slice_view.tolist(), "| copies nothing:", slice_view.obj is values)
+print("list slice:", slice_list)
+```
+
+`B2` p. 117 is explicit about both facts: no in-place sort on `array` as of 3.10, and `memoryview`
+slices share memory instead of copying bytes. That is the trick behind parsing large binary buffers
+without doubling memory.
+
+```python
+from array import array
+
+buf = array("d", [0.0] * 4)
+view = memoryview(buf)          # already "d"-typed; cast() is only for byte buffers
+view[0] = 1.5
+view[3] = 2.0
+print("buffer changed through the view:", list(buf))
+print("view is writable:", not view.readonly, "| format:", view.format)
+
+raw = bytearray(16)
+as_doubles = memoryview(raw).cast("d")
+as_doubles[1] = 3.5
+print("bytes reinterpreted as doubles:", list(as_doubles), "| raw bytes:", len(raw))
+```
+
+## Heaps: "smallest item now" without sorting
+
+```python
+import heapq
+
+nums = [42, 7, 19, 3, 88, 21]
+print("two largest :", heapq.nlargest(2, nums))
+print("three smallest:", heapq.nsmallest(3, nums))
+
+rows = [
+    {"name": "widget", "qty": 3},
+    {"name": "gadget", "qty": 11},
+    {"name": "doohickey", "qty": 7},
+]
+print("top by qty:", heapq.nlargest(2, rows, key=lambda r: r["qty"]))
+
+heap = []
+for value in (5, 1, 8, 3):
+    heapq.heappush(heap, value)
+print("heap array:", heap, "| peek:", heap[0])
+print("popped in order:", [heapq.heappop(heap) for _ in range(4)])
+
+existing = [9, 4, 7, 1]
+heapq.heapify(existing)
+print("heapified in place:", existing)
+```
+
+A heap is a **list** that satisfies `parent <= children`, so `h[0]` is always the minimum and
+`heappush`/`heappop` cost O(log n). It is not sorted: printing it gives a valid heap, not ascending
+order.
+
+```python
+import heapq
+import itertools
+
+counter = itertools.count()          # tie-breaker: keeps comparisons on numbers only
+queue = []
+
+
+def schedule(priority, label):
+    heapq.heappush(queue, (priority, next(counter), label))
+
+
+schedule(2, "email")
+schedule(1, "deploy")
+schedule(2, "backup")
+schedule(1, "pager")
+
+while queue:
+    priority, _, label = heapq.heappop(queue)
+    print(f"priority {priority}: {label}")
+```
+
+The `(priority, counter, payload)` triple is the standard fix for `TypeError: '<' not supported`
+when two items share a priority and the payloads are not comparable — the same comparison rule that
+`B3` Item 14 warns about for `sorted` (`B3` p. 53).
+
+## The measured cost of re-sorting on every insert
+
+```python
+import heapq
+import random
+import timeit
+
+random.seed(3)
+
+
+def sorted_insert(n):
+    data = [random.randrange(10_000) for _ in range(n)]
+    queue = []
+    for value in data:
+        queue.append(value)
+        queue.sort()
+    return queue
+
+
+def heap_insert(n):
+    data = [random.randrange(10_000) for _ in range(n)]
+    queue = []
+    for value in data:
+        heapq.heappush(queue, value)
+    return queue
+
+
+for n in (400, 800):
+    sort_time = min(timeit.repeat(lambda: sorted_insert(n), number=1, repeat=3))
+    heap_time = min(timeit.repeat(lambda: heap_insert(n), number=1, repeat=3))
+    print(f"n={n:4d}  sort-every-insert {sort_time:.4f}s   heap {heap_time:.4f}s"
+          f"   ratio {sort_time / heap_time:.1f}x")
+```
+
+`B3` Item 73 measures exactly this shape (PDF p. 362: 2× data → 2.9× time, 4× data → 11× time) and
+concludes with the heap. The absolute numbers here are machine-specific; the *growth* is the point.
+
+## Lab 13.1 — three containers, three costs
+
+<CodeLab
+  id="lab-13-1-containers"
+  title="Stack, queue, heap, and a real measurement"
+  starterCode={`import heapq, timeit, random
+from collections import deque
+from array import array
+
+# 1) stack (LIFO) with a list
+stack = []
+for c in "hello":
+    stack.append(c)
+print("stack pop:", "".join(stack.pop() for _ in range(len(stack))))
+
+# 2) queue (FIFO) with a deque
+q = deque(range(5))
+q.append(5); q.appendleft(-1)
+print("queue:", list(q), "->", [q.popleft() for _ in range(3)])
+
+# 3) priority queue with heapq
+tasks = []
+for priority, name in [(3, "docs"), (1, "hotfix"), (2, "review")]:
+    heapq.heappush(tasks, (priority, name))
+print("priority order:", [heapq.heappop(tasks)[1] for _ in range(len(tasks))])
+
+# 4) top-N without a full sort
+random.seed(1)
+scores = [random.randint(0, 100) for _ in range(1000)]
+print("top 3:", heapq.nlargest(3, scores), "| sorted()[:3]:", sorted(scores)[-3:])
+
+# 5) measure front-of-list vs deque
+setup = "from collections import deque; d = list(range(1000)); q = deque(d)"
+a = timeit.timeit("d.insert(0, 0); d.pop(0)", setup=setup, number=500)
+b = timeit.timeit("q.appendleft(0); q.popleft()", setup=setup, number=500)
+print(f"list front {a:.4f}s vs deque {b:.4f}s -> {a/b:.0f}x")
+
+# 6) compact numeric storage
+arr = array("h", [0] * 5)
+mv = memoryview(arr)
+mv[0] = 7
+print("array:", arr.tolist(), "| typecode:", arr.typecode, "| itemsize:", arr.itemsize)`}
+/>
+
+## Debugging challenge
+
+The scheduler drops tasks. Predict the exact error.
+
+```python
+# expected-error — TypeError
+import heapq
+
+heap = []
+heapq.heappush(heap, (1, {"name": "deploy"}))
+heapq.heappush(heap, (1, {"name": "backup"}))
+print(heapq.heappop(heap))
+```
+
+`TypeError: '<' not supported between instances of 'dict' and 'dict'` — the two tuples share priority
+`1`, so the heap falls through to comparing their second elements, and dicts have no ordering. The
+heap only needs *some* total order. The fix is a tie-breaker that is always comparable:
+
+```python
+import heapq
+import itertools
+
+counter = itertools.count()
+heap = []
+for label in ("deploy", "backup"):
+    heapq.heappush(heap, (1, next(counter), label))
+print(heapq.heappop(heap))
+print(heapq.heappop(heap))
+```
+
+Same failure mode with objects that define no `__lt__` (`B3` Item 14, p. 53), and the same fix.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Queue crawls as it grows | `list.pop(0)` / `list.insert(0, ...)` | `collections.deque` |
+| `TypeError: '<' not supported` in a heap | Equal priorities, incomparable payloads | `(priority, counter, payload)` |
+| Iterating a heap expecting sorted output | A heap is partially ordered only | `heappop` repeatedly, or `sorted()` |
+| `AttributeError: 'array' object has no attribute 'sort'` | `array` has no in-place sort (3.10) | `array(tc, sorted(a))`, or `bisect.insort` |
+| `memoryview` slice changes the original | That is the feature | `.tobytes()` / `list()` to copy |
+| Stack overflows or grows forever | Unbalanced push/pop | Assert length, or use `deque(maxlen=...)` |
+| O(1) lookup expected from a list | Lists are positional, not hashed | `dict`/`set` |
+| Slicing a huge array doubles memory | `a[:]` copies | `memoryview(a)[...]` |
+| Linked-list iteration is reversed | Built by `prepend` only, no tail pointer | Add a `tail`, or use `deque` |
+| `NoneType has no attribute 'next'` | Walking past the last node | Loop on `while node is not None` |
+
+## Sources & verification notes
+
+* `deque` O(1) at both ends versus list O(N) at the front: `B4` Recipe 1.3, PDF p. 25.
+* `OrderedDict`'s internal doubly linked list: `B4` Recipe 1.2, PDF p. 31 ("An OrderedDict internally
+  maintains a doubly linked list that orders the keys"), and `B9` Ch. 8, PDF p. 308 ("keys are kept
+  redundantly in a linked list to support sequence operations", at a space and speed cost). Those two
+  sentences are the reason the linked-list section exists: it is a structure you already rely on
+  through `OrderedDict`, not an academic exercise. The `Node`/`LinkedList`/`DequeList` classes and
+  their benchmark are course-written and are checked against `deque` in the same block.
+  `heapq.nlargest`/`nsmallest` with `key=`: `B4` Recipe 1.4, PDF p. 25. `OrderedDict`'s internal
+  doubly linked list: `B4` Recipe 1.2, PDF p. 31.
+* `array` typecodes and the missing in-place sort, `bisect.insort` to keep sorted, `memoryview`
+  shared-memory slices: `B2` Ch. 2, PDF p. 117. `sorted` vs `list.sort`, keyword-only `key` and
+  `reverse`: `B2` p. 105.
+* Linear `list.index` vs logarithmic `bisect_left`, with the 1 000 000-item / 20-item comparison:
+  `B3` Item 72, PDF pp. 357–359.
+* `heapq` priority queues, the tuple-ordering requirement, and the measured superlinear cost of
+  sort-after-every-insert: `B3` Item 73, PDF pp. 360–363. `TypeError: '<' not supported` from
+  sorting objects without `__lt__`: `B3` Item 14, PDF p. 53.
+* Every block above is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the
+  `expected-error` block is asserted to raise exactly `TypeError`, and the timing blocks are sized
+  to finish in well under a second.

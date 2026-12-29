@@ -1,0 +1,537 @@
+# Hash tables, sorted arrays, trees, and recursion
+
+Three structures answer "where is it?" three different ways. A **hash table** computes a bucket from
+the key and gets O(1) average lookup, at the cost of memory and unordered thinking. A **sorted array**
+keeps everything in order and answers with `bisect` in O(log n), at the cost of O(n) insertion. A
+**tree** keeps order *and* supports insertion, at the cost of O(log n) with pointer chasing. And
+**recursion** is the technique that makes tree code short enough to be worth the call-stack price.
+`B2` Ch. 3 (PDF pp. 141–173) is the hash-table chapter; `B3` Item 72 (PDF pp. 357–359) is the
+`bisect` chapter; `B4` p. 23 and `B6` p. 94 state the recursion limits and the base-case rule.
+
+<BigIdea>
+Choose by which operation dominates. Lookup-only → hash table. Sorted queries ("what is just above
+x?") → sorted array + <code>bisect</code>. Interleaved insert and ordered query → tree. Recursion is
+for structures that are defined recursively — trees, parsers, divide-and-conquer — and it must have
+a base case that provably fires.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `dict` and `set` are built on **hash tables**; they are "the engines behind Python's high-performance data structures" | `B2` Ch. 3, PDF p. 141 | O(1) average membership |
+| Every mapping class in the stdlib wraps a `dict`, so they all share its hash-table limitation | `B2` p. 150 | Custom mappings inherit the same constraints |
+| The hash-table internals section is in the online companion, not the PDF edition | `B2` p. 143 | Honest citation: diagrams are external |
+| Dict views can't be instantiated directly (`TypeError: cannot create 'dict_values' instances`), and `dict_keys`/`dict_items` implement set operations | `B2` p. 173 | Why `keys() & other` works |
+| Only immutable, hashable objects can be keys; `list`/`set`/`dict` cannot, `tuple` only if every item is hashable | `B5` Ch. 7, PDF p. 158 | The key table |
+| `list.index` is O(n); `bisect_left` is O(log n) — searching 1 M items costs about as much as scanning 20 | `B3` Item 72, PDF p. 358 | The 1028× benchmark on p. 359 |
+| `bisect.insort` inserts into a sorted sequence while keeping it sorted | `B3` p. 359; `B2` p. 117 | Sorted array as a live index |
+| `bisect` works with any sequence-like object, not just `list` | `B3` p. 359 | Custom containers get binary search free |
+| Recursion "really isn't a strong Python feature due to the inherent recursion limit" | `B4` Recipe 1.1, PDF p. 23 | Prefer loops unless the data is recursive |
+| A recursive function must stop when its base condition is met | `B6` §2.7, PDF p. 94 | Missing base case = `RecursionError` |
+| Tree traversal can be re-implemented **without recursion** with generators/iterators (visitor pattern) | `B4` Recipe 8.22, PDF p. 329 | Explicit stacks instead of deep calls |
+
+## A hash table you can see
+
+```python
+class HashTable:
+    """Separate chaining: buckets + a list per bucket. The real dict is smarter."""
+
+    def __init__(self, size=8):
+        self.size = size
+        self.buckets = [[] for _ in range(size)]
+        self.items = 0
+
+    def _bucket(self, key):
+        return self.buckets[hash(key) % self.size]
+
+    def put(self, key, value):
+        bucket = self._bucket(key)
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket[i] = (key, value)
+                return "replaced"
+        bucket.append((key, value))
+        self.items += 1
+        if self.items > self.size:          # crude load factor
+            self._resize()
+        return "inserted"
+
+    def get(self, key, default=None):
+        for k, v in self._bucket(key):
+            if k == key:
+                return v
+        return default
+
+    def _resize(self):
+        old = self.buckets
+        self.size *= 2
+        self.buckets = [[] for _ in range(self.size)]
+        self.items = 0
+        for bucket in old:
+            for k, v in bucket:
+                self.put(k, v)
+
+    def load(self):
+        return self.items / self.size
+
+
+t = HashTable(size=4)
+for word in ("a", "b", "c", "d", "e", "f"):
+    print(word, t.put(word, word.upper()))
+print("get c:", t.get("c"), "| missing:", t.get("zzz"))
+print("buckets:", t.size, "| items:", t.items, "| load factor:", round(t.load(), 2))
+print("collisions in bucket 0:", len(t.buckets[0]))
+```
+
+The two things a real `dict` does that this toy does not: open addressing with a probing sequence
+(instead of chaining), and resizing to a prime-ish size while preserving insertion order (`B2`
+p. 143 points to the diagrams; the guarantees are in the language reference).
+
+```python
+import timeit
+
+setup = "small = list(range(10_000)); big = set(range(10_000))"
+membership_list = timeit.timeit("9_999 in small", setup=setup, number=2000)
+membership_set = timeit.timeit("9_999 in big", setup=setup, number=2000)
+print(f"list membership {membership_list:.4f}s | set membership {membership_set:.5f}s")
+print(f"set is {membership_list / membership_set:.0f}x faster on 10 000 items")
+```
+
+That gap *is* the hash table: `in` on a list compares up to n objects, `in` on a set hashes once.
+The cost model changes when the keys are expensive to hash — hashing a long string is O(len), so
+caching the hash inside your own objects matters.
+
+## Sorted arrays and `bisect`
+
+```python
+import bisect
+
+data = [10, 20, 20, 20, 30, 40]
+print("bisect_left(20): ", bisect.bisect_left(data, 20))    # first position >= 20
+print("bisect_right(20):", bisect.bisect_right(data, 20))   # first position > 20
+print("insert 25 at:", bisect.bisect(data, 25))
+print("closest to 21:", data[bisect.bisect_left(data, 21)])
+
+values = [3, 1, 4, 1, 5]
+values.sort()
+bisect.insort(values, 2)
+bisect.insort(values, 6)
+print("kept sorted:", values)
+```
+
+```python
+import bisect
+import timeit
+
+setup = "import bisect; data = list(range(100_000))"
+linear = timeit.timeit("data.index(99999)", setup=setup, number=200)
+logarithmic = timeit.timeit("bisect.bisect_left(data, 99999)", setup=setup, number=200)
+print(f"list.index {linear:.4f}s | bisect_left {logarithmic:.5f}s"
+      f" | {linear / logarithmic:.0f}x")
+```
+
+`B3` p. 358 states the rule precisely: searching a 1 000 000-item list with `bisect` costs about the
+same as scanning 20 items linearly, because log₂(10⁶) ≈ 19.93. The benchmark on p. 359 reports
+1 028.7×.
+
+```python
+import bisect
+from datetime import date
+
+# A sorted log by timestamp: find the window without scanning it.
+entries = [
+    (date(2026, 1, 1), "boot"),
+    (date(2026, 1, 5), "deploy"),
+    (date(2026, 1, 9), "incident"),
+    (date(2026, 1, 14), "patch"),
+]
+keys = [d for d, _ in entries]
+lo = bisect.bisect_left(keys, date(2026, 1, 5))
+hi = bisect.bisect_right(keys, date(2026, 1, 9))
+print("window:", entries[lo:hi])
+print("first entry on/after 2026-01-10:", entries[bisect.bisect_left(keys, date(2026, 1, 10))])
+```
+
+## A binary search tree, and what it buys
+
+```python
+class Node:
+    __slots__ = ("key", "value", "left", "right")
+
+    def __init__(self, key, value):
+        self.key, self.value = key, value
+        self.left = self.right = None
+
+
+class BST:
+    def __init__(self):
+        self.root = None
+        self.size = 0
+
+    def insert(self, key, value=None):
+        value = key if value is None else value
+        if self.root is None:
+            self.root = Node(key, value)
+            self.size += 1
+            return
+        node = self.root
+        while True:
+            if key == node.key:
+                node.value = value
+                return
+            side = "left" if key < node.key else "right"
+            child = getattr(node, side)
+            if child is None:
+                setattr(node, side, Node(key, value))
+                self.size += 1
+                return
+            node = child
+
+    def search(self, key):
+        node, depth = self.root, 0
+        while node is not None:
+            depth += 1
+            if key == node.key:
+                return node.value, depth
+            node = node.left if key < node.key else node.right
+        return None, depth
+
+    def inorder(self):
+        out, stack, node = [], [], self.root
+        while stack or node:                 # iterative: no recursion limit here
+            while node:
+                stack.append(node)
+                node = node.left
+            node = stack.pop()
+            out.append(node.key)
+            node = node.right
+        return out
+
+
+tree = BST()
+for key in (50, 30, 70, 20, 40, 60, 80):
+    tree.insert(key)
+print("inorder:", tree.inorder(), "| size:", tree.size)
+print("search 40:", tree.search(40))
+print("search 45:", tree.search(45), "(value, comparisons)")
+tree.insert(40, "updated")
+print("update in place:", tree.search(40))
+print("height for sorted input:", end=" ")
+skewed = BST()
+for key in range(1, 8):
+    skewed.insert(key)
+print(skewed.search(7)[1], "comparisons — a linked list in disguise")
+```
+
+That last line is the honest caveat: an unbalanced BST built from sorted data degenerates to a
+linked list, O(n) per lookup. Real implementations self-balance (red-black, AVL) or use a B-tree;
+Python's stdlib gives you `bisect` on a sorted list instead, which is why `B3` Item 72 exists.
+
+```python
+import bisect
+
+# The stdlib alternative to a BST: sorted list + insort + bisect.
+index = []
+for key in (50, 30, 70, 20, 40):
+    bisect.insort(index, key)
+print("sorted list:", index)
+position = bisect.bisect_left(index, 40)
+print("found 40 at", position, "| neighbours:", index[max(0, position - 1):position + 2])
+```
+
+## Recursion: base case first
+
+```python
+import sys
+
+print("recursion limit:", sys.getrecursionlimit())
+
+
+def factorial(n):
+    if n <= 1:                 # base case MUST be reachable
+        return 1
+    return n * factorial(n - 1)
+
+
+print([factorial(n) for n in range(6)])
+
+
+def countdown(n):
+    if n == 0:
+        print("liftoff")
+        return
+    print(n, end=" ")
+    countdown(n - 1)
+
+
+countdown(5)
+
+try:
+    factorial(10_000)          # no tail-call optimisation in Python
+except RecursionError as err:
+    print("RecursionError:", err)
+```
+
+`B4` p. 23 warns that recursion is not a strong Python feature because of the limit, and `B6` p. 94
+insists the base case must stop the descent. Both are visible above: `factorial(10_000)` never
+returns, it raises.
+
+```python
+import sys
+
+sys.setrecursionlimit(3000)
+
+
+def depth(n):
+    if n == 0:
+        return 0
+    return 1 + depth(n - 1)
+
+
+print("depth 2500:", depth(2500))
+try:
+    depth(2900)
+except RecursionError as err:
+    print("still limited by the C stack:", err)
+```
+
+Raising the limit is not a fix: CPython's recursion depth is bounded by the C stack, and each Python
+frame costs C frames too. The fix is to convert the recursion into an explicit stack.
+
+```python
+def factorial_loop(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+
+print("loop factorial:", factorial_loop(25) == __import__("math").factorial(25))
+
+# Recursive traversal -> explicit stack (B4 Recipe 8.22's "without recursion" idea)
+TREE = {"value": 1, "children": [
+    {"value": 2, "children": [{"value": 4, "children": []}]},
+    {"value": 3, "children": [{"value": 5, "children": []}, {"value": 6, "children": []}]},
+]}
+
+
+def walk_recursive(node):
+    yield node["value"]
+    for child in node["children"]:
+        yield from walk_recursive(child)
+
+
+def walk_iterative(node):
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        yield current["value"]
+        stack.extend(reversed(current["children"]))
+
+
+print("recursive:", list(walk_recursive(TREE)))
+print("iterative:", list(walk_iterative(TREE)))
+```
+
+Generators give you the best of both: the recursive form reads like the data, and `yield from`
+keeps it lazy (`B4` p. 329 shows the visitor pattern built this way).
+
+## Memoisation: recursion that stays cheap
+
+```python
+from functools import lru_cache
+import sys
+
+calls = 0
+
+
+def fib_naive(n):
+    global calls
+    calls += 1
+    return n if n < 2 else fib_naive(n - 1) + fib_naive(n - 2)
+
+
+print("fib(18):", fib_naive(18), "| calls:", calls)
+
+calls = 0
+
+
+@lru_cache(maxsize=None)
+def fib_memo(n):
+    global calls
+    calls += 1
+    return n if n < 2 else fib_memo(n - 1) + fib_memo(n - 2)
+
+
+print("fib(60):", fib_memo(60), "| calls:", calls)
+print("cache info:", fib_memo.cache_info())
+print("recursion limit still applies to depth, not count:", sys.getrecursionlimit())
+```
+
+Memoisation turns the O(2ⁿ) call tree into O(n) states. It only works for **pure** functions with
+hashable arguments — the same rule as Module 11's profiling lesson. For fib you can also drop
+recursion entirely with two variables, which is O(1) memory:
+
+```python
+def fib_iterative(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+print([fib_iterative(n) for n in (0, 1, 2, 10, 50)])
+```
+
+## Lab 13.2 — hashing, bisecting, and a tree without recursion
+
+<CodeLab
+  id="lab-13-2-structures"
+  title="Three ways to find the same value"
+  starterCode={`import bisect, timeit
+from collections import Counter
+
+# 1) hash table behaviour: keys must be hashable
+table = {}
+for key in (1, "a", (1, 2), frozenset({3})):
+    table[key] = True
+print("hashable keys accepted:", len(table))
+for key in ([1], {1: 2}, {1, 2}):
+    try:
+        table[key] = True
+    except TypeError as err:
+        print("rejected:", type(key).__name__, "->", err)
+
+# 2) membership cost
+setup = "data = list(range(5000)); as_set = set(data); as_dict = {v: v for v in data}"
+lin = timeit.timeit("4999 in data", setup=setup, number=1000)
+st = timeit.timeit("4999 in as_set", setup=setup, number=1000)
+print(f"list {lin:.4f}s | set {st:.5f}s")
+
+# 3) sorted array + bisect
+logs = [(1, "boot"), (4, "deploy"), (7, "incident"), (9, "patch")]
+keys = [k for k, _ in logs]
+print("window 4..7:", logs[bisect.bisect_left(keys, 4):bisect.bisect_right(keys, 7)])
+bisect.insort(keys, 5)
+print("after insort:", keys)
+
+# 4) iterative BST walk
+class Node:
+    __slots__ = ("key", "left", "right")
+    def __init__(self, key):
+        self.key, self.left, self.right = key, None, None
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    node = root
+    while True:
+        if key == node.key:
+            return root
+        side = "left" if key < node.key else "right"
+        nxt = getattr(node, side)
+        if nxt is None:
+            setattr(node, side, Node(key))
+            return root
+        node = nxt
+
+root = None
+for k in (8, 3, 10, 1, 6, 14, 4):
+    root = insert(root, k)
+
+out, stack, node = [], [], root
+while stack or node:
+    while node:
+        stack.append(node); node = node.left
+    node = stack.pop(); out.append(node.key); node = node.right
+print("inorder:", out)
+
+# 5) recursion + memoisation
+import sys
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def paths(m, n):
+    if m == 1 or n == 1:
+        return 1
+    return paths(m - 1, n) + paths(m, n - 1)
+
+print("grid paths 4x4:", paths(4, 4), "| limit:", sys.getrecursionlimit())
+
+# 6) counting with a hash table
+print(Counter("mississippi").most_common(2))`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — RecursionError
+def total(items):
+    return items[0] + total(items[1:])
+
+
+print(total([1, 2, 3, 4]))
+```
+
+There is no base case: `items` eventually becomes `[]`, and `items[0]` raises `IndexError`… except
+the recursion limit is hit first, so CPython raises
+`RecursionError: maximum recursion depth exceeded`. Two lessons in one line: a recursive function
+must check its terminating condition **before** recursing, and "almost right" recursion fails loudly
+rather than returning a wrong number. The fix:
+
+```python
+def total(items):
+    if not items:                 # base case first
+        return 0
+    head, *tail = items           # B4 p.23's head/tail split
+    return head + total(tail)
+
+
+print(total([1, 2, 3, 4]))
+
+# ... and the version you should actually ship, because it does not grow the stack:
+def total_loop(items):
+    result = 0
+    for item in items:
+        result += item
+    return result
+
+
+print(total_loop([1, 2, 3, 4]))
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `RecursionError` | Missing/never-reached base case | Check the base case first; convert to a loop |
+| `TypeError: unhashable type` | List/set/dict used as a key | `tuple(...)`/`frozenset(...)` |
+| `bisect` returns nonsense | Input not sorted | Sort first, keep sorted with `insort` |
+| BST lookups degrade to O(n) | Sorted input, no balancing | Randomise, self-balance, or use `bisect` |
+| Two equal objects in a set | `__eq__` without `__hash__` (or vice versa) | Define both consistently |
+| Mutable key silently lost | Key mutated after insertion | Keys must be immutable in effect |
+| Memoisation returns stale values | Impure function cached | Cache only pure functions |
+| `setrecursionlimit` crashes the process | C stack exhausted | Iterate with an explicit stack |
+
+## Sources & verification notes
+
+* `dict`/`set` as hash-table engines, and the chapter's coverage of dict variants and hash-table
+  consequences: `B2` Ch. 3, PDF pp. 141–142. The internals/diagram section moved to the online
+  companion: `B2` p. 143. All stdlib mapping classes wrap a `dict` and share its limitations:
+  `B2` p. 150. Views are not instantiable and `dict_keys`/`dict_items` support set operations:
+  `B2` p. 173.
+* Keys must be immutable and hashable (the full type table): `B5` Ch. 7, PDF p. 158.
+* `bisect_left` logarithmic search, the log₂(10⁶) ≈ 19.93 argument, the 5.37 s → 0.0052 s
+  (1 028.7×) benchmark, `insort`, and "any sequence-like object": `B3` Item 72,
+  PDF pp. 357–359. `array` + `bisect.insort` for a live sorted index: `B2` p. 117.
+* "Recursion really isn't a strong Python feature due to the inherent recursion limit", plus the
+  head/tail split idiom: `B4` Recipe 1.1, PDF p. 23. Recursion must stop at its base condition
+  (factorial worked example): `B6` §2.7, PDF p. 94. Tree traversal without recursion via
+  generators/iterators: `B4` Recipe 8.22, PDF p. 329.
+* The hash table, BST and iterative-traversal implementations in this lesson are written for the
+  course (the books describe the behaviour, not a from-scratch implementation); they are verified by
+  `scripts/verify-lessons.py` on CPython 3.11.2, and the `expected-error` block is asserted to raise
+  exactly `RecursionError`.

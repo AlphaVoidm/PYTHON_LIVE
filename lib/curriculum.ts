@@ -445,6 +445,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "algorithms",
+    order: 13,
+    title: "Data structures & algorithms",
+    tagline: "cost models that decide design",
+    description:
+      "The container costs that decide whether a program scales: arrays vs deques, heaps, hash tables, sorted arrays with bisect, binary search trees, recursion and its limits, and what sorting actually guarantees.",
+    lessons: [
+      lesson(
+        "algorithms",
+        1,
+        "arrays-deques-and-queues",
+        "Arrays & queues",
+        "Arrays, deques, stacks and queues",
+        "Choosing a container by its cost: O(1) ends with deque, heaps for 'smallest now', array and memoryview for raw data.",
+      ),
+      lesson(
+        "algorithms",
+        2,
+        "hash-tables-trees-and-recursion",
+        "Hashing & trees",
+        "Hash tables, trees, and recursion",
+        "How dict/set find a key, when bisect beats a tree, and why recursion needs a base case and a limit.",
+      ),
+      lesson(
+        "algorithms",
+        3,
+        "sorting-and-complexity",
+        "Sorting & complexity",
+        "Sorting, searching, and measurable complexity",
+        "key vs comparator, stability, sort-once-then-bisect, top-N with a heap, and the complexities behind it.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

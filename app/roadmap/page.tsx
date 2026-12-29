@@ -1,0 +1,176 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Check, Circle, Clock, MapPin } from "lucide-react";
+import { COVERAGE_TOTALS, ROADMAP_GROUPS, type CoverageStatus } from "@/lib/roadmap";
+
+export const metadata: Metadata = {
+  title: "Roadmap coverage — Python Live",
+  description:
+    "Every node of the roadmap.sh modern-Python map, marked as covered, partial or planned, with the lesson that teaches it.",
+};
+
+const STATUS_META: Record<
+  CoverageStatus,
+  { label: string; chip: string; icon: typeof Check; blurb: string }
+> = {
+  covered: {
+    label: "Taught",
+    chip: "border-good/70 bg-good/10 text-good",
+    icon: Check,
+    blurb: "a lesson teaches it end to end and its code runs in the verifier",
+  },
+  partial: {
+    label: "Touched",
+    chip: "border-gold/70 bg-gold/10 text-gold",
+    icon: MapPin,
+    blurb: "a lesson uses or names it, but does not teach it in depth yet",
+  },
+  planned: {
+    label: "To come",
+    chip: "border-line bg-surface2 text-muted",
+    icon: Clock,
+    blurb: "no lesson yet — the row says which module will carry it",
+  },
+};
+
+function StatusChip({ status }: { status: CoverageStatus }) {
+  const meta = STATUS_META[status];
+  const Icon = meta.icon;
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 border-2 px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider ${meta.chip}`}
+    >
+      <Icon size={13} strokeWidth={3} aria-hidden />
+      {meta.label}
+    </span>
+  );
+}
+
+export default function RoadmapPage() {
+  const t = COVERAGE_TOTALS;
+  const pctCovered = Math.round((t.covered / t.nodes) * 100);
+  const pctDone = Math.round(((t.covered + t.partial) / t.nodes) * 100);
+
+  return (
+    <div className="mx-auto max-w-[1100px] px-4 sm:px-6 py-10">
+      <header className="pixel-panel overflow-hidden">
+        <div className="px-5 py-4 border-b-2 border-line bg-surface2">
+          <p className="font-pixel text-[11px] tracking-widest text-accent">ROADMAP COVERAGE</p>
+          <h1 className="font-display text-3xl font-black mt-1">
+            The modern-Python map, node by node
+          </h1>
+        </div>
+        <div className="p-5 space-y-4 text-[15px] leading-relaxed">
+          <p>
+            This is the roadmap.sh <em>“Learn to become a modern Python developer”</em> map you
+            supplied, flattened into {t.nodes} checkable nodes. Each one is marked with what the
+            curriculum actually does with it — no more, no less.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="pixel-inset px-4 py-3">
+              <p className="font-display text-2xl font-black text-good">{t.covered}</p>
+              <p className="text-sm text-muted">taught end to end</p>
+            </div>
+            <div className="pixel-inset px-4 py-3">
+              <p className="font-display text-2xl font-black text-gold">{t.partial}</p>
+              <p className="text-sm text-muted">touched, not finished</p>
+            </div>
+            <div className="pixel-inset px-4 py-3">
+              <p className="font-display text-2xl font-black text-muted">{t.planned}</p>
+              <p className="text-sm text-muted">planned in Modules 14–15</p>
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center justify-between text-xs font-display text-muted mb-1.5">
+              <span>{pctCovered}% fully taught</span>
+              <span>{pctDone}% at least touched</span>
+            </div>
+            <div className="h-4 border-2 border-line bg-surface2" role="img" aria-label={`${pctCovered} percent of roadmap nodes fully taught`}>
+              <div className="h-full bg-good" style={{ width: `${pctCovered}%` }} />
+            </div>
+          </div>
+          <ul className="grid gap-1.5 text-sm text-muted">
+            {(Object.keys(STATUS_META) as CoverageStatus[]).map((key) => (
+              <li key={key} className="flex items-start gap-2">
+                <StatusChip status={key} />
+                <span className="pt-0.5">{STATUS_META[key].blurb}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </header>
+
+      <div className="mt-8 space-y-6">
+        {ROADMAP_GROUPS.map((group) => {
+          const counts = {
+            covered: group.nodes.filter((n) => n.status === "covered").length,
+            partial: group.nodes.filter((n) => n.status === "partial").length,
+            planned: group.nodes.filter((n) => n.status === "planned").length,
+          };
+          return (
+            <section key={group.id} aria-label={group.title} className="pixel-panel overflow-hidden">
+              <header className="flex flex-wrap items-center gap-3 px-4 py-3 border-b-2 border-line bg-surface2">
+                <h2 className="font-display text-lg font-bold">{group.title}</h2>
+                <span className="text-xs text-muted font-display">{group.branch}</span>
+                <span className="ml-auto flex items-center gap-2 text-[11px] font-display">
+                  <span className="text-good">{counts.covered} taught</span>
+                  <span className="text-gold">{counts.partial} touched</span>
+                  <span className="text-muted">{counts.planned} to come</span>
+                </span>
+              </header>
+              <ul className="divide-y-2 divide-line/60">
+                {group.nodes.map((node) => (
+                  <li key={node.label} className="px-4 py-3.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <StatusChip status={node.status} />
+                      <h3 className="font-display font-bold text-[15px]">{node.label}</h3>
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{node.note}</p>
+                    {node.lessons?.length ? (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {node.lessons.map((href) => (
+                          <Link
+                            key={href}
+                            href={href}
+                            className="inline-flex items-center gap-1 border border-line bg-surface2 px-2 py-0.5 text-[12px] text-accent hover:text-pyyellow hover:border-accent"
+                          >
+                            <Circle size={6} aria-hidden />
+                            {href.replace("/learn/", "")}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+
+      <section aria-label="What is still missing" className="pixel-panel mt-8 p-5">
+        <h2 className="font-display text-xl font-bold">What remains, concretely</h2>
+        <ol className="mt-3 space-y-2.5 text-[15px] leading-relaxed list-decimal pl-6 marker:text-accent marker:font-bold">
+          <li>
+            <strong>Module 13 — data structures &amp; algorithms: shipped.</strong> Arrays vs deques,
+            heaps, stacks/queues as ADTs, hand-built linked lists, hash-table internals, binary search
+            trees, recursion and its limits, sorting algorithms and their complexity.
+          </li>
+          <li>
+            <strong>Module 14 — tooling and delivery.</strong> Formatters and linters, Sphinx and
+            docstring conventions, poetry/uv/pyenv workflows, tox matrices, CI with GitHub Actions.
+          </li>
+          <li>
+            <strong>Module 15 — frameworks.</strong> A stdlib server first, then the sync
+            (WSGI) vs async (ASGI) split, FastAPI/Flask/Django and the async servers.
+          </li>
+        </ol>
+        <p className="mt-3 text-sm text-muted">
+          Rows above move to <strong>Taught</strong> only when the lesson exists and its code blocks
+          pass <code className="font-mono">scripts/verify-lessons.py</code>. Nothing is marked done
+          on the strength of a mention.
+        </p>
+      </section>
+    </div>
+  );
+}

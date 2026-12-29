@@ -32,8 +32,49 @@ function BigIdea({ title = "THE BIG IDEA", children }: { title?: string; childre
   );
 }
 
+/**
+ * Lesson tables are wide by nature (insight / page / why-it-matters). They are
+ * rendered inside a scroll container with a guaranteed minimum width, and code
+ * chips are allowed to wrap *inside cells only* — the global nowrap chip style
+ * otherwise collapses the middle column to one word per line and pushes the
+ * table under the right rail.
+ */
+function LessonTable({ children }: { children: ReactNode }) {
+  return (
+    <div
+      className="pixel-panel my-6 overflow-x-auto"
+      role="region"
+      aria-label="Table (scroll horizontally if it is wider than the page)"
+      tabIndex={0}
+    >
+      <table className="w-full min-w-[680px] border-collapse text-left text-[0.97rem] leading-relaxed [&_code]:whitespace-normal [&_code]:break-words">
+        {children}
+      </table>
+    </div>
+  );
+}
+
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    table: ({ children }) => <LessonTable>{children}</LessonTable>,
+    thead: ({ children }) => <thead className="bg-surface2">{children}</thead>,
+    tbody: ({ children }) => (
+      <tbody className="[&>tr:nth-child(even)]:bg-surface2/30 [&>tr:last-child>td]:border-b-0">
+        {children}
+      </tbody>
+    ),
+    tr: ({ children }) => <tr className="align-top">{children}</tr>,
+    th: ({ children }) => (
+      <th
+        scope="col"
+        className="border-b-2 border-line px-3 py-2.5 font-display text-[0.92rem] font-bold text-text [&:first-child]:min-w-[210px] [&:nth-child(2)]:min-w-[7.5rem]"
+      >
+        {children}
+      </th>
+    ),
+    td: ({ children }) => (
+      <td className="border-b border-line/70 px-3 py-2.5 align-top">{children}</td>
+    ),
     h2: ({ children }) => (
       <h2 className="font-display font-bold text-[1.4rem] leading-snug mt-12 mb-4 bg-surface2/80 border-2 border-line border-l-8 border-l-accent px-4 py-3">
         {children}
@@ -42,12 +83,14 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h3: ({ children }) => (
       <h3 className="font-display font-bold text-xl text-accent mt-9 mb-3">{children}</h3>
     ),
-    p: ({ children }) => <p className="my-4 leading-[1.8] text-[1.02rem]">{children}</p>,
+    p: ({ children }) => (
+      <p className="my-4 max-w-[92ch] leading-[1.8] text-[1.02rem]">{children}</p>
+    ),
     ul: ({ children }) => (
-      <ul className="my-4 space-y-2 leading-relaxed list-none pl-1">{children}</ul>
+      <ul className="my-4 max-w-[92ch] space-y-2 leading-relaxed list-none pl-1">{children}</ul>
     ),
     ol: ({ children }) => (
-      <ol className="my-4 space-y-2 leading-relaxed list-decimal pl-7 marker:text-accent marker:font-bold">{children}</ol>
+      <ol className="my-4 max-w-[92ch] space-y-2 leading-relaxed list-decimal pl-7 marker:text-accent marker:font-bold">{children}</ol>
     ),
     li: ({ children }) => (
       <li className="flex gap-2.5">

@@ -87,9 +87,9 @@ describe("viz truth models", () => {
 });
 
 describe("curriculum registry", () => {
-  it("registers twelve modules with three ordered lessons each", () => {
-    expect(MODULES).toHaveLength(12);
-    expect(ALL_LESSONS).toHaveLength(36);
+  it("registers thirteen modules with three ordered lessons each", () => {
+    expect(MODULES).toHaveLength(13);
+    expect(ALL_LESSONS).toHaveLength(39);
     for (const mod of MODULES) {
       expect(mod.lessons).toHaveLength(3);
       mod.lessons.forEach((lesson, i) => {
@@ -98,7 +98,7 @@ describe("curriculum registry", () => {
         expect(lesson.href).toBe(`/learn/${lesson.moduleSlug}/${lesson.slug}`);
       });
     }
-    // Module order 1..12 with the expected slugs, in order.
+    // Module order 1..13 with the expected slugs, in order.
     expect(MODULES.map((m) => m.slug)).toEqual([
       "foundations",
       "values",
@@ -112,7 +112,8 @@ describe("curriculum registry", () => {
       "iteration",
       "testing",
       "capstone",
+      "algorithms",
     ]);
-    expect(new Set(ALL_LESSONS.map((l) => l.slug)).size).toBe(36);
+    expect(new Set(ALL_LESSONS.map((l) => l.slug)).size).toBe(39);
   });
 });

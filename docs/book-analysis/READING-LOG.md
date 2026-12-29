@@ -94,3 +94,27 @@ plus two range citations that spanned several chapters (`B9 Ch. 22 pp. 730–760
 $ python3 scripts/audit-citations.py
 All chapter/page citations agree with the scanned outlines.
 ```
+
+## Module 13 — data structures & algorithms (closing the roadmap gap)
+
+The roadmap report (`/roadmap`, `lib/roadmap.ts`) counted 9 "planned" topic clusters.
+Three of them were algorithms, so they became Module 13 rather than staying a promise:
+
+| Lesson | File | Book loci verified by page grep |
+|---|---|---|
+| 13.1 Arrays, deques, stacks & queues | `content/lessons/13-1-arrays-deques-and-queues.mdx` | `B4` Recipes 1.2–1.4, PDF pp. 25–31 (`deque`, `heapq.nlargest`, `OrderedDict`'s doubly linked list); `B9` Ch. 8, p. 308 (keys kept in a linked list); `B2` p. 117 (`array` has no in-place sort, `memoryview`); `B3` Items 72–73, pp. 357–363 (heap priority queue) |
+| 13.2 Hash tables, trees & recursion | `content/lessons/13-2-hash-tables-trees-and-recursion.mdx` | `B2` Ch. 3, pp. 141–173 (hash internals, `Practical Consequences of How dict Works`); `B5` Ch. 7, p. 158 (immutable/hashable/key table); `B3` Item 72, pp. 357–359 (`bisect_left`); `B4` p. 23 (`RecursionError`), Recipe 8.22 p. 329 (recursion-free traversal); `B6` §2.7 p. 94 (base case); `B9` p. 607 (`Recursive Functions`) |
+| 13.3 Sorting, searching & complexity | `content/lessons/13-3-sorting-and-complexity.mdx` | `B2` Ch. 2, pp. 105–107 (`sorted` vs `list.sort`, `key`), p. 138 (key called once), p. 117 (`bisect.insort`); `B3` Item 14 p. 53 (`TypeError: '<' not supported`), Items 72–73 pp. 357–363; `B4` Recipe 1.4 p. 25 (`nlargest`); `B6` §6.1 p. 232 (NumPy quicksort) |
+
+Scan wiring: `scripts/book-index.py` gained the `m13-l1`/`m13-l2`/`m13-l3` topics, the
+whole 7,128-page corpus was re-scored (6,668 pages tagged, 93.5%), `scripts/atlas-build.py`
+regenerated `content/atlas/lesson-sources.json` (**42 topics, none empty**), and the three
+lessons render their "From the books" rail from that data.
+
+Verification state after Module 13: **446/446 executable blocks** pass on CPython 3.11.2
+(the pandas block in 12.3 still skips), citation audit zero findings, `tsc --noEmit`
+clean, vitest 9/9 (the registry test now expects 13 modules / 39 lessons).
+
+Roadmap status after Module 13: **35 covered / 6 partial / 6 planned (47 nodes)** — the
+remaining planned clusters are formatters+docs tooling (Module 14) and web frameworks
+(Module 15).

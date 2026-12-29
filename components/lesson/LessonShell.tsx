@@ -93,12 +93,22 @@ export default function LessonShell({
 
   return (
     <article ref={articleRef} className="mx-auto max-w-[1360px] px-4 sm:px-6 py-6 sm:py-8 scroll-mt-40">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted">
         <Link href="/curriculum" className="hover:text-accent font-display font-semibold">
           Learning path
         </Link>
-        <span aria-hidden> › </span>
-        <span>{moduleTitle}</span>
+        <span aria-hidden>›</span>
+        <Link
+          href="/curriculum"
+          className="hover:text-accent font-display font-semibold max-w-[38ch] truncate"
+          title={moduleTitle}
+        >
+          {moduleTitle}
+        </Link>
+        <span aria-hidden>›</span>
+        <span className="text-text font-display font-semibold max-w-[44ch] truncate" title={title}>
+          {title}
+        </span>
       </nav>
 
       {/* Parchment banner over the pixel night landscape (reference style) */}

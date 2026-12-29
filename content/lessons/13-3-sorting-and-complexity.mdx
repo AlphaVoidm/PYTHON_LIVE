@@ -1,0 +1,438 @@
+# Sorting, searching, and the complexity you can measure
+
+Sorting is the operation every program eventually needs and the one where the standard library is
+almost always the right answer. Python's `list.sort`/`sorted` is Timsort: stable, adaptive, worst
+case O(n log n), written in C. The value for a Python programmer is not in re-implementing it — it is
+in knowing what it **guarantees** (stability, one call to `key` per item, any iterable), what it
+costs, and how to search the result without throwing that guarantee away (`B2` Ch. 2, PDF
+pp. 105–107 and p. 138; `B3` Items 14 and 72–73, PDF pp. 53, 357–363; `B4` Recipe 1.4, PDF p. 25;
+`B6` §6.1, PDF p. 232).
+
+<BigIdea>
+Sort once with a <code>key</code> function, then search with <code>bisect</code>. Every "sort inside
+the loop" is a bug that hides as slowness, and every multi-pass sort that relies on
+<strong>stability</strong> is a correct, under-used idiom.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `sorted(iterable)` builds and returns a **new list**; `list.sort()` sorts in place and returns `None` | `B2` p. 105 | `x = [].sort()` gives `None`, not the list |
+| `key` and `reverse` are **keyword-only** arguments on both APIs | `B2` p. 105 | `sort(myfunc)` is a `TypeError` |
+| `key` is called **once per item**, which is both simpler and faster than a two-argument comparator | `B2` p. 138 | Why Python has no `cmp` |
+| Sorting objects that define no ordering raises `TypeError: '<' not supported between instances` | `B3` Item 14, PDF p. 53 | `key=` fixes it without touching the class |
+| Default string sorting is by character code, so uppercase sorts before lowercase and non-ASCII rarely sorts "as a human expects" | `B2` p. 107 | `casefold`/`locale`/`unicodedata` decisions |
+| Sorted data can then be searched with `bisect` in O(log n) | `B2` p. 107; `B3` Item 72, PDF pp. 357–359 | Sort + search is the pair |
+| `nlargest`/`nsmallest` find the N extremes without a full sort, and accept `key=` | `B4` Recipe 1.4, PDF p. 25 | Top-N of a big stream |
+| Sorting after every insertion grows superlinearly (2× data → 2.9× time, 4× → 11×) | `B3` Item 73, PDF p. 362 | Insert into a heap, sort once |
+| NumPy's `sort` uses quicksort and calls it "a good general-purpose choice" | `B6` §6.1, PDF p. 232 | The trade-off quicksort makes |
+
+## Two APIs, one sort
+
+```python
+data = [3, 1, 4, 1, 5, 9, 2, 6]
+print("sorted() returns a list:", sorted(data))
+print("original untouched:", data)
+
+copy = list(data)
+returned = copy.sort()
+print("list.sort() returns:", returned, "| copy now:", copy)
+print("sorted() accepts any iterable:", sorted("cab"), sorted({3, 1, 2}), sorted((7, 5)))
+
+try:
+    sorted(data, lambda x: -x)
+except TypeError as err:
+    print("key is keyword-only:", err)
+print("keyword form:", sorted(data, key=lambda x: -x, reverse=False))
+```
+
+```python
+words = ["Banana", "apple", "Cherry", "banana"]
+print("default (code point):", sorted(words))
+print("case-insensitive:   ", sorted(words, key=str.casefold))
+print("by length, then text:", sorted(words, key=lambda w: (len(w), w.casefold())))
+print("reverse:", sorted(words, key=len, reverse=True))
+```
+
+`B2` p. 107's warning is visible in the first line: `'B' < 'a'` because 66 < 97. Using
+`str.casefold` (not `lower`) is the correct comparison for user-facing text.
+
+## `key` is called once — prove it
+
+```python
+calls = []
+
+
+def expensive_key(word):
+    calls.append(word)
+    return len(word)
+
+
+words = ["delta", "alpha", "charlie", "bravo"]
+print(sorted(words, key=expensive_key))
+print("key calls:", len(calls), "for", len(words), "items")
+print("call order:", calls)
+```
+
+`B2` p. 138 explains why this matters: a comparator would be called O(n log n) times, a key O(n).
+That is also why `cmp_to_key` exists, and why you should reach for it only when the comparison is
+genuinely pairwise:
+
+```python
+from functools import cmp_to_key
+
+
+def compare_by_last_char(a, b):
+    if a[-1] < b[-1]:
+        return -1
+    if a[-1] > b[-1]:
+        return 1
+    return 0
+
+
+words = ["delta", "alpha", "charlie", "bravo"]
+print(sorted(words, key=cmp_to_key(compare_by_last_char)))
+print("...same result without cmp_to_key:", sorted(words, key=lambda w: w[-1]))
+```
+
+## Stability, and the two-pass idiom
+
+```python
+rows = [
+    ("widget", "east", 3),
+    ("gadget", "west", 5),
+    ("widget", "west", 7),
+    ("gadget", "east", 2),
+]
+
+by_region = sorted(rows, key=lambda r: r[1])
+print("region sort:", by_region)
+by_region_then_item = sorted(by_region, key=lambda r: r[0])
+print("then item  :", by_region_then_item)
+
+# The same result in one pass, with an explicit tuple key:
+print("one pass   :", sorted(rows, key=lambda r: (r[0], r[1])))
+```
+
+Timsort is **stable**: equal keys keep their relative order. That makes the two-pass form correct —
+sort by the least significant key first — and it is the idiom for "group by A, newest first inside
+each group". The one-pass tuple key is usually clearer; the two-pass form earns its place when one
+of the keys is expensive to compute.
+
+```python
+from operator import itemgetter, attrgetter
+from dataclasses import dataclass
+
+rows = [
+    ("widget", "east", 3),
+    ("gadget", "west", 5),
+    ("widget", "west", 7),
+    ("gadget", "east", 2),
+]
+print("itemgetter:", sorted(rows, key=itemgetter(0, 1)))
+print("itemgetter desc on qty:", sorted(rows, key=itemgetter(2), reverse=True))
+
+
+@dataclass
+class Tool:
+    name: str
+    weight: float
+
+
+tools = [Tool("chisel", 0.25), Tool("hammer", 1.25), Tool("level", 3.5)]
+print("attrgetter:", sorted(tools, key=attrgetter("weight")))
+try:
+    tools.sort()
+except TypeError as err:
+    print("no ordering defined:", err)
+```
+
+`B3` Item 14 (p. 53) uses exactly this `Tool` example: `tools.sort()` raises until the class defines
+`__lt__`, and the recommended fix is a `key` — the class should not carry a "natural" order it does
+not really have.
+
+## Sort once, search with `bisect`
+
+```python
+import bisect
+import timeit
+
+data = sorted(range(200_000))
+setup = "import bisect; data = list(range(200_000))"
+linear = timeit.timeit("data.index(199_999)", setup=setup, number=200)
+binary = timeit.timeit("bisect.bisect_left(data, 199_999)", setup=setup, number=200)
+print(f"index {linear:.4f}s | bisect_left {binary:.5f}s | {linear / binary:.0f}x")
+
+print("position of 123456:", bisect.bisect_left(data, 123_456))
+print("would insert 123456.5 at:", bisect.bisect(data, 123_456.5))
+```
+
+```python
+import bisect
+
+GRADES = [(90, "A"), (80, "B"), (70, "C"), (60, "D")]
+# Build a lookup over descending thresholds by storing the ascending ones:
+thresholds = [g for g, _ in reversed(GRADES)]
+letters = [l for _, l in reversed(GRADES)]
+
+
+def grade(score):
+    index = bisect.bisect_right(thresholds, score) - 1
+    return letters[index] if index >= 0 else "F"
+
+
+print([(s, grade(s)) for s in (95, 90, 85, 70, 65, 59)])
+```
+
+## Implementing the classic sorts (to see what Timsort is buying)
+
+```python
+def insertion_sort(values):
+    data = list(values)
+    for i in range(1, len(data)):
+        value, j = data[i], i - 1
+        while j >= 0 and data[j] > value:
+            data[j + 1] = data[j]
+            j -= 1
+        data[j + 1] = value
+    return data
+
+
+def merge_sort(values):
+    data = list(values)
+    if len(data) <= 1:
+        return data
+    mid = len(data) // 2
+    left, right = merge_sort(data[:mid]), merge_sort(data[mid:])
+    merged, i, j = [], 0, 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+
+
+def quick_sort(values):
+    data = list(values)
+    if len(data) <= 1:
+        return data
+    pivot = data[len(data) // 2]
+    less = [x for x in data if x < pivot]
+    same = [x for x in data if x == pivot]
+    more = [x for x in data if x > pivot]
+    return quick_sort(less) + same + quick_sort(more)
+
+
+import random
+
+random.seed(0)
+sample = [random.randrange(100) for _ in range(12)]
+print("sample      :", sample)
+print("insertion   :", insertion_sort(sample))
+print("merge       :", merge_sort(sample))
+print("quick       :", quick_sort(sample))
+print("built-in    :", sorted(sample))
+print("all agree   :", insertion_sort(sample) == merge_sort(sample) == quick_sort(sample) == sorted(sample))
+```
+
+The three implementations are here to make the costs concrete:
+
+| Algorithm | Best | Average | Worst | Extra memory | Stable? |
+|---|---|---|---|---|---|
+| Insertion sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Merge sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quicksort | O(n log n) | O(n log n) | O(n²) | O(log n) | No |
+| Timsort (`sorted`) | O(n) | O(n log n) | O(n log n) | O(n) | Yes |
+
+```python
+import random
+import timeit
+
+
+def insertion_sort(values):
+    data = list(values)
+    for i in range(1, len(data)):
+        value, j = data[i], i - 1
+        while j >= 0 and data[j] > value:
+            data[j + 1] = data[j]
+            j -= 1
+        data[j + 1] = value
+    return data
+
+
+random.seed(1)
+small = [random.randrange(1000) for _ in range(40)]
+tiny = [random.randrange(1000) for _ in range(300)]
+
+for name, fn, data in (
+    ("insertion 40", insertion_sort, small),
+    ("insertion 300", insertion_sort, tiny),
+    ("built-in 300", sorted, tiny),
+):
+    t = min(timeit.repeat(lambda: fn(data), number=20, repeat=3))
+    print(f"{name:16} {t:.4f}s")
+```
+
+Insertion sort is faster on 40 near-random items than you might expect (low constant, no allocation),
+and hopeless on 300 compared to C. That is the honest lesson: **asymptotics win at scale, constants
+win at small n**, and `sorted` is C.
+
+## Top-N without sorting everything
+
+```python
+import heapq
+import random
+
+random.seed(7)
+scores = [random.randrange(1_000_000) for _ in range(50_000)]
+print("top 3 via nlargest:", heapq.nlargest(3, scores))
+print("top 3 via sorted  :", sorted(scores)[-3:][::-1])
+print("same answers:", heapq.nlargest(3, scores) == sorted(scores)[-3:][::-1])
+
+people = [{"name": "ada", "score": 91}, {"name": "grace", "score": 99}, {"name": "alan", "score": 95}]
+print("by score:", [p["name"] for p in heapq.nlargest(2, people, key=lambda p: p["score"])])
+```
+
+`B4` Recipe 1.4 (p. 25) is exactly this recipe: for small N, `nlargest`/`nsmallest` maintain a heap of
+size N instead of sorting the whole input.
+
+## Complexity in one table
+
+| Operation | `list` | `deque` | `set`/`dict` | sorted list + `bisect` | heap (`heapq`) |
+|---|---|---|---|---|---|
+| Index by position | O(1) | O(n) | — | O(1) | O(1) for `[0]` |
+| Lookup by value | O(n) | O(n) | O(1) avg | O(log n) | O(n) |
+| Insert at end | O(1)* | O(1) | O(1) avg | O(n) | O(log n) |
+| Insert at front | O(n) | O(1) | — | O(n) | — |
+| Find min | O(n) | O(n) | O(n) | O(1) | O(1) |
+| Keep sorted | `sort` O(n log n) | — | — | `insort` O(n) | partial order |
+
+\*amortised. This table is the practical summary of `B4` p. 25, `B2` pp. 105–117 and `B3`
+Items 72–73.
+
+## Lab 13.3 — sort, search, and measure
+
+<CodeLab
+  id="lab-13-3-sorting"
+  title="Keys, stability, bisect, and a benchmark"
+  starterCode={`import bisect, heapq, random, timeit
+from operator import itemgetter
+
+# 1) return values
+data = [4, 2, 9, 1]
+print(sorted(data), data, data.sort(), data)
+
+# 2) key called once
+calls = []
+def key(x):
+    calls.append(x)
+    return -x
+print(sorted(data, key=key), "| key calls:", len(calls))
+
+# 3) stability: two passes vs one tuple key
+rows = [("b", 2), ("a", 2), ("b", 1), ("a", 1)]
+print("two passes:", sorted(sorted(rows, key=itemgetter(1)), key=itemgetter(0)))
+print("tuple key :", sorted(rows, key=itemgetter(0, 1)))
+
+# 4) text sorting
+words = ["Zebra", "apple", "Ápple", "banana"]
+print("raw:", sorted(words))
+print("casefold:", sorted(words, key=str.casefold))
+print("by length then fold:", sorted(words, key=lambda w: (len(w), w.casefold())))
+
+# 5) bisect on the sorted result
+numbers = sorted(random.sample(range(1000), 20))
+print("sorted:", numbers)
+print("bisect_left(500):", bisect.bisect_left(numbers, 500))
+print("closest above 500:", numbers[bisect.bisect_left(numbers, 500)])
+
+# 6) top-N and timing
+random.seed(2)
+big = [random.randrange(100_000) for _ in range(20_000)]
+t1 = timeit.timeit(lambda: heapq.nlargest(5, big), number=5)
+t2 = timeit.timeit(lambda: sorted(big)[-5:][::-1], number=5)
+print(f"nlargest {t1:.4f}s vs full sort {t2:.4f}s")
+print("equal results:", heapq.nlargest(5, big) == sorted(big)[-5:][::-1])`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — TypeError
+from dataclasses import dataclass
+
+
+@dataclass
+class Reading:
+    sensor: str
+    value: float
+
+
+readings = [Reading("a", 2.5), Reading("b", 1.0), Reading("c", 3.1)]
+print(sorted(readings))
+```
+
+`TypeError: '<' not supported between instances of 'Reading' and 'Reading'` — `@dataclass` generates
+`__eq__` but not `__lt__`, so Timsort has no way to compare two readings. There are two honest fixes:
+
+```python
+from dataclasses import dataclass, field
+import operator
+
+
+@dataclass(order=True)
+class Reading:
+    value: float
+    sensor: str = field(compare=False)     # do not sort on the label
+
+
+readings = [Reading(2.5, "a"), Reading(1.0, "b"), Reading(3.1, "c")]
+print(sorted(readings))
+print("by sensor only:", sorted(readings, key=operator.attrgetter("sensor")))
+```
+
+The first fix gives a **natural** order (`order=True` → `__lt__` and friends). The second leaves the
+class alone and sorts by a key — which `B3` Item 14 (p. 53) recommends when an object legitimately has
+several orderings, because "defining a natural ordering really doesn't make sense" for most models.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `x = data.sort()` is `None` | `list.sort` mutates and returns `None` | `x = sorted(data)` |
+| `TypeError: '<' not supported` | Objects with no `__lt__` | `key=`, or `@dataclass(order=True)` |
+| `TypeError: sort() takes no positional arguments` | Passing `key` positionally | `key=` is keyword-only |
+| Uppercase sorts before lowercase | Code-point ordering | `key=str.casefold` |
+| `bisect` on unsorted data gives wrong answers | Precondition violated | Sort first, or keep sorted with `insort` |
+| "Grouped" order breaks between runs | Unstable sort assumed (e.g. quicksort by hand) | `sorted` is stable; do the multi-pass sort |
+| Program slows down as data grows | Sorting inside the loop | Sort once, or use a heap |
+| Top-N slower than expected | Sorting everything | `heapq.nlargest(N, ...)` |
+| Accented names sort oddly | No Unicode normalisation | `unicodedata.normalize` + `casefold` |
+
+## Sources & verification notes
+
+* `sorted` returning a new list, `list.sort` returning `None`, keyword-only `key`/`reverse`, and the
+  bisect pointer for searching sorted data: `B2` Ch. 2, PDF p. 105 and p. 107. The "key is brilliant"
+  argument (once per item, no comparator): `B2` p. 138. `array` + `bisect.insort`: `B2` p. 117.
+* `Tool(...)` sort raising `TypeError` without `__lt__`, and the `key=` recommendation for complex
+  criteria: `B3` Item 14, PDF p. 53.
+* `bisect_left` logarithmic search with the 1 028.7× benchmark: `B3` Item 72, PDF pp. 357–359.
+  Heap-based priority queues and the measured superlinear cost of sorting after every insert (2×
+  data → 2.9× time, 4× data → 11×): `B3` Item 73, PDF p. 362.
+* `nlargest`/`nsmallest` with `key`: `B4` Recipe 1.4, PDF p. 25.
+* NumPy's `sort` using quicksort, "a good general-purpose choice": `B6` §6.1, PDF p. 232 — the
+  comparison is instructive because it is *not* Python's choice: `list.sort` is Timsort.
+* The complexity table is assembled from the measured claims of `B4` p. 25 (deque O(1)),
+  `B2` pp. 105–117 (sequence costs) and `B3` Items 72–73 (search and heap costs); the insertion,
+  merge and quick sort implementations are course-written and are cross-checked against `sorted` in
+  the block that prints `all agree: True`.
+* Every block above is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the
+  `expected-error` block is asserted to raise exactly `TypeError`.
