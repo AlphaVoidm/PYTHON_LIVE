@@ -1,250 +1,416 @@
-# Names Are Labels Tied to Objects — Not Boxes That Hold Values
+# Names, objects, identity, and references
 
-Ask a room of programmers what `x = 5` does and most will say *"it puts `5` in a box called `x`."* That box model fails in Python and causes one of the most confusing bugs beginners and experienced developers alike hit. This lesson rebuilds the correct mental model from the ground up, citing verified pages across the library (`B1`, `B2`, `B5`, `B6`, `B7`, `B8`, `B9`, `B10`).
+`a = 3` does not put 3 into a box called `a`. It binds the *name* `a` to an existing *object*.
+Names have no type and no value; objects have a type, a value, and an identity. Almost every
+confusing behaviour in Python — aliasing, argument passing, `is` versus `==`, why rebinding inside
+a function does not affect the caller — follows from that one sentence.
+`B9` Ch. 6 (PDF pp. 228–235) is the canonical treatment; `B2` Ch. 6 (PDF pp. 330–353) sharpens it
+with the identity/type/value model.
 
-## Why This Matters: "Why Did Changing `b` Change `a`?!"
+<BigIdea>
+Assignment <strong>binds a name to an object</strong>; it never copies the object. Rebinding
+changes which object a name points at. Mutating changes the object itself. Two names can point at
+one object — that is aliasing, and it is normal, not a bug.
+</BigIdea>
 
-Consider this four-line program. There are no tricks and no hidden state — yet the output surprises almost everyone the first time:
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| A name is created on first assignment; later assignments change which object it references | `B9` Ch. 6, PDF p. 228 | No declaration syntax exists |
+| A name has **no type**; the type lives with the object | `B9` p. 228 | `a = 3` then `a = "spam"` is legal |
+| `a = 'spam'` does not change the type of `a`; it makes `a` reference a different object | `B9` p. 230 | The C-programmer's mental model is wrong |
+| Unreferenced objects are reclaimed automatically (CPython: reference counting, with a cycle collector) | `B9` pp. 230–232 | No `free()` |
+| `b = a` makes `b` reference **the same object** as `a` — a shared reference | `B9` p. 232 | Aliasing starts here |
+| Because ints are immutable, `a = a + 2` rebinds `a` and leaves `b` untouched | `B9` p. 233 | Rebinding ≠ mutation |
+| For mutable objects, a change through one name is visible through every alias | `B9` p. 234 | "It changed by itself" |
+| Every object has an **identity** (never changes, `id()`), a **type** (never changes), and a **value** (may change if mutable) | `B2` Ch. 6, PDF pp. 330–331 | The three-part model |
+| `==` compares values; `is` compares identity; `a is not b` is the preferred spelling | `B2` p. 331 | Correct comparison operator |
+| In CPython `id()` is the memory address, but that is an implementation detail | `B2` p. 331 | Never persist or compare `id()` across runs |
+| An immutable *collection* (tuple) holding mutable items can still change value; only the identities inside are fixed | `B2` Ch. 6 summary, PDF p. 353 | "Tuples are immutable" has an asterisk |
+
+## Binding, not storing
+
+```python
+a = 3
+print(id(a) == id(3))
+a = "spam"
+print(a, type(a))
+a = 1.23
+print(a, type(a))
+print("names have no type; objects do")
+```
+
+```python
+import sys
+
+value = 42
+print("name:", "value", "| object id:", id(value), "| type:", type(value))
+print("refcount:", sys.getrefcount(value))
+
+alias = value
+print("alias is value:", alias is value, "| equal:", alias == value)
+print("refcount after aliasing:", sys.getrefcount(value))
+```
+
+`sys.getrefcount` returns one more than you expect because the argument itself is a temporary
+reference — an implementation detail worth knowing but not relying on.
+
+## Shared references and aliasing
+
+```python
+a = 3
+b = a
+print("before:", a, b, a is b)
+a = a + 2                      # rebinding: a now points at a NEW object
+print("after:", a, b, a is b)
+print("b unchanged:", b == 3)
+```
+
+```python
+L1 = [2, 3, 4]
+L2 = L1                        # alias, not a copy
+L1[0] = 24
+print("L1:", L1)
+print("L2:", L2)
+print("same object:", L1 is L2)
+
+L3 = L1[:]                     # slice = new list
+L1[1] = 99
+print("L1:", L1, "| L3 (copy):", L3)
+```
+
+This is `B9` p. 234's example almost verbatim: for objects that support in-place change, you must
+be aware of shared references, because "a change from one name may impact others". The slice
+`L1[:]`, `list(L1)`, and `copy.copy(L1)` all produce a **shallow** copy (Module 03 goes deeper).
+
+```python
+def show(label, obj):
+    print(f"{label:>8}: {obj!r}  id={id(obj)}")
+
+shared = [1, 2]
+show("shared", shared)
+alias = shared
+copy = shared[:]
+show("alias", alias)
+show("copy", copy)
+
+alias.append(3)
+show("shared", shared)
+show("copy", copy)
+print("alias sees the change:", alias is shared, "| copy does not:", copy is shared)
+```
+
+## Identity, type, value
+
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __eq__(self, other):
+        return isinstance(other, Point) and (self.x, self.y) == (other.x, other.y)
+
+    def __repr__(self):
+        return f"Point({self.x}, {self.y})"
+
+
+p1 = Point(1, 2)
+p2 = Point(1, 2)
+p3 = p1
+
+print("p1 == p2:", p1 == p2)
+print("p1 is p2:", p1 is p2)
+print("p1 is p3:", p1 is p3)
+print("ids:", id(p1), id(p2), id(p3))
+print("type is immutable:", type(p1) is Point)
+p1.x = 99
+print("value changed, identity did not:", id(p1) == id(p3), p3)
+```
+
+`B2` p. 331: identity never changes once created; type never changes; only value can change, and
+only for mutable objects. A class instance is mutable, so `p1.x = 99` is visible through `p3`.
+
+```python
+a = [1, [2, 3]]
+b = [1, [2, 3]]
+print(a == b, a is b)
+a[1].append(4)
+print("after inner mutation, equality:", a == b)
+
+t = (1, [2, 3])
+print("tuple identity stable:", t[1] is t[1])
+t[1].append(4)
+print("but its value changed:", t)
+```
+
+That tuple example is the asterisk from `B2` p. 353: the tuple's *contents* (which objects it
+holds) cannot change, but a mutable object inside it can still change value.
+
+## Equality versus identity
 
 ```python
 a = [1, 2, 3]
-b = a
-b.append(4)
-print(a)   # [1, 2, 3, 4]  ← a changed, though we only touched b
+b = [1, 2, 3]
+c = a
+print("==:", a == b, "| is:", a is b)
+print("==:", a == c, "| is:", a is c)
+
+x = 256
+y = 256
+print("small int caching:", x is y)
+big1 = 10 ** 6
+big2 = 10 ** 6
+print("large ints:", big1 == big2, big1 is big2)
+
+s1 = "hello"
+s2 = "".join(["hel", "lo"])
+print("strings:", s1 == s2, s1 is s2)
+print("interned literal:", s1 is "hello")
 ```
 
-Boxes cannot explain that output. Python's real object model explains it in one sentence: **every value in Python is an object, and assignment binds a name (a label) to that object rather than copying it into a box.**
+Rules that never fail:
 
-## What the Library Books Actually Show
+| Compare | Operator | Reason |
+|---|---|---|
+| `None`, `True`, `False` | `is` / `is not` | They are singletons |
+| Your own sentinel objects | `is` | Identity is the meaning |
+| Numbers, strings, lists, dicts, dataclasses | `==` | Value is the meaning |
+| "Was this the same object I passed in?" | `is` | Only identity answers it |
+| Anything involving a float | `math.isclose` | Equality is a trap |
 
-- **Objects exist first; names point to them (`B6`, Ch. 2.2, PDF p. 29):** When you write `a = 3` and `b = -0.5`, Python creates an `int` object (`3`) and assigns the name `a` to it, then creates a `float` object (`-0.5`) and assigns `b` to it. If an expression result like `a * b` is not assigned to any name, it is discarded after display.
-- **Types live on objects, not on names (`B10`, Lecture 2, PDF p. 18):** Calling `type(x)` inspects the object currently bound to `x`. Reassigning `x = 1` binds `x` to an `int` object instead of a `float` — the name itself has no fixed type. Reading a name that has never been bound raises `NameError`.
-- **Naming rules & tracebacks (`B1`, Ch. 2, PDF pp. 54–55; `B8`, Ch. 2, PDF p. 57):** You can rebind a variable at any time and Python tracks its current value, while illegal names trigger errors. If you misspell a variable name (e.g. `mesage` instead of `message`), Python emits a **traceback** showing where execution failed.
-- **Modern error messages (`B2`, 4th ed., Ch. 2, PDF p. 51):** Python 3.11+ and 3.13 provide far clearer caret (`^`) syntax and name error messages — including `SyntaxError: incomplete input` when parentheses are left unclosed.
-- **Values, expressions, and `None` (`B7`, Ch. 1, PDF pp. 47–48; `B9`, PDF pp. 20–21):** Python reduces expressions step by step according to operator precedence down to a single object value. `None` is Python's built-in placeholder object when you explicitly want "no value yet."
-- **Readability & namespace discipline (`B6`, Ch. 2.2, PDF p. 28; `B10`, PDF p. 17):** Use `import math` (keeping names like `math.cos` inside their module namespace) rather than wildcard imports that risk silent name collisions, and use `help()` to inspect built-in docstrings directly.
+Interning tiny integers and short literals is a CPython optimisation; `x is y` is `True` for
+`256` and (usually) `False` for `10**6`. Code that depends on it is broken code that happens to
+pass tests.
 
-> **Source note:** For `B5` (*Fluent Python*, 2nd ed.), Ch. 6 ("Object References, Mutability, and Recycling") is the canonical deep-dive on label-vs-box semantics; `B3` (*Effective Python*, 2nd ed.) and `B4` (*Python Cookbook*, 3rd ed.) build on this reference model when discussing mutable defaults and object copying.
-names refer to objects*.
-
-<BigIdea>
-  A name in Python is a **label that points at an object**. Assignment doesn't
-  copy values into boxes — it ties a label to an object that already exists.
-</BigIdea>
-
-## The model: objects live in storage, names point at them
-
-Three nouns, used precisely from here on:
-
-- An **object** is a value living in the program's storage. Every object
-  has a **type** (what it is: `int`, `str`, `list`, …), a **value** (what
-  it currently contains), and an **identity** (which specific object it
-  is, for its whole lifetime). Numbers, text, lists, functions, modules —
-  everything is an object.
-- A **name** is a label. Names live in a **namespace** — you can picture
-  it as a table mapping name → object for the current scope (at module
-  level, that table is what the rest of this lesson plays with).
-- **Binding** is the act of tying a name to an object in that table. A name
-  bound to nothing (never assigned) cannot be evaluated — that is the
-  `NameError` you met in lesson 1.1.
-
-The crucial consequence: **a name does not contain its object, and it does
-not have a type of its own.** When you write `print(type(x))`, `type`
-reports the type of the *object x currently refers to* — rebind `x` to a
-string and `type(x)` changes, because the label now points elsewhere.
-Python is dynamically typed precisely because types belong to objects,
-not to names.
-
-## Assignment, precisely
-
-An assignment statement `name = expression` does exactly two things, in
-this order:
-
-1. **Evaluate the right-hand side**, producing an object (possibly a
-   brand-new one, possibly an existing one).
-2. **Bind the name** to that object in the namespace, replacing any
-   previous binding for that name.
-
-Notice what is *not* in that list: copying. `b = a` evaluates `a` — which
-means "the object `a` refers to" — and binds `b` to **that same object**.
-Assignment never copies anything. For small values like numbers this is
-invisible; the moment objects can change, it becomes the whole story.
-
-## Aliasing: two names, one object
-
-When two names refer to one object they are **aliases** of each other,
-and the test for it is the `is` operator: `a is b` asks "do these names
-refer to the *same object*?" (identity), which is a different question
-from `a == b`, "do the objects they refer to have *equal values*?"
-(lesson 1.3 is devoted to this pair — for now, file the distinction).
-
-Aliasing has one dramatic consequence: **mutation through any alias is
-visible through all of them.** `b.append(4)` doesn't change `b`'s
-contents; it changes the *object*, and `a` was only ever pointing at that
-object. Conversely, **rebinding one alias leaves the others untouched**:
-`b = [9, 9]` unties `b` and ties it to a new object; `a` still points at
-the original. Two different verbs — mutate the object, rebind the name —
-with completely different blast radii. Confusing them is the root of
-about half of all "Python changed my variable behind my back" reports.
-
-## Watch the ties move
-
-<MemoryViz />
-
-Read the figure by its colours: yellow tags are names, blue cards are the
-objects themselves. Lines 2–3 (`b = a`, then `b.append(4)`) are the whole
-lesson in miniature: first the tags pile onto one card, then the card is
-edited — and line 5 prints the edited card, because that is what `a`
-*means*.
-
-## Names are not objects, and deleting proves it
-
-One more experiment cements the separation. `del b` removes the *binding*
-— it unties the label `b` from the namespace table. The object itself is
-untouched; if other names still point at it, it lives on. (When the last
-name pointing at an object goes away, CPython finds it unreachable and
-reclaims it — a garbage-collection detail you don't need yet, except for
-one warning: never store the number `id(obj)` and treat it as the object,
-because ids can be reused after an object is reclaimed. `id()` is a
-microscope for exploring identity in lessons like this one, not a tool
-for programs.)
+## Rebinding through functions
 
 ```python
-# expected-error — the final print raises NameError: b is unbound
-a = [1, 2]
-b = a
-del b
-print(a)          # [1, 2] — the object never noticed b existed
-print(b)          # NameError — the name is gone, the object is fine
+def rebind(x):
+    x = 999            # rebinds the local name only
+
+
+def mutate(items):
+    items.append(999)  # mutates the shared object
+
+
+n = 1
+lst = [1]
+rebind(n)
+mutate(lst)
+print(n, lst)
 ```
 
-## Try it: predict the ties
+```python
+def reassign_in_place(items):
+    items = items + [4]      # rebinding: caller sees nothing
+    return items
+
+
+def extend_in_place(items):
+    items += [4]             # augmented assignment on a list mutates it
+    return items
+
+
+original = [1, 2, 3]
+reassign_in_place(original)
+print("after items + [4]:", original)
+
+result = extend_in_place(original)
+print("after items += [4]:", original, "| returned:", result, "| same:", result is original)
+```
+
+`items += [4]` on a list calls `__iadd__`, which mutates in place; `items = items + [4]` builds a
+new list and rebinds. Same-looking lines, opposite effects on the caller. For immutable types
+(`int`, `str`, `tuple`) both forms rebind, because there is nothing to mutate.
+
+```python
+print("cycle: rebinding does not reach the caller")
+def add_one(n):
+    n += 1
+    return n
+
+counter = 10
+print(add_one(counter), counter)
+counter = add_one(counter)
+print("must rebind explicitly:", counter)
+```
+
+## Object lifetime and garbage collection
+
+```python
+import gc
+import sys
+
+class Tracked:
+    def __init__(self, name):
+        self.name = name
+        print("created", name)
+
+    def __del__(self):
+        print("finalised", self.name)
+
+
+t = Tracked("first")
+alias = t
+print("refcount:", sys.getrefcount(t))
+del t
+print("still alive via alias:", alias.name)
+del alias
+print("now finalised (refcount hit zero)")
+print("gc thresholds:", gc.get_threshold())
+print("tracked objects:", gc.is_tracked([1, 2]))
+```
+
+```python
+import gc
+
+before = len(gc.get_objects())
+cycle_a, cycle_b = {}, {}
+cycle_a["other"] = cycle_b
+cycle_b["other"] = cycle_a
+del cycle_a, cycle_b
+collected = gc.collect()
+after = len(gc.get_objects())
+print("gc.collect() collected:", collected)
+print("live objects before/after:", before, after)
+```
+
+`B9` pp. 230–232: space is reclaimed automatically, and its description applies to **CPython**
+(reference counting plus a generational cycle collector); PyPy, Jython and IronPython use different
+schemes with the same net effect. The classic leak in a garbage-collected language is not memory —
+it is an accidental global list, cache, or closure that keeps references alive.
+
+## Lab 1.2 — aliases, copies, and identity
 
 <CodeLab
-  title="Lab 1.2a — Alias sees the mutation"
-  code={`a = [1, 2, 3]
+  id="lab-1-2-names"
+  title="Prove that assignment never copies"
+  starterCode={`import sys
+
+# 1) Rebinding vs mutating
+a = [1, 2]
 b = a
-b.append(4)
-print(a)
-print(a is b)`}
-  expectedOutput={"[1, 2, 3, 4]\nTrue"}
-  hint="b = a binds the same list object. append edits that object, so a sees it too."
+c = list(a)
+print("b is a:", b is a, "| c is a:", c is a)
+
+b.append(3)
+print("a:", a, "| c:", c)
+
+# 2) Rebinding a name does not touch the object
+x = [1, 2]
+y = x
+x = x + [3]
+print("x:", x, "| y:", y, "| y is x:", y is x)
+
+# 3) Identity/type/value
+print(id(a) == id(b), type(a) is list, a == b)
+
+# 4) Function effects
+def rebind(v):
+    v = "local only"
+
+def mutate(v):
+    v.append("shared")
+
+def extend(v):
+    v += ["augmented"]
+
+n = "caller"
+lst = ["start"]
+rebind(n); mutate(lst)
+print(n, lst)
+extend(lst)
+print(lst)
+
+# 5) Immutable vs mutable defaults of getrefcount
+print("refcount of a small int:", sys.getrefcount(1))
+obj = object()
+print("refcount of a fresh object:", sys.getrefcount(obj))
+
+# 6) Tuples holding mutables
+t = (1, [2])
+try:
+    t[0] = 9
+except TypeError as err:
+    print("TypeError:", err)
+t[1].append(3)
+print("tuple value changed:", t)
+
+# 7) is vs == pitfalls
+print(256 is 256, 1000 is 1000)
+print("" == "", [] == [], None is None)`}
 />
 
-<CodeLab
-  title="Lab 1.2b — Rebinding leaves the other name behind"
-  code={`a = [1, 2, 3]
-b = a
-b = [9, 9]
-print(a)
-print(b)
-print(a is b)`}
-  expectedOutput={"[1, 2, 3]\n[9, 9]\nFalse"}
-  successMessage="Three lines, exactly as predicted: a kept the original list, b moved to the new one."
-  hint="Rebinding b to a new list does not touch the object a refers to."
-/>
+## Debugging challenge
 
-## Check yourself
+Predict the exact error.
 
-<CheckExercise
-  title="Check 1.2a — Follow the object, not the name"
-  prompt="What does this print?"
-  code={`scores = [10, 20]
-backup = scores
-backup = [0, 0]
-print(scores)`}
-  options={[
-    { id: "a", label: "[0, 0]" },
-    { id: "b", label: "[10, 20]" },
-    { id: "c", label: "An error — backup and scores were linked" },
-    { id: "d", label: "[] — rebinding empties the old list" },
-  ]}
-  correctId="b"
-  explanation="backup = [0, 0] builds a new list and rebinds only the name backup. scores still refers to the original [10, 20] object, untouched. Rebinding a name never mutates — or even touches — the object it used to point at. (Option a would be right if line 3 had been backup[0] = 0 style mutation, or scores = backup.)"
-  correctExplanation="Right. Assignment after the first binding is just re-tying a label. scores never moved, so it still means [10, 20]."
-/>
+```python
+# expected-error — UnboundLocalError
+total = 0
 
-<CheckExercise
-  title="Check 1.2b — Equal is not identical"
-  prompt="What are the two results?"
-  code={`a = [1, 2]
-b = [1, 2]
-print(a == b)
-print(a is b)`}
-  options={[
-    { id: "a", label: "True, then True" },
-    { id: "b", label: "True, then False" },
-    { id: "c", label: "False, then True" },
-    { id: "d", label: "An error — lists can't be compared with ==" },
-  ]}
-  correctId="b"
-  explanation="Two separate [1, 2] constructions make two distinct list objects, so identity (is) is False. But == compares contents, and the contents match, so equality is True. Identity asks 'same object?'; equality asks 'same value?' — here they disagree, which is exactly why Python needs both operators."
-  correctExplanation="Exactly — same value, different objects. == said the contents match; is noticed there are two lists where one would do. Lesson 1.3 turns this pair into a precision instrument."
-/>
 
-<CheckExercise
-  title="Check 1.2c — Types belong to objects"
-  prompt="After these two lines, what is type(x)?"
-  code={`x = 42
-x = "now text"`}
-  options={[
-    { id: "a", label: "int — x's type was fixed at its first assignment" },
-    { id: "b", label: "str — x now refers to a string object" },
-    { id: "c", label: "A TypeError — a name can't change type" },
-    { id: "d", label: "Both — x holds an int and a str" },
-  ]}
-  correctId="b"
-  explanation="The name x has no type. First it was bound to an int object; the second assignment evaluated a string object and re-bound x to it. type(x) reports the type of whatever object x currently refers to — hence str. This is what 'dynamically typed' means: types travel with objects, not names."
-  correctExplanation="Right — str, because the label now points at a string. Names are fluid; objects carry their types with them. This is why the same name can hold a list on one line and a number three lines later without complaint."
-/>
+def add(n):
+    total += n          # augmented assignment makes `total` local
+    return total
 
-## Misconceptions this lesson buries
 
-- **"A variable is a box (or a memory slot) that contains its value."**
-  A name is a binding in a namespace table; the value is an object
-  elsewhere. Boxes invite exactly the wrong predictions about aliasing.
-- **"Assignment copies the value."** Assignment binds. `b = a` copies
-  nothing — it adds a second label to the same object. (Lesson 1.3 shows
-  how to make an actual copy when you need one.)
-- **"Changing b must change a, since they were equal."** Only *mutation*
-  is shared. Rebinding `b` is invisible to `a`.
-- **"The name has a type."** Objects have types; `type(x)` asks about the
-  current referent. Rebinding changes the answer without any error.
-- **"Deleting a name deletes the object."** `del` removes the binding.
-  The object survives as long as some name refers to it.
+print(add(5))
+```
 
-## How this connects
+`total += n` is an assignment, so `total` becomes a local name for the whole function body — and
+reading it before it is assigned raises `UnboundLocalError: cannot access local variable 'total'
+where it is not associated with a value`. This is Python's scoping rule meeting the rebinding rule,
+and the traceback names the culprit exactly. Two correct fixes:
 
-Lesson 1.1 gave you the choreography (evaluate, then act, in order);
-this lesson gave you the cast (names, objects, bindings). One question
-remains open, and it is the subject of lesson 1.3: when you *change*
-something — `b.append(4)`, `b += [4]`, `count += 1` — did the object
-itself change, or did a name quietly move to a different object? The
-answer depends on whether the object is **mutable**, and it is the last
-piece of the name–object model.
+```python
+def add_with_global(n):
+    global total
+    total += n
+    return total
 
-## Review: the sentences to keep
 
-1. Everything is an object with a type, a value, and an identity.
-2. A name is a label bound in a namespace to an object; it contains
-   nothing and has no type of its own.
-3. Assignment evaluates the right-hand side, then binds the name to the
-   resulting object. It never copies.
-4. Two names bound to one object are aliases: mutation through one is
-   visible through the other; rebinding one is invisible to the other.
-5. `is` tests identity (same object); `==` tests equality (same value).
-   They are different questions with different answers.
+total = 0
+print(add_with_global(5), total)
 
-## Sources and further reading
 
-- Python Language Reference, *Data model* — objects, identity, and
-  references defined officially:
-  [docs.python.org/3/reference/datamodel.html](https://docs.python.org/3/reference/datamodel.html)
-- Python Tutorial, assignment and variables in *An Informal Introduction
-  to Python*:
-  [docs.python.org/3/tutorial/introduction.html](https://docs.python.org/3/tutorial/introduction.html)
-- Glossary entries for *object*, *name binding*, and *identity*:
-  [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
+def add_pure(base, n):
+    return base + n
 
-All code in this lesson was executed against CPython 3.13 in the lab
-above and re-verified automatically.
+
+print(add_pure(0, 5))
+```
+
+The pure version — take the old value as a parameter, return the new one — is what Module 05 is
+built on, and it is why "rebinding never reaches the caller" is a feature rather than a limitation.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Changing a list "by accident" | Two names, one object | Copy explicitly (`list(x)`, `x[:]`) |
+| `UnboundLocalError` | Assignment inside a function creates a local | `global`/`nonlocal`, or pass and return |
+| `x is y` true in tests, false later | Integer caching / string interning | Compare with `==` |
+| `a = b` then editing `a` changed `b` | Aliasing, not copying | `copy.copy` / `copy.deepcopy` |
+| Mutation lost after a function call | Function rebound instead of mutating (`x = x + [1]`) | `x += [1]` on a list, or return the new value |
+| Two equal objects behave differently | Identity used as a key | Use the value (or a hashable field) |
+| Memory grows forever | A module-level list/cache keeps references | Bounded cache, `weakref` |
+| "Tuples are immutable" but the tuple changed | It holds a mutable item | `tuple` only freezes *which* objects |
+
+## Sources & verification notes
+
+* Name creation on assignment, names having no type, and the generic-reference model:
+  `B9` Ch. 6, PDF p. 228. Rebinding across types (`a = 3` → `'spam'` → `1.23`) and why the variable
+  is not really changing type: `B9` p. 230. Reference reclamation on rebinding: `B9` p. 231.
+* Automatic reclamation, and the caveat that this description is CPython-specific while PyPy/Jython/
+  IronPython differ in scheme: `B9` pp. 231–232.
+* `b = a` creating a shared reference: `B9` p. 232. Immutable ints meaning `a = a + 2` cannot touch
+  `b`: `B9` p. 233. Mutable objects and aliasing across names: `B9` p. 234.
+* Identity (never changes, `id()`), type, value; `is`/`is not`; CPython's `id()` as an address:
+  `B2` Ch. 6, PDF pp. 330–331.
+* Immutable collections holding mutable items; `frozenset` avoids the problem: `B2` Ch. 6 summary,
+  PDF p. 353.
+* Every block above is executed on CPython 3.11.2 by `scripts/verify-lessons.py`; `sys.getrefcount`
+  and `gc` numbers are environment-specific, which is why the lesson prints rather than asserts
+  them. The `expected-error` block is asserted to raise exactly `UnboundLocalError`.

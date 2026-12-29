@@ -1,460 +1,353 @@
-# How Python Turns Text Into Running Behavior
+# How Python turns text into running behavior
 
-This lesson synthesizes verified passages from **all 10 books in the library** (`B1`–`B10`) into a single, complete guide to what a program is, how Python actually executes your code, how you run it interactively vs from `.py` files, and why version awareness matters from day one.
-
----
-
-## 1. What a Program Actually Is
-
-At its simplest, programming is *"getting your computer to do stuff"* (`B8`, *Absolute Beginner*, 3rd ed., Ch. 1, PDF p. 26). More precisely, a program is a written sequence of instructions the machine carries out literally, step by step (`B7`, *Automate the Boring Stuff*, Intro, PDF p. 34).
-
-Three rules explain almost every surprise beginners hit:
-
-- **No mind-reading:** A computer never guesses what you *meant*. Missing or misspelled steps produce wrong results or stop execution immediately.
-- **Speed from simplicity:** Modern processors execute billions of tiny instructions per second; useful software is just many small, exact steps chained together.
-- **Order is meaning:** Computing a total before adding tax produces a different answer than adding tax first.
-
-Both `B8` (Ch. 1, PDF p. 27) and `B7` (Ch. 1, PDF p. 34) start with **console / text programs** rather than graphical windows: mastering the plain **write → save → run** cycle removes UI distraction so you can see exactly how input becomes output.
-
----
-
-## 2. Why Code Is Written for Humans First
-
-A CPU executes binary **machine code** (0s and 1s). High-level languages exist so humans can write instructions clearly and let a translator bridge the gap.
-
-Mark Lutz states the core engineering principle in `B9` (*Learning Python*, 5th ed., Part I, PDF p. 77):
-
-> *"When people write software, they are not writing it for themselves. In fact, they are not even writing primarily for the computer. Rather, good programmers know that code is written for the next human being who has to read it in order to maintain or reuse it."*
-
-That readability focus explains why Python emphasizes clean structure and explicit conventions — from readable formatting (`B3`, *Effective Python*, 2nd ed., Ch. 1 Item 4, PDF pp. 34–37) to its consistent **data model** where operators map to predictable special methods such as `__add__`, `__lt__`, and `__abs__` (`B5`, *Fluent Python*, 2nd ed., Ch. 1 Table 1-2, PDF pp. 43–44).
-
-Python also thrives as a **component-integration language**: clean, high-level Python code acts as a frontend over fast compiled C libraries such as NumPy and SciPy (`B9`, Part I, PDF pp. 66–67, 76). Where pure-Python algorithmic loops dominate, alternative implementations like **PyPy** can accelerate execution dramatically over standard CPython (`B9`, PDF p. 66).
-
----
-
-## 3. Interactive Shell vs. `.py` Script Files
-
-Across the library, two workflows cover nearly all Python work:
-
-1. **Interactive shell (REPL):** Type a statement, press Enter, and see the result immediately (`B6`, *Learning Scientific Programming*, 2nd ed., Ch. 2.1, PDF p. 21; `B7`, Ch. 1, PDF p. 34). Ideal for testing a single expression or checking how a function behaves.
-2. **Script files (`.py`):** Store a sequence of statements in a plain text file ending in `.py` (`B10`, *Scientific Computing*, 2016, Lecture 2 §2.1, PDF p. 14). Every line is a statement (or part of one), except `#` **comments**, which Python ignores. Run it from a terminal or editor — for example `python3 hello_world.py` (`B1`, *Python Crash Course*, 3rd ed., Ch. 1, PDF pp. 39–40).
-
-On Windows, macOS, and Linux, `python` vs `python3` depends on how your environment configured `PATH` (`B1`, Ch. 1, PDF pp. 39, 45; `B6`, Ch. 1.3, PDF p. 19). Note `B6`'s practical warning: **never delete or modify a system-bundled Python on macOS**, because the operating system depends on it.
-
----
-
-## 4. CPython's Two-Stage Execution Pipeline
-
-CPython — the reference Python implementation — combines compilation and interpretation (`B9`, Ch. 2; `B2`, *The Quick Python Book*, 4th ed., PDF pp. 28–29, 33):
-
-1. **Compile to bytecode:** Your `.py` source text is parsed and compiled into portable, lower-level **bytecode** (cached under `__pycache__/*.pyc` for imported modules, or held in memory when a script runs directly).
-2. **Execute on the PVM:** The **Python Virtual Machine (PVM)** loops through those bytecode instructions one by one and executes them.
-
-### Library Cross-Check: Python Versions & Source Encoding (`[VD]`)
-Reading across all 10 books surfaces three real version differences you must keep straight:
-
-- **Python 2 is dead:** `B6` (Ch. 1.2.2, PDF p. 18) notes Python 2 reached **end of life on 1 January 2020** — no updates, no official support, and not backward-compatible with Python 3.
-- **UTF-8 is the Python 3 default:** `B10` (Lecture 2 §2.1.2, PDF p. 15) writes that *"The standard character encoding is ASCII"* and recommends `# -*- coding: UTF-8 -*-`. That is a Python 2 habit; **Python 3 already defaults to UTF-8**.
-- **Runtime gap in this course:** `B2` (4th ed., PDF p. 29) targets **Python 3.13** while noting hosted notebooks like Colab may run **3.11**. Likewise, this course verifies lessons locally on **CPython 3.11.2** and runs interactively in your browser via **Pyodide 0.29.5 (CPython 3.13.2)**.
-
-*(For reference across the remaining books: `B4`, *Python Cookbook*, 3rd ed., 2013, PDF pp. 17–18, provides Python 3.3-era task recipes that we verify against modern Python 3.11/3.13 before adopting.)*
-
-## 5. What Changes When You Run a Program
-
-   operations." Each bytecode instruction is performed by the interpreter
-   program, which *itself* is native machine code running on your CPU.
-
-Two consequences worth knowing now. First, this is a **CPython
-implementation detail**: the Python language itself promises the
-*behaviour* (statements run in order, names refer to objects), not the
-bytecode machinery underneath. Other implementations (PyPy with its
-just-in-time compiler, for instance) may translate further toward native
-code for speed; your programs must not depend on the difference. Second,
-this design is why Python is slower than C at raw loop-crunching — every
-bytecode step costs interpreter overhead — yet perfectly fast for most
-real work, because heavy lifting (file I/O, graphics, number crunching)
-is immediately dispatched to compiled C code inside the interpreter and
-its libraries (Lutz, ch. 1). Speed-of-*development* is Python's famous
-trade, and for a learner it is the right one: you get feedback instantly
-instead of waiting for compiles.
-
-### What Python is — and why this course uses it
-
-"Python" names two connected things (Sweigart): a **programming
-language** with its syntax rules, and the **interpreter software** that
-reads source written in that language and performs its instructions.
-A few orientation facts, so the name stops being magic:
-
-- Python was created by **Guido van Rossum** and first released in
-  **1991**. The name comes from the British comedy group **Monty
-  Python** — not from the snake. It is stewarded today by the Python
-  Software Foundation and a large open-source community.
-- It is **general-purpose**: the same language builds websites, automates
-  office drudgery, drives games and robots, and runs much of modern data
-  science and AI (Lutz, ch. 1, surveys the breadth).
-- It prioritises **readability and programmer productivity**: code is
-  meant to read almost like structured English, which is exactly why it
-  is the world's most-taught first language — and exactly why it suits a
-  course whose method is *predict, run, compare*.
-- Its known trade-offs are equally clear: execution speed (see above)
-  and strong dynamic behaviour — values carry their types, names do not,
-  a fact lesson 1.2 makes precise. You are learning the trade-offs with
-  eyes open, not discovering them later as surprises.
-
-### Two ways to run Python: scripts and the interactive prompt
-
-You will run Python in two modes, and telling them apart early prevents
-a classic confusion ("it worked at the prompt but not in my file"):
-
-- **Script mode:** code lives in a file. Python compiles the whole file,
-  then executes it top to bottom. Values of bare expressions are *not*
-  shown — only explicit output appears. This lesson's labs work this
-  way, because scripts are how real programs run.
-- **Interactive mode (the REPL — Read, Eval, Print, Loop):** you type one
-  entry at the `>>>` prompt, it runs immediately, and if you typed an
-  expression the interpreter *echoes* its value as a convenience. No
-  bytecode file is saved for prompt entries (Lutz, ch. 2). This site's
-  bottom console is a REPL; the labs are script mode. Same language,
-  same interpreter — different display manners.
-
-```text
->>> 3 + 4
-7
->>> print("hi")
-hi
->>> x = 5
->>> x
-5
-```
-
-Notice in the transcript: `3 + 4` *echoed* `7` because the REPL shows
-expression results. In a script, that same line would evaluate silently
-and show nothing — a distinction the rest of this lesson turns into a
-precise rule.
-
-### How this course will work
-
-You now hold the full chain: *you write instructions → Python translates
-them → an interpreter loop performs them on the machine → effects you can
-observe.* Everything after this point in Module 01 is about making that
-chain predictable: first the execution *order* (this lesson), then what
-names and objects *are* (1.2), then which objects can change (1.3). The
-method never changes: **predict first, then run, then explain any
-difference.** Errors are not failures in this course — they are the
-machine reporting, precisely and immediately, which instruction it could
-not perform. Learning to read them is a core skill, starting below.
-
-## Why this exists: the machine has no understanding, only steps
-
-You now know *who* executes your instructions: an interpreter program
-(CPython here) following a fixed, mechanical procedure — a big loop
-performing one instruction at a time. Learning to predict a program
-means learning to simulate that loop in your head, and that is a trainable
-skill, not a talent. By the end of this lesson you will be able to walk a
-short program line by line and say, before running it, exactly what
-appears on the console and in what order.
+Open a `.py` file and it is just characters. Run it and behaviour happens. Between those two facts
+sit a compiler, a bytecode cache, and an interpreter loop — and above them sits a *contract*: Python
+is the language plus a specific implementation of it. `B9` Ch. 2 (PDF pp. 82–86) describes the
+pipeline, Ch. 3 (PDF p. 112) the ways to launch a file, and Ch. 37 (PDF p. 1240) the source-encoding
+rule; `B1` Ch. 1 (PDF pp. 37, 44) covers installing and checking that it works; `B5` Ch. 11
+(PDF p. 244) and `B7` Appendix B (PDF pp. 556–557) cover making a script behave like a program.
 
 <BigIdea>
-  Python doesn't understand your program — it **executes** it, one statement at
-  a time, top to bottom. `print` is how a statement makes noise.
+Running a program is three things in sequence: <strong>compile</strong> the source to bytecode,
+<strong>cache</strong> it next to the source, then <strong>interpret</strong> it in a loop. Errors can
+happen at either of the first two stages (before anything runs) or at the third (while things run),
+and the difference decides what you can catch.
 </BigIdea>
 
-## The core idea: expressions produce values, statements do things
+## Verified insights from the ten books
 
-Python source is made of two kinds of text, and telling them apart is the
-first real skill of reading code.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Python compiles source to **bytecode**, then a "virtual machine" (a big code loop) executes the instructions | `B9` Ch. 2, PDF pp. 82–84 | Two stages, two kinds of failure |
+| Bytecode is cached for startup speed in `__pycache__/`, with a version-tagged name like `script.cpython-33.pyc` | `B9` p. 83 | Delete the cache when debugging stale imports |
+| The "PVM" is not a separate program — it is the runtime loop inside the interpreter | `B9` p. 84 | No extra install, ever |
+| `python script0.py` is the canonical invocation; output goes to the terminal | `B9` p. 82 | The third way to run code, after the REPL and `-c` |
+| Full CLI shape: `python [-bBdEhiOqsSuvVWxX] [-c command \| -m module-name \| script \| -] [args]`; `python -h` lists them | `B9` Ch. 37, PDF p. 1484 | `-m`, `-c`, `-i`, `-O` are the useful ones |
+| A script file needs **no `.py` suffix** if it is run directly; a `#!` first line tells Unix which interpreter to use | `B9` Ch. 3, PDF p. 112 | `chmod +x` turns it into a command |
+| `chmod +x script`, put it on `PATH`, then run by name; shell redirection `<`/`>` works on Linux/macOS but may not on Windows | `B5` Ch. 11, PDF p. 244 | Scripts as ordinary commands |
+| Windows uses a `.bat` launcher: `@` suppresses echoing, `%*` forwards arguments to `sys.argv` | `B7` Appendix B, PDF p. 556 | The Windows equivalent of a shebang |
+| Linux desktop launchers are a `.desktop` file plus a shell script calling `python3 /path/script.py` | `B7` p. 557 | Packaging a script for non-programmers |
+| Source files are decoded as **UTF-8 by default**; an encoding comment (`# -*- coding: latin-1 -*-`) on line 1 or 2 overrides it | `B9` Ch. 37, PDF p. 1240 | Non-ASCII source without mojibake |
+| Python 3 is the line to use; 2.x differs in strings, iterators and classes | `B1` Ch. 1, PDF p. 37; `B9` p. 38 | Why this curriculum targets 3.11 |
+| Typing `python` and seeing `>>>` proves Python is installed | `B1` p. 44 | The first smoke test |
 
-An **expression** is a piece of code that *evaluates to a value*: `3 + 4`
-evaluates to `7`, `"Aisha"` evaluates to the string Aisha, `name` evaluates
-to whatever object the name currently refers to (lesson 1.2 makes that
-precise). Expressions can be combined and nested: `len("hello") + 1`
-evaluates to `6`.
+## What a program is, mechanically
 
-A **statement** is a complete instruction the interpreter executes: it
-*does* something — prints, assigns, decides — rather than producing a
-value you can plug into a larger expression. `print(name)` is a statement
-(for reasons that are about to matter), and so is `age = 17`.
-
-The distinction matters because of one fact beginners trip over constantly:
-evaluating an expression you are not inside a statement does **nothing
-visible**. In a script, the line `3 + 4` on its own is quietly evaluated
-and the `7` thrown away. No output, no error, no effect. (In the
-interactive prompt — the REPL — Python helpfully *shows* you the value of
-expressions you type, which is exactly why the REPL feels "smarter". It
-isn't: it's the timing of the display that differs, and lesson 1.1's model
-covers both.)
-
-## What actually happens, step by step
-
-When you run a Python file, three things happen in order:
-
-1. **The source is compiled.** As you saw above, CPython translates the
-   whole file into bytecode before executing anything (a *CPython
-   implementation detail* — the language promises the behaviour below,
-   not the bytecode). One visible consequence, exploited below: the
-   entire file must be *grammatically* valid before the first line runs.
-2. **Statements execute top to bottom.** Each statement runs to completion
-   before the next begins. Inside a statement, expressions are evaluated
-   (innermost calls and operations first), and only then does the
-   statement's action happen.
-3. **Output appears as a side effect.** `print` doesn't return the text to
-   anyone; it writes it to the console (the stream called *stdout*). When
-   the last statement finishes, the program ends. If a statement raises an
-   **error**, execution stops at that statement — later lines never run.
-
-That "top to bottom" is the default, not an absolute law of nature:
-later modules teach statements (*conditionals*, *loops*) whose whole job
-is to change which line runs next. But even then, the interpreter is
-always executing one statement at a time, following rules you can
-predict. There is no parallelism hiding in a simple script.
-
-## Watch it happen
-
-The figure below is the program from the lesson plan, run slowly. Step
-through it and watch three things move together: which line is executing,
-what the console shows, and which names are bound so far.
-
-<ExecutionViz />
-
-Notice the pattern: **assignment lines are silent, print lines speak.**
-Half of reading code is knowing which lines are even capable of producing
-output.
-
-## print(), dissected
-
-`print` is not a keyword or a statement form — it is a built-in
-**function** you call with arguments. Knowing that explains three facts
-that otherwise look like magic:
-
-- `print` evaluates its arguments first, converts each one to text, joins
-  them with a single space (`sep=" "` by default), writes the result to
-  the console, and finishes it with a newline (`end="\n"` by default).
-- Because it is a function call, `print(...)` is technically an
-  *expression* whose value is **`None`** — the "no value" sentinel Python
-  uses everywhere. So `print(print("hi"))` prints `hi`, then prints the
-  `None` that the inner call returned. Try it in the lab below; this is
-  the single best way to convince yourself that print is a function.
-- Its spacing and newline defaults can be changed (`sep`, `end`), which
-  proves they *are* defaults of a function, not fixed laws of the language.
+A source file is a sequence of **statements**. Some statements compute values (expressions), some
+rebind names, some change the outside world (I/O). Python executes them top to bottom, in order,
+once — until it hits a `def` or `class`, which merely *creates* an object without running its body.
 
 ```python
-print("a", "b", "c", sep="-")   # a-b-c
-print("same line", end=" ")
-print("continues here")        # same line continues here
+print("line 1 runs")
+x = 6 * 7
+print("line 3 sees", x)
+
+
+def never_called():
+    print("this never prints")
+
+
+print("line 9 still running")
+print("function object exists:", never_called.__name__)
+never_called()
 ```
+
+The `def` body is stored as a code object; calling the name is what executes it. This is why a
+program can import a module full of functions and print nothing.
+
+## The pipeline: compile → cache → interpret
+
+```python
+import dis
+
+source = "total = 0\nfor i in range(3):\n    total += i\n"
+code = compile(source, "<demo>", "exec")
+print(type(code), code.co_name, code.co_filename)
+print("constants:", code.co_consts)
+print("names:", code.co_names)
+exec(code)
+print("total:", total)
+
+dis.dis(compile("x = 1 + 2", "<demo>", "exec"))
+```
+
+`compile()` is the same first stage the interpreter performs on your file. Look at the output of
+`dis.dis`: `LOAD_CONST 1`, `LOAD_CONST 2`, `BINARY_OP +`, `STORE_NAME x` — the constants were even
+folded at compile time.
+
+```python
+import dis
+import io
+
+buffer = io.StringIO()
+dis.dis("values = [i * 2 for i in range(4)]", file=buffer)
+print(buffer.getvalue())
+```
+
+```python
+import py_compile
+import pathlib
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    src = pathlib.Path(tmp) / "demo.py"
+    src.write_text("print('hello from a compiled file')\n", encoding="utf-8")
+    py_compile.compile(str(src), doraise=True)
+    cache = pathlib.Path(tmp) / "__pycache__"
+    print("cache dir exists:", cache.is_dir())
+    print("created:", sorted(p.name for p in cache.iterdir()))
+```
+
+`B9` p. 83: since 3.2 the cache lives in `__pycache__/` and the filename embeds the interpreter
+version, so two Pythons side by side never overwrite each other's bytecode. The cache is a *startup*
+optimisation only; deleting it is always safe and sometimes the fastest fix for a weird import.
+
+```python
+import sys
+print(sys.version)
+print(sys.version_info[:3])
+print(sys.implementation.name)
+print("default text encoding:", sys.getdefaultencoding())
+```
+
+## Two ways to run, and when to use which
+
+```python
+# REPL mental model: expression statements echo their repr
+print(repr(6 * 7), repr("x" * 3), repr([1, 2]))
+print("a script prints str(), a REPL echoes repr()")
+```
+
+```python
+import sys
+
+print("how this file was invoked:", sys.argv[:2])
+print("module name:", __name__)
+print("is the main script:", __name__ == "__main__")
+
+
+def main() -> int:
+    print("work happens here")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+```
+
+That guard is the single most portable line in Python: it runs `main()` when the file is executed and
+does nothing when the file is imported. `B9` p. 112 makes the related point that a script you run
+directly does not need a `.py` extension at all — the extension is for *importers*.
+
+```bash
+# The three launcher forms (run these in a shell, not in Python):
+#   python script.py            -> execute a file
+#   python -c "print(1 + 1)"     -> execute a one-liner
+#   python -m json.tool data.json -> execute a module as a program
+#   python -i script.py          -> run, then drop into the REPL
+#   python -O script.py          -> strip assert statements
+#   python -h                    -> list every flag
+```
+
+```bash
+#!/usr/bin/env python3
+```
+```bash
+chmod +x report.py
+./report.py data.csv
+python3 report.py data.csv > out.txt
+```
+
+`B9` p. 112: the `#!` line is special on Unix because the shell uses it to find an interpreter; with
+`chmod +x` the file becomes a command. `B5` p. 244 adds the `PATH` trick and notes that `<`/`>`
+redirection is a shell feature of Linux/macOS (and Colab), not Windows.
 
 ## Two kinds of failure, two different moments
 
-Errors split cleanly by *when* they are caught, and the difference is
-visible in output:
-
-- A **syntax error** means the file couldn't even be compiled — the
-  grammar is broken somewhere. Because step 1 compiles the *whole* file
-  before executing anything, a syntax error on the last line means the
-  first line never runs either. No partial output. Guaranteed.
-- A **runtime error** (the interpreter calls these *exceptions*) happens
-  while a statement executes: looking up a name that doesn't exist, adding
-  incompatible values, and so on. Everything before the failing statement
-  has already happened — output printed, names bound — and then execution
-  stops dead at that line.
-
-- A **semantic error** (often called a *logic error*) is different in
-  kind: the machine detects nothing, because nothing is wrong with the
-  *code* — only with the *plan*. The program compiles, runs to
-  completion, and calmly does the wrong thing, because every instruction
-  was perfectly valid and perfectly followed. No translator can save you
-  here; only thinking can.
-
 ```python
-# You meant to add a 5-unit tip to a 10-unit bill.
-bill = 10
-tip = 5
-total = bill - tip   # runs perfectly — and prints 5. Wrong plan, no error.
-print(total)
-```
+bad_source = "x = (1 + \n"
+try:
+    compile(bad_source, "<bad>", "exec")
+except SyntaxError as err:
+    print("caught at compile time:", type(err).__name__, err.msg)
+    print("line/offset:", err.lineno, err.offset)
 
-
-```python
-# expected-error
-print("This prints fine...")   # runtime error demo in the lab below
-print(undefined_name)          # NameError: execution stops here
-print("never reached")
+try:
+    compile("x = ", "<bad>", "exec")
+except SyntaxError as err:
+    print("unexpected EOF:", err.msg)
 ```
 
 ```python
-# expected-error
-print("Does this print?")      # NO — syntax error below stops everything
-value = (1 +
-print(value)
+executed = []
+
+try:
+    exec("executed.append('before')\n1 / 0\nexecuted.append('after')", {"executed": executed})
+except ZeroDivisionError as err:
+    print("runtime failure:", err)
+
+print(executed)
 ```
 
-Keep those two machine-detected shapes in mind — and remember the
-third kind makes no noise at all — and half of all "impossible"
-debugging stories evaporate: *did anything print?* tells you which kind of failure
-you have before you read a single error message.
+The distinction matters:
 
-## Try it: predictions first, then the machine
+| Moment | Example | Can `try/except` catch it? | Side effects before it? |
+|---|---|---|---|
+| Compile | missing colon, unbalanced paren | Only by wrapping `compile`/`exec`, not around the source as a module | None |
+| Import | `import missing_module` | Yes, `ImportError` | Whatever ran before the import |
+| Run | `1/0`, `int("x")`, `d["k"]` | Yes | Everything up to that statement |
+
+A syntax error in *your own file* means the file never starts: Python refuses to run the module at
+all. That is why "the print at the top didn't appear" is often a parse error twenty lines down.
+
+```python
+compile_ok = []
+for snippet in ("x = 1", "if True:\n    pass", "def f(:\n    pass", "return 1"):
+    try:
+        compile(snippet, "<s>", "exec")
+        compile_ok.append(snippet.splitlines()[0])
+    except SyntaxError as err:
+        print(f"{snippet!r:22} -> SyntaxError: {err.msg}")
+print("compiled:", compile_ok)
+```
+
+## `-O`, `assert`, and `__debug__`
+
+```python
+print("__debug__ is", __debug__)
+assert 2 + 2 == 4, "arithmetic is broken"
+try:
+    assert False, "asserts raise AssertionError with a message"
+except AssertionError as err:
+    print("AssertionError:", err)
+
+# Under `python -O` (and -OO), asserts are stripped and __debug__ is False.
+print("docstrings kept unless -OO:", bool(__doc__))
+```
+
+`B7` p. 557 lists "running programs with assertions disabled" as a real invocation mode. Consequence:
+**never** put required side effects inside an `assert` — under `-O` they vanish.
+
+## Source encoding and non-ASCII literals
+
+```python
+text = "café — 12 €"
+print(text)
+print(text.encode("utf-8"))
+print(len(text), len(text.encode("utf-8")))
+print("# -*- coding: latin-1 -*- is only needed for non-UTF-8 source files")
+```
+
+```text
+# -*- coding: latin-1 -*-
+# This comment must be on line 1 or 2.
+# It tells Python how to decode the bytes of this source file itself.
+```
+
+Since Python 3, the default source encoding is UTF-8 (`B9` p. 1240), so the comment is only needed for
+a file saved in a legacy encoding. It affects *string literals in your source*, not the data your
+program reads later — those files still need `encoding=` at `open()` (Module 07).
+
+## Lab 1.1 — compile, inspect, and run
 
 <CodeLab
-  title="Lab 1.1a — Predict, then run"
-  code={`print("3 + 4")
-print(3 + 4)
-print("3" + "4")
-print(print("inner"))`}
-  expectedOutput={"3 + 4\n7\n34\ninner\nNone"}
-  successMessage="All four lines — including the inner/None pair. You now know print is a function."
-  hint="One of these lines concatenates text instead of adding numbers, and one prints the value None."
+  id="lab-1-1-running"
+  title="From source text to executed behaviour"
+  starterCode={`import dis, sys, py_compile, pathlib, tempfile
+
+print("interpreter:", sys.version.split()[0], sys.implementation.name)
+
+source = """
+def greet(name):
+    return f'hello {name}'
+
+print(greet('world'))
+"""
+
+code = compile(source, "<lab>", "exec")
+print("code object:", code.co_name, "| constants:", len(code.co_consts))
+exec(code)
+
+# What the compiler turned the loop into:
+buf = [l for l in dis.Bytecode(compile("t = 0\\nfor i in range(3):\\n    t += i", "<f>", "exec")).dis().splitlines()]
+print("\\n".join(buf[:8]))
+
+# bytecode cache
+with tempfile.TemporaryDirectory() as tmp:
+    p = pathlib.Path(tmp) / "demo.py"
+    p.write_text("print('hi')\\n", encoding="utf-8")
+    py_compile.compile(str(p), doraise=True)
+    print("cached:", [q.name for q in (pathlib.Path(tmp) / "__pycache__").iterdir()])
+
+# compile-time vs run-time failures
+for snippet in ("if True print(1)", "1/0"):
+    try:
+        exec(compile(snippet, "<s>", "exec"), {})
+    except SyntaxError as e:
+        print("compile error:", type(e).__name__)
+    except ZeroDivisionError as e:
+        print("runtime error:", type(e).__name__)
+
+print("__debug__:", __debug__, "| argv:", sys.argv[:1], "| name:", __name__)`}
 />
 
-<CodeLab
-  title="Lab 1.1b — sep and end are yours to change"
-  code={`print("a", "b", "c", sep="-")
-print("no new line", end="! ")
-print("same line")`}
-  expectedOutput={"a-b-c\nno new line! same line"}
-  hint="sep joins the arguments; end replaces the newline after them."
-/>
+## Debugging challenge
 
-## Check yourself
+This file never prints anything at all. Predict the exact error.
 
-<CheckExercise
-  title="Check 1.1 — Reading order"
-  prompt="What does this program print, in order?"
-  code={`print("one")
-x = 5
-print("two")
-print(x)`}
-  options={[
-    { id: "a", label: "one, then two, then 5" },
-    { id: "b", label: "5, then one, then two" },
-    { id: "c", label: "one, then 5" },
-    { id: "d", label: "Nothing — assignments must print too" },
-  ]}
-  correctId="a"
-  explanation="Statements run top to bottom: 'one' prints, the assignment binds x silently, 'two' prints, then the value x refers to (5) prints. Option c forgets that x is printed on the last line; b reverses the order; d invents an output rule that doesn't exist."
-  correctExplanation="Top to bottom, assignment silent, prints in file order. That is the whole execution model in miniature — hold onto it, because every later lesson is this model plus one new twist."
-/>
+```python
+# expected-error — SyntaxError
+def main()
+    print("starting")
+    return 0
 
-<CheckExercise
-  title="Check 1.2 — print returns None"
-  prompt="What does print(print('hi')) print?"
-  code={`print(print("hi"))`}
-  options={[
-    { id: "a", label: "hi" },
-    { id: "b", label: "hi, then None" },
-    { id: "c", label: "None, then hi" },
-    { id: "d", label: "An error — you can't nest print" },
-  ]}
-  correctId="b"
-  explanation="The inner print() runs first (expressions evaluate before the outer call): it prints hi and returns None. The outer print then prints that None. print is an ordinary function; nesting is allowed, and its return value is None."
-  correctExplanation="Right — and this is worth feeling in your fingers: run it in Lab 1.1a above. print is a function; functions return values; print's value is None. Whenever a line prints a mysterious None, an inner print() is almost always the culprit."
-/>
 
-<CheckExercise
-  title="Check 1.3 — Syntax error vs runtime error"
-  prompt="A script's first line is print('starting'), its last line has a missing closing parenthesis, and the middle is fine. You run it. What happens?"
-  options={[
-    { id: "a", label: "'starting' prints, then a SyntaxError stops the rest" },
-    { id: "b", label: "Nothing prints at all — a SyntaxError is reported" },
-    { id: "c", label: "Everything prints; parentheses are optional" },
-    { id: "d", label: "Python fixes the parenthesis and runs normally" },
-  ]}
-  correctId="b"
-  explanation="The whole file is compiled before any statement executes. A syntax error anywhere means no statement runs — not even line 1. Contrast a runtime error (e.g. an undefined name on line 3): there, lines 1–2 have already run and printed before execution stops."
-  correctExplanation="Exactly. Compilation precedes execution for the whole file, so syntax errors suppress all output. Runtime errors, by contrast, stop mid-flight with earlier output already visible — 'did anything print?' is your first diagnostic question."
-/>
+main()
+```
 
-<CheckExercise
-  title="Check 1.4 — Expression with no statement"
-  prompt="This is the entire contents of a script you run. What appears on the console?"
-  code={`5 + 5`}
-  options={[
-    { id: "a", label: "10" },
-    { id: "b", label: "Nothing — the value is evaluated and discarded" },
-    { id: "c", label: "An error: expressions must be printed" },
-    { id: "d", label: "5 + 5" },
-  ]}
-  correctId="b"
-  explanation="The expression evaluates to 10, but in a script nothing displays expression values — only print() writes to the console. (In the interactive REPL you would see 10, because the REPL echoes expression results as a convenience.)"
-  correctExplanation="Correct. Expressions produce values; statements cause effects. A bare expression in a script evaluates and is forgotten — which is why real output always goes through print()."
-/>
+`SyntaxError: expected ':'` — a missing colon means the module never compiles, so **not one line runs**,
+including the `print` at the top of a real file. That is the practical difference from a runtime error:
 
-## Misconceptions this lesson buries
+```python
+def main():                    # colon restored
+    print("starting")
+    return 0
 
-- **"Python runs directly on the CPU, like machine code."** CPython
-  compiles your source to bytecode, and an interpreter loop performs
-  those bytecode instructions; the CPU itself only ever runs native
-  machine code. That translation chain is also why *syntax* errors can
-  stop a program before line 1 executes.
-- **"The REPL is a different, friendlier Python."** Same language, same
-  interpreter. The REPL executes entry-by-entry and echoes expression
-  values as a convenience; a script compiles whole and shows only real
-  output. Behaviour identical, display different.
-- **"The computer reads my file and understands what I meant."** It
-  executes statements mechanically, top to bottom. There is no intent
-  layer to appeal to when output surprises you — there is only the order
-  you wrote.
-- **"print is a statement/keyword."** It is a built-in function. That one
-  fact explains `None` leaks, `sep`/`end`, and why you can pass it around
-  (later).
-- **"If the error is on the last line, earlier lines still print."**
-  True for runtime errors, false for syntax errors. Compilation of the
-  whole file comes first.
-- **"Every line produces output."** Assignment lines are silent. A program
-  can run to completion and print nothing at all — and that is often the
-  bug.
-- **"Semicolons separate my statements."** Newlines do that job. A
-  semicolon is an allowed separator for squeezing two simple statements
-  onto one line — legal, rarely readable, never required.
 
-## How this connects
+print("top-level code runs first")
+main()
+```
 
-You now own the *choreography*: evaluate expressions, execute statements
-in order, watch output appear exactly when a `print` runs. Lesson 1.2
-zooms into the one thing this lesson deliberately left vague — when a line
-says `name = <expression>`, what is a *name*, what is the thing it refers
-to, and what happens when two names refer to the same thing? That model is
-the foundation under everything else in Python.
+When a program "does nothing", check for a `SyntaxError` before adding debug prints — the interpreter
+already told you, at the very bottom of the traceback, in the last line.
 
-## Review: the six sentences to keep
+## Common mistakes
 
-1. A program is instructions for a machine that follows them exactly:
-   Python source is translated to bytecode, and an interpreter loop
-   performs those instructions — the CPU itself runs only native
-   machine code.
-2. A script is compiled whole, then executed statement by statement, top
-   to bottom.
-3. Expressions evaluate to values; statements perform actions. Bare
-   expressions in a script are evaluated and discarded (the REPL echoes
-   them instead — its only magic).
-4. `print` is a function: it returns `None`, joins arguments with spaces,
-   and ends lines by default — all changeable.
-5. Syntax errors prevent *all* execution; runtime errors stop execution
-   *at* the failing statement, preserving earlier effects; semantic
-   errors pass silently and do the wrong thing.
-6. Output happens only where `print` (or similar) runs — predict the
-   prints, and you predict the program.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Program prints nothing, no traceback shown | Parse error; output is above the fold | Run `python -m py_compile file.py` |
+| `NameError` on a function you defined | Defined but never called, or called before `def` | Call it; move the definition up |
+| `ImportError: attempted relative import with no known parent package` | Ran a module file directly instead of `-m` | `python -m package.module` |
+| Stale behaviour after editing a module | Cached `.pyc` / long-running process | Delete `__pycache__`, restart |
+| `python: can't open file` | Wrong working directory | Use an absolute path or `cd` first |
+| Script runs from IDE but not terminal | IDE injects `sys.path`/cwd | Make the script path-independent |
+| `UnicodeDecodeError` while *parsing* the file | Source saved in a non-UTF-8 encoding | Add the coding comment or re-save as UTF-8 |
+| `assert` never fires in production | Started with `-O` | Use explicit `if ... raise` for checks that must run |
+| `python` opens the Microsoft Store on Windows | App-execution alias | Use the `py` launcher or disable the alias |
 
-## Sources and further reading
+## Sources & verification notes
 
-- Python Tutorial, *An Informal Introduction to Python* and *Using
-  Python* — the official narrative tour of exactly this execution model:
-  [docs.python.org/3/tutorial/introduction.html](https://docs.python.org/3/tutorial/introduction.html)
-- Built-in `print()` reference (parameters `sep` and `end`):
-  [docs.python.org/3/library/functions.html#print](https://docs.python.org/3/library/functions.html#print)
-- Glossary entries for *expression*, *statement*, and *None*:
-  [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
-- Lutz, *Learning Python* (B9), ch. 1 (breadth and speed trade-offs) and
-  ch. 2, "How Python Runs Programs" (source → bytecode → PVM loop,
-  `__pycache__`, interactive mode) — local copy verified.
-- Ceder, *The Quick Python Book* (B5), ch. 1, "About Python" (§1.3
-  strengths and limits; §1.3.1 on bytecode-vs-native speed) — local copy
-  verified.
-- Sweigart, *Automate the Boring Stuff with Python* (B7), Introduction
-  ("What Is Programming?", "What Is Python?") — local copy verified.
-- Python Tutorial, *Using Python* (invoking the interpreter, script vs
-  interactive use): [docs.python.org/3/tutorial/using.html](https://docs.python.org/3/tutorial/using.html)
-
-All code in this lesson was executed against CPython 3.13 (via the lab
-above) and re-verified automatically; statements about bytecode are
-labelled as CPython implementation details, not language guarantees.
+* Compile-to-bytecode, `__pycache__` and version-tagged `.pyc` names (3.2+), bytecode as a startup
+  optimisation, and the PVM as a loop inside the interpreter: `B9` Ch. 2, PDF pp. 82–84.
+* `python script0.py` from a shell prompt: `B9` p. 82.
+* Shebang lines, running a `.py`-less file directly, `chmod +x`: `B9` Ch. 3, PDF p. 112.
+* The full command-line grammar and `python -h`: `B9` Ch. 37, PDF p. 1484.
+* UTF-8 as the default source encoding and the `# -*- coding: ... -*-` declaration on line 1 or 2:
+  `B9` Ch. 37, PDF p. 1240.
+* Python 2 vs 3, and why this course uses 3: `B1` Ch. 1, PDF p. 37. Verifying an install by typing
+  `python` and seeing `>>>`: `B1` p. 44.
+* `chmod +x`, `PATH`, and shell redirection: `B5` Ch. 11, PDF p. 244.
+* Windows `.bat` launcher (`@`, `%*` → `sys.argv`) and Linux `.desktop` + `.sh` launchers, plus
+  "programs with assertions disabled": `B7` Appendix B, PDF pp. 556–557.
+* Every Python block above is executed by `scripts/verify-lessons.py` on the local CPython 3.11.2;
+  the `expected-error` block is asserted to raise exactly `SyntaxError`.

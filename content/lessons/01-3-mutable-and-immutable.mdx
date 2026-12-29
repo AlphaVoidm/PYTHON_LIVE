@@ -1,294 +1,418 @@
-# Mutable Objects Change in Place; Immutable Ones Are Replaced
+# Mutability, copying, hashability, and shared state
 
-Lesson 1.2 established that **names are labels tied to objects**. That leads straight to one sharp question: when code "changes" a value, does it edit the existing object in place (**mutation**), or tie the name to a brand-new object (**rebinding**)? Python divides its built-in types into two camps — **mutable** (like `list`, `dict`, `set`, `bytearray`) and **immutable** (like `int`, `float`, `str`, `tuple`, `bytes`) — and confusing them causes subtle aliasing bugs.
-
-## Why This Matters: Shared References & Nested Mutation
-
-Here is the classic aliasing bug in four lines:
-
-```python
-today = ["gym"]
-finished = today        # meant: "here's a copy for later"
-finished.append("shop")
-print(today)            # ['gym', 'shop']  ← today was never touched!
-```
-
-And the exact same mechanism shows up with nested containers (`B6`, *Learning Scientific Programming*, 2nd ed., Ch. 2.4, PDF p. 57):
-
-- Strings cannot be altered in place, whereas **lists are mutable** — reassigning `list1[2] = 2.72` mutates `list1` directly.
-- If `list2` contains `list1` as an item, `list2` immediately reflects the change too, because it stores a **reference** to `list1` rather than a private copy.
-- Even an **immutable tuple** can hold a mutable list inside it — e.g. `(10, 'alpha', [1, 2, 99])` (`B5`, *Fluent Python*, 2nd ed., PDF p. 70): the tuple's references cannot be swapped, but the referenced list can still be mutated in place.
-
-*(Also keep Python 3 division semantics clear when testing numeric immutables: `B9`, *Learning Python*, 5th ed., PDF pp. 40–41 notes that `/` always returns a `float` in Python 3, while `//` performs floor division.)*
-
-By the end of this lesson you will be able to look at any `+=`, `.append()`, or reassignment and answer mechanically: **same object edited in place, or new object bound?** — and predict every alias that sees the change.
+Module 01's first two lessons established that names bind to objects and that assignment never
+copies. The remaining question is what an object *allows*: `int`, `str`, `tuple` and `frozenset` can
+never change (`+=` rebinds); `list`, `dict`, `set` and most instances can. That single property
+decides whether copying matters, whether an object can be a dict key, and whether a function can
+accidentally change its caller's data. `B9` Ch. 6 (PDF pp. 235–236) and Ch. 16 (PDF pp. 576–577),
+`B2` Ch. 6 (PDF pp. 335–338), `B5` §7.4 (PDF pp. 157–158) and `B5` §2 (PDF p. 108) supply the
+rules.
 
 <BigIdea>
-  When code "changes" a value, either the object is **edited in place**
-  (mutation — every alias notices) or the name is **re-tied to a new object**
-  (rebinding — only that name notices).
+Immutability is a <strong>promise that the value will not change under you</strong>. In exchange for
+that promise, Python can hash the object, use it as a dictionary key, share it between threads, and
+return it from a function without defensive copying. Mutable objects give up the promise and gain
+in-place efficiency — which is why you must know which one you are holding.
 </BigIdea>
 
-## The two camps
+## Verified insights from the ten books
 
-An object is **mutable** if its contents can be changed after creation
-*without* changing its identity — same object, new state. An object is
-**immutable** if its state can never be changed at all; the only way to
-have a "changed" value is to build a new object and (usually) bind a name
-to it.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Copy a list with `L[:]` (or `list(L)`, `copy.copy(L)`); that is a **shallow** copy | `B9` Ch. 6, PDF p. 235 | Slices do not work on dicts/sets |
+| Dicts and sets are not sequences: copy with `X.copy()` or the type name | `B9` p. 235 | `D[:]` is a `TypeError` |
+| `copy.copy` copies any object; `copy.deepcopy` copies nested structures recursively | `B9` p. 235; `B2` p. 338 | The nested-list trap |
+| A shallow copy duplicates only the outer container and fills it with references to the same items | `B2` Ch. 6, PDF p. 335 | Appending to the copy is safe; mutating a shared item is not |
+| `+=` on a mutable item mutates it in place (visible through aliases); `+=` on a tuple builds a new tuple and rebinds | `B2` p. 337 | One operator, two semantics |
+| `deepcopy` handles recursive structures (a bus that can hold itself) | `B2` p. 338 | Naive recursion breaks |
+| Immutable arguments act like pass-by-value; mutable arguments act like pass-by-pointer | `B9` Ch. 16, PDF p. 576 | Argument-passing model |
+| `a = 2` inside a function only rebinds a local; `b[0] = 'spam'` changes the caller's list | `B9` p. 577 | The two-line rule |
+| Any immutable, hashable object can be a dict key; `bytearray`, `list`, `set`, `dict` cannot; `tuple` only sometimes | `B5` §7.4, PDF p. 158 | The key table, verbatim |
+| `tuple` is hashable only if every element is | `B5` p. 158 | `('tom', [1, 2])` is unhashable |
+| `frozenset` is immutable *and* hashable, so it can be a key | `B5` p. 158 | Sets of sets need this |
+| `None` is a real object and the standard "no value supplied" default | `B9` p. 357 | Avoids mutable default arguments |
 
-The built-in types you have met split like this:
+## Which types are which
 
-- **Mutable:** `list`, `dict`, `set` — the container types designed for
-  editing in place.
-- **Immutable:** `int`, `float`, `str`, `tuple`, `bool`, `NoneType` —
-  numbers, text, and fixed-sequences.
-
-Two warnings before you memorise the list. First, mutability is a
-property of the *object*, not of a name: pointing an alias at an immutable
-object is harmless because nobody *can* edit it — the only operation
-available is rebinding your own name. Second, a `tuple` is immutable only
-in its own shell: a tuple *containing* a list freezes nothing about that
-list, as you will see in the lab.
-
-## The `+=` trap: one symbol, two mechanisms
-
-Augmented assignment looks uniform — `x += y` — but it dispatches on the
-object's type, and the two camps take opposite paths:
-
-- For a **list**, `nums += [3]` *extends the object in place* and rebinds
-  `nums` to… the very same object. Every alias sees the growth.
-- For an **int**, `count += 5` *cannot* edit `10`; it builds a new object
-  `15` and rebinds `count` to it. Aliases of the old `10` notice nothing,
-  because nothing about `10` changed — your name simply moved.
-
-Formally, `x += y` asks the object for its in-place-add operation; a list
-has one (extend yourself, return yourself), an int effectively falls back
-to ordinary addition (build a new int). The rebinding step always happens
-— for the list it rebinds the name to the object it already had. That is
-why `nums += [3]` and `nums.extend([3])` behave identically, while
-`nums = nums + [3]` — plain addition — builds a *new* list and leaves
-aliases behind. Same-looking code, opposite aliasing behaviour: this is
-the single most important distinction in this lesson.
-
-## Watch the verdicts
-
-<MutationViz />
-
-Freeze on the two `+=` steps (lines 3 and 6). In the first, the list card
-is *edited* and the yellow tags don't move. In the second, the int card
-is never edited — a *new* card appears and one tag hops to it. If you can
-say which of those two things happened on every line of any program you
-read, you have mastered this lesson's core skill.
-
-## `is` vs `==`: identity is not equality
-
-Lesson 1.2 introduced the pair; now the usage rules, because picking the
-wrong one is a genuine bug factory:
-
-- `a == b` — **equality**: do the referents have equal values? This is
-  the comparison for data. For lists it compares contents element by
-  element; for numbers, numeric value.
-- `a is b` — **identity**: do both names refer to the *same object*? This
-  is a question about aliasing, almost never about data. Its legitimate
-  everyday use is testing against `None` (`if x is None`), because
-  `None` is a singleton — there is only ever one `None` object.
-
-The trap: comparing literals with `is`, as in `x is 10`. CPython *may*
-share small immutable objects behind the scenes (it caches small integers
-and reuses some strings — an **implementation detail**, not a language
-guarantee), so `x is 10` might print `True` today and `False` after an
-innocent refactor changes how the values were produced. CPython even
-warns about it:
+| Type | Mutable? | Hashable? | Dict key? |
+|---|---|---|---|
+| `bool`, `int`, `float`, `complex` | No | Yes | Yes |
+| `str`, `bytes` | No | Yes | Yes |
+| `bytearray` | Yes | No | No |
+| `list` | Yes | No | No |
+| `tuple` | No | *Sometimes* (if all items hashable) | Sometimes |
+| `set` | Yes | No | No |
+| `frozenset` | No | Yes | Yes |
+| `dict` | Yes | No | No |
+| user instances | Normally yes | Yes, by identity | Yes |
 
 ```python
-# expected-warning — SyntaxWarning: "is" with a literal
-value = 10
-print(value is 10)   # SyntaxWarning; result is an implementation detail
+candidates = [
+    1, "bob", ("tom", [1, 2, 3]), ["filename"], "filename", ("filename", "extension"),
+    frozenset({1, 2}), bytearray(b"x"),
+]
+keys = {}
+for c in candidates:
+    try:
+        keys[c] = type(c).__name__
+        print(f"{repr(c):>24} -> usable key")
+    except TypeError as err:
+        print(f"{repr(c):>24} -> TypeError: {err}")
 ```
 
-**Rule:** values → `==`; `None` and true identity questions → `is`;
-literals → never `is`. (The docs use `is None` throughout; `== None`
-also works but can be fooled by objects with unusual equality — one more
-reason the idiom exists.)
+That is `B5` p. 158's "Quick check" turned into code. The tuple with a list inside fails because
+hashing recurses into its elements.
 
-## The aliasing bug, debugged properly
+## Immutable in practice
 
-Return to the bug that opened the lesson, now with tools. The diagnosis
-procedure generalises to every "it changed and I didn't touch it" report:
+```python
+s = "abc"
+before = id(s)
+s += "d"                 # rebinds: new object
+print(s, before == id(s))
 
-1. **Find the shared object.** Ask `is` questions: `today is finished`
-   would print `True` — one object, two names. The bug is never in the
-   append; it is in the binding that created the alias.
-2. **Decide what you meant.** If `finished` should be tomorrow's
-   *separate* list, break the alias at binding time with a real copy:
-   `finished = list(today)` (or `today.copy()`) builds a new list object
-   with the same contents — equal, not identical (`==` True, `is`
-   False). Mutating the copy then leaves `today` alone.
-3. **Know what a shallow copy does not do.** `list(today)` copies the
-   outer list only. If the list contains *another* list, both copies
-   still share the inner one — a preview of nested-structure behaviour
-   the collections module will treat properly.
+t = (1, 2)
+before = id(t)
+t += (3,)                # rebinds: new tuple
+print(t, before == id(t))
 
-And the symmetric case: if sharing was *intended* — one list, many names,
-deliberately — then mutation-through-alias is a feature, and the fix for
-surprises is to rename honestly rather than copy defensively. Debugging
-aliasing is always: locate the shared object, then choose — share on
-purpose, or copy on purpose.
+n = 5
+before = id(n)
+n += 1
+print(n, before == id(n))
 
-## Try it: the verdict machine
+lst = [1, 2]
+before = id(lst)
+lst += [3]               # mutates in place
+print(lst, before == id(lst))
+```
+
+```python
+words = ["b", "a", "c"]
+alias = words
+words += ["d"]
+print(words, alias, alias is words)      # += on list mutates
+
+words2 = ["b", "a", "c"]
+alias2 = words2
+words2 = words2 + ["d"]
+print(words2, alias2, alias2 is words2)  # + builds a new list
+```
+
+The `+=` vs `+` distinction is the highest-value line in this lesson. `+=` calls `__iadd__` and
+mutates when it can; `+` calls `__add__` and always builds a new object.
+
+## Shallow copies
+
+```python
+import copy
+
+l1 = [3, [66, 55, 44], (7, 8, 9)]
+l2 = list(l1)                    # shallow copy
+l1.append(100)
+l1[1].remove(55)
+print("l1:", l1)
+print("l2:", l2)
+l2[1] += [33, 22]                # mutates the shared inner list
+l2[2] += (10, 11)                # rebinds l2's slot to a new tuple
+print("l1:", l1)
+print("l2:", l2)
+print("inner list shared:", l1[1] is l2[1])
+print("tuple no longer shared:", l1[2] is l2[2])
+print("copy.copy equivalent:", copy.copy(l1) is l1)
+```
+
+This is exactly `B2` Example 6-6 (PDF pp. 336–337): appending to `l1` does not affect `l2`, but
+`l1[1].remove(55)` does, because both lists hold a reference to the *same* inner list. And
+`l2[2] += (10, 11)` creates a new tuple, so the last slots diverge.
+
+```python
+original = [[1, 2], [3, 4]]
+shallow = original[:]
+shallow[0].append(99)
+print("original:", original)
+print("shallow:", shallow)
+
+import copy
+deep = copy.deepcopy(original)
+deep[1].append(77)
+print("after deep edit, original:", original)
+print("deep:", deep)
+```
+
+## Deep copies and recursive structures
+
+```python
+import copy
+
+
+class Bus:
+    def __init__(self, passengers=None):
+        self.passengers = [] if passengers is None else list(passengers)
+
+    def pick(self, name):
+        self.passengers.append(name)
+
+    def drop(self, name):
+        self.passengers.remove(name)
+
+
+bus1 = Bus(["ada", "grace"])
+bus2 = copy.copy(bus1)
+bus3 = copy.deepcopy(bus1)
+bus1.drop("grace")
+
+print("bus1:", bus1.passengers)
+print("bus2 (shallow, shares the list):", bus2.passengers)
+print("bus3 (deep, independent):", bus3.passengers)
+print("shared?", bus1.passengers is bus2.passengers, bus1.passengers is bus3.passengers)
+
+bus4 = Bus()
+bus4.passengers.append(bus4)          # a bus that rides itself
+try:
+    copy.deepcopy(bus4)
+    print("deepcopy survived the reference cycle")
+except RecursionError as err:
+    print("RecursionError:", err)
+```
+
+`B2` p. 338: `copy` and `deepcopy` work on arbitrary objects; `deepcopy` detects cycles so it does
+not recurse forever. `Bus.__init__` also shows the `None`-default pattern, which matters because
+`def __init__(self, passengers=[])` would share one list across every bus ever created.
+
+## Mutability and function arguments
+
+```python
+def changer(a, b):
+    a = 2                 # rebinds the local name
+    b[0] = "spam"         # mutates the shared object
+
+
+X = 1
+L = [1, 2]
+changer(X, L)
+print(X, L)
+```
+
+`B9` p. 577's two-line demonstration: `X` is unchanged because ints are immutable *and* the name was
+rebound; `L` changed because the list was mutated through the reference. The rule to memorise:
+
+| Inside the function you wrote | Caller sees it? |
+|---|---|
+| `x = something` | No |
+| `x.attr = something` | Yes |
+| `x[i] = something` | Yes |
+| `x += something` on a list | Yes |
+| `x += something` on an int/str/tuple | No |
+| `x.append(...)`, `x.update(...)`, `x.add(...)` | Yes |
+
+```python
+def add_item_bad(item, bucket=[]):        # shared default
+    bucket.append(item)
+    return bucket
+
+
+print(add_item_bad("a"))
+print(add_item_bad("b"))
+print(add_item_bad("c"))
+
+
+def add_item_good(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+
+
+print(add_item_good("a"))
+print(add_item_good("b"))
+```
+
+The default `[]` is created **once**, at `def` time, and stored on the function object — visible via
+`add_item_bad.__defaults__`. Module 05 turns this into a full lesson; here it is enough to see why
+`None` exists as a sentinel.
+
+```python
+def snapshot(values):
+    return tuple(values)          # defensive copy into an immutable type
+
+
+data = [1, 2, 3]
+frozen = snapshot(data)
+data.append(4)
+print(frozen, data)
+print("tuple() made an independent snapshot of the elements")
+```
+
+## Hashability and dict keys
+
+```python
+key = (1, 2)
+table = {key: "tuple key", "text": "string key", frozenset({1, 2}): "frozenset key"}
+print(table[(1, 2)])
+print(table[frozenset({2, 1})])
+print("== and hash agree:", hash((1, 2)) == hash((1, 2)))
+
+try:
+    {[1, 2]: "list key"}
+except TypeError as err:
+    print("TypeError:", err)
+
+print(hash(42), hash("abc") == hash("abc"))
+print(hash((1, "a")) == hash((1, "a")))
+```
+
+```python
+class BadKey:
+    def __init__(self, label):
+        self.label = label
+
+    def __hash__(self):
+        return hash(self.label)
+
+    def __eq__(self, other):
+        return isinstance(other, BadKey) and self.label == other.label
+
+
+d = {BadKey("x"): 1}
+print(d[BadKey("x")])
+print("equal objects with equal hashes work as keys")
+```
+
+```python
+values = {1, 1.0, True}
+print(values, len(values))     # all three are equal and hash the same
+
+print({frozenset({1, 2})} | {frozenset({2, 3})})
+try:
+    {{1, 2}}
+except TypeError as err:
+    print("set of sets:", err)
+print({frozenset({1, 2}), frozenset({2, 3})})
+```
+
+`1 == 1.0 == True` and their hashes agree, so a set keeps only one of them — the duplicate-collapse
+rule that hashability exists to support. Sets of sets require `frozenset`.
+
+## Lab 1.3 — copies, defaults, and keys
 
 <CodeLab
-  title="Lab 1.3a — Who notices the += ?"
-  code={`nums = [1, 2]
-alias = nums
-nums += [3]
-print(nums)
-print(alias)
-count = 10
-shadow = count
-shadow += 5
-print(count, shadow)`}
-  expectedOutput={"[1, 2, 3]\n[1, 2, 3]\n10 15"}
-  successMessage="The list grew under both names; the integers went their separate ways. Same symbol, opposite mechanisms."
-  hint="For the list, += edits the shared object. For the int, += builds 15 and rebinds shadow only."
+  id="lab-1-3-mutability"
+  title="Prove which operations the caller can see"
+  starterCode={`import copy
+
+# 1) Which operations mutate?
+def rebind(x): x = ["new"]
+def setitem(x): x[0] = "changed"
+def append(x): x.append("appended")
+def iadd(x): x += ["iadd"]
+def add(x): x = x + ["add"]
+
+for fn in (rebind, setitem, append, iadd, add):
+    data = ["original"]
+    fn(data)
+    print(f"{fn.__name__:>9}: {data}")
+
+# 2) Shallow vs deep
+inner = [1, 2]
+outer = [inner, "text"]
+shallow = copy.copy(outer)
+deep = copy.deepcopy(outer)
+inner.append(3)
+print("outer:", outer)
+print("shallow:", shallow)
+print("deep:", deep)
+print("shallow shares inner:", shallow[0] is outer[0])
+print("deep shares inner:", deep[0] is outer[0])
+
+# 3) The mutable default trap
+def bad(item, bucket=[]):
+    bucket.append(item)
+    return bucket
+
+def good(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+
+print(bad("a"), bad("b"), bad("c"))
+print(good("a"), good("b"), good("c"))
+print("bad.__defaults__:", bad.__defaults__)
+
+# 4) Hashability
+for candidate in (1, "x", (1, 2), (1, [2]), frozenset({1}), [1], {1: 2}):
+    try:
+        hash(candidate)
+        print(f"{repr(candidate):>14} hashable")
+    except TypeError:
+        print(f"{repr(candidate):>14} unhashable")
+
+# 5) Copying the other mutable types
+d = {"a": 1}
+print(d.copy() == d, d.copy() is d, dict(d))
+s = {1, 2}
+print(s.copy() == s, s.copy() is s, set(s))`}
 />
 
-<CodeLab
-  title="Lab 1.3b — The aliasing bug, fixed by you"
-  code={`# Goal: today's list stays ['gym']; finished gets its own 'shop' entry.
-today = ["gym"]
-finished = today
-finished.append("shop")
-print(today)
-print(finished)`}
-  expectedOutput={"['gym']\n['gym', 'shop']"}
-  successMessage="Fixed: today is untouched, finished has both entries — because finished is now its own object."
-  hint="Change the binding line so finished starts as a copy: list(today) or today.copy(). Don't touch the append."
-/>
+## Debugging challenge
 
-<CodeLab
-  title="Lab 1.3c — A tuple freezes its shell, not its contents"
-  code={`pair = (["locked"], 42)
-pair[0].append("changed")
-print(pair)
-print(pair[1])`}
-  expectedOutput={"(['locked', 'changed'], 42)\n42"}
-  hint="pair itself can't be reassigned element-wise — but pair[0] is a list, and lists can grow."
-/>
+Predict the exact error.
 
-<EqualityPlayground />
+```python
+# expected-error — TypeError
+d = {}
+key = ["filename"]
+d[key] = "value"
+```
 
-## Check yourself
+`TypeError: unhashable type: 'list'` — `list` implements neither `__hash__` nor value equality in a
+stable way, so it cannot be a key (`B5` p. 158's table). Note where the failure happens: on the
+`d[key] = ...` line, not when the list was created. The fix is to make the key immutable:
 
-<CheckExercise
-  title="Check 1.3a — += on a list, seen by an alias"
-  prompt="What does this print?"
-  code={`a = [1]
-b = a
-a += [2]
-print(b)`}
-  options={[
-    { id: "a", label: "[1] — aliases only see append(), not +=" },
-    { id: "b", label: "[1, 2]" },
-    { id: "c", label: "[2] — += replaced a's list" },
-    { id: "d", label: "An error — you can't += a list with an alias" },
-  ]}
-  correctId="b"
-  explanation="For lists, += extends the object in place (it is __iadd__: edit yourself, return yourself) and then rebinds a to that same object. b points at the same object, so b sees [1, 2]. Option a would be correct for a = a + [2], which builds a new list — the distinction between += and = + in one line."
-  correctExplanation="Right — [1, 2]. List += is in-place extension, so every alias grows too. Run Lab 1.3a and then change += to = a + [2] to feel the difference in your hands."
-/>
+```python
+d = {}
+d["filename"] = "value"
+d[("filename", "extension")] = "tuple key"
+d[frozenset(["a", "b"])] = "set-like key"
+print(d)
 
-<CheckExercise
-  title="Check 1.3b — += on a string"
-  prompt="What does this print?"
-  code={`word = "py"
-alias = word
-word += "thon"
-print(alias)
-print(word)`}
-  options={[
-    { id: "a", label: "python, then python" },
-    { id: "b", label: "py, then python" },
-    { id: "c", label: "python, then py" },
-    { id: "d", label: "An error — strings can't use +=" },
-  ]}
-  correctId="b"
-  explanation="Strings are immutable: 'py' cannot grow. word += 'thon' builds the new string 'python' and rebinds word to it. alias still refers to the original 'py' object, unchanged. Immutability means the object never changes — every 'modification' of an immutable is a new object plus a rebinding, and only the rebound name notices."
-  correctExplanation="Exactly — py, then python. Strings look mutable because rebinding is so convenient, but underneath, every += on a string is a new object. Same story as the int in the figure."
-/>
+# If the key must be a collection, freeze it:
+key = tuple(["filename", 1])
+d[key] = "converted"
+print(d[key])
+```
 
-<CheckExercise
-  title="Check 1.3c — Choosing the comparison"
-  prompt="You want to know whether a fetched result is missing. Which test is correct Python style (and why)?"
-  code={`result = fetch_something()   # returns None when missing
-if result ___ None:
-    print("missing")`}
-  options={[
-    { id: "a", label: "== — always use equality, never is" },
-    { id: "b", label: "is — None is a singleton; identity is the right question" },
-    { id: "c", label: "Either — they are interchangeable" },
-    { id: "d", label: "is 0 — None and 0 are the same idea" },
-  ]}
-  correctId="b"
-  explanation="None is a single, unique object in Python, so 'is None' reliably asks 'did we get the missing-value sentinel?' — and it cannot be fooled by objects whose == does something unexpected. == would work here too in practice, which makes option a tempting, but the language's idiom (used throughout the standard library and docs) is is None, precisely because identity is the true question being asked. Option d is simply wrong: None is its own object, not 0."
-  correctExplanation="Correct — is None. Identity against a singleton is exact and unfooolable; that is the one comparison is was made for. Values get ==, None gets is, literals never get is."
-/>
+A second trap in the same family: an object whose `__eq__` you defined but whose `__hash__` you did
+not becomes unhashable (`__hash__ = None`) and silently stops working as a dict key.
 
-## Misconceptions this lesson buries
+## Common mistakes
 
-- **"Immutable means the name can't change."** Immutable means the
-  *object* can't change. Rebinding an immutable name is not just allowed,
-  it is the normal way immutable values "change".
-- **"+= always rebinds / always mutates."** It does both steps always;
-  whether anyone else *notices* depends on the object's camp. For lists,
-  the rebinding is to the same (edited) object.
-- **"Equal values are the same object."** Equality compares contents;
-  identity compares objects. Two distinct lists can be equal forever and
-  `is` will correctly say False.
-- **"A tuple is completely frozen."** Only the tuple's own slots are
-  fixed. A list inside a tuple remains fully mutable (Lab 1.3c).
-- **"Copying a list copies everything in it."** `list(x)` is shallow:
-  the outer container is new, the contents are shared. Nested surprises
-  live here; the collections module will give you the full treatment.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Edits to a "copy" appeared in the original | Shallow copy of nested data | `copy.deepcopy` |
+| `TypeError: unhashable type: 'list'` | List (or dict/set) as a key | `tuple(...)`, `frozenset(...)` |
+| Every object shares one list | Mutable default argument | `None` sentinel inside the body |
+| `x += [1]` changed the caller's list | `__iadd__` mutates in place | `x = x + [1]` for a new object |
+| `t[0] = ...` fails | Tuple is immutable | Build a new tuple, or use a list |
+| `AttributeError` on a namedtuple field | Namedtuples are immutable too | `_replace()` |
+| Set of sets raises | `set` is unhashable | `frozenset` |
+| Frozen dataclass raises on `frozen=True` + list field | Field is unhashable | `field(default_factory=...)` + tuple |
+| "The value changed for no reason" | Shared reference through a global/closure | Audit aliases; copy at the boundary |
 
-## How this connects
+## Sources & verification notes
 
-Module 01 now stands complete: execution order (1.1), names bound to
-objects (1.2), and the mutation/rebinding line plus identity-vs-equality
-(1.3). Every later Python idea plugs into this frame — functions will
-*bind parameters* to the objects you pass (same machinery, new scope);
-collections will be *mutable objects with methods* (this lesson's camps,
-with verbs); classes will define what mutation even means for your own
-types. When something surprising happens, you will know which of the
-three lessons' questions to ask first.
-
-## Review: the sentences to keep
-
-1. Mutable objects (list, dict, set) can be edited in place; immutable
-   ones (numbers, strings, tuples) can only be replaced by rebinding.
-2. `x += y` on a list edits the shared object — aliases see it. On an
-   int or string it builds a new object and rebinds `x` — aliases don't.
-3. `x = x + y` always builds anew for these types; `x += y` preserves
-   identity for mutables. The difference is observable — use it wisely.
-4. `==` asks about values; `is` asks about identity. Values → `==`,
-   `None` → `is`, literals → never `is`.
-5. Aliasing bugs are diagnosed with `is` and fixed at the binding:
-   share on purpose, or copy on purpose (`list(x)`, shallow).
-
-## Sources and further reading
-
-- Python Language Reference, *Data model* (objects, identity, and
-  special methods such as `__iadd__`) and *Simple statements*
-  (augmented assignment):
-  [docs.python.org/3/reference/datamodel.html](https://docs.python.org/3/reference/datamodel.html)
-  and [docs.python.org/3/reference/simple_stmts.html](https://docs.python.org/3/reference/simple_stmts.html)
-- Python Tutorial, *More on Lists* and *Tuples and Sequences*:
-  [docs.python.org/3/tutorial/datastructures.html](https://docs.python.org/3/tutorial/datastructures.html)
-- Glossary entries for *mutable* and *immutable*:
-  [docs.python.org/3/glossary.html](https://docs.python.org/3/glossary.html)
-
-All code in this lesson was executed against CPython 3.13 in the labs
-above and re-verified automatically. The `is`-with-literal warning is
-CPython behaviour; the rule it teaches (never `is` literals) is course
-policy grounded in the language definition of identity.
+* Slicing to copy a list, `X.copy()` / `dict(X)` / `set(X)` for dicts and sets, and the `copy`
+  module's `copy`/`deepcopy` (including nested structures): `B9` Ch. 6, PDF p. 235.
+* `==` versus `is` and the "same values / same objects" distinction: `B9` p. 236.
+* Shallow copies duplicate only the outermost container; Example 6-6/6-7 with the shared inner list
+  and the `l2[2] += (10, 11)` rebinding: `B2` Ch. 6, PDF pp. 335–337. `copy`/`deepcopy` on arbitrary
+  objects and the self-referential `Bus`: `B2` p. 338.
+* Immutable arguments "effectively by value", mutable arguments "effectively by pointer", and the
+  `changer(a, b)` demonstration: `B9` Ch. 16, PDF pp. 576–577.
+* "Any object that is immutable and hashable can be used as a key", the full type table, and the
+  quick-check exercise: `B5` §7.4, PDF pp. 157–158. The `frozenset`/`tuple` consequences: `B5`
+  p. 158.
+* `None` as a real object and the safe default sentinel: `B9` Ch. 9, PDF p. 357.
+* Every block above runs on CPython 3.11.2 under `scripts/verify-lessons.py`; the `expected-error`
+  block is asserted to raise exactly `TypeError`.
