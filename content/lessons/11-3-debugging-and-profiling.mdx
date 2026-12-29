@@ -1,20 +1,341 @@
-# Debugging, profiling, and performance basics
+# Profiling, timing, and optimising only what the data says
 
-Measure before optimizing (`B3` Item 70; `B4` Ch. 14). When a bug slips past tests, combine bottom-up traceback reading, minimal reproductions, `logging` (not scattered `print`s), and `pdb` / `timeit`.
+Performance work has one rule that the books state identically: **measure first**. `timeit`
+answers "how long does this snippet take?", `cProfile` answers "which function is eating the
+time?", and both answer better than intuition — which is wrong often enough that `B3` Item 70 is
+titled *Profile Before Optimizing* (`B3` Item 70, PDF pp. 346–349; `B9` Ch. 21 "Benchmarking",
+PDF pp. 690–720; `B4` Recipes 14.10–14.14, PDF pp. 604–614; `B1` Ch. 10 for the beginner
+framing of debugging).
 
 <BigIdea>
-  Correctness first, clarity second, speed third — and always verify performance claims with real measurements (`timeit` / `cProfile`).
+Optimise in this order: **correct → measured → optimised → measured again**. A change you cannot
+measure is a change you cannot justify, and a 10 % speed-up that costs readability is usually a
+loss.
 </BigIdea>
 
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| There are two profilers: pure-Python `profile` and C-based `cProfile`; **`cProfile` is better** because its overhead distorts results less | `B3` Item 70, PDF p. 346 | Never profile with `profile` unless you must |
+| Profile a **representative** workload: a data set plus a test function you can call repeatedly | `B3` Item 70, PDF p. 346 | `test = lambda: insertion_sort(data)` |
+| Beware attributing network/disk latency to your code — a cache can mask the real cost | `B3` Item 70, PDF p. 346 | Measure local processing separately |
+| `cProfile` output columns: `ncalls`, `tottime`, `percall`, `cumtime` — cumulative time finds the expensive subtree, tottime finds the hot function | `B3` Item 70, PDF p. 347 | How to read the table |
+| `timeit` runs a statement many times and reports the best/typ. result, removing most noise | `B9` Ch. 21, PDF pp. 690–720 | Micro-benchmarks |
+| The profiler's ordering matters: sort by `cumtime` first, then drill into `tottime` | `B3` Item 70, PDF p. 347 | The actual workflow |
+
+## `timeit`: compare two ways of doing one thing
+
 ```python
-# check: m11-3-profiling
 import timeit
 
-list_comp_time = timeit.timeit("[i * i for i in range(100)]", number=200)
-assert list_comp_time >= 0
-print(f"200 runs completed in {list_comp_time:.4f}s")
+setup = "data = list(range(1000))"
+
+loop = timeit.timeit(
+    "out = []\nfor x in data:\n    out.append(x * 2)",
+    setup=setup, number=2000)
+comp = timeit.timeit("[x * 2 for x in data]", setup=setup, number=2000)
+join_bad = timeit.timeit(
+    "s = ''\nfor x in data[:200]:\n    s += str(x)",
+    setup=setup, number=500)
+join_good = timeit.timeit(
+    "s = ''.join(str(x) for x in data[:200])",
+    setup=setup, number=500)
+
+print(f"loop+append  {loop:.4f}s")
+print(f"comprehension {comp:.4f}s  ({loop / comp:.1f}x faster)")
+print(f"string +=     {join_bad:.4f}s")
+print(f"str.join      {join_good:.4f}s  ({join_bad / join_good:.1f}x faster)")
 ```
 
-## Cross-library references
-- **`B3`** (*Effective Python*, 2nd ed.): Items 70–75 (*Profile Before Optimizing*, *Debug with `pdb`*, *`repr` Strings*)
-- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 14.13 (*Profiling and Timing Your Program*)
+```python
+import timeit
+
+print("best of 5:", min(timeit.repeat("sum(range(100))", number=1000, repeat=5)))
+print("one-shot:", timeit.timeit("sorted(range(100), reverse=True)", number=10000))
+```
+
+`timeit.repeat` returns one measurement per repetition; taking `min` is the usual summary because
+the fastest run is the one least polluted by scheduling noise. Report the *method* with the number
+(number of loops, repeats, machine) or the number means nothing.
+
+## `cProfile`: find the hot path
+
+```python
+import cProfile
+import pstats
+import io
+from random import Random
+
+
+def insertion_sort(values):
+    data = list(values)
+    for i in range(1, len(data)):
+        insert_value(data, i)
+
+
+def insert_value(data, pos):
+    value = data.pop(pos)
+    j = pos - 1
+    while j >= 0 and data[j] > value:
+        j -= 1
+    data.insert(j + 1, value)
+
+
+random = Random(0)
+data = [random.randint(0, 10_000) for _ in range(400)]
+
+profiler = cProfile.Profile()
+profiler.enable()
+for _ in range(5):
+    insertion_sort(data)
+profiler.disable()
+
+stream = io.StringIO()
+stats = pstats.Stats(profiler, stream=stream).sort_stats("cumulative")
+stats.print_stats(6)
+print(stream.getvalue())
+```
+
+The output has the shape `B3` p. 347 describes:
+
+```text
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        5    0.000    0.000    0.180    0.036 <script>:8(insertion_sort)
+       40    0.170    0.004    0.170    0.004 <script>:14(insert_value)
+      ...  {method 'insert' of 'list' objects}
+```
+
+`cumtime` on `insertion_sort` tells you the subtree is expensive; `tottime` on `insert_value`
+tells you that its own body (the `pop`/`insert` shifting) is where the time goes. The fix is
+algorithmic — a list is the wrong data structure for this insertion pattern — not a micro-tweak.
+
+```python
+import cProfile
+import pstats
+
+
+def slow():
+    return sum(i * i for i in range(20_000))
+
+
+def fast():
+    return sum(i * i for i in range(20_000)) // 1
+
+
+profiler = cProfile.Profile()
+profiler.runcall(slow)
+print("calls recorded:", len(pstats.Stats(profiler).stats))
+print("total calls:", pstats.Stats(profiler).total_calls)
+```
+
+`profiler.runcall(fn)` is the convenient form when you have exactly one entry point.
+
+## Reading the profile correctly
+
+```python
+import cProfile
+import pstats
+import io
+
+
+def inner(n):
+    return sum(range(n))
+
+
+def middle(n):
+    return inner(n) + inner(n)
+
+
+def outer(n):
+    return middle(n)
+
+
+profiler = cProfile.Profile()
+profiler.runcall(outer, 2000)
+buffer = io.StringIO()
+pstats.Stats(profiler, stream=buffer).sort_stats("tottime").print_stats(4)
+report = buffer.getvalue()
+for line in report.splitlines()[:8]:
+    print(line)
+```
+
+Rules for interpretation, straight from the column definitions at `B3` p. 347:
+
+1. Sort by `cumtime` to find the expensive **path**.
+2. Look at `tottime` to find the expensive **function body**.
+3. A function with high `cumtime` but low `tottime` is just a caller — go deeper.
+4. Watch `ncalls`: an accidental O(n²) shows up as a huge call count on a cheap function.
+
+## Common optimisation wins, in order
+
+```python
+import timeit
+
+setup = "data = list(range(50_000)); lookup = set(data)"
+
+# 1) Use the right container
+membership_list = timeit.timeit("49_999 in data", setup=setup, number=200)
+membership_set = timeit.timeit("49_999 in lookup", setup=setup, number=200)
+print(f"list membership {membership_list:.4f}s vs set {membership_set:.4f}s")
+
+# 2) Build strings with join, not +=
+setup2 = "parts = [str(i) for i in range(2000)]"
+bad = timeit.timeit("s = ''\nfor p in parts:\n    s += p", setup=setup2, number=300)
+good = timeit.timeit("''.join(parts)", setup=setup2, number=300)
+print(f"+= {bad:.4f}s vs join {good:.4f}s")
+
+# 3) Move work out of the loop
+setup3 = "data = list(range(5000))"
+inside = timeit.timeit("[x * 2 for x in data]", setup=setup3, number=200)
+print(f"comprehension {inside:.4f}s")
+```
+
+```python
+from functools import lru_cache
+import time
+
+@lru_cache(maxsize=None)
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+
+start = time.perf_counter()
+print("fib(120):", fib(120))
+print("seconds:", round(time.perf_counter() - start, 4))
+print("cache:", fib.cache_info())
+```
+
+`lru_cache` is the highest-leverage single line in the standard library for pure functions — and
+it is only safe for functions with hashable arguments and no side effects.
+
+## When not to optimise
+
+```python
+import dis
+
+
+def readable(values):
+    return [v for v in values if v % 2 == 0]
+
+
+print("readable wins: this is fast enough")
+print(len(dis.Bytecode(readable).dis()) > 0)
+
+# Micro-optimisations that hurt readability for <5%:
+#   - hoisting len() into a local in modern CPython
+#   - replacing comprehensions with map() for speed (usually no gain)
+#   - manual loop unrolling
+print("measure, then decide — B3 Item 70")
+```
+
+## Lab 11.3 — Time it, profile it, fix it
+
+<CodeLab
+  id="lab-11-3-profiling"
+  title="timeit, cProfile, and a measurable fix"
+  starterCode={`import timeit, cProfile, pstats, io
+
+def dedupe_slow(items):
+    out = []
+    for item in items:
+        if item not in out:      # O(n) membership inside a loop -> O(n^2)
+            out.append(item)
+    return out
+
+def dedupe_fast(items):
+    seen, out = set(), []
+    for item in items:
+        if item not in seen:     # O(1) membership
+            seen.add(item)
+            out.append(item)
+    return out
+
+data = [i % 500 for i in range(2000)]
+print("same result:", dedupe_slow(data) == dedupe_fast(data))
+
+slow = timeit.timeit(lambda: dedupe_slow(data), number=5)
+fast = timeit.timeit(lambda: dedupe_fast(data), number=5)
+print(f"slow {slow:.4f}s | fast {fast:.4f}s | speedup {slow / fast:.1f}x")
+
+profiler = cProfile.Profile()
+profiler.runcall(dedupe_slow, data)
+buffer = io.StringIO()
+pstats.Stats(profiler, stream=buffer).sort_stats("tottime").print_stats(3)
+print(buffer.getvalue().splitlines()[4])
+
+print("cache demo:")
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def square(n):
+    return n * n
+
+square(4), square(5), square(4)
+print(square.cache_info())`}
+/>
+
+## Debugging challenge
+
+The optimisation made the program *slower*. Predict why.
+
+```python
+# expected-error — AssertionError
+import timeit
+from functools import lru_cache
+
+
+def total(values):
+    return sum(values)
+
+
+calls = []
+
+def total_logged(values):
+    calls.append(len(values))          # side effect inside the "optimised" function
+    return sum(values)
+
+
+print(total([1, 2, 3]))
+print(total_logged([1, 2, 3]))
+
+
+def memoised_total(values):
+    return sum(values)
+
+
+cached = lru_cache(maxsize=None)(memoised_total)
+print(cached([1, 2, 3]))
+try:
+    print(cached([1, 2, 3]))
+except TypeError as err:
+    print("lru_cache needs hashable arguments:", err)
+
+assert len(calls) == 1, "side effects make caching unsafe and timing misleading"
+```
+
+Two traps in one: `lru_cache` cannot cache a list argument (unhashable), and any function with a
+side effect is a bad caching candidate — the cached call skips the side effect, so the "optimised"
+version behaves differently from the original.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Optimised the wrong function | No profile | `cProfile` + `sort_stats("cumtime")` |
+| Benchmarks vary wildly | Too few runs, wall-clock noise | `timeit.repeat(..., repeat=5)`, take `min` |
+| Profiler changes the ranking | Pure-Python `profile` overhead | Use `cProfile` |
+| Cache returns stale data | Impure function memoised | Cache only pure functions |
+| `lru_cache` raises `TypeError` | Unhashable argument (list/dict) | Pass a tuple, or restructure |
+| Fast but wrong | "Optimised" code paths untested | Re-run the test suite after every change |
+| Micro-tuning 2 % | Ignoring algorithmic cost | Fix the O(n²) first |
+
+## Sources & verification notes
+
+* `profile` vs `cProfile`, representative workload, the `ncalls`/`tottime`/`cumtime` column
+  definitions, and the network/disk caveat: `B3` Item 70, PDF pp. 346–347.
+* `timeit` benchmarking methodology and repeatable measurement: `B9` Ch. 21, PDF pp. 690–720.
+* Profiling and debugging utilities alongside tracebacks: `B4` Recipes 14.10–14.14,
+  PDF pp. 604–614.
+* All timings printed here are produced fresh by the verifier on CPython 3.11.2 — the absolute
+  numbers are machine-specific, the ratios are the lesson.

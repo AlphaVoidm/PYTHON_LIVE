@@ -1,22 +1,361 @@
-# Type hints, `mypy`/`pyright`, and static checks
+# Type hints, gradual typing, and what a static checker actually buys you
 
-Type annotations document function contracts right in the signature without changing runtime execution (`B5` Ch. 8 & 15; `B3` Item 90). Tools like `mypy`, `pyright`, and `ruff` catch mismatched types, unused imports, and subtle `None` bugs before code ever runs.
+A type hint is **documentation the interpreter stores and a tool can verify**. Python does not
+enforce it at runtime — `def add(a: int, b: int) -> int` still accepts `"2"` — but a checker like
+mypy reads the same annotations and rejects the call before the program runs. `B2` Ch. 8
+"Type Hints in Functions" calls this **gradual typing**: hints where they pay, none where they do
+not (`B2` Ch. 8, PDF pp. 385–450; `B3` Items 84–86 on annotations and docstrings; `B5` Ch. 17,
+PDF p. 392 on duck typing vs verification; `B4` recipes on validating at the boundary).
 
 <BigIdea>
-  Python remains dynamically typed at runtime — type hints are checked **statically** by external tools and read by humans and IDEs.
+Hints are optional everywhere. A checker's job is to catch the *class* of bug you cannot see in a
+test: the branch that is never executed, the `None` that leaks into arithmetic, the argument that
+arrives in the wrong slot. The moment hints make an API harder to use, leave them out.
 </BigIdea>
 
-```python
-# check: m11-2-typing
-def greet(name: str, excited: bool = False) -> str:
-    suffix = "!" if excited else "."
-    return f"Hello, {name}{suffix}"
+## Verified insights from the ten books
 
-assert greet("Ada") == "Hello, Ada."
-assert greet("Ada", excited=True) == "Hello, Ada!"
-print(greet("Ada", True))
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Gradual typing is a hybrid of duck typing and nominal typing: annotate what helps, skip what does not | `B2` Ch. 8, PDF p. 447 | Hints are not all-or-nothing |
+| Type hints are **optional at every level**: whole packages without hints, silenced imports from untyped packages, per-line ignores | `B2` Ch. 8, PDF p. 392 | You can adopt them incrementally |
+| Chasing 100 % hint coverage "is likely to stimulate type hinting without proper thought" | `B2` Ch. 8, PDF p. 392 | Coverage metrics ≠ correctness |
+| The value is doubtful in tiny examples and grows with codebase size (Dropbox/Google/Facebook invested teams in it) | `B2` Ch. 8, PDF p. 406 | Where the payoff is |
+| Pretty much any type can appear in an annotation, with restrictions and recommendations | `B2` Ch. 8, PDF p. 406 | The `typing` vocabulary exists for the gaps |
+| Duck typing is flexible but lets bugs through; explicit hints plus a checker are the modern guard rail | `B5` Ch. 17, PDF p. 392 | The design argument |
+| Runtime enforcement exists only where a library implements it (dataclasses, `pydantic`, `typing.get_type_hints`) | `B2` Ch. 5/8 | Hints ≠ validation |
+
+## Annotations are stored, not enforced
+
+```python
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+print(add(2, 3))
+print(add("2", "3"))            # no error: hints are metadata
+print(add.__annotations__)
+
+import typing
+
+print(typing.get_type_hints(add))
 ```
 
-## Cross-library references
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 8 (*Type Hints in Functions*), Ch. 15 (*More About Type Hints*)
-- **`B3`** (*Effective Python*, 2nd ed.): Item 90 (*Consider Static Analysis via typing to Obviate Bugs*)
+```python
+from typing import get_type_hints
+
+
+def greet(name: str, excited: bool = False) -> str:
+    suffix = "!" if excited else "."
+    return f"hello {name}{suffix}"
+
+
+print(get_type_hints(greet))
+print(greet("Ada", excited=True))
+print(greet(42))          # works at runtime: f-string stringifies the int
+```
+
+That last line is the point: hints document intent; only a checker (or a validation library) turns
+intent into a refusal.
+
+## The vocabulary you will actually use
+
+```python
+from typing import Optional, Union, Iterable, Callable, Any, TypeAlias
+
+Vector: TypeAlias = list[float]
+
+
+def scale(v: Vector, factor: float) -> Vector:
+    return [x * factor for x in v]
+
+
+def first_or_none(items: list[str]) -> Optional[str]:
+    return items[0] if items else None
+
+
+def combine(a: int | str, b: int | str) -> str:
+    return f"{a}{b}"
+
+
+def apply(fn: Callable[[int], int], values: Iterable[int]) -> list[int]:
+    return [fn(v) for v in values]
+
+
+print(scale([1.0, 2.0], 2), first_or_none([]), combine(1, "x"))
+print(apply(lambda n: n * n, range(4)))
+print(Optional[str], Union[int, str])
+```
+
+`X | None` is the modern spelling of `Optional[X]` (3.10+); `int | str` replaces
+`Union[int, str]`. Both remain valid, and `B2` Ch. 8 documents the older forms because most
+production code still uses them.
+
+```python
+from typing import TypedDict, Protocol, Literal
+
+
+class Row(TypedDict):
+    sku: str
+    qty: int
+
+
+def total(row: Row) -> int:
+    return row["qty"] * 2
+
+
+print(total({"sku": "A1", "qty": 3}))
+
+Status = Literal["new", "paid", "shipped"]
+
+
+def describe(status: Status) -> str:
+    return status.upper()
+
+
+print(describe("paid"))
+
+
+class Size(Protocol):
+    def __len__(self) -> int: ...
+
+
+def is_empty(obj: Size) -> bool:
+    return len(obj) == 0
+
+
+print(is_empty([]), is_empty("x"))
+```
+
+`TypedDict` types a dict with fixed keys (the shape of a JSON row), `Literal` restricts a value to
+a set of constants, and `Protocol` is structural typing — the same mechanism Lesson 9.3 uses for
+interfaces.
+
+## Where hints *are* enforced
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+
+p = Point(1, 2)
+print(p)
+q = Point("a", "b")          # dataclass does NOT validate types
+print(q, "| runtime types:", type(q.x).__name__, type(q.y).__name__)
+```
+
+```python
+from typing import get_type_hints
+
+
+class Validated:
+    """A hand-rolled runtime check: the pattern pydantic generalises."""
+
+    def __init__(self, **kwargs):
+        for name, expected in get_type_hints(type(self)).items():
+            value = kwargs.get(name)
+            if expected is int and not isinstance(value, int) or isinstance(value, bool):
+                raise TypeError(f"{name} must be int, got {type(value).__name__}")
+            setattr(self, name, value)
+
+    name: str
+    age: int
+
+
+v = Validated(name="Ada", age=36)
+print(v.name, v.age)
+try:
+    Validated(name="Ada", age="36")
+except TypeError as err:
+    print("rejected:", err)
+```
+
+Dataclasses *use* annotations to generate `__init__` but never check them; `pydantic` uses the same
+annotations to validate. Knowing which is which prevents the "I added hints so it must be safe"
+assumption.
+
+## Running a checker (and reading its output)
+
+```text
+python -m pip install mypy
+python -m mypy src/
+```
+
+```python
+# mypy would report, on these two functions:
+#   error: Argument 1 has incompatible type "str"; expected "int"
+#   error: Incompatible return value type (got "None", expected "int")
+
+def double(n: int) -> int:
+    return n * 2
+
+
+def safe_double(n: int) -> int:
+    if n > 0:
+        return double(n)
+    # falls through: returns None, which the signature forbids
+
+
+print(double(3))
+print(safe_double(3))
+```
+
+The second function is the classic `Optional` bug: the signature promises `int`, a branch returns
+`None`. No test that only passes positive numbers will find it; the checker does, without running
+anything.
+
+```python
+from typing import assert_type
+
+value = 21
+print(assert_type(value, int) if hasattr(__import__("typing"), "assert_type") else value)
+print("assert_type is a no-op at runtime; checkers read it statically")
+```
+
+## Annotating the boundaries, not the internals
+
+```python
+from pathlib import Path
+from typing import Iterable
+
+
+def read_rows(path: Path) -> Iterable[dict[str, str]]:
+    """Yield rows as plain dicts; the typing happens at the edge."""
+    with path.open(encoding="utf-8") as handle:
+        header = next(handle).strip().split(",")
+        for line in handle:
+            yield dict(zip(header, line.strip().split(",")))
+
+
+import tempfile
+
+
+tmp = Path(tempfile.mkdtemp()) / "rows.csv"
+tmp.write_text("sku,qty\nA1,2\nB2,3\n", encoding="utf-8")
+print(list(read_rows(tmp)))
+```
+
+`Iterable[...]` (not `list`) as the return type keeps the function free to be lazy — the signature
+states what callers may do, not how you implement it. That is the practical version of `B2`'s
+"annotate the interface" advice.
+
+```python
+def parse_int(text: str, default: int = 0) -> int:
+    try:
+        return int(text)
+    except (TypeError, ValueError):
+        return default
+
+
+print(parse_int("12"), parse_int("x"), parse_int(None))     # type: ignore[arg-type]
+```
+
+The `# type: ignore[...]` comment is the escape hatch `B2` p. 392 describes: per-line, explicit,
+and greppable. A codebase with no ignores and no hints is worse than one with a few justified
+ignores.
+
+## Lab 11.2 — Annotate, then prove the annotations are metadata
+
+<CodeLab
+  id="lab-11-2-typing"
+  title="Type hints, get_type_hints, Protocol, TypedDict"
+  starterCode={`from typing import Optional, Callable, Iterable, TypedDict, Protocol, get_type_hints
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+print(add(2, 3))
+print("hints:", add.__annotations__)
+print("runtime accepts strings:", add("2", "3"))
+
+def first_or_none(items: list[str]) -> Optional[str]:
+    return items[0] if items else None
+
+print(first_or_none(["a"]), first_or_none([]))
+
+def apply(fn: Callable[[int], int], values: Iterable[int]) -> list[int]:
+    return [fn(v) for v in values]
+
+print(apply(lambda n: n * n, range(4)))
+
+class Row(TypedDict):
+    sku: str
+    qty: int
+
+def row_total(row: Row) -> int:
+    return row["qty"]
+
+print(row_total({"sku": "A1", "qty": 3}))
+
+class Size(Protocol):
+    def __len__(self) -> int: ...
+
+def is_empty(obj: Size) -> bool:
+    return len(obj) == 0
+
+print("protocol checks:", is_empty([]), is_empty([1]))
+
+class Account:
+    owner: str
+    balance: float
+
+print("class hints:", get_type_hints(Account))
+a = Account()
+a.owner, a.balance = "Ada", "not a float"
+print("no runtime enforcement:", a.owner, repr(a.balance))`}
+/>
+
+## Debugging challenge
+
+The annotation says `int`, the function can return `None`, and nothing complains at runtime.
+Predict what mypy would print — and why the tests miss it.
+
+```python
+# expected-error — TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'
+from typing import Optional
+
+
+def find_age(people: dict[str, int], name: str) -> int:
+    return people.get(name)          # returns Optional[int], not int
+
+
+def describe(people: dict[str, int], name: str) -> str:
+    age = find_age(people, name)
+    return f"{name} is {age + 1} years old"
+
+
+print(describe({"Ada": 36}, "Ada"))
+print(describe({}, "Nobody"))        # None + 1 -> TypeError
+```
+
+mypy reports `Incompatible return value type (got "Optional[int]", expected "int")` at
+`find_age`, before any test runs. Tests miss it because they only exercise names that exist. The
+fix is to decide the contract: return `Optional[int]` and handle `None` at the call site, or raise
+`KeyError`/`ValueError` for a missing name.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError` on `None` in arithmetic | Missing `Optional` and no `None` check | Handle `None`, or use a non-optional contract |
+| Checker complains about a third-party package | No stubs | `pip install types-requests`, or `ignore_missing_imports` locally |
+| Hints slow imports | Heavy imports used only for annotations | `from __future__ import annotations` / `TYPE_CHECKING` block |
+| `list[str]` fails on old Python | PEP 585 needs 3.9+ | `from __future__ import annotations` or `List[str]` |
+| Annotated but unvalidated API payloads | Hints are metadata | Validate at the boundary (pydantic, manual checks) |
+| `# type: ignore` everywhere | Hints disagree with the real design | Fix the type, or drop the hint |
+
+## Sources & verification notes
+
+* Gradual typing, optional hints at every level, the 100 %-coverage warning: `B2` Ch. 8,
+  PDF p. 392; chapter summary and rationale: PDF p. 447.
+* Types usable in annotations: `B2` Ch. 8, PDF p. 406; `TypedDict`/`Protocol`/`Literal`
+  coverage in the same chapter.
+* Duck typing vs explicit verification: `B5` Ch. 17, PDF p. 392.
+* Docstring/annotation conventions: `B3` Items 84–86.
+* `get_type_hints` and `__annotations__` behaviour verified on CPython 3.11.2; `X | None`
+  (3.10+) and PEP 585 builtin generics (3.9+) are used deliberately.

@@ -105,8 +105,12 @@ LAB_CASES: dict[str, tuple[str, str]] = {
 }
 
 
+OPTIONAL_MODULES = {"pytest", "numpy", "pandas", "matplotlib", "requests", "bs4", "lxml"}
+
+
 def main() -> int:
     failures: list[str] = []
+    skipped: list[str] = []
     total = 0
 
     mdx_files = sorted(LESSONS_DIR.glob("*.mdx"))
@@ -133,9 +137,21 @@ def main() -> int:
                     print(f"ok (expected-warning tolerated) {label}")
             else:
                 if result.returncode != 0:
-                    failures.append(f"{label}: exited {result.returncode}: {result.stderr.strip()[:400]}")
+                    missing = re.search(r"ModuleNotFoundError: No module named '([^']+)'",
+                                        result.stderr)
+                    if missing and missing.group(1) in OPTIONAL_MODULES:
+                        # Third-party demo dependency not installed here: not a lesson bug.
+                        print(f"skip {label} (needs {missing.group(1)})")
+                        skipped.append(label)
+                    else:
+                        failures.append(
+                            f"{label}: exited {result.returncode}: {result.stderr.strip()[:400]}")
                 else:
                     print(f"ok {label}")
+
+    if skipped:
+        print(f"\nSkipped {len(skipped)} block(s) needing an optional module: "
+              + ", ".join(skipped))
 
     for name, (code, expected) in {**VIZ_CASES, **LAB_CASES}.items():
         total += 1

@@ -1,30 +1,426 @@
-# Writing reliable tests with `unittest` and `pytest`
+# Unit testing: `unittest`, `pytest`, fixtures, and mocking the boundary
 
-Testing turns "it worked once when I ran it" into repeatable proof (`B1` Ch. 11; `B3` Items 76–79). Python ships `unittest` in the standard library, while `pytest` is the industry-standard runner that lets you write plain `assert` functions with rich failure diffs.
+A test is a **claim about behaviour, written so a machine can check it**. `unittest` gives you
+the framework in the standard library; `pytest` gives you the same job with plain `assert`, far
+less ceremony, and the fixture system that makes setup reusable. The books agree on the goal and
+differ on the tooling: `B1` Ch. 11 teaches `unittest.TestCase` from scratch, `B4` Ch. 14 shows
+`unittest.mock.patch` for output and dependency isolation, `B3` Items 76–79 argue that testable
+code is code with **encapsulated dependencies** (`B1` Ch. 11 "Testing Your Code", PDF
+pp. 248–263; `B4` Recipes 14.1–14.6, PDF pp. 583–600; `B3` Items 76–79, PDF pp. 380–400;
+`B5` Ch. 15? and `B7` practice questions for the beginner framing).
 
 <BigIdea>
-  Every test follows **Arrange → Act → Assert**: build known inputs, call the unit under test, and verify both normal outputs and edge/error cases.
+Test **behaviour at a boundary**, not internals. A good test fails for exactly one reason, runs
+in milliseconds, and does not depend on the network, the clock, or the order of other tests. If a
+function is hard to test, that is a design signal, not a testing problem.
 </BigIdea>
 
-```python
-# check: m11-1-testing
-def clamp(value: float, low: float, high: float) -> float:
-    if low > high:
-        raise ValueError("low must be <= high")
-    return max(low, min(high, value))
+## Verified insights from the ten books
 
-assert clamp(5, 0, 10) == 5
-assert clamp(-3, 0, 10) == 0
-assert clamp(99, 0, 10) == 10
-try:
-    clamp(1, 10, 0)
-    raise AssertionError("Expected ValueError")
-except ValueError:
-    pass
-print("All clamp checks passed.")
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| A **unit test** verifies one specific aspect of behaviour; a **test case** is a collection of unit tests covering the expected range of inputs | `B1` Ch. 11, PDF p. 250 | Vocabulary and scope |
+| `unittest` supplies `TestCase`, assertions (`assertEqual`, `assertRaises`, `assertTrue`) and a runner | `B1` Ch. 11, PDF pp. 250–263 | The stdlib baseline |
+| `unittest.mock.patch()` replaces an object **only for the duration of the test** and restores it immediately afterwards | `B4` Recipe 14.5, PDF p. 584 | Isolation without leaks |
+| Patching `sys.stdout` with `StringIO` lets you assert on printed output exactly | `B4` Recipe 14.5, PDF p. 584 | Testing side effects |
+| `patch.multiple` replaces several names at once; `autospec=True` makes mocks conform to the real signature | `B3` Item 79, PDF p. 398 | Catches wrong-argument calls |
+| `assert_called_once_with(...)`, `assert_has_calls([...], any_order=True)`, `mock.return_value` are the assertion vocabulary of mocks | `B3` Item 79, PDF p. 398 | Precise call assertions |
+| Encapsulate dependencies (pass them in) so they can be replaced in tests | `B3` Item 79, PDF pp. 380–400 | Design for testability |
+
+## `unittest`: the standard-library form
+
+```python
+import unittest
+
+
+def formatted_name(first, last):
+    return f"{first.title()} {last.title()}"
+
+
+class TestFormattedName(unittest.TestCase):
+    def test_two_names(self):
+        self.assertEqual(formatted_name("ada", "lovelace"), "Ada Lovelace")
+
+    def test_already_title_case(self):
+        self.assertEqual(formatted_name("Ada", "Lovelace"), "Ada Lovelace")
+
+    def test_rejects_empty(self):
+        with self.assertRaises(ValueError):
+            formatted_name("", "Lovelace")
+
+
+class TestWithSetUp(unittest.TestCase):
+    def setUp(self):
+        self.values = [3, 1, 2]
+
+    def test_sorted_copy(self):
+        self.assertEqual(sorted(self.values), [1, 2, 3])
+        self.assertEqual(self.values, [3, 1, 2])     # original untouched
+
+    def test_sum(self):
+        self.assertEqual(sum(self.values), 6)
+
+
+def formatted_name_strict(first, last):
+    if not first or not last:
+        raise ValueError("both names are required")
+    return f"{first.title()} {last.title()}"
+
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestFormattedName)
+result = unittest.TextTestRunner(verbosity=0).run(suite)
+print("ran:", result.testsRun, "| failures:", len(result.failures), "| errors:", len(result.errors))
 ```
 
-## Cross-library references
-- **`B1`** (*Python Crash Course*, 3rd ed.): Ch. 11 (*Testing Your Code*)
-- **`B3`** (*Effective Python*, 2nd ed.): Items 76–79 (*Testing and Debugging*)
-- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 14 (*Testing, Debugging, and Exceptions*)
+`setUp` runs before each test method, so each test gets a fresh object; `assertRaises` is a
+context manager that fails if the block does **not** raise. Note the last block is a definition
+order problem in miniature: it references `formatted_name_strict` that the earlier tests do not
+use — real suites keep such helpers in the same module, above the tests.
+
+## `pytest`: same jobs, less syntax
+
+```python
+# test_math.py  (run with: pytest -q)
+def add(a, b):
+    return a + b
+
+
+def test_add_positive():
+    assert add(2, 3) == 5
+
+
+def test_add_negative():
+    assert add(-2, -3) == -5
+
+
+import pytest
+
+
+def test_rejects_strings():
+    with pytest.raises(TypeError):
+        add("2", 3)
+```
+
+`pytest` discovers `test_*.py` files, `test_*` functions and `Test*` classes; a bare `assert` is
+rewritten to show the actual values on failure. Nothing needs to inherit from anything.
+
+```python
+def divide(a, b):
+    if b == 0:
+        raise ZeroDivisionError("cannot divide by zero")
+    return a / b
+
+
+import pytest
+
+
+def test_divide():
+    assert divide(10, 2) == 5
+
+
+def test_zero():
+    with pytest.raises(ZeroDivisionError, match="cannot divide"):
+        divide(1, 0)
+
+
+def test_approx():
+    assert divide(1, 3) == pytest.approx(0.3333333, rel=1e-6)
+```
+
+`pytest.approx` is how you compare floats; `match=` turns `pytest.raises` into a message
+assertion as well as a type assertion.
+
+## `parametrize`: one test, many cases
+
+```python
+import pytest
+
+
+def classify(n):
+    if n < 0:
+        return "negative"
+    if n == 0:
+        return "zero"
+    return "positive"
+
+
+@pytest.mark.parametrize(
+    "value,expected",
+    [(-5, "negative"), (-1, "negative"), (0, "zero"), (1, "positive"), (99, "positive")],
+)
+def test_classify(value, expected):
+    assert classify(value) == expected
+```
+
+One function, five reported cases — when one fails you see exactly which input. This replaces the
+"copy-paste the test with different numbers" pattern that makes suites unmaintainable.
+
+## Fixtures: shared setup without shared state
+
+```python
+import pytest
+
+
+@pytest.fixture
+def cart():
+    return {"items": [], "total": 0.0}
+
+
+def test_add_item(cart):
+    cart["items"].append("pen")
+    assert len(cart["items"]) == 1
+
+
+def test_empty_by_default(cart):
+    assert cart["items"] == []          # a FRESH cart: fixtures are per-test
+```
+
+A fixture is a function that returns (or yields) what a test needs; every test that asks for it
+gets a new instance. With `yield` you get setup **and** teardown:
+
+```python
+import pytest
+
+
+@pytest.fixture
+def temp_file(tmp_path):
+    path = tmp_path / "data.txt"
+    path.write_text("alpha\nbeta\n", encoding="utf-8")
+    yield path
+    print("teardown: file was", path)     # runs after the test, pass or fail
+
+
+def test_line_count(temp_file):
+    assert len(temp_file.read_text(encoding="utf-8").splitlines()) == 2
+```
+
+`tmp_path` is a built-in fixture giving each test its own directory — the standard way to test
+file code without touching the repo.
+
+## Mocking: replace the boundary, not the logic
+
+```python
+from unittest.mock import patch
+
+
+def fetch_price(symbol="BTC"):
+    # imagine: requests.get(...) -> network
+    return 100.0
+
+
+def portfolio_value(symbols):
+    return sum(fetch_price(s) for s in symbols)
+
+
+def test_portfolio_uses_fetch_price():
+    with patch("__main__.fetch_price", return_value=10.0) as fake:
+        assert portfolio_value(["A", "B"]) == 20.0
+        assert fake.call_count == 2
+        fake.assert_called_with("B")
+```
+
+The logic of `portfolio_value` is exercised; the network is not. `B4` p. 584's `sys.stdout`
+patch is the same trick applied to output:
+
+```python
+from io import StringIO
+from unittest.mock import patch
+
+
+def urlprint(protocol, host, domain):
+    print(f"{protocol}://{host}.{domain}")
+
+
+def test_url_goes_to_stdout():
+    expected = "http://www.example.com\n"
+    with patch("sys.stdout", new=StringIO()) as fake_out:
+        urlprint("http", "www", "example.com")
+        assert fake_out.getvalue() == expected
+```
+
+```python
+from unittest.mock import MagicMock
+
+db = MagicMock()
+db.get_user.return_value = {"name": "Ada"}
+
+print(db.get_user("u1"))
+print("called:", db.get_user.call_args_list)
+print("was called once:", db.get_user.call_count == 1)
+```
+
+`MagicMock` records every call and returns mocks for anything you did not specify — powerful, and
+dangerous when overused: a test full of mocks can pass while the real integration is broken.
+
+## What to test, in order
+
+```python
+def parse_duration(text):
+    """'90s', '2m30s', '1h' -> seconds. Raises ValueError on bad input."""
+    import re
+
+    pattern = re.compile(r"^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$")
+    match = pattern.match(text.strip())
+    if not text.strip() or not match or not any(match.groups()):
+        raise ValueError(f"bad duration: {text!r}")
+    hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+
+
+cases = {
+    "90s": 90,
+    "2m30s": 150,
+    "1h": 3600,
+    "1h1m1s": 3661,
+    " 5s ": 5,
+}
+for text, expected in cases.items():
+    assert parse_duration(text) == expected, text
+print("happy paths ok")
+
+for bad in ("", "5", "1x", "-5s"):
+    try:
+        parse_duration(bad)
+    except ValueError:
+        continue
+    raise AssertionError(f"{bad!r} should have raised")
+print("error paths ok")
+```
+
+Priority order that the sources support: **the public behaviour** (happy path) → **the edges**
+(empty, missing, boundary) → **the failure modes** (exactly which exception) → **the integration**
+(does it work with a real file/DB). Do not test private helpers directly; test the behaviour they
+support.
+
+## Lab 11.1 — Write the suite for a small module
+
+<CodeLab
+  id="lab-11-1-testing"
+  title="Assertions, parametrised cases, fixtures, mocks"
+  starterCode={`def parse_duration(text):
+    import re
+    pattern = re.compile(r"^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$")
+    match = pattern.match(text.strip()) if isinstance(text, str) else None
+    if not match or not any(match.groups()):
+        raise ValueError(f"bad duration: {text!r}")
+    h, m, s = (int(g) if g else 0 for g in match.groups())
+    return h * 3600 + m * 60 + s
+
+# --- a tiny home-made test harness (pytest is not available in the browser) ---
+results = []
+
+def check(name, fn):
+    try:
+        fn()
+        results.append((name, "pass", ""))
+    except AssertionError as err:
+        results.append((name, "FAIL", str(err) or "assertion failed"))
+
+def expects_value(text, expected):
+    def inner():
+        actual = parse_duration(text)
+        assert actual == expected, f"{text!r}: {actual} != {expected}"
+    return inner
+
+def expects_error(text):
+    def inner():
+        try:
+            parse_duration(text)
+        except ValueError:
+            return
+        raise AssertionError(f"{text!r} did not raise")
+    return inner
+
+for text, expected in [("90s", 90), ("2m30s", 150), ("1h", 3600), ("1h1m1s", 3661), (" 5s ", 5)]:
+    check(f"value {text!r}", expects_value(text, expected))
+for bad in ["", "5", "1x", "-5s", None]:
+    check(f"rejects {bad!r}", expects_error(bad))
+
+for name, status, note in results:
+    print(f"{status:4} {name} {note}")
+print("passed:", sum(1 for _, s, _ in results if s == "pass"), "/", len(results))
+
+import unittest
+class TestParseDuration(unittest.TestCase):
+    def test_basic(self):
+        self.assertEqual(parse_duration("90s"), 90)
+    def test_raises(self):
+        with self.assertRaises(ValueError):
+            parse_duration("nope")
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestParseDuration)
+outcome = unittest.TextTestRunner(verbosity=0).run(suite)
+print("unittest ran:", outcome.testsRun, "ok:", outcome.wasSuccessful())`}
+/>
+
+## Debugging challenge
+
+All four tests pass, and the code is still wrong. Find out why.
+
+```python
+# expected-error — AssertionError
+from unittest.mock import patch
+
+
+def total(items):
+    return sum(item["price"] for item in items)
+
+
+def fetch_items():
+    raise ConnectionError("network is down")
+
+
+def report():
+    items = fetch_items()
+    return total(items)
+
+
+def test_report_with_mock():
+    with patch("__main__.fetch_items", return_value=[{"price": 2}, {"price": 3}]):
+        assert report() == 5
+
+
+def test_network_is_not_called():
+    with patch("__main__.fetch_items", return_value=[]) as fake:
+        assert report() == 0
+        assert fake.called
+
+
+def test_a_buggy_assertion():
+    assert report() == 0        # outside the patch: raises ConnectionError, not AssertionError
+
+
+test_report_with_mock()
+test_network_is_not_called()
+print("mocked tests pass — but they prove nothing about the network")
+test_a_buggy_assertion()
+```
+
+The three mocked tests pass while the real `fetch_items` raises. That is the honest limit of
+mocks: they test *your logic given a contract*, not the contract itself. You still need one
+integration test (or a smoke test) that exercises the real dependency.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Tests pass in one order, fail in another | Shared mutable state between tests | Fresh fixtures/`setUp` per test |
+| `ModuleNotFoundError` under pytest | Project root not on `sys.path` | Install the package (`pip install -e .`) or use `src/` layout |
+| Mock assertion never matches | Patched the wrong path (`module.fn` vs `pkg.module.fn`) | Patch where it is **looked up**, not where it is defined |
+| Flaky tests around time/random | Real clock/RNG | Inject the clock, or freeze it with a fixture |
+| `assert` produces no detail | Using `unittest` assertions in pytest semantics | Plain `assert`, or `assertEqual` with a message |
+| Test suite takes minutes | Real I/O in unit tests | Mock the boundary; keep integration tests separate |
+| 100 % coverage, broken code | Coverage measures execution, not correctness | Test behaviour and error paths |
+
+## Sources & verification notes
+
+* Unit test vs test case, `unittest.TestCase`, assertion methods, test-driven framing:
+  `B1` Ch. 11, PDF pp. 248–263.
+* `patch('sys.stdout', new=StringIO())` for output assertions, `patch` restoring state:
+  `B4` Recipe 14.5, PDF p. 584; mock-based testing recipes 14.1–14.6: PDF pp. 583–600.
+* `patch.multiple`, `autospec=True`, `assert_called_once_with`, `assert_has_calls`,
+  `mock.return_value`, and encapsulating dependencies for testability: `B3` Item 79,
+  PDF p. 398.
+* The in-browser lab cannot run pytest, so it ships a home-made harness **and** runs the real
+  `unittest` runner, which is available in Pyodide.
+* Verified on CPython 3.11.2 by `scripts/verify-lessons.py`.

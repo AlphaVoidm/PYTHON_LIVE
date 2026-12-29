@@ -183,7 +183,7 @@ beyond its evidence.
 | Book analyses (`BOOK_ANALYSIS/`) | ❌ Planned (P1, starts after approval) | Per-book TOC + chapter files |
 | Knowledge map + dependency graph | ❌ Planned (P1) | `KNOWLEDGE_MAP.md` |
 | Source-to-concept matrix | ❌ Planned (P1) | `docs/sources/SOURCE_TO_CONCEPT_MATRIX.md` |
-| Curriculum architecture doc | ⚠️ Partial (phase plan + `lib/curriculum.ts`) | `CURRICULUM_ARCHITECTURE.md` planned |
+| Curriculum architecture doc | ✅ Implemented (design-level, Round 14; whole curriculum M01–M12 + electives, presented for review) | `docs/CURRICULUM_ARCHITECTURE.md` |
 | Coverage matrix (concept statuses) | ❌ Planned (P1) | `CURRICULUM_COVERAGE_MATRIX.md` |
 | Lesson reviews | ⚠️ Implemented (old rubric, self-review labelled) | `docs/reviews/01-{1,2,3}-REVIEW.md` |
 | Development log | ❌ Planned | `DEVELOPMENT_LOG.md` |
