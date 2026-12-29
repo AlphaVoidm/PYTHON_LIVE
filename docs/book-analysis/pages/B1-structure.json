@@ -1,0 +1,1189 @@
+{
+"book": "B1",
+"title": "Python Crash Course (1st ed. copy of record)",
+"pages": 562,
+"chapterLevel": 2,
+"nodes": [
+{
+"level": 1,
+"title": "About the Author",
+"start": 6,
+"end": 9,
+"children": []
+},
+{
+"level": 1,
+"title": "About the Technical Reviewer",
+"start": 6,
+"end": 9,
+"children": []
+},
+{
+"level": 1,
+"title": "Brief Contents",
+"start": 10,
+"end": 11,
+"children": []
+},
+{
+"level": 1,
+"title": "Contents in Detail",
+"start": 12,
+"end": 27,
+"children": []
+},
+{
+"level": 1,
+"title": "Acknowledgments",
+"start": 28,
+"end": 29,
+"children": []
+},
+{
+"level": 1,
+"title": "Introduction",
+"start": 30,
+"end": 33,
+"children": [
+{
+"level": 2,
+"title": "Who Is This Book For?",
+"start": 31,
+"end": 31,
+"children": []
+},
+{
+"level": 2,
+"title": "What Can You Expect to Learn?",
+"start": 31,
+"end": 31,
+"children": []
+},
+{
+"level": 2,
+"title": "Why Python?",
+"start": 32,
+"end": 33,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Part I: Basics",
+"start": 34,
+"end": 263,
+"children": [
+{
+"level": 2,
+"title": "Chapter 1: Getting Started",
+"start": 36,
+"end": 51,
+"children": [
+{
+"level": 3,
+"title": "Setting Up Your Programming Environment",
+"start": 36,
+"end": 37,
+"children": []
+},
+{
+"level": 3,
+"title": "Python on Different Operating Systems",
+"start": 38,
+"end": 47,
+"children": []
+},
+{
+"level": 3,
+"title": "Troubleshooting Installation Issues",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "Running Python Programs from a Terminal",
+"start": 49,
+"end": 49,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 50,
+"end": 51,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 2: Variables and Simple Data Types",
+"start": 52,
+"end": 69,
+"children": [
+{
+"level": 3,
+"title": "What Really Happens When You Run hello_world.py",
+"start": 52,
+"end": 52,
+"children": []
+},
+{
+"level": 3,
+"title": "Variables",
+"start": 53,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "Strings",
+"start": 56,
+"end": 62,
+"children": []
+},
+{
+"level": 3,
+"title": "Numbers",
+"start": 63,
+"end": 65,
+"children": []
+},
+{
+"level": 3,
+"title": "Comments",
+"start": 66,
+"end": 66,
+"children": []
+},
+{
+"level": 3,
+"title": "The Zen of Python",
+"start": 67,
+"end": 68,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 69,
+"end": 69,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 3: Introducing Lists",
+"start": 70,
+"end": 85,
+"children": [
+{
+"level": 3,
+"title": "What Is a List?",
+"start": 70,
+"end": 72,
+"children": []
+},
+{
+"level": 3,
+"title": "Changing, Adding, and Removing Elements",
+"start": 73,
+"end": 79,
+"children": []
+},
+{
+"level": 3,
+"title": "Organizing a List",
+"start": 80,
+"end": 82,
+"children": []
+},
+{
+"level": 3,
+"title": "Avoiding Index Errors When Working with Lists",
+"start": 83,
+"end": 84,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 85,
+"end": 85,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 4: Working with Lists",
+"start": 86,
+"end": 107,
+"children": [
+{
+"level": 3,
+"title": "Looping Through an Entire List",
+"start": 86,
+"end": 89,
+"children": []
+},
+{
+"level": 3,
+"title": "Avoiding Indentation Errors",
+"start": 90,
+"end": 93,
+"children": []
+},
+{
+"level": 3,
+"title": "Making Numerical Lists",
+"start": 94,
+"end": 97,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Part of a List",
+"start": 98,
+"end": 101,
+"children": []
+},
+{
+"level": 3,
+"title": "Tuples",
+"start": 102,
+"end": 104,
+"children": []
+},
+{
+"level": 3,
+"title": "Styling Your Code",
+"start": 105,
+"end": 106,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 107,
+"end": 107,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 5: if Statements",
+"start": 108,
+"end": 127,
+"children": [
+{
+"level": 3,
+"title": "A Simple Example",
+"start": 109,
+"end": 114,
+"children": []
+},
+{
+"level": 3,
+"title": "Conditional Tests",
+"start": 109,
+"end": 114,
+"children": []
+},
+{
+"level": 3,
+"title": "if Statements",
+"start": 115,
+"end": 121,
+"children": []
+},
+{
+"level": 3,
+"title": "Using if Statements with Lists",
+"start": 122,
+"end": 126,
+"children": []
+},
+{
+"level": 3,
+"title": "Styling Your if Statements",
+"start": 127,
+"end": 127,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 127,
+"end": 127,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 6: Dictionaries",
+"start": 128,
+"end": 149,
+"children": [
+{
+"level": 3,
+"title": "A Simple Dictionary",
+"start": 129,
+"end": 134,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Dictionaries",
+"start": 129,
+"end": 134,
+"children": []
+},
+{
+"level": 3,
+"title": "Looping Through a Dictionary",
+"start": 135,
+"end": 141,
+"children": []
+},
+{
+"level": 3,
+"title": "Nesting",
+"start": 142,
+"end": 147,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 148,
+"end": 149,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 7: User Input and while Loops",
+"start": 150,
+"end": 165,
+"children": [
+{
+"level": 3,
+"title": "How the input() Function Works",
+"start": 151,
+"end": 154,
+"children": []
+},
+{
+"level": 3,
+"title": "Introducing while Loops",
+"start": 155,
+"end": 160,
+"children": []
+},
+{
+"level": 3,
+"title": "Using a while Loop with Lists and Dictionaries",
+"start": 161,
+"end": 163,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 164,
+"end": 165,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 8: Functions",
+"start": 166,
+"end": 193,
+"children": [
+{
+"level": 3,
+"title": "Defining a Function",
+"start": 167,
+"end": 167,
+"children": []
+},
+{
+"level": 3,
+"title": "Passing Arguments",
+"start": 168,
+"end": 173,
+"children": []
+},
+{
+"level": 3,
+"title": "Return Values",
+"start": 174,
+"end": 179,
+"children": []
+},
+{
+"level": 3,
+"title": "Passing a List",
+"start": 180,
+"end": 183,
+"children": []
+},
+{
+"level": 3,
+"title": "Passing an Arbitrary Number of Arguments",
+"start": 184,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "Storing Your Functions in Modules",
+"start": 187,
+"end": 190,
+"children": []
+},
+{
+"level": 3,
+"title": "Styling Functions",
+"start": 191,
+"end": 191,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 192,
+"end": 193,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 9: Classes",
+"start": 194,
+"end": 221,
+"children": [
+{
+"level": 3,
+"title": "Creating and Using a Class",
+"start": 195,
+"end": 199,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Classes and Instances",
+"start": 200,
+"end": 204,
+"children": []
+},
+{
+"level": 3,
+"title": "Inheritance",
+"start": 205,
+"end": 211,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing Classes",
+"start": 212,
+"end": 216,
+"children": []
+},
+{
+"level": 3,
+"title": "The Python Standard Library",
+"start": 217,
+"end": 218,
+"children": []
+},
+{
+"level": 3,
+"title": "Styling Classes",
+"start": 219,
+"end": 219,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 220,
+"end": 221,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 10: Files and Exceptions",
+"start": 222,
+"end": 247,
+"children": [
+{
+"level": 3,
+"title": "Reading from a File",
+"start": 223,
+"end": 229,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing to a File",
+"start": 230,
+"end": 232,
+"children": []
+},
+{
+"level": 3,
+"title": "Exceptions",
+"start": 233,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Storing Data",
+"start": 241,
+"end": 246,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 247,
+"end": 247,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 11: Testing Your Code",
+"start": 248,
+"end": 263,
+"children": [
+{
+"level": 3,
+"title": "Testing a Function",
+"start": 249,
+"end": 254,
+"children": []
+},
+{
+"level": 3,
+"title": "Testing a Class",
+"start": 255,
+"end": 260,
+"children": []
+},
+{
+"level": 3,
+"title": "Summary",
+"start": 261,
+"end": 263,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part II: Projects",
+"start": 264,
+"end": 515,
+"children": [
+{
+"level": 2,
+"title": "Project 1: Alien Invasion",
+"start": 266,
+"end": 351,
+"children": [
+{
+"level": 3,
+"title": "Chapter 12: A Ship that Fires Bullets",
+"start": 268,
+"end": 297,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter 13: Aliens!",
+"start": 298,
+"end": 323,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter 14: Scoring",
+"start": 324,
+"end": 351,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project 2: Data Visualization",
+"start": 352,
+"end": 427,
+"children": [
+{
+"level": 3,
+"title": "Chapter 15: Generating Data",
+"start": 354,
+"end": 381,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter 16: Downloading Data",
+"start": 382,
+"end": 409,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter 17: Working with APIs",
+"start": 410,
+"end": 427,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project 3: Web Applications",
+"start": 428,
+"end": 515,
+"children": [
+{
+"level": 3,
+"title": "Chapter 18: Getting Started with Django",
+"start": 430,
+"end": 459,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter 19: User Accounts",
+"start": 460,
+"end": 487,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter 20: Styling and Deploying an App",
+"start": 488,
+"end": 515,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Afterword",
+"start": 516,
+"end": 517,
+"children": []
+},
+{
+"level": 1,
+"title": "Appendix A: Installing Python",
+"start": 518,
+"end": 523,
+"children": [
+{
+"level": 2,
+"title": "Python on Linux",
+"start": 518,
+"end": 518,
+"children": [
+{
+"level": 3,
+"title": "Finding the Installed Version",
+"start": 519,
+"end": 519,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing Python 3 on Linux",
+"start": 519,
+"end": 519,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Python on OS X",
+"start": 519,
+"end": 520,
+"children": [
+{
+"level": 3,
+"title": "Finding the Installed Version",
+"start": 519,
+"end": 519,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Homebrew to Install Python 3",
+"start": 520,
+"end": 520,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Python on Windows",
+"start": 521,
+"end": 521,
+"children": [
+{
+"level": 3,
+"title": "Installing Python 3 on Windows",
+"start": 521,
+"end": 521,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding the Python Interpreter",
+"start": 521,
+"end": 521,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Python to Your Path Variable",
+"start": 522,
+"end": 522,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Python Keywords and Built-in Functions",
+"start": 522,
+"end": 523,
+"children": [
+{
+"level": 3,
+"title": "Python Keywords",
+"start": 522,
+"end": 522,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Built-in Functions",
+"start": 523,
+"end": 523,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix B: Text Editors",
+"start": 524,
+"end": 531,
+"children": [
+{
+"level": 2,
+"title": "Geany",
+"start": 525,
+"end": 526,
+"children": [
+{
+"level": 3,
+"title": "Installing Geany on Linux",
+"start": 525,
+"end": 525,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing Geany on Windows",
+"start": 525,
+"end": 525,
+"children": []
+},
+{
+"level": 3,
+"title": "Running Python Programs in Geany",
+"start": 526,
+"end": 526,
+"children": []
+},
+{
+"level": 3,
+"title": "Customizing Geany Settings",
+"start": 526,
+"end": 526,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Sublime Text",
+"start": 527,
+"end": 528,
+"children": [
+{
+"level": 3,
+"title": "Installing Sublime Text on OS X",
+"start": 527,
+"end": 527,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing Sublime Text on Linux",
+"start": 527,
+"end": 527,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing Sublime Text on Windows",
+"start": 528,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "Running Python Programs in Sublime Text",
+"start": 528,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "Configuring Sublime Text",
+"start": 528,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "Customizing Sublime Text Settings",
+"start": 529,
+"end": 529,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "IDLE",
+"start": 529,
+"end": 529,
+"children": [
+{
+"level": 3,
+"title": "Installing IDLE on Linux",
+"start": 529,
+"end": 529,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing IDLE on OS X",
+"start": 529,
+"end": 529,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing IDLE on Windows",
+"start": 530,
+"end": 530,
+"children": []
+},
+{
+"level": 3,
+"title": "Customizing IDLE Settings",
+"start": 530,
+"end": 530,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Emacs and vim",
+"start": 530,
+"end": 531,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix C: Getting Help",
+"start": 532,
+"end": 537,
+"children": [
+{
+"level": 2,
+"title": "First Steps",
+"start": 532,
+"end": 533,
+"children": [
+{
+"level": 3,
+"title": "Try It Again",
+"start": 533,
+"end": 533,
+"children": []
+},
+{
+"level": 3,
+"title": "Take a Break",
+"start": 533,
+"end": 533,
+"children": []
+},
+{
+"level": 3,
+"title": "Refer to This Book's Resources",
+"start": 533,
+"end": 533,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Searching Online",
+"start": 534,
+"end": 534,
+"children": [
+{
+"level": 3,
+"title": "Stack Overflow",
+"start": 534,
+"end": 534,
+"children": []
+},
+{
+"level": 3,
+"title": "The Official Python Documentation",
+"start": 534,
+"end": 534,
+"children": []
+},
+{
+"level": 3,
+"title": "Official Library Documentation",
+"start": 535,
+"end": 535,
+"children": []
+},
+{
+"level": 3,
+"title": "r/learnpython",
+"start": 535,
+"end": 535,
+"children": []
+},
+{
+"level": 3,
+"title": "Blog Posts",
+"start": 535,
+"end": 535,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "IRC (Internet Relay Chat)",
+"start": 535,
+"end": 537,
+"children": [
+{
+"level": 3,
+"title": "Make an IRC Account",
+"start": 535,
+"end": 535,
+"children": []
+},
+{
+"level": 3,
+"title": "Channels to Join",
+"start": 536,
+"end": 537,
+"children": []
+},
+{
+"level": 3,
+"title": "IRC Culture",
+"start": 536,
+"end": 537,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix D: Using Git for Version Control",
+"start": 538,
+"end": 547,
+"children": [
+{
+"level": 2,
+"title": "Installing Git",
+"start": 539,
+"end": 539,
+"children": [
+{
+"level": 3,
+"title": "Installing Git on Linux",
+"start": 539,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing Git on OS X",
+"start": 539,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Installing Git on Windows",
+"start": 539,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Configuring Git",
+"start": 539,
+"end": 539,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Making a Project",
+"start": 540,
+"end": 540,
+"children": []
+},
+{
+"level": 2,
+"title": "Ignoring Files",
+"start": 540,
+"end": 540,
+"children": []
+},
+{
+"level": 2,
+"title": "Initializing a Repository",
+"start": 540,
+"end": 540,
+"children": []
+},
+{
+"level": 2,
+"title": "Checking the Status",
+"start": 541,
+"end": 541,
+"children": []
+},
+{
+"level": 2,
+"title": "Adding Files to the Repository",
+"start": 541,
+"end": 541,
+"children": []
+},
+{
+"level": 2,
+"title": "Making a Commit",
+"start": 542,
+"end": 542,
+"children": []
+},
+{
+"level": 2,
+"title": "Checking the Log",
+"start": 542,
+"end": 542,
+"children": []
+},
+{
+"level": 2,
+"title": "The Second Commit",
+"start": 543,
+"end": 543,
+"children": []
+},
+{
+"level": 2,
+"title": "Reverting a Change",
+"start": 544,
+"end": 544,
+"children": []
+},
+{
+"level": 2,
+"title": "Checking Out Previous Commits",
+"start": 545,
+"end": 545,
+"children": []
+},
+{
+"level": 2,
+"title": "Deleting the Repository",
+"start": 546,
+"end": 547,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Index",
+"start": 548,
+"end": 560,
+"children": []
+},
+{
+"level": 1,
+"title": "Resources",
+"start": 561,
+"end": 562,
+"children": []
+}
+],
+"tocEntries": 164
+}

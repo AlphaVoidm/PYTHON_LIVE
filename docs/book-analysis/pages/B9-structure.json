@@ -1,0 +1,3424 @@
+{
+"book": "B9",
+"title": "Learning Python, 5th ed.",
+"pages": 1594,
+"chapterLevel": 2,
+"nodes": [
+{
+"level": 1,
+"title": "Table of Contents",
+"start": 7,
+"end": 34,
+"children": []
+},
+{
+"level": 1,
+"title": "Preface",
+"start": 35,
+"end": 52,
+"children": [
+{
+"level": 2,
+"title": "This Book’s “Ecosystem”",
+"start": 35,
+"end": 35,
+"children": []
+},
+{
+"level": 2,
+"title": "About This Fifth Edition",
+"start": 36,
+"end": 37,
+"children": []
+},
+{
+"level": 2,
+"title": "The Python 2.X and 3.X Lines",
+"start": 38,
+"end": 40,
+"children": [
+{
+"level": 3,
+"title": "The 2.X/3.X Story Today",
+"start": 38,
+"end": 38,
+"children": []
+},
+{
+"level": 3,
+"title": "Coverage for Both 3.X and 2.X",
+"start": 39,
+"end": 39,
+"children": []
+},
+{
+"level": 3,
+"title": "Which Python Should I Use?",
+"start": 40,
+"end": 40,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "This Book’s Prerequisites and Effort",
+"start": 41,
+"end": 41,
+"children": []
+},
+{
+"level": 2,
+"title": "This Book’s Structure",
+"start": 42,
+"end": 44,
+"children": []
+},
+{
+"level": 2,
+"title": "What This Book Is Not",
+"start": 45,
+"end": 46,
+"children": [
+{
+"level": 3,
+"title": "It’s Not a Reference or a Guide to Specific Applications",
+"start": 45,
+"end": 45,
+"children": []
+},
+{
+"level": 3,
+"title": "It’s Not the Short Story for People in a Hurry",
+"start": 46,
+"end": 46,
+"children": []
+},
+{
+"level": 3,
+"title": "It’s as Linear as Python Allows",
+"start": 46,
+"end": 46,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "This Book’s Programs",
+"start": 47,
+"end": 48,
+"children": [
+{
+"level": 3,
+"title": "Python Versions",
+"start": 47,
+"end": 47,
+"children": []
+},
+{
+"level": 3,
+"title": "Platforms",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "Fetching This Book’s Code",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "Using This Book’s Code",
+"start": 48,
+"end": 48,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Font Conventions",
+"start": 49,
+"end": 49,
+"children": []
+},
+{
+"level": 2,
+"title": "Book Updates and Resources",
+"start": 49,
+"end": 49,
+"children": []
+},
+{
+"level": 2,
+"title": "Acknowledgments",
+"start": 50,
+"end": 52,
+"children": [
+{
+"level": 3,
+"title": "The Backstory",
+"start": 50,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Thanks",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 3,
+"title": "Personal Thanks",
+"start": 52,
+"end": 52,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part I. Getting Started",
+"start": 53,
+"end": 142,
+"children": [
+{
+"level": 2,
+"title": "Chapter 1. A Python Q&A Session",
+"start": 55,
+"end": 78,
+"children": [
+{
+"level": 3,
+"title": "Why Do People Use Python?",
+"start": 55,
+"end": 56,
+"children": []
+},
+{
+"level": 3,
+"title": "Is Python a “Scripting Language”?",
+"start": 57,
+"end": 58,
+"children": []
+},
+{
+"level": 3,
+"title": "OK, but What’s the Downside?",
+"start": 59,
+"end": 60,
+"children": []
+},
+{
+"level": 3,
+"title": "Who Uses Python Today?",
+"start": 61,
+"end": 61,
+"children": []
+},
+{
+"level": 3,
+"title": "What Can I Do with Python?",
+"start": 62,
+"end": 66,
+"children": []
+},
+{
+"level": 3,
+"title": "How Is Python Developed and Supported?",
+"start": 67,
+"end": 67,
+"children": []
+},
+{
+"level": 3,
+"title": "What Are Python’s Technical Strengths?",
+"start": 68,
+"end": 72,
+"children": []
+},
+{
+"level": 3,
+"title": "How Does Python Stack Up to Language X?",
+"start": 73,
+"end": 73,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 74,
+"end": 74,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 75,
+"end": 78,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 75,
+"end": 78,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 2. How Python Runs Programs",
+"start": 79,
+"end": 94,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Python Interpreter",
+"start": 79,
+"end": 79,
+"children": []
+},
+{
+"level": 3,
+"title": "Program Execution",
+"start": 80,
+"end": 84,
+"children": []
+},
+{
+"level": 3,
+"title": "Execution Model Variations",
+"start": 85,
+"end": 91,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 92,
+"end": 92,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 93,
+"end": 94,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 93,
+"end": 94,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 3. How You Run Programs",
+"start": 95,
+"end": 142,
+"children": [
+{
+"level": 3,
+"title": "The Interactive Prompt",
+"start": 95,
+"end": 105,
+"children": []
+},
+{
+"level": 3,
+"title": "System Command Lines and Files",
+"start": 106,
+"end": 110,
+"children": []
+},
+{
+"level": 3,
+"title": "Unix-Style Executable Scripts: #!",
+"start": 111,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "Clicking File Icons",
+"start": 114,
+"end": 117,
+"children": []
+},
+{
+"level": 3,
+"title": "Module Imports and Reloads",
+"start": 118,
+"end": 123,
+"children": []
+},
+{
+"level": 3,
+"title": "Using exec to Run Module Files",
+"start": 124,
+"end": 124,
+"children": []
+},
+{
+"level": 3,
+"title": "The IDLE User Interface",
+"start": 125,
+"end": 130,
+"children": []
+},
+{
+"level": 3,
+"title": "Other IDEs",
+"start": 131,
+"end": 132,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Launch Options",
+"start": 133,
+"end": 134,
+"children": []
+},
+{
+"level": 3,
+"title": "Which Option Should I Use?",
+"start": 135,
+"end": 136,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 137,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 137,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 138,
+"end": 138,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part I Exercises",
+"start": 139,
+"end": 142,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part II. Types and Operations",
+"start": 143,
+"end": 157,
+"children": [
+{
+"level": 2,
+"title": "Chapter 4. Introducing Python Object Types",
+"start": 145,
+"end": 157,
+"children": [
+{
+"level": 3,
+"title": "The Python Conceptual Hierarchy",
+"start": 145,
+"end": 145,
+"children": []
+},
+{
+"level": 3,
+"title": "Why Use Built-in Types?",
+"start": 146,
+"end": 146,
+"children": []
+},
+{
+"level": 3,
+"title": "Python’s Core Data Types",
+"start": 147,
+"end": 148,
+"children": []
+},
+{
+"level": 3,
+"title": "Numbers",
+"start": 149,
+"end": 150,
+"children": []
+},
+{
+"level": 3,
+"title": "Strings",
+"start": 151,
+"end": 157,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part II. Types and Operations",
+"start": 158,
+"end": 316,
+"children": [
+{
+"level": 2,
+"title": "Chapter 4. Introducing Python Object Types",
+"start": 158,
+"end": 184,
+"children": [
+{
+"level": 3,
+"title": "Strings",
+"start": 158,
+"end": 160,
+"children": []
+},
+{
+"level": 3,
+"title": "Lists",
+"start": 161,
+"end": 164,
+"children": []
+},
+{
+"level": 3,
+"title": "Dictionaries",
+"start": 165,
+"end": 172,
+"children": []
+},
+{
+"level": 3,
+"title": "Tuples",
+"start": 173,
+"end": 173,
+"children": []
+},
+{
+"level": 3,
+"title": "Files",
+"start": 174,
+"end": 177,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Core Types",
+"start": 178,
+"end": 181,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 182,
+"end": 182,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 183,
+"end": 184,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 183,
+"end": 184,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 5. Numeric Types",
+"start": 185,
+"end": 226,
+"children": [
+{
+"level": 3,
+"title": "Numeric Type Basics",
+"start": 185,
+"end": 192,
+"children": []
+},
+{
+"level": 3,
+"title": "Numbers in Action",
+"start": 193,
+"end": 208,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Numeric Types",
+"start": 209,
+"end": 223,
+"children": []
+},
+{
+"level": 3,
+"title": "Numeric Extensions",
+"start": 224,
+"end": 224,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 224,
+"end": 224,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 225,
+"end": 226,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 225,
+"end": 226,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 6. The Dynamic Typing Interlude",
+"start": 227,
+"end": 240,
+"children": [
+{
+"level": 3,
+"title": "The Case of the Missing Declaration Statements",
+"start": 227,
+"end": 231,
+"children": []
+},
+{
+"level": 3,
+"title": "Shared References",
+"start": 232,
+"end": 236,
+"children": []
+},
+{
+"level": 3,
+"title": "Dynamic Typing Is Everywhere",
+"start": 237,
+"end": 237,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 238,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 238,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 238,
+"end": 240,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 7. String Fundamentals",
+"start": 241,
+"end": 290,
+"children": [
+{
+"level": 3,
+"title": "This Chapter’s Scope",
+"start": 241,
+"end": 241,
+"children": []
+},
+{
+"level": 3,
+"title": "String Basics",
+"start": 242,
+"end": 243,
+"children": []
+},
+{
+"level": 3,
+"title": "String Literals",
+"start": 244,
+"end": 251,
+"children": []
+},
+{
+"level": 3,
+"title": "Strings in Action",
+"start": 252,
+"end": 260,
+"children": []
+},
+{
+"level": 3,
+"title": "String Methods",
+"start": 261,
+"end": 267,
+"children": []
+},
+{
+"level": 3,
+"title": "String Formatting Expressions",
+"start": 268,
+"end": 273,
+"children": []
+},
+{
+"level": 3,
+"title": "String Formatting Method Calls",
+"start": 274,
+"end": 286,
+"children": []
+},
+{
+"level": 3,
+"title": "General Type Categories",
+"start": 287,
+"end": 288,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 289,
+"end": 290,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 289,
+"end": 290,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 289,
+"end": 290,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 8. Lists and Dictionaries",
+"start": 291,
+"end": 316,
+"children": [
+{
+"level": 3,
+"title": "Lists",
+"start": 291,
+"end": 293,
+"children": []
+},
+{
+"level": 3,
+"title": "Lists in Action",
+"start": 294,
+"end": 301,
+"children": []
+},
+{
+"level": 3,
+"title": "Dictionaries",
+"start": 302,
+"end": 303,
+"children": []
+},
+{
+"level": 3,
+"title": "Dictionaries in Action",
+"start": 304,
+"end": 316,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part II. Types and Operations",
+"start": 317,
+"end": 368,
+"children": [
+{
+"level": 2,
+"title": "Chapter 8. Lists and Dictionaries",
+"start": 317,
+"end": 326,
+"children": [
+{
+"level": 3,
+"title": "Dictionaries in Action",
+"start": 317,
+"end": 322,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 323,
+"end": 323,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 324,
+"end": 326,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 324,
+"end": 326,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 9. Tuples, Files, and Everything Else",
+"start": 327,
+"end": 368,
+"children": [
+{
+"level": 3,
+"title": "Tuples",
+"start": 328,
+"end": 333,
+"children": []
+},
+{
+"level": 3,
+"title": "Files",
+"start": 334,
+"end": 346,
+"children": []
+},
+{
+"level": 3,
+"title": "Core Types Review and Summary",
+"start": 347,
+"end": 359,
+"children": []
+},
+{
+"level": 3,
+"title": "Built-in Type Gotchas",
+"start": 360,
+"end": 362,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 363,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 363,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 364,
+"end": 364,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part II Exercises",
+"start": 365,
+"end": 368,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part III. Statements and Syntax",
+"start": 369,
+"end": 475,
+"children": [
+{
+"level": 2,
+"title": "Chapter 10. Introducing Python Statements",
+"start": 371,
+"end": 390,
+"children": [
+{
+"level": 3,
+"title": "The Python Conceptual Hierarchy Revisited",
+"start": 371,
+"end": 371,
+"children": []
+},
+{
+"level": 3,
+"title": "Python’s Statements",
+"start": 372,
+"end": 373,
+"children": []
+},
+{
+"level": 3,
+"title": "A Tale of Two ifs",
+"start": 374,
+"end": 380,
+"children": []
+},
+{
+"level": 3,
+"title": "A Quick Example: Interactive Loops",
+"start": 381,
+"end": 387,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 388,
+"end": 390,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 388,
+"end": 390,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 388,
+"end": 390,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 11. Assignments, Expressions, and Prints",
+"start": 391,
+"end": 422,
+"children": [
+{
+"level": 3,
+"title": "Assignment Statements",
+"start": 391,
+"end": 407,
+"children": []
+},
+{
+"level": 3,
+"title": "Expression Statements",
+"start": 408,
+"end": 409,
+"children": []
+},
+{
+"level": 3,
+"title": "Print Operations",
+"start": 410,
+"end": 420,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 421,
+"end": 421,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 422,
+"end": 422,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 422,
+"end": 422,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 12. if Tests and Syntax Rules",
+"start": 423,
+"end": 438,
+"children": [
+{
+"level": 3,
+"title": "if Statements",
+"start": 423,
+"end": 426,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Syntax Revisited",
+"start": 427,
+"end": 431,
+"children": []
+},
+{
+"level": 3,
+"title": "Truth Values and Boolean Tests",
+"start": 432,
+"end": 433,
+"children": []
+},
+{
+"level": 3,
+"title": "The if/else Ternary Expression",
+"start": 434,
+"end": 436,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 437,
+"end": 437,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 437,
+"end": 437,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 438,
+"end": 438,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 13. while and for Loops",
+"start": 439,
+"end": 466,
+"children": [
+{
+"level": 3,
+"title": "while Loops",
+"start": 439,
+"end": 440,
+"children": []
+},
+{
+"level": 3,
+"title": "break, continue, pass, and the Loop else",
+"start": 441,
+"end": 446,
+"children": []
+},
+{
+"level": 3,
+"title": "for Loops",
+"start": 447,
+"end": 453,
+"children": []
+},
+{
+"level": 3,
+"title": "Loop Coding Techniques",
+"start": 454,
+"end": 464,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 466,
+"end": 466,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 466,
+"end": 466,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 14. Iterations and Comprehensions",
+"start": 467,
+"end": 475,
+"children": [
+{
+"level": 3,
+"title": "Iterations: A First Look",
+"start": 468,
+"end": 475,
+"children": []
+},
+{
+"level": 3,
+"title": "List Comprehensions: A First Detailed Look",
+"start": 476,
+"end": 476,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part III. Statements and Syntax",
+"start": 476,
+"end": 522,
+"children": [
+{
+"level": 2,
+"title": "Chapter 14. Iterations and Comprehensions",
+"start": 476,
+"end": 494,
+"children": [
+{
+"level": 3,
+"title": "List Comprehensions: A First Detailed Look",
+"start": 476,
+"end": 480,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Iteration Contexts",
+"start": 481,
+"end": 485,
+"children": []
+},
+{
+"level": 3,
+"title": "New Iterables in Python 3.X",
+"start": 486,
+"end": 491,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Iteration Topics",
+"start": 492,
+"end": 492,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 493,
+"end": 494,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 493,
+"end": 494,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 493,
+"end": 494,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 15. The Documentation Interlude",
+"start": 495,
+"end": 522,
+"children": [
+{
+"level": 3,
+"title": "Python Documentation Sources",
+"start": 495,
+"end": 514,
+"children": []
+},
+{
+"level": 3,
+"title": "Common Coding Gotchas",
+"start": 515,
+"end": 516,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 517,
+"end": 517,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 518,
+"end": 518,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 518,
+"end": 518,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part III Exercises",
+"start": 519,
+"end": 522,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part IV. Functions and Generators",
+"start": 523,
+"end": 634,
+"children": [
+{
+"level": 2,
+"title": "Chapter 16. Function Basics",
+"start": 525,
+"end": 536,
+"children": [
+{
+"level": 3,
+"title": "Why Use Functions?",
+"start": 526,
+"end": 526,
+"children": []
+},
+{
+"level": 3,
+"title": "Coding Functions",
+"start": 527,
+"end": 529,
+"children": []
+},
+{
+"level": 3,
+"title": "A First Example: Definitions and Calls",
+"start": 530,
+"end": 531,
+"children": []
+},
+{
+"level": 3,
+"title": "A Second Example: Intersecting Sequences",
+"start": 532,
+"end": 534,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 535,
+"end": 535,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 535,
+"end": 535,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 536,
+"end": 536,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 17. Scopes",
+"start": 537,
+"end": 574,
+"children": [
+{
+"level": 3,
+"title": "Python Scope Basics",
+"start": 537,
+"end": 545,
+"children": []
+},
+{
+"level": 3,
+"title": "The global Statement",
+"start": 546,
+"end": 550,
+"children": []
+},
+{
+"level": 3,
+"title": "Scopes and Nested Functions",
+"start": 551,
+"end": 559,
+"children": []
+},
+{
+"level": 3,
+"title": "The nonlocal Statement in 3.X",
+"start": 560,
+"end": 563,
+"children": []
+},
+{
+"level": 3,
+"title": "Why nonlocal? State Retention Options",
+"start": 564,
+"end": 570,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 571,
+"end": 571,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 571,
+"end": 571,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 572,
+"end": 574,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 18. Arguments",
+"start": 575,
+"end": 604,
+"children": [
+{
+"level": 3,
+"title": "Argument-Passing Basics",
+"start": 575,
+"end": 579,
+"children": []
+},
+{
+"level": 3,
+"title": "Special Argument-Matching Modes",
+"start": 580,
+"end": 593,
+"children": []
+},
+{
+"level": 3,
+"title": "The min Wakeup Call!",
+"start": 594,
+"end": 596,
+"children": []
+},
+{
+"level": 3,
+"title": "Generalized Set Functions",
+"start": 597,
+"end": 598,
+"children": []
+},
+{
+"level": 3,
+"title": "Emulating the Python 3.X print Function",
+"start": 599,
+"end": 601,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 602,
+"end": 602,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 603,
+"end": 603,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 604,
+"end": 604,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 19. Advanced Function Topics",
+"start": 605,
+"end": 632,
+"children": [
+{
+"level": 3,
+"title": "Function Design Concepts",
+"start": 605,
+"end": 606,
+"children": []
+},
+{
+"level": 3,
+"title": "Recursive Functions",
+"start": 607,
+"end": 613,
+"children": []
+},
+{
+"level": 3,
+"title": "Function Objects: Attributes and Annotations",
+"start": 614,
+"end": 618,
+"children": []
+},
+{
+"level": 3,
+"title": "Anonymous Functions: lambda",
+"start": 619,
+"end": 625,
+"children": []
+},
+{
+"level": 3,
+"title": "Functional Programming Tools",
+"start": 626,
+"end": 629,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 630,
+"end": 632,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 630,
+"end": 632,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 630,
+"end": 632,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 20. Comprehensions and Generations",
+"start": 633,
+"end": 634,
+"children": [
+{
+"level": 3,
+"title": "List Comprehensions and Functional Tools",
+"start": 633,
+"end": 634,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part IV. Functions and Generators",
+"start": 635,
+"end": 718,
+"children": [
+{
+"level": 2,
+"title": "Chapter 20. Comprehensions and Generations",
+"start": 635,
+"end": 680,
+"children": [
+{
+"level": 3,
+"title": "List Comprehensions and Functional Tools",
+"start": 635,
+"end": 642,
+"children": []
+},
+{
+"level": 3,
+"title": "Generator Functions and Expressions",
+"start": 643,
+"end": 673,
+"children": []
+},
+{
+"level": 3,
+"title": "Comprehension Syntax Summary",
+"start": 674,
+"end": 677,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 678,
+"end": 680,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 678,
+"end": 680,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 678,
+"end": 680,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 21. The Benchmarking Interlude",
+"start": 681,
+"end": 718,
+"children": [
+{
+"level": 3,
+"title": "Timing Iteration Alternatives",
+"start": 681,
+"end": 693,
+"children": []
+},
+{
+"level": 3,
+"title": "Timing Iterations and Pythons with timeit",
+"start": 694,
+"end": 707,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Benchmarking Topics: pystones",
+"start": 708,
+"end": 712,
+"children": []
+},
+{
+"level": 3,
+"title": "Function Gotchas",
+"start": 708,
+"end": 712,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 713,
+"end": 713,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 714,
+"end": 714,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 714,
+"end": 714,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part IV Exercises",
+"start": 715,
+"end": 718,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part V. Modules and Packages",
+"start": 719,
+"end": 793,
+"children": [
+{
+"level": 2,
+"title": "Chapter 22. Modules: The Big Picture",
+"start": 721,
+"end": 738,
+"children": [
+{
+"level": 3,
+"title": "Why Use Modules?",
+"start": 721,
+"end": 721,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Program Architecture",
+"start": 722,
+"end": 725,
+"children": []
+},
+{
+"level": 3,
+"title": "How Imports Work",
+"start": 726,
+"end": 727,
+"children": []
+},
+{
+"level": 3,
+"title": "Byte Code Files: __pycache__ in Python 3.2+",
+"start": 728,
+"end": 729,
+"children": []
+},
+{
+"level": 3,
+"title": "The Module Search Path",
+"start": 730,
+"end": 736,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 737,
+"end": 738,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 737,
+"end": 738,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 737,
+"end": 738,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 23. Module Coding Basics",
+"start": 739,
+"end": 758,
+"children": [
+{
+"level": 3,
+"title": "Module Creation",
+"start": 739,
+"end": 739,
+"children": []
+},
+{
+"level": 3,
+"title": "Module Usage",
+"start": 740,
+"end": 745,
+"children": []
+},
+{
+"level": 3,
+"title": "Module Namespaces",
+"start": 746,
+"end": 751,
+"children": []
+},
+{
+"level": 3,
+"title": "Reloading Modules",
+"start": 752,
+"end": 754,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 755,
+"end": 755,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 756,
+"end": 758,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 756,
+"end": 758,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 24. Module Packages",
+"start": 759,
+"end": 793,
+"children": [
+{
+"level": 3,
+"title": "Package Import Basics",
+"start": 760,
+"end": 762,
+"children": []
+},
+{
+"level": 3,
+"title": "Package Import Example",
+"start": 763,
+"end": 764,
+"children": []
+},
+{
+"level": 3,
+"title": "Why Use Package Imports?",
+"start": 765,
+"end": 768,
+"children": []
+},
+{
+"level": 3,
+"title": "Package Relative Imports",
+"start": 769,
+"end": 785,
+"children": []
+},
+{
+"level": 3,
+"title": "Python 3.3 Namespace Packages",
+"start": 786,
+"end": 793,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 794,
+"end": 794,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 794,
+"end": 794,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 794,
+"end": 794,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part V. Modules and Packages",
+"start": 794,
+"end": 832,
+"children": [
+{
+"level": 2,
+"title": "Chapter 25. Advanced Module Topics",
+"start": 797,
+"end": 832,
+"children": [
+{
+"level": 3,
+"title": "Module Design Concepts",
+"start": 797,
+"end": 798,
+"children": []
+},
+{
+"level": 3,
+"title": "Data Hiding in Modules",
+"start": 799,
+"end": 799,
+"children": []
+},
+{
+"level": 3,
+"title": "Enabling Future Language Features: __future__",
+"start": 800,
+"end": 800,
+"children": []
+},
+{
+"level": 3,
+"title": "Mixed Usage Modes: __name__ and __main__",
+"start": 801,
+"end": 802,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Dual Mode Code",
+"start": 803,
+"end": 807,
+"children": []
+},
+{
+"level": 3,
+"title": "Changing the Module Search Path",
+"start": 808,
+"end": 809,
+"children": []
+},
+{
+"level": 3,
+"title": "The as Extension for import and from",
+"start": 810,
+"end": 810,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Modules Are Objects",
+"start": 811,
+"end": 812,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing Modules by Name String",
+"start": 813,
+"end": 814,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Transitive Module Reloads",
+"start": 815,
+"end": 821,
+"children": []
+},
+{
+"level": 3,
+"title": "Module Gotchas",
+"start": 822,
+"end": 827,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 828,
+"end": 828,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 829,
+"end": 829,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 829,
+"end": 829,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part V Exercises",
+"start": 830,
+"end": 832,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VI. Classes and OOP",
+"start": 833,
+"end": 952,
+"children": [
+{
+"level": 2,
+"title": "Chapter 26. OOP: The Big Picture",
+"start": 835,
+"end": 848,
+"children": [
+{
+"level": 3,
+"title": "Why Use Classes?",
+"start": 836,
+"end": 836,
+"children": []
+},
+{
+"level": 3,
+"title": "OOP from 30,000 Feet",
+"start": 837,
+"end": 846,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 847,
+"end": 848,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 847,
+"end": 848,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 847,
+"end": 848,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 27. Class Coding Basics",
+"start": 849,
+"end": 868,
+"children": [
+{
+"level": 3,
+"title": "Classes Generate Multiple Instance Objects",
+"start": 849,
+"end": 852,
+"children": []
+},
+{
+"level": 3,
+"title": "Classes Are Customized by Inheritance",
+"start": 853,
+"end": 856,
+"children": []
+},
+{
+"level": 3,
+"title": "Classes Can Intercept Python Operators",
+"start": 857,
+"end": 860,
+"children": []
+},
+{
+"level": 3,
+"title": "The World’s Simplest Python Class",
+"start": 861,
+"end": 865,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 866,
+"end": 866,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 867,
+"end": 868,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 867,
+"end": 868,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 28. A More Realistic Example",
+"start": 869,
+"end": 910,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Making Instances",
+"start": 870,
+"end": 873,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Adding Behavior Methods",
+"start": 874,
+"end": 877,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Operator Overloading",
+"start": 878,
+"end": 879,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Customizing Behavior by Subclassing",
+"start": 880,
+"end": 885,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 5: Customizing Constructors, Too",
+"start": 886,
+"end": 891,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 6: Using Introspection Tools",
+"start": 892,
+"end": 898,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 7 (Final): Storing Objects in a Database",
+"start": 899,
+"end": 904,
+"children": []
+},
+{
+"level": 3,
+"title": "Future Directions",
+"start": 905,
+"end": 906,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 907,
+"end": 907,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 907,
+"end": 907,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 908,
+"end": 910,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 29. Class Coding Details",
+"start": 911,
+"end": 938,
+"children": [
+{
+"level": 3,
+"title": "The class Statement",
+"start": 911,
+"end": 913,
+"children": []
+},
+{
+"level": 3,
+"title": "Methods",
+"start": 914,
+"end": 916,
+"children": []
+},
+{
+"level": 3,
+"title": "Inheritance",
+"start": 917,
+"end": 923,
+"children": []
+},
+{
+"level": 3,
+"title": "Namespaces: The Conclusion",
+"start": 924,
+"end": 933,
+"children": []
+},
+{
+"level": 3,
+"title": "Documentation Strings Revisited",
+"start": 934,
+"end": 935,
+"children": []
+},
+{
+"level": 3,
+"title": "Classes Versus Modules",
+"start": 936,
+"end": 936,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 936,
+"end": 936,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 936,
+"end": 936,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 937,
+"end": 938,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 30. Operator Overloading",
+"start": 939,
+"end": 952,
+"children": [
+{
+"level": 3,
+"title": "The Basics",
+"start": 939,
+"end": 941,
+"children": []
+},
+{
+"level": 3,
+"title": "Indexing and Slicing: __getitem__ and __setitem__",
+"start": 942,
+"end": 945,
+"children": []
+},
+{
+"level": 3,
+"title": "Index Iteration: __getitem__",
+"start": 946,
+"end": 946,
+"children": []
+},
+{
+"level": 3,
+"title": "Iterable Objects: __iter__ and __next__",
+"start": 947,
+"end": 952,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VI. Classes and OOP",
+"start": 953,
+"end": 1111,
+"children": [
+{
+"level": 2,
+"title": "Chapter 30. Operator Overloading",
+"start": 953,
+"end": 984,
+"children": [
+{
+"level": 3,
+"title": "Iterable Objects: __iter__ and __next__",
+"start": 953,
+"end": 957,
+"children": []
+},
+{
+"level": 3,
+"title": "Membership: __contains__, __iter__, and __getitem__",
+"start": 958,
+"end": 960,
+"children": []
+},
+{
+"level": 3,
+"title": "Attribute Access: __getattr__ and __setattr__",
+"start": 961,
+"end": 964,
+"children": []
+},
+{
+"level": 3,
+"title": "String Representation: __repr__ and __str__",
+"start": 965,
+"end": 968,
+"children": []
+},
+{
+"level": 3,
+"title": "Right-Side and In-Place Uses: __radd__ and __iadd__",
+"start": 969,
+"end": 972,
+"children": []
+},
+{
+"level": 3,
+"title": "Call Expressions: __call__",
+"start": 973,
+"end": 976,
+"children": []
+},
+{
+"level": 3,
+"title": "Comparisons: __lt__, __gt__, and Others",
+"start": 977,
+"end": 978,
+"children": []
+},
+{
+"level": 3,
+"title": "Boolean Tests: __bool__ and __len__",
+"start": 979,
+"end": 980,
+"children": []
+},
+{
+"level": 3,
+"title": "Object Destruction: __del__",
+"start": 981,
+"end": 982,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 983,
+"end": 984,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 983,
+"end": 984,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 983,
+"end": 984,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 31. Designing with Classes",
+"start": 985,
+"end": 1030,
+"children": [
+{
+"level": 3,
+"title": "Python and OOP",
+"start": 985,
+"end": 986,
+"children": []
+},
+{
+"level": 3,
+"title": "OOP and Inheritance: “Is-a” Relationships",
+"start": 987,
+"end": 988,
+"children": []
+},
+{
+"level": 3,
+"title": "OOP and Composition: “Has-a” Relationships",
+"start": 989,
+"end": 993,
+"children": []
+},
+{
+"level": 3,
+"title": "OOP and Delegation: “Wrapper” Proxy Objects",
+"start": 994,
+"end": 995,
+"children": []
+},
+{
+"level": 3,
+"title": "Pseudoprivate Class Attributes",
+"start": 996,
+"end": 999,
+"children": []
+},
+{
+"level": 3,
+"title": "Methods Are Objects: Bound or Unbound",
+"start": 1000,
+"end": 1005,
+"children": []
+},
+{
+"level": 3,
+"title": "Classes Are Objects: Generic Object Factories",
+"start": 1006,
+"end": 1007,
+"children": []
+},
+{
+"level": 3,
+"title": "Multiple Inheritance: “Mix-in” Classes",
+"start": 1008,
+"end": 1028,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Design-Related Topics",
+"start": 1029,
+"end": 1029,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1029,
+"end": 1029,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1030,
+"end": 1030,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1030,
+"end": 1030,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 32. Advanced Class Topics",
+"start": 1031,
+"end": 1111,
+"children": [
+{
+"level": 3,
+"title": "Extending Built-in Types",
+"start": 1032,
+"end": 1034,
+"children": []
+},
+{
+"level": 3,
+"title": "The “New Style” Class Model",
+"start": 1035,
+"end": 1036,
+"children": []
+},
+{
+"level": 3,
+"title": "New-Style Class Changes",
+"start": 1037,
+"end": 1061,
+"children": []
+},
+{
+"level": 3,
+"title": "New-Style Class Extensions",
+"start": 1062,
+"end": 1075,
+"children": []
+},
+{
+"level": 3,
+"title": "Static and Class Methods",
+"start": 1076,
+"end": 1085,
+"children": []
+},
+{
+"level": 3,
+"title": "Decorators and Metaclasses: Part 1",
+"start": 1086,
+"end": 1092,
+"children": []
+},
+{
+"level": 3,
+"title": "The super Built-in Function: For Better or Worse?",
+"start": 1093,
+"end": 1111,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VI. Classes and OOP",
+"start": 1112,
+"end": 1130,
+"children": [
+{
+"level": 2,
+"title": "Chapter 32. Advanced Class Topics",
+"start": 1112,
+"end": 1130,
+"children": [
+{
+"level": 3,
+"title": "The super Built-in Function: For Better or Worse?",
+"start": 1112,
+"end": 1115,
+"children": []
+},
+{
+"level": 3,
+"title": "Class Gotchas",
+"start": 1116,
+"end": 1121,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1122,
+"end": 1122,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1123,
+"end": 1123,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1123,
+"end": 1123,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part VI Exercises",
+"start": 1124,
+"end": 1130,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VII. Exceptions and Tools",
+"start": 1131,
+"end": 1214,
+"children": [
+{
+"level": 2,
+"title": "Chapter 33. Exception Basics",
+"start": 1133,
+"end": 1144,
+"children": [
+{
+"level": 3,
+"title": "Why Use Exceptions?",
+"start": 1133,
+"end": 1134,
+"children": []
+},
+{
+"level": 3,
+"title": "Exceptions: The Short Story",
+"start": 1135,
+"end": 1140,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1141,
+"end": 1141,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1142,
+"end": 1144,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1142,
+"end": 1144,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 34. Exception Coding Details",
+"start": 1145,
+"end": 1174,
+"children": [
+{
+"level": 3,
+"title": "The try/except/else Statement",
+"start": 1145,
+"end": 1151,
+"children": []
+},
+{
+"level": 3,
+"title": "The try/finally Statement",
+"start": 1152,
+"end": 1153,
+"children": []
+},
+{
+"level": 3,
+"title": "Unified try/except/finally",
+"start": 1154,
+"end": 1157,
+"children": []
+},
+{
+"level": 3,
+"title": "The raise Statement",
+"start": 1158,
+"end": 1163,
+"children": []
+},
+{
+"level": 3,
+"title": "The assert Statement",
+"start": 1164,
+"end": 1165,
+"children": []
+},
+{
+"level": 3,
+"title": "with/as Context Managers",
+"start": 1166,
+"end": 1170,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1171,
+"end": 1171,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1172,
+"end": 1174,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1172,
+"end": 1174,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 35. Exception Objects",
+"start": 1175,
+"end": 1192,
+"children": [
+{
+"level": 3,
+"title": "Exceptions: Back to the Future",
+"start": 1176,
+"end": 1179,
+"children": []
+},
+{
+"level": 3,
+"title": "Why Exception Hierarchies?",
+"start": 1180,
+"end": 1182,
+"children": []
+},
+{
+"level": 3,
+"title": "Built-in Exception Classes",
+"start": 1183,
+"end": 1186,
+"children": []
+},
+{
+"level": 3,
+"title": "Custom Print Displays",
+"start": 1187,
+"end": 1187,
+"children": []
+},
+{
+"level": 3,
+"title": "Custom Data and Behavior",
+"start": 1188,
+"end": 1190,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1191,
+"end": 1192,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1191,
+"end": 1192,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1191,
+"end": 1192,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 36. Designing with Exceptions",
+"start": 1193,
+"end": 1214,
+"children": [
+{
+"level": 3,
+"title": "Nesting Exception Handlers",
+"start": 1193,
+"end": 1196,
+"children": []
+},
+{
+"level": 3,
+"title": "Exception Idioms",
+"start": 1197,
+"end": 1203,
+"children": []
+},
+{
+"level": 3,
+"title": "Exception Design Tips and Gotchas",
+"start": 1204,
+"end": 1206,
+"children": []
+},
+{
+"level": 3,
+"title": "Core Language Summary",
+"start": 1207,
+"end": 1211,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1212,
+"end": 1212,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1213,
+"end": 1214,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1213,
+"end": 1214,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Part VII Exercises",
+"start": 1213,
+"end": 1214,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VIII. Advanced Topics",
+"start": 1215,
+"end": 1270,
+"children": [
+{
+"level": 2,
+"title": "Chapter 37. Unicode and Byte Strings",
+"start": 1217,
+"end": 1270,
+"children": [
+{
+"level": 3,
+"title": "String Changes in 3.X",
+"start": 1218,
+"end": 1218,
+"children": []
+},
+{
+"level": 3,
+"title": "String Basics",
+"start": 1219,
+"end": 1225,
+"children": []
+},
+{
+"level": 3,
+"title": "Coding Basic Strings",
+"start": 1226,
+"end": 1229,
+"children": []
+},
+{
+"level": 3,
+"title": "Coding Unicode Strings",
+"start": 1230,
+"end": 1240,
+"children": []
+},
+{
+"level": 3,
+"title": "Using 3.X bytes Objects",
+"start": 1241,
+"end": 1243,
+"children": []
+},
+{
+"level": 3,
+"title": "Using 3.X/2.6+ bytearray Objects",
+"start": 1244,
+"end": 1246,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Text and Binary Files",
+"start": 1247,
+"end": 1250,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Unicode Files",
+"start": 1251,
+"end": 1257,
+"children": []
+},
+{
+"level": 3,
+"title": "Other String Tool Changes in 3.X",
+"start": 1258,
+"end": 1266,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1267,
+"end": 1267,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1267,
+"end": 1267,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1268,
+"end": 1270,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 38. Managed Attributes",
+"start": 1271,
+"end": 1271,
+"children": [
+{
+"level": 3,
+"title": "Why Manage Attributes?",
+"start": 1271,
+"end": 1271,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VIII. Advanced Topics",
+"start": 1271,
+"end": 1429,
+"children": [
+{
+"level": 2,
+"title": "Chapter 38. Managed Attributes",
+"start": 1271,
+"end": 1320,
+"children": [
+{
+"level": 3,
+"title": "Properties",
+"start": 1273,
+"end": 1277,
+"children": []
+},
+{
+"level": 3,
+"title": "Descriptors",
+"start": 1278,
+"end": 1288,
+"children": []
+},
+{
+"level": 3,
+"title": "__getattr__ and __getattribute__",
+"start": 1289,
+"end": 1307,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Attribute Validations",
+"start": 1308,
+"end": 1317,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1318,
+"end": 1320,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1318,
+"end": 1320,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 39. Decorators",
+"start": 1321,
+"end": 1406,
+"children": [
+{
+"level": 3,
+"title": "What’s a Decorator?",
+"start": 1321,
+"end": 1324,
+"children": []
+},
+{
+"level": 3,
+"title": "The Basics",
+"start": 1325,
+"end": 1334,
+"children": []
+},
+{
+"level": 3,
+"title": "Coding Function Decorators",
+"start": 1335,
+"end": 1352,
+"children": []
+},
+{
+"level": 3,
+"title": "Coding Class Decorators",
+"start": 1353,
+"end": 1363,
+"children": []
+},
+{
+"level": 3,
+"title": "Managing Functions and Classes Directly",
+"start": 1364,
+"end": 1365,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: “Private” and “Public” Attributes",
+"start": 1366,
+"end": 1381,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Validating Function Arguments",
+"start": 1382,
+"end": 1394,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1395,
+"end": 1395,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1396,
+"end": 1396,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1397,
+"end": 1406,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 40. Metaclasses",
+"start": 1407,
+"end": 1429,
+"children": [
+{
+"level": 3,
+"title": "To Metaclass or Not to Metaclass",
+"start": 1408,
+"end": 1415,
+"children": []
+},
+{
+"level": 3,
+"title": "The Metaclass Model",
+"start": 1416,
+"end": 1419,
+"children": []
+},
+{
+"level": 3,
+"title": "Declaring Metaclasses",
+"start": 1420,
+"end": 1421,
+"children": []
+},
+{
+"level": 3,
+"title": "Coding Metaclasses",
+"start": 1422,
+"end": 1429,
+"children": []
+},
+{
+"level": 3,
+"title": "Inheritance and Instance",
+"start": 1430,
+"end": 1430,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part VIII. Advanced Topics",
+"start": 1430,
+"end": 1470,
+"children": [
+{
+"level": 2,
+"title": "Chapter 40. Metaclasses",
+"start": 1430,
+"end": 1460,
+"children": [
+{
+"level": 3,
+"title": "Inheritance and Instance",
+"start": 1430,
+"end": 1439,
+"children": []
+},
+{
+"level": 3,
+"title": "Metaclass Methods",
+"start": 1440,
+"end": 1442,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Adding Methods to Classes",
+"start": 1443,
+"end": 1451,
+"children": []
+},
+{
+"level": 3,
+"title": "Example: Applying Decorators to Methods",
+"start": 1452,
+"end": 1458,
+"children": []
+},
+{
+"level": 3,
+"title": "Chapter Summary",
+"start": 1459,
+"end": 1459,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Quiz",
+"start": 1459,
+"end": 1459,
+"children": []
+},
+{
+"level": 3,
+"title": "Test Your Knowledge: Answers",
+"start": 1460,
+"end": 1460,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter 41. All Good Things",
+"start": 1461,
+"end": 1470,
+"children": [
+{
+"level": 3,
+"title": "The Python Paradox",
+"start": 1461,
+"end": 1465,
+"children": []
+},
+{
+"level": 3,
+"title": "Where to Go From Here",
+"start": 1466,
+"end": 1470,
+"children": []
+},
+{
+"level": 3,
+"title": "Encore: Print Your Own Completion Certificate!",
+"start": 1466,
+"end": 1470,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part IX. Appendixes",
+"start": 1471,
+"end": 1558,
+"children": [
+{
+"level": 2,
+"title": "Appendix A. Installation and Configuration",
+"start": 1473,
+"end": 1488,
+"children": [
+{
+"level": 3,
+"title": "Installing the Python Interpreter",
+"start": 1473,
+"end": 1478,
+"children": []
+},
+{
+"level": 3,
+"title": "Configuring Python",
+"start": 1479,
+"end": 1487,
+"children": []
+},
+{
+"level": 3,
+"title": "For More Help",
+"start": 1488,
+"end": 1488,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Appendix B. The Python 3.3 Windows Launcher",
+"start": 1489,
+"end": 1502,
+"children": [
+{
+"level": 3,
+"title": "The Unix Legacy",
+"start": 1489,
+"end": 1489,
+"children": []
+},
+{
+"level": 3,
+"title": "The Windows Legacy",
+"start": 1490,
+"end": 1490,
+"children": []
+},
+{
+"level": 3,
+"title": "Introducing the New Windows Launcher",
+"start": 1491,
+"end": 1492,
+"children": []
+},
+{
+"level": 3,
+"title": "A Windows Launcher Tutorial",
+"start": 1493,
+"end": 1498,
+"children": []
+},
+{
+"level": 3,
+"title": "Pitfalls of the New Windows Launcher",
+"start": 1499,
+"end": 1501,
+"children": []
+},
+{
+"level": 3,
+"title": "Conclusions: A Net Win for Windows",
+"start": 1502,
+"end": 1502,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Appendix C. Python Changes and This Book",
+"start": 1503,
+"end": 1516,
+"children": [
+{
+"level": 3,
+"title": "Major 2.X/3.X Differences",
+"start": 1503,
+"end": 1505,
+"children": []
+},
+{
+"level": 3,
+"title": "General Remarks: 3.X Changes",
+"start": 1506,
+"end": 1507,
+"children": []
+},
+{
+"level": 3,
+"title": "Fifth Edition Python Changes: 2.7, 3.2, 3.3",
+"start": 1508,
+"end": 1509,
+"children": []
+},
+{
+"level": 3,
+"title": "Fourth Edition Python Changes: 2.6, 3.0, 3.1",
+"start": 1510,
+"end": 1513,
+"children": []
+},
+{
+"level": 3,
+"title": "Third Edition Python Changes: 2.3, 2.4, 2.5",
+"start": 1514,
+"end": 1514,
+"children": []
+},
+{
+"level": 3,
+"title": "Earlier and Later Python Changes",
+"start": 1515,
+"end": 1516,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Appendix D. Solutions to End-of-Part Exercises",
+"start": 1517,
+"end": 1558,
+"children": [
+{
+"level": 3,
+"title": "Part I, Getting Started",
+"start": 1517,
+"end": 1518,
+"children": []
+},
+{
+"level": 3,
+"title": "Part II, Types and Operations",
+"start": 1519,
+"end": 1524,
+"children": []
+},
+{
+"level": 3,
+"title": "Part III, Statements and Syntax",
+"start": 1525,
+"end": 1526,
+"children": []
+},
+{
+"level": 3,
+"title": "Part IV, Functions and Generators",
+"start": 1527,
+"end": 1536,
+"children": []
+},
+{
+"level": 3,
+"title": "Part V, Modules and Packages",
+"start": 1537,
+"end": 1540,
+"children": []
+},
+{
+"level": 3,
+"title": "Part VI, Classes and OOP",
+"start": 1541,
+"end": 1548,
+"children": []
+},
+{
+"level": 3,
+"title": "Part VII, Exceptions and Tools",
+"start": 1549,
+"end": 1558,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Index",
+"start": 1559,
+"end": 1594,
+"children": []
+}
+],
+"tocEntries": 477
+}

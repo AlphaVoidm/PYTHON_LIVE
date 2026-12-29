@@ -1,0 +1,958 @@
+{
+"book": "B3",
+"title": "Effective Python, 2nd ed.",
+"pages": 469,
+"chapterLevel": 1,
+"nodes": [
+{
+"level": 1,
+"title": "Half Title",
+"start": 4,
+"end": 5,
+"children": []
+},
+{
+"level": 1,
+"title": "Title Page",
+"start": 6,
+"end": 6,
+"children": []
+},
+{
+"level": 1,
+"title": "Copyright Page",
+"start": 7,
+"end": 7,
+"children": []
+},
+{
+"level": 1,
+"title": "Dedication",
+"start": 8,
+"end": 9,
+"children": []
+},
+{
+"level": 1,
+"title": "Contents",
+"start": 10,
+"end": 15,
+"children": []
+},
+{
+"level": 1,
+"title": "Preface",
+"start": 16,
+"end": 19,
+"children": []
+},
+{
+"level": 1,
+"title": "Acknowledgments",
+"start": 20,
+"end": 21,
+"children": []
+},
+{
+"level": 1,
+"title": "About the Author",
+"start": 22,
+"end": 23,
+"children": []
+},
+{
+"level": 1,
+"title": "Chapter 1 Pythonic Thinking",
+"start": 24,
+"end": 65,
+"children": [
+{
+"level": 2,
+"title": "Item 1: Know Which Version of Python You’re Using",
+"start": 24,
+"end": 24,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 2: Follow the PEP 8 Style Guide",
+"start": 25,
+"end": 27,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 3: Know the Differences Between bytes and str",
+"start": 28,
+"end": 33,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 4: Prefer Interpolated F-Strings Over C-style Format Strings and str.format",
+"start": 34,
+"end": 43,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 5: Write Helper Functions Instead of Complex Expressions",
+"start": 44,
+"end": 46,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 6: Prefer Multiple Assignment Unpacking Over Indexing",
+"start": 47,
+"end": 50,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 7: Prefer enumerate Over range",
+"start": 51,
+"end": 52,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 8: Use zip to Process Iterators in Parallel",
+"start": 53,
+"end": 54,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 9: Avoid else Blocks After for and while Loops",
+"start": 55,
+"end": 57,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 10: Prevent Repetition with Assignment Expressions",
+"start": 58,
+"end": 65,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 2 Lists and Dictionaries",
+"start": 66,
+"end": 99,
+"children": [
+{
+"level": 2,
+"title": "Item 11: Know How to Slice Sequences",
+"start": 66,
+"end": 68,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 12: Avoid Striding and Slicing in a Single Expression",
+"start": 69,
+"end": 70,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 13: Prefer Catch-All Unpacking Over Slicing",
+"start": 71,
+"end": 74,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 14: Sort by Complex Criteria Using the key Parameter",
+"start": 75,
+"end": 80,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 15: Be Cautious When Relying on dict Insertion Ordering",
+"start": 81,
+"end": 87,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 16: Prefer get Over in and KeyError to Handle Missing Dictionary Keys",
+"start": 88,
+"end": 92,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 17: Prefer defaultdict Over setdefault to Handle Missing Items in Internal State",
+"start": 93,
+"end": 95,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 18: Know How to Construct Key-Dependent Default Values with __missing__",
+"start": 96,
+"end": 99,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 3 Functions",
+"start": 100,
+"end": 129,
+"children": [
+{
+"level": 2,
+"title": "Item 19: Never Unpack More Than Three Variables When Functions Return Multiple Values",
+"start": 100,
+"end": 102,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 20: Prefer Raising Exceptions to Returning None",
+"start": 103,
+"end": 105,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 21: Know How Closures Interact with Variable Scope",
+"start": 106,
+"end": 109,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 22: Reduce Visual Noise with Variable Positional Arguments",
+"start": 110,
+"end": 112,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 23: Provide Optional Behavior with Keyword Arguments",
+"start": 113,
+"end": 116,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 24: Use None and Docstrings to Specify Dynamic Default Arguments",
+"start": 117,
+"end": 119,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 25: Enforce Clarity with Keyword-Only and Positional-Only Arguments",
+"start": 120,
+"end": 124,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 26: Define Function Decorators with functools.wraps",
+"start": 125,
+"end": 129,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 4 Comprehensions and Generators",
+"start": 130,
+"end": 167,
+"children": [
+{
+"level": 2,
+"title": "Item 27: Use Comprehensions Instead of map and filter",
+"start": 130,
+"end": 131,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 28: Avoid More Than Two Control Subexpressions in Comprehensions",
+"start": 132,
+"end": 133,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 29: Avoid Repeated Work in Comprehensions by Using Assignment Expressions",
+"start": 134,
+"end": 136,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 30: Consider Generators Instead of Returning Lists",
+"start": 137,
+"end": 139,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 31: Be Defensive When Iterating Over Arguments",
+"start": 140,
+"end": 144,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 32: Consider Generator Expressions for Large List Comprehensions",
+"start": 145,
+"end": 146,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 33: Compose Multiple Generators with yield from",
+"start": 147,
+"end": 149,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 34: Avoid Injecting Data into Generators with send",
+"start": 150,
+"end": 155,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 35: Avoid Causing State Transitions in Generators with throw",
+"start": 156,
+"end": 160,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 36: Consider itertools for Working with Iterators and Generators",
+"start": 161,
+"end": 167,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 5 Classes and Interfaces",
+"start": 168,
+"end": 203,
+"children": [
+{
+"level": 2,
+"title": "Item 37: Compose Classes Instead of Nesting Many Levels of Built-in Types",
+"start": 168,
+"end": 174,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 38: Accept Functions Instead of Classes for Simple Interfaces",
+"start": 175,
+"end": 177,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 39: Use @classmethod Polymorphism to Construct Objects Generically",
+"start": 178,
+"end": 182,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 40: Initialize Parent Classes with super",
+"start": 183,
+"end": 187,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 41: Consider Composing Functionality with Mix-in Classes",
+"start": 188,
+"end": 192,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 42: Prefer Public Attributes Over Private Ones",
+"start": 193,
+"end": 197,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 43: Inherit from collections.abc for Custom Container Types",
+"start": 198,
+"end": 203,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 6 Metaclasses and Attributes",
+"start": 204,
+"end": 247,
+"children": [
+{
+"level": 2,
+"title": "Item 44: Use Plain Attributes Instead of Setter and Getter Methods",
+"start": 204,
+"end": 208,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 45: Consider @property Instead of Refactoring Attributes",
+"start": 209,
+"end": 212,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 46: Use Descriptors for Reusable @property Methods",
+"start": 213,
+"end": 217,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 47: Use__getattr__, __getattribute__, and __setattr__ for Lazy Attributes",
+"start": 218,
+"end": 223,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 48: Validate Subclasses with __init_subclass__",
+"start": 224,
+"end": 230,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 49: Register Class Existence with __init_subclass__",
+"start": 231,
+"end": 236,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 50: Annotate Class Attributes with __set_name__",
+"start": 237,
+"end": 240,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 51: Prefer Class Decorators Over Metaclasses for Composable Class Extensions",
+"start": 241,
+"end": 247,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 7 Concurrency and Parallelism",
+"start": 248,
+"end": 321,
+"children": [
+{
+"level": 2,
+"title": "Item 52: Use subprocess to Manage Child Processes",
+"start": 249,
+"end": 252,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 53: Use Threads for Blocking I/O, Avoid for Parallelism",
+"start": 253,
+"end": 257,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 54: Use Lock to Prevent Data Races in Threads",
+"start": 258,
+"end": 260,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 55: Use Queue to Coordinate Work Between Threads",
+"start": 261,
+"end": 270,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 56: Know How to Recognize When Concurrency Is Necessary",
+"start": 271,
+"end": 274,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 57: Avoid Creating New Thread Instances for On-demand Fan-out",
+"start": 275,
+"end": 279,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 58: Understand How Using Queue for Concurrency Requires Refactoring",
+"start": 280,
+"end": 286,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 59: Consider ThreadPoolExecutor When Threads Are Necessary for Concurrency",
+"start": 287,
+"end": 288,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 60: Achieve Highly Concurrent I/O with Coroutines",
+"start": 289,
+"end": 293,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 61: Know How to Port Threaded I/O to asyncio",
+"start": 294,
+"end": 304,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 62: Mix Threads and Coroutines to Ease the Transition to asyncio",
+"start": 305,
+"end": 311,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 63: Avoid Blocking the asyncio Event Loop to Maximize Responsiveness",
+"start": 312,
+"end": 314,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 64: Consider concurrent.futures for True Parallelism",
+"start": 315,
+"end": 321,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 8 Robustness and Performance",
+"start": 322,
+"end": 375,
+"children": [
+{
+"level": 2,
+"title": "Item 65: Take Advantage of Each Block in try/except /else/finally",
+"start": 322,
+"end": 326,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 66: Consider contextlib and with Statements for Reusable try/finally Behavior",
+"start": 327,
+"end": 330,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 67: Use datetime Instead of time for Local Clocks",
+"start": 331,
+"end": 334,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 68: Make pickle Reliable with copyreg",
+"start": 335,
+"end": 341,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 69: Use decimal When Precision Is Paramount",
+"start": 342,
+"end": 344,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 70: Profile Before Optimizing",
+"start": 345,
+"end": 348,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 71: Prefer deque for Producer–Consumer Queues",
+"start": 349,
+"end": 356,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 72: Consider Searching Sorted Sequences with bisect",
+"start": 357,
+"end": 358,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 73: Know How to Use heapq for Priority Queues",
+"start": 359,
+"end": 368,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 74: Consider memoryview and bytearray for Zero-Copy Interactions with bytes",
+"start": 369,
+"end": 375,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 9 Testing and Debugging",
+"start": 376,
+"end": 411,
+"children": [
+{
+"level": 2,
+"title": "Item 75: Use repr Strings for Debugging Output",
+"start": 377,
+"end": 379,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 76: Verify Related Behaviors in TestCase Subclasses",
+"start": 380,
+"end": 387,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 77: Isolate Tests from Each Other with setUp, tearDown, setUpModule, and tearDownModule",
+"start": 388,
+"end": 389,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 78: Use Mocks to Test Code with Complex Dependencies",
+"start": 390,
+"end": 397,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 79: Encapsulate Dependencies to Facilitate Mocking and Testing",
+"start": 398,
+"end": 401,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 80: Consider Interactive Debugging with pdb",
+"start": 402,
+"end": 406,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 81: Use tracemalloc to Understand Memory Usage and Leaks",
+"start": 407,
+"end": 411,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 10 Collaboration",
+"start": 412,
+"end": 457,
+"children": [
+{
+"level": 2,
+"title": "Item 82: Know Where to Find Community-Built Modules",
+"start": 412,
+"end": 412,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 83: Use Virtual Environments for Isolated and Reproducible Dependencies",
+"start": 413,
+"end": 418,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 84: Write Docstrings for Every Function, Class, and Module",
+"start": 419,
+"end": 423,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 85: Use Packages to Organize Modules and Provide Stable APIs",
+"start": 424,
+"end": 428,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 86: Consider Module-Scoped Code to Configure Deployment Environments",
+"start": 429,
+"end": 430,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 87: Define a Root Exception to Insulate Callers from APIs",
+"start": 431,
+"end": 435,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 88: Know How to Break Circular Dependencies",
+"start": 436,
+"end": 440,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 89: Consider warnings to Refactor and Migrate Usage",
+"start": 441,
+"end": 447,
+"children": []
+},
+{
+"level": 2,
+"title": "Item 90: Consider Static Analysis via typing to Obviate Bugs",
+"start": 448,
+"end": 457,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Index",
+"start": 458,
+"end": 469,
+"children": [
+{
+"level": 2,
+"title": "A",
+"start": 458,
+"end": 458,
+"children": []
+},
+{
+"level": 2,
+"title": "B",
+"start": 459,
+"end": 459,
+"children": []
+},
+{
+"level": 2,
+"title": "C",
+"start": 459,
+"end": 459,
+"children": []
+},
+{
+"level": 2,
+"title": "D",
+"start": 460,
+"end": 460,
+"children": []
+},
+{
+"level": 2,
+"title": "E",
+"start": 461,
+"end": 461,
+"children": []
+},
+{
+"level": 2,
+"title": "F",
+"start": 461,
+"end": 461,
+"children": []
+},
+{
+"level": 2,
+"title": "G",
+"start": 462,
+"end": 462,
+"children": []
+},
+{
+"level": 2,
+"title": "H",
+"start": 462,
+"end": 462,
+"children": []
+},
+{
+"level": 2,
+"title": "I",
+"start": 462,
+"end": 462,
+"children": []
+},
+{
+"level": 2,
+"title": "J",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 2,
+"title": "K",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 2,
+"title": "L",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 2,
+"title": "M",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 2,
+"title": "N",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 2,
+"title": "O",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 2,
+"title": "P",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 2,
+"title": "Q",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 2,
+"title": "R",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 2,
+"title": "S",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 2,
+"title": "T",
+"start": 466,
+"end": 466,
+"children": []
+},
+{
+"level": 2,
+"title": "U",
+"start": 467,
+"end": 469,
+"children": []
+},
+{
+"level": 2,
+"title": "V",
+"start": 467,
+"end": 469,
+"children": []
+},
+{
+"level": 2,
+"title": "W",
+"start": 467,
+"end": 469,
+"children": []
+},
+{
+"level": 2,
+"title": "Y",
+"start": 467,
+"end": 469,
+"children": []
+},
+{
+"level": 2,
+"title": "Z",
+"start": 467,
+"end": 469,
+"children": []
+}
+]
+}
+],
+"tocEntries": 134
+}

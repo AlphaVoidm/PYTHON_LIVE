@@ -1,0 +1,4647 @@
+{
+"book": "B7",
+"title": "Automate the Boring Stuff with Python, 2nd ed.",
+"pages": 594,
+"chapterLevel": 1,
+"nodes": [
+{
+"level": 1,
+"title": "Brief Contents",
+"start": 9,
+"end": 10,
+"children": []
+},
+{
+"level": 1,
+"title": "Contents in Detail",
+"start": 11,
+"end": 26,
+"children": []
+},
+{
+"level": 1,
+"title": "Acknowledgments",
+"start": 27,
+"end": 28,
+"children": []
+},
+{
+"level": 1,
+"title": "Introduction",
+"start": 29,
+"end": 42,
+"children": [
+{
+"level": 2,
+"title": "Whom Is This Book For?",
+"start": 30,
+"end": 30,
+"children": []
+},
+{
+"level": 2,
+"title": "Conventions",
+"start": 30,
+"end": 30,
+"children": []
+},
+{
+"level": 2,
+"title": "What Is Programming?",
+"start": 31,
+"end": 32,
+"children": [
+{
+"level": 3,
+"title": "What Is Python?",
+"start": 32,
+"end": 32,
+"children": []
+},
+{
+"level": 3,
+"title": "Programmers Don’t Need to Know Much Math",
+"start": 32,
+"end": 32,
+"children": []
+},
+{
+"level": 3,
+"title": "You Are Not Too Old to Learn Programming",
+"start": 33,
+"end": 33,
+"children": []
+},
+{
+"level": 3,
+"title": "Programming Is a Creative Activity",
+"start": 33,
+"end": 33,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "About This Book",
+"start": 33,
+"end": 34,
+"children": []
+},
+{
+"level": 2,
+"title": "Downloading and Installing Python",
+"start": 35,
+"end": 35,
+"children": []
+},
+{
+"level": 2,
+"title": "Downloading and Installing Mu",
+"start": 36,
+"end": 36,
+"children": []
+},
+{
+"level": 2,
+"title": "Starting Mu",
+"start": 36,
+"end": 36,
+"children": []
+},
+{
+"level": 2,
+"title": "Starting IDLE",
+"start": 37,
+"end": 37,
+"children": []
+},
+{
+"level": 2,
+"title": "The Interactive Shell",
+"start": 37,
+"end": 37,
+"children": []
+},
+{
+"level": 2,
+"title": "Installing Third-Party Modules",
+"start": 38,
+"end": 39,
+"children": []
+},
+{
+"level": 2,
+"title": "How to Find Help",
+"start": 38,
+"end": 39,
+"children": []
+},
+{
+"level": 2,
+"title": "Asking Smart Programming Questions",
+"start": 40,
+"end": 40,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 41,
+"end": 42,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Part I: Python Programming Basics",
+"start": 43,
+"end": 44,
+"children": []
+},
+{
+"level": 1,
+"title": "Chapter 1: Python Basics",
+"start": 45,
+"end": 62,
+"children": [
+{
+"level": 2,
+"title": "Entering Expressions into the Interactive Shell",
+"start": 46,
+"end": 48,
+"children": []
+},
+{
+"level": 2,
+"title": "The Integer, Floating-Point, and String Data Types",
+"start": 49,
+"end": 50,
+"children": []
+},
+{
+"level": 2,
+"title": "String Concatenation and Replication",
+"start": 49,
+"end": 50,
+"children": []
+},
+{
+"level": 2,
+"title": "Storing Values in Variables",
+"start": 51,
+"end": 52,
+"children": [
+{
+"level": 3,
+"title": "Assignment Statements",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 3,
+"title": "Variable Names",
+"start": 52,
+"end": 52,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Your First Program",
+"start": 53,
+"end": 54,
+"children": []
+},
+{
+"level": 2,
+"title": "Dissecting Your Program",
+"start": 55,
+"end": 59,
+"children": [
+{
+"level": 3,
+"title": "Comments",
+"start": 55,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "The print() Function",
+"start": 55,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "The input() Function",
+"start": 56,
+"end": 56,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing the User’s Name",
+"start": 56,
+"end": 56,
+"children": []
+},
+{
+"level": 3,
+"title": "The len() Function",
+"start": 56,
+"end": 56,
+"children": []
+},
+{
+"level": 3,
+"title": "The str(), int(), and float() Functions",
+"start": 57,
+"end": 59,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 60,
+"end": 60,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 61,
+"end": 62,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 2: Flow Control",
+"start": 63,
+"end": 98,
+"children": [
+{
+"level": 2,
+"title": "Boolean Values",
+"start": 64,
+"end": 64,
+"children": []
+},
+{
+"level": 2,
+"title": "Comparison Operators",
+"start": 65,
+"end": 66,
+"children": []
+},
+{
+"level": 2,
+"title": "Boolean Operators",
+"start": 67,
+"end": 67,
+"children": [
+{
+"level": 3,
+"title": "Binary Boolean Operators",
+"start": 67,
+"end": 67,
+"children": []
+},
+{
+"level": 3,
+"title": "The not Operator",
+"start": 68,
+"end": 68,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Mixing Boolean and Comparison Operators",
+"start": 68,
+"end": 68,
+"children": []
+},
+{
+"level": 2,
+"title": "Elements of Flow Control",
+"start": 69,
+"end": 69,
+"children": [
+{
+"level": 3,
+"title": "Conditions",
+"start": 69,
+"end": 69,
+"children": []
+},
+{
+"level": 3,
+"title": "Blocks of Code",
+"start": 69,
+"end": 69,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Program Execution",
+"start": 70,
+"end": 88,
+"children": []
+},
+{
+"level": 2,
+"title": "Flow Control Statements",
+"start": 70,
+"end": 88,
+"children": [
+{
+"level": 3,
+"title": "if Statements",
+"start": 70,
+"end": 70,
+"children": []
+},
+{
+"level": 3,
+"title": "else Statements",
+"start": 71,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "elif Statements",
+"start": 72,
+"end": 76,
+"children": []
+},
+{
+"level": 3,
+"title": "while Loop Statements",
+"start": 77,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "break Statements",
+"start": 81,
+"end": 81,
+"children": []
+},
+{
+"level": 3,
+"title": "continue Statements",
+"start": 82,
+"end": 85,
+"children": []
+},
+{
+"level": 3,
+"title": "for Loops and the range() Function",
+"start": 86,
+"end": 88,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Importing Modules",
+"start": 89,
+"end": 90,
+"children": [
+{
+"level": 3,
+"title": "from import Statements",
+"start": 90,
+"end": 90,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Ending a Program Early with the sys.exit() Function",
+"start": 91,
+"end": 92,
+"children": []
+},
+{
+"level": 2,
+"title": "A Short Program: Guess the Number",
+"start": 91,
+"end": 92,
+"children": []
+},
+{
+"level": 2,
+"title": "A Short Program: Rock, Paper, Scissors",
+"start": 93,
+"end": 96,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 97,
+"end": 98,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 97,
+"end": 98,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 3: Functions",
+"start": 99,
+"end": 118,
+"children": [
+{
+"level": 2,
+"title": "def Statements with Parameters",
+"start": 101,
+"end": 101,
+"children": [
+{
+"level": 3,
+"title": "Define, Call, Pass, Argument, Parameter",
+"start": 101,
+"end": 101,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Return Values and return Statements",
+"start": 102,
+"end": 102,
+"children": []
+},
+{
+"level": 2,
+"title": "The None Value",
+"start": 103,
+"end": 103,
+"children": []
+},
+{
+"level": 2,
+"title": "Keyword Arguments and the print() Function",
+"start": 104,
+"end": 104,
+"children": []
+},
+{
+"level": 2,
+"title": "The Call Stack",
+"start": 105,
+"end": 106,
+"children": []
+},
+{
+"level": 2,
+"title": "Local and Global Scope",
+"start": 107,
+"end": 109,
+"children": [
+{
+"level": 3,
+"title": "Local Variables Cannot Be Used in the Global Scope",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Local Scopes Cannot Use Variables in Other Local Scopes",
+"start": 109,
+"end": 109,
+"children": []
+},
+{
+"level": 3,
+"title": "Global Variables Can Be Read from a Local Scope",
+"start": 109,
+"end": 109,
+"children": []
+},
+{
+"level": 3,
+"title": "Local and Global Variables with the Same Name",
+"start": 110,
+"end": 110,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The global Statement",
+"start": 110,
+"end": 112,
+"children": []
+},
+{
+"level": 2,
+"title": "Exception Handling",
+"start": 113,
+"end": 113,
+"children": []
+},
+{
+"level": 2,
+"title": "A Short Program: Zigzag",
+"start": 114,
+"end": 116,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 117,
+"end": 117,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 117,
+"end": 117,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 118,
+"end": 118,
+"children": [
+{
+"level": 3,
+"title": "The Collatz Sequence",
+"start": 118,
+"end": 118,
+"children": []
+},
+{
+"level": 3,
+"title": "Input Validation",
+"start": 118,
+"end": 118,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 4: Lists",
+"start": 119,
+"end": 152,
+"children": [
+{
+"level": 2,
+"title": "The List Data Type",
+"start": 120,
+"end": 123,
+"children": [
+{
+"level": 3,
+"title": "Getting Individual Values in a List with Indexes",
+"start": 120,
+"end": 121,
+"children": []
+},
+{
+"level": 3,
+"title": "Negative Indexes",
+"start": 122,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting a List from Another List with Slices",
+"start": 122,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting a List’s Length with the len() Function",
+"start": 123,
+"end": 123,
+"children": []
+},
+{
+"level": 3,
+"title": "Changing Values in a List with Indexes",
+"start": 123,
+"end": 123,
+"children": []
+},
+{
+"level": 3,
+"title": "List Concatenation and List Replication",
+"start": 123,
+"end": 123,
+"children": []
+},
+{
+"level": 3,
+"title": "Removing Values from Lists with del Statements",
+"start": 124,
+"end": 124,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Working with Lists",
+"start": 124,
+"end": 128,
+"children": [
+{
+"level": 3,
+"title": "Using for Loops with Lists",
+"start": 126,
+"end": 126,
+"children": []
+},
+{
+"level": 3,
+"title": "The in and not in Operators",
+"start": 126,
+"end": 126,
+"children": []
+},
+{
+"level": 3,
+"title": "The Multiple Assignment Trick",
+"start": 127,
+"end": 127,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the enumerate() Function with Lists",
+"start": 128,
+"end": 128,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the random.choice() and random.shuffle() Functions with Lists",
+"start": 128,
+"end": 128,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Augmented Assignment Operators",
+"start": 129,
+"end": 129,
+"children": []
+},
+{
+"level": 2,
+"title": "Methods",
+"start": 130,
+"end": 133,
+"children": [
+{
+"level": 3,
+"title": "Finding a Value in a List with the index() Method",
+"start": 130,
+"end": 130,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Values to Lists with the append() and insert() Methods",
+"start": 131,
+"end": 131,
+"children": []
+},
+{
+"level": 3,
+"title": "Removing Values from Lists with the remove() Method",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 3,
+"title": "Sorting the Values in a List with the sort() Method",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 3,
+"title": "Reversing the Values in a List with the reverse() Method",
+"start": 133,
+"end": 133,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Example Program: Magic 8 Ball with a List",
+"start": 134,
+"end": 134,
+"children": []
+},
+{
+"level": 2,
+"title": "Sequence Data Types",
+"start": 135,
+"end": 138,
+"children": [
+{
+"level": 3,
+"title": "Mutable and Immutable Data Types",
+"start": 136,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "The Tuple Data Type",
+"start": 138,
+"end": 138,
+"children": []
+},
+{
+"level": 3,
+"title": "Converting Types with the list() and tuple() Functions",
+"start": 139,
+"end": 139,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "References",
+"start": 139,
+"end": 143,
+"children": [
+{
+"level": 3,
+"title": "Identity and the id() Function",
+"start": 141,
+"end": 141,
+"children": []
+},
+{
+"level": 3,
+"title": "Passing References",
+"start": 142,
+"end": 142,
+"children": []
+},
+{
+"level": 3,
+"title": "The copy Module’s copy() and deepcopy() Functions",
+"start": 143,
+"end": 143,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Short Program: Conway’s Game of Life",
+"start": 144,
+"end": 147,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 148,
+"end": 148,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 148,
+"end": 148,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 149,
+"end": 152,
+"children": [
+{
+"level": 3,
+"title": "Comma Code",
+"start": 149,
+"end": 149,
+"children": []
+},
+{
+"level": 3,
+"title": "Coin Flip Streaks",
+"start": 149,
+"end": 149,
+"children": []
+},
+{
+"level": 3,
+"title": "Character Picture Grid",
+"start": 150,
+"end": 152,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 5: Dictionaries and Structuring Data",
+"start": 153,
+"end": 170,
+"children": [
+{
+"level": 2,
+"title": "The Dictionary Data Type",
+"start": 153,
+"end": 159,
+"children": [
+{
+"level": 3,
+"title": "Dictionaries vs. Lists",
+"start": 154,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "The keys(), values(), and items() Methods",
+"start": 156,
+"end": 156,
+"children": []
+},
+{
+"level": 3,
+"title": "Checking Whether a Key or Value Exists in a Dictionary",
+"start": 157,
+"end": 157,
+"children": []
+},
+{
+"level": 3,
+"title": "The get() Method",
+"start": 158,
+"end": 159,
+"children": []
+},
+{
+"level": 3,
+"title": "The setdefault() Method",
+"start": 158,
+"end": 159,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Pretty Printing",
+"start": 160,
+"end": 160,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Data Structures to Model Real-World Things",
+"start": 161,
+"end": 167,
+"children": [
+{
+"level": 3,
+"title": "A Tic-Tac-Toe Board",
+"start": 162,
+"end": 166,
+"children": []
+},
+{
+"level": 3,
+"title": "Nested Dictionaries and Lists",
+"start": 167,
+"end": 167,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 168,
+"end": 168,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 168,
+"end": 168,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 169,
+"end": 170,
+"children": [
+{
+"level": 3,
+"title": "Chess Dictionary Validator",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 3,
+"title": "Fantasy Game Inventory",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 3,
+"title": "List to Dictionary Function for Fantasy Game Inventory",
+"start": 170,
+"end": 170,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 6: Manipulating Strings",
+"start": 171,
+"end": 200,
+"children": [
+{
+"level": 2,
+"title": "Working with Strings",
+"start": 172,
+"end": 175,
+"children": [
+{
+"level": 3,
+"title": "String Literals",
+"start": 172,
+"end": 173,
+"children": []
+},
+{
+"level": 3,
+"title": "Indexing and Slicing Strings",
+"start": 174,
+"end": 174,
+"children": []
+},
+{
+"level": 3,
+"title": "The in and not in Operators with Strings",
+"start": 175,
+"end": 175,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Putting Strings Inside Other Strings",
+"start": 176,
+"end": 184,
+"children": []
+},
+{
+"level": 2,
+"title": "Useful String Methods",
+"start": 176,
+"end": 184,
+"children": [
+{
+"level": 3,
+"title": "The upper(), lower(), isupper(), and islower() Methods",
+"start": 177,
+"end": 177,
+"children": []
+},
+{
+"level": 3,
+"title": "The isX() Methods",
+"start": 178,
+"end": 179,
+"children": []
+},
+{
+"level": 3,
+"title": "The startswith() and endswith() Methods",
+"start": 180,
+"end": 181,
+"children": []
+},
+{
+"level": 3,
+"title": "The join() and split() Methods",
+"start": 180,
+"end": 181,
+"children": []
+},
+{
+"level": 3,
+"title": "Splitting Strings with the partition() Method",
+"start": 182,
+"end": 183,
+"children": []
+},
+{
+"level": 3,
+"title": "Justifying Text with the rjust(), ljust(), and center() Methods",
+"start": 182,
+"end": 183,
+"children": []
+},
+{
+"level": 3,
+"title": "Removing Whitespace with the strip(), rstrip(), and lstrip() Methods",
+"start": 184,
+"end": 184,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Numeric Values of Characters with the ord() and chr() Functions",
+"start": 185,
+"end": 185,
+"children": []
+},
+{
+"level": 2,
+"title": "Copying and Pasting Strings with the pyperclip Module",
+"start": 185,
+"end": 185,
+"children": []
+},
+{
+"level": 2,
+"title": "Project: Multi-Clipboard Automatic Messages",
+"start": 186,
+"end": 188,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Program Design and Data Structures",
+"start": 186,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Handle Command Line Arguments",
+"start": 187,
+"end": 187,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Copy the Right Phrase",
+"start": 188,
+"end": 188,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Adding Bullets to Wiki Markup",
+"start": 189,
+"end": 190,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Copy and Paste from the Clipboard",
+"start": 189,
+"end": 189,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Separate the Lines of Text and Add the Star",
+"start": 190,
+"end": 190,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Join the Modified Lines",
+"start": 190,
+"end": 190,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Short Progam: Pig Latin",
+"start": 191,
+"end": 194,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 195,
+"end": 195,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 195,
+"end": 195,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 196,
+"end": 200,
+"children": [
+{
+"level": 3,
+"title": "Table Printer",
+"start": 196,
+"end": 196,
+"children": []
+},
+{
+"level": 3,
+"title": "Zombie Dice Bots",
+"start": 197,
+"end": 200,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part II: Automating Tasks",
+"start": 201,
+"end": 202,
+"children": []
+},
+{
+"level": 1,
+"title": "Chapter 7: Pattern Matching with Regular Expressions",
+"start": 203,
+"end": 228,
+"children": [
+{
+"level": 2,
+"title": "Finding Patterns of Text Without Regular Expressions",
+"start": 204,
+"end": 205,
+"children": []
+},
+{
+"level": 2,
+"title": "Finding Patterns of Text with Regular Expressions",
+"start": 206,
+"end": 207,
+"children": [
+{
+"level": 3,
+"title": "Creating Regex Objects",
+"start": 207,
+"end": 207,
+"children": []
+},
+{
+"level": 3,
+"title": "Matching Regex Objects",
+"start": 207,
+"end": 207,
+"children": []
+},
+{
+"level": 3,
+"title": "Review of Regular Expression Matching",
+"start": 208,
+"end": 208,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "More Pattern Matching with Regular Expressions",
+"start": 208,
+"end": 212,
+"children": [
+{
+"level": 3,
+"title": "Grouping with Parentheses",
+"start": 208,
+"end": 209,
+"children": []
+},
+{
+"level": 3,
+"title": "Matching Multiple Groups with the Pipe",
+"start": 210,
+"end": 210,
+"children": []
+},
+{
+"level": 3,
+"title": "Optional Matching with the Question Mark",
+"start": 210,
+"end": 210,
+"children": []
+},
+{
+"level": 3,
+"title": "Matching Zero or More with the Star",
+"start": 211,
+"end": 211,
+"children": []
+},
+{
+"level": 3,
+"title": "Matching One or More with the Plus",
+"start": 212,
+"end": 212,
+"children": []
+},
+{
+"level": 3,
+"title": "Matching Specific Repetitions with Braces",
+"start": 212,
+"end": 212,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Greedy and Non-greedy Matching",
+"start": 213,
+"end": 213,
+"children": []
+},
+{
+"level": 2,
+"title": "The findall() Method",
+"start": 213,
+"end": 213,
+"children": []
+},
+{
+"level": 2,
+"title": "Character Classes",
+"start": 214,
+"end": 214,
+"children": []
+},
+{
+"level": 2,
+"title": "Making Your Own Character Classes",
+"start": 215,
+"end": 215,
+"children": []
+},
+{
+"level": 2,
+"title": "The Caret and Dollar Sign Characters",
+"start": 216,
+"end": 216,
+"children": []
+},
+{
+"level": 2,
+"title": "The Wildcard Character",
+"start": 217,
+"end": 218,
+"children": [
+{
+"level": 3,
+"title": "Matching Everything with Dot-Star",
+"start": 217,
+"end": 217,
+"children": []
+},
+{
+"level": 3,
+"title": "Matching Newlines with the Dot Character",
+"start": 218,
+"end": 218,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Review of Regex Symbols",
+"start": 219,
+"end": 219,
+"children": []
+},
+{
+"level": 2,
+"title": "Case-Insensitive Matching",
+"start": 219,
+"end": 219,
+"children": []
+},
+{
+"level": 2,
+"title": "Substituting Strings with the sub() Method",
+"start": 220,
+"end": 220,
+"children": []
+},
+{
+"level": 2,
+"title": "Managing Complex Regexes",
+"start": 220,
+"end": 220,
+"children": []
+},
+{
+"level": 2,
+"title": "Combining re.IGNORECASE, re.DOTALL, and re.VERBOSE",
+"start": 221,
+"end": 225,
+"children": []
+},
+{
+"level": 2,
+"title": "Project: Phone Number and Email Address Extractor",
+"start": 221,
+"end": 225,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Create a Regex for Phone Numbers",
+"start": 222,
+"end": 222,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Create a Regex for Email Addresses",
+"start": 223,
+"end": 223,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Find All Matches in the Clipboard Text",
+"start": 224,
+"end": 224,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Join the Matches into a String for the Clipboard",
+"start": 225,
+"end": 225,
+"children": []
+},
+{
+"level": 3,
+"title": "Running the Program",
+"start": 225,
+"end": 225,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 225,
+"end": 225,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 226,
+"end": 227,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 226,
+"end": 227,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 228,
+"end": 228,
+"children": [
+{
+"level": 3,
+"title": "Date Detection",
+"start": 228,
+"end": 228,
+"children": []
+},
+{
+"level": 3,
+"title": "Strong Password Detection",
+"start": 228,
+"end": 228,
+"children": []
+},
+{
+"level": 3,
+"title": "Regex Version of the strip() Method",
+"start": 228,
+"end": 228,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 8: Input Validation",
+"start": 229,
+"end": 242,
+"children": [
+{
+"level": 2,
+"title": "The PyInputPlus Module",
+"start": 230,
+"end": 235,
+"children": [
+{
+"level": 3,
+"title": "The min, max, greaterThan, and lessThan Keyword Arguments",
+"start": 232,
+"end": 232,
+"children": []
+},
+{
+"level": 3,
+"title": "The blank Keyword Argument",
+"start": 233,
+"end": 233,
+"children": []
+},
+{
+"level": 3,
+"title": "The limit, timeout, and default Keyword Arguments",
+"start": 233,
+"end": 233,
+"children": []
+},
+{
+"level": 3,
+"title": "The allowRegexes and blockRegexes Keyword Arguments",
+"start": 234,
+"end": 234,
+"children": []
+},
+{
+"level": 3,
+"title": "Passing a Custom Validation Function to inputCustom()",
+"start": 235,
+"end": 235,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: How to Keep an Idiot Busy for Hours",
+"start": 236,
+"end": 237,
+"children": []
+},
+{
+"level": 2,
+"title": "Project: Multiplication Quiz",
+"start": 238,
+"end": 238,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 239,
+"end": 239,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 240,
+"end": 242,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 240,
+"end": 242,
+"children": [
+{
+"level": 3,
+"title": "Sandwich Maker",
+"start": 240,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Write Your Own Multiplication Quiz",
+"start": 241,
+"end": 242,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 9: Reading and Writing Files",
+"start": 243,
+"end": 272,
+"children": [
+{
+"level": 2,
+"title": "Files and File Paths",
+"start": 243,
+"end": 256,
+"children": [
+{
+"level": 3,
+"title": "Backslash on Windows and Forward Slash on macOS and Linux",
+"start": 244,
+"end": 245,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the / Operator to Join Paths",
+"start": 246,
+"end": 246,
+"children": []
+},
+{
+"level": 3,
+"title": "The Current Working Directory",
+"start": 247,
+"end": 247,
+"children": []
+},
+{
+"level": 3,
+"title": "The Home Directory",
+"start": 248,
+"end": 248,
+"children": []
+},
+{
+"level": 3,
+"title": "Absolute vs. Relative Paths",
+"start": 248,
+"end": 248,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating New Folders Using the os.makedirs() Function",
+"start": 249,
+"end": 249,
+"children": []
+},
+{
+"level": 3,
+"title": "Handling Absolute and Relative Paths",
+"start": 250,
+"end": 250,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Parts of a File Path",
+"start": 251,
+"end": 253,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding File Sizes and Folder Contents",
+"start": 254,
+"end": 254,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying a List of Files Using Glob Patterns",
+"start": 255,
+"end": 255,
+"children": []
+},
+{
+"level": 3,
+"title": "Checking Path Validity",
+"start": 256,
+"end": 256,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The File Reading/Writing Process",
+"start": 257,
+"end": 260,
+"children": [
+{
+"level": 3,
+"title": "Opening Files with the open() Function",
+"start": 259,
+"end": 259,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading the Contents of Files",
+"start": 259,
+"end": 259,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing to Files",
+"start": 260,
+"end": 260,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Saving Variables with the shelve Module",
+"start": 261,
+"end": 261,
+"children": []
+},
+{
+"level": 2,
+"title": "Saving Variables with the pprint.pformat() Function",
+"start": 262,
+"end": 262,
+"children": []
+},
+{
+"level": 2,
+"title": "Project: Generating Random Quiz Files",
+"start": 263,
+"end": 267,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Store the Quiz Data in a Dictionary",
+"start": 264,
+"end": 264,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Create the Quiz File and Shuffle the Question Order",
+"start": 265,
+"end": 265,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Create the Answer Options",
+"start": 266,
+"end": 266,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Write Content to the Quiz and Answer Key Files",
+"start": 267,
+"end": 267,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Updatable Multi-Clipboard",
+"start": 268,
+"end": 270,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Comments and Shelf Setup",
+"start": 269,
+"end": 269,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Save Clipboard Content with a Keyword",
+"start": 269,
+"end": 269,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: List Keywords and Load a Keyword’s Content",
+"start": 270,
+"end": 270,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 271,
+"end": 272,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 271,
+"end": 272,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 271,
+"end": 272,
+"children": [
+{
+"level": 3,
+"title": "Extending the Multi-Clipboard",
+"start": 271,
+"end": 271,
+"children": []
+},
+{
+"level": 3,
+"title": "Mad Libs",
+"start": 272,
+"end": 272,
+"children": []
+},
+{
+"level": 3,
+"title": "Regex Search",
+"start": 272,
+"end": 272,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 10: Organizing Files",
+"start": 273,
+"end": 290,
+"children": [
+{
+"level": 2,
+"title": "The shutil Module",
+"start": 274,
+"end": 276,
+"children": [
+{
+"level": 3,
+"title": "Copying Files and Folders",
+"start": 274,
+"end": 274,
+"children": []
+},
+{
+"level": 3,
+"title": "Moving and Renaming Files and Folders",
+"start": 275,
+"end": 275,
+"children": []
+},
+{
+"level": 3,
+"title": "Permanently Deleting Files and Folders",
+"start": 276,
+"end": 276,
+"children": []
+},
+{
+"level": 3,
+"title": "Safe Deletes with the send2trash Module",
+"start": 277,
+"end": 277,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Walking a Directory Tree",
+"start": 277,
+"end": 278,
+"children": []
+},
+{
+"level": 2,
+"title": "Compressing Files with the zipfile Module",
+"start": 279,
+"end": 281,
+"children": [
+{
+"level": 3,
+"title": "Reading ZIP Files",
+"start": 280,
+"end": 280,
+"children": []
+},
+{
+"level": 3,
+"title": "Extracting from ZIP Files",
+"start": 280,
+"end": 280,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating and Adding to ZIP Files",
+"start": 281,
+"end": 281,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Renaming Files with American-Style Dates to European-Style Dates",
+"start": 282,
+"end": 284,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Create a Regex for American-Style Dates",
+"start": 282,
+"end": 282,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Identify the Date Parts from the Filenames",
+"start": 283,
+"end": 283,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Form the New Filename and Rename the Files",
+"start": 284,
+"end": 284,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 285,
+"end": 285,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Backing Up a Folder into a ZIP File",
+"start": 285,
+"end": 287,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Figure Out the ZIP File’s Name",
+"start": 285,
+"end": 286,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Create the New ZIP File",
+"start": 287,
+"end": 287,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Walk the Directory Tree and Add to the ZIP File",
+"start": 287,
+"end": 287,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 288,
+"end": 288,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 288,
+"end": 288,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 289,
+"end": 290,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 289,
+"end": 290,
+"children": [
+{
+"level": 3,
+"title": "Selective Copy",
+"start": 289,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "Deleting Unneeded Files",
+"start": 289,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "Filling in the Gaps",
+"start": 290,
+"end": 290,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 11: Debugging",
+"start": 291,
+"end": 308,
+"children": [
+{
+"level": 2,
+"title": "Raising Exceptions",
+"start": 292,
+"end": 292,
+"children": []
+},
+{
+"level": 2,
+"title": "Getting the Traceback as a String",
+"start": 293,
+"end": 294,
+"children": []
+},
+{
+"level": 2,
+"title": "Assertions",
+"start": 295,
+"end": 296,
+"children": [
+{
+"level": 3,
+"title": "Using an Assertion in a Traffic Light Simulation",
+"start": 296,
+"end": 296,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Logging",
+"start": 297,
+"end": 301,
+"children": [
+{
+"level": 3,
+"title": "Using the logging Module",
+"start": 298,
+"end": 298,
+"children": []
+},
+{
+"level": 3,
+"title": "Don’t Debug with the print() Function",
+"start": 299,
+"end": 299,
+"children": []
+},
+{
+"level": 3,
+"title": "Logging Levels",
+"start": 300,
+"end": 300,
+"children": []
+},
+{
+"level": 3,
+"title": "Disabling Logging",
+"start": 301,
+"end": 301,
+"children": []
+},
+{
+"level": 3,
+"title": "Logging to a File",
+"start": 301,
+"end": 301,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Mu’s Debugger",
+"start": 302,
+"end": 305,
+"children": [
+{
+"level": 3,
+"title": "Continue",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "Step In",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "Step Over",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "Step Out",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "Stop",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "Debugging a Number Adding Program",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "Breakpoints",
+"start": 305,
+"end": 305,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 306,
+"end": 306,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 307,
+"end": 307,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Project",
+"start": 308,
+"end": 308,
+"children": [
+{
+"level": 3,
+"title": "Debugging Coin Toss",
+"start": 308,
+"end": 308,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 12: Web Scraping",
+"start": 309,
+"end": 342,
+"children": [
+{
+"level": 2,
+"title": "Project: mapIt.py with the webbrowser Module",
+"start": 310,
+"end": 312,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Figure Out the URL",
+"start": 310,
+"end": 310,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Handle the Command Line Arguments",
+"start": 311,
+"end": 311,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Handle the Clipboard Content and Launch the Browser",
+"start": 312,
+"end": 312,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 312,
+"end": 312,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Downloading Files from the Web with the requests Module",
+"start": 313,
+"end": 314,
+"children": [
+{
+"level": 3,
+"title": "Downloading a Web Page with the requests.get() Function",
+"start": 313,
+"end": 313,
+"children": []
+},
+{
+"level": 3,
+"title": "Checking for Errors",
+"start": 314,
+"end": 314,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Saving Downloaded Files to the Hard Drive",
+"start": 315,
+"end": 315,
+"children": []
+},
+{
+"level": 2,
+"title": "HTML",
+"start": 316,
+"end": 320,
+"children": [
+{
+"level": 3,
+"title": "Resources for Learning HTML",
+"start": 316,
+"end": 316,
+"children": []
+},
+{
+"level": 3,
+"title": "A Quick Refresher",
+"start": 316,
+"end": 316,
+"children": []
+},
+{
+"level": 3,
+"title": "Viewing the Source HTML of a Web Page",
+"start": 317,
+"end": 317,
+"children": []
+},
+{
+"level": 3,
+"title": "Opening Your Browser’s Developer Tools",
+"start": 318,
+"end": 319,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the Developer Tools to Find HTML Elements",
+"start": 320,
+"end": 320,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Parsing HTML with the bs4 Module",
+"start": 321,
+"end": 324,
+"children": [
+{
+"level": 3,
+"title": "Creating a BeautifulSoup Object from HTML",
+"start": 322,
+"end": 323,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding an Element with the select() Method",
+"start": 322,
+"end": 323,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting Data from an Element’s Attributes",
+"start": 324,
+"end": 324,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Opening All Search Results",
+"start": 325,
+"end": 327,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Get the Command Line Arguments and Request the Search Page",
+"start": 325,
+"end": 325,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Find All the Results",
+"start": 326,
+"end": 326,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Open Web Browsers for Each Result",
+"start": 327,
+"end": 327,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 327,
+"end": 327,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Downloading All XKCD Comics",
+"start": 328,
+"end": 332,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Design the Program",
+"start": 329,
+"end": 329,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Download the Web Page",
+"start": 330,
+"end": 330,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Find and Download the Comic Image",
+"start": 330,
+"end": 330,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Save the Image and Find the Previous Comic",
+"start": 331,
+"end": 331,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 332,
+"end": 332,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Controlling the Browser with the selenium Module",
+"start": 333,
+"end": 338,
+"children": [
+{
+"level": 3,
+"title": "Starting a selenium-Controlled Browser",
+"start": 333,
+"end": 334,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding Elements on the Page",
+"start": 335,
+"end": 336,
+"children": []
+},
+{
+"level": 3,
+"title": "Clicking the Page",
+"start": 337,
+"end": 337,
+"children": []
+},
+{
+"level": 3,
+"title": "Filling Out and Submitting Forms",
+"start": 337,
+"end": 337,
+"children": []
+},
+{
+"level": 3,
+"title": "Sending Special Keys",
+"start": 338,
+"end": 338,
+"children": []
+},
+{
+"level": 3,
+"title": "Clicking Browser Buttons",
+"start": 339,
+"end": 339,
+"children": []
+},
+{
+"level": 3,
+"title": "More Information on Selenium",
+"start": 339,
+"end": 339,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 339,
+"end": 339,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 339,
+"end": 339,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 340,
+"end": 342,
+"children": [
+{
+"level": 3,
+"title": "Command Line Emailer",
+"start": 340,
+"end": 340,
+"children": []
+},
+{
+"level": 3,
+"title": "Image Site Downloader",
+"start": 340,
+"end": 340,
+"children": []
+},
+{
+"level": 3,
+"title": "2048",
+"start": 341,
+"end": 342,
+"children": []
+},
+{
+"level": 3,
+"title": "Link Verification",
+"start": 341,
+"end": 342,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 13: Working with Excel Spreadsheets",
+"start": 343,
+"end": 370,
+"children": [
+{
+"level": 2,
+"title": "Excel Documents",
+"start": 344,
+"end": 349,
+"children": []
+},
+{
+"level": 2,
+"title": "Installing the openpyxl Module",
+"start": 344,
+"end": 349,
+"children": []
+},
+{
+"level": 2,
+"title": "Reading Excel Documents",
+"start": 344,
+"end": 349,
+"children": [
+{
+"level": 3,
+"title": "Opening Excel Documents with OpenPyXL",
+"start": 345,
+"end": 345,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting Sheets from the Workbook",
+"start": 346,
+"end": 347,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting Cells from the Sheets",
+"start": 346,
+"end": 347,
+"children": []
+},
+{
+"level": 3,
+"title": "Converting Between Column Letters and Numbers",
+"start": 348,
+"end": 349,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting Rows and Columns from the Sheets",
+"start": 348,
+"end": 349,
+"children": []
+},
+{
+"level": 3,
+"title": "Workbooks, Sheets, Cells",
+"start": 350,
+"end": 350,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Reading Data from a Spreadsheet",
+"start": 350,
+"end": 354,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Read the Spreadsheet Data",
+"start": 351,
+"end": 351,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Populate the Data Structure",
+"start": 352,
+"end": 352,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Write the Results to a File",
+"start": 353,
+"end": 353,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 354,
+"end": 354,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Writing Excel Documents",
+"start": 355,
+"end": 356,
+"children": [
+{
+"level": 3,
+"title": "Creating and Saving Excel Documents",
+"start": 355,
+"end": 355,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating and Removing Sheets",
+"start": 356,
+"end": 356,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing Values to Cells",
+"start": 356,
+"end": 356,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Updating a Spreadsheet",
+"start": 357,
+"end": 359,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Set Up a Data Structure with the Update Information",
+"start": 358,
+"end": 358,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Check All Rows and Update Incorrect Prices",
+"start": 359,
+"end": 359,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 359,
+"end": 359,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Setting the Font Style of Cells",
+"start": 360,
+"end": 360,
+"children": []
+},
+{
+"level": 2,
+"title": "Font Objects",
+"start": 360,
+"end": 360,
+"children": []
+},
+{
+"level": 2,
+"title": "Formulas",
+"start": 361,
+"end": 361,
+"children": []
+},
+{
+"level": 2,
+"title": "Adjusting Rows and Columns",
+"start": 362,
+"end": 365,
+"children": [
+{
+"level": 3,
+"title": "Setting Row Height and Column Width",
+"start": 363,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "Merging and Unmerging Cells",
+"start": 364,
+"end": 365,
+"children": []
+},
+{
+"level": 3,
+"title": "Freezing Panes",
+"start": 364,
+"end": 365,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Charts",
+"start": 366,
+"end": 366,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 367,
+"end": 367,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 368,
+"end": 370,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 368,
+"end": 370,
+"children": [
+{
+"level": 3,
+"title": "Multiplication Table Maker",
+"start": 368,
+"end": 368,
+"children": []
+},
+{
+"level": 3,
+"title": "Blank Row Inserter",
+"start": 369,
+"end": 369,
+"children": []
+},
+{
+"level": 3,
+"title": "Spreadsheet Cell Inverter",
+"start": 369,
+"end": 369,
+"children": []
+},
+{
+"level": 3,
+"title": "Text Files to Spreadsheet",
+"start": 370,
+"end": 370,
+"children": []
+},
+{
+"level": 3,
+"title": "Spreadsheet to Text Files",
+"start": 370,
+"end": 370,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 14: Working with Google Sheets",
+"start": 371,
+"end": 388,
+"children": [
+{
+"level": 2,
+"title": "Installing and Setting Up EZSheets",
+"start": 371,
+"end": 373,
+"children": [
+{
+"level": 3,
+"title": "Obtaining Credentials and Token Files",
+"start": 372,
+"end": 373,
+"children": []
+},
+{
+"level": 3,
+"title": "Revoking the Credentials File",
+"start": 374,
+"end": 374,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Spreadsheet Objects",
+"start": 374,
+"end": 377,
+"children": [
+{
+"level": 3,
+"title": "Creating, Uploading, and Listing Spreadsheets",
+"start": 375,
+"end": 375,
+"children": []
+},
+{
+"level": 3,
+"title": "Spreadsheet Attributes",
+"start": 376,
+"end": 376,
+"children": []
+},
+{
+"level": 3,
+"title": "Downloading and Uploading Spreadsheets",
+"start": 377,
+"end": 377,
+"children": []
+},
+{
+"level": 3,
+"title": "Deleting Spreadsheets",
+"start": 378,
+"end": 378,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Sheet Objects",
+"start": 378,
+"end": 384,
+"children": [
+{
+"level": 3,
+"title": "Reading and Writing Data",
+"start": 379,
+"end": 382,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating and Deleting Sheets",
+"start": 383,
+"end": 384,
+"children": []
+},
+{
+"level": 3,
+"title": "Copying Sheets",
+"start": 385,
+"end": 385,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Working with Google Sheets Quotas",
+"start": 385,
+"end": 385,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 386,
+"end": 386,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 386,
+"end": 386,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 387,
+"end": 388,
+"children": [
+{
+"level": 3,
+"title": "Downloading Google Forms Data",
+"start": 387,
+"end": 388,
+"children": []
+},
+{
+"level": 3,
+"title": "Converting Spreadsheets to Other Formats",
+"start": 387,
+"end": 388,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding Mistakes in a Spreadsheet",
+"start": 387,
+"end": 388,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 15: Working with PDF and Word Documents",
+"start": 389,
+"end": 412,
+"children": [
+{
+"level": 2,
+"title": "PDF Documents",
+"start": 389,
+"end": 396,
+"children": [
+{
+"level": 3,
+"title": "Extracting Text from PDFs",
+"start": 390,
+"end": 390,
+"children": []
+},
+{
+"level": 3,
+"title": "Decrypting PDFs",
+"start": 391,
+"end": 391,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating PDFs",
+"start": 392,
+"end": 396,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Combining Select Pages from Many PDFs",
+"start": 397,
+"end": 399,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Find All PDF Files",
+"start": 397,
+"end": 397,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Open Each PDF",
+"start": 398,
+"end": 398,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Add Each Page",
+"start": 399,
+"end": 399,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Save the Results",
+"start": 399,
+"end": 399,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 400,
+"end": 400,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Word Documents",
+"start": 400,
+"end": 408,
+"children": [
+{
+"level": 3,
+"title": "Reading Word Documents",
+"start": 401,
+"end": 401,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Full Text from a .docx File",
+"start": 402,
+"end": 402,
+"children": []
+},
+{
+"level": 3,
+"title": "Styling Paragraph and Run Objects",
+"start": 403,
+"end": 403,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Word Documents with Nondefault Styles",
+"start": 404,
+"end": 405,
+"children": []
+},
+{
+"level": 3,
+"title": "Run Attributes",
+"start": 404,
+"end": 405,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing Word Documents",
+"start": 406,
+"end": 407,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Headings",
+"start": 408,
+"end": 408,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Line and Page Breaks",
+"start": 408,
+"end": 408,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Pictures",
+"start": 409,
+"end": 409,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Creating PDFs from Word Documents",
+"start": 409,
+"end": 409,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 410,
+"end": 410,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 410,
+"end": 410,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 411,
+"end": 412,
+"children": [
+{
+"level": 3,
+"title": "PDF Paranoia",
+"start": 411,
+"end": 411,
+"children": []
+},
+{
+"level": 3,
+"title": "Custom Invitations as Word Documents",
+"start": 411,
+"end": 411,
+"children": []
+},
+{
+"level": 3,
+"title": "Brute-Force PDF Password Breaker",
+"start": 412,
+"end": 412,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 16: Working with CSV Files and JSON Data",
+"start": 413,
+"end": 430,
+"children": [
+{
+"level": 2,
+"title": "The csv Module",
+"start": 414,
+"end": 419,
+"children": [
+{
+"level": 3,
+"title": "reader Objects",
+"start": 415,
+"end": 415,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading Data from reader Objects in a for Loop",
+"start": 416,
+"end": 416,
+"children": []
+},
+{
+"level": 3,
+"title": "writer Objects",
+"start": 416,
+"end": 416,
+"children": []
+},
+{
+"level": 3,
+"title": "The delimiter and lineterminator Keyword Arguments",
+"start": 417,
+"end": 417,
+"children": []
+},
+{
+"level": 3,
+"title": "DictReader and DictWriter CSV Objects",
+"start": 418,
+"end": 419,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Removing the Header from CSV Files",
+"start": 420,
+"end": 422,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Loop Through Each CSV File",
+"start": 420,
+"end": 420,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Read in the CSV File",
+"start": 421,
+"end": 421,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Write Out the CSV File Without the First Row",
+"start": 422,
+"end": 422,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 423,
+"end": 423,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "JSON and APIs",
+"start": 423,
+"end": 423,
+"children": []
+},
+{
+"level": 2,
+"title": "The json Module",
+"start": 424,
+"end": 424,
+"children": [
+{
+"level": 3,
+"title": "Reading JSON with the loads() Function",
+"start": 424,
+"end": 424,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing JSON with the dumps() Function",
+"start": 425,
+"end": 425,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Fetching Current Weather Data",
+"start": 425,
+"end": 428,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Get Location from the Command Line Argument",
+"start": 426,
+"end": 426,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Download the JSON Data",
+"start": 427,
+"end": 428,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Load JSON Data and Print Weather",
+"start": 427,
+"end": 428,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 429,
+"end": 429,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 429,
+"end": 429,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 429,
+"end": 429,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Project",
+"start": 430,
+"end": 430,
+"children": [
+{
+"level": 3,
+"title": "Excel-to-CSV Converter",
+"start": 430,
+"end": 430,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 17: Keeping Time, Scheduling Tasks, and Launching Programs",
+"start": 431,
+"end": 456,
+"children": [
+{
+"level": 2,
+"title": "The time Module",
+"start": 432,
+"end": 433,
+"children": [
+{
+"level": 3,
+"title": "The time.time() Function",
+"start": 432,
+"end": 432,
+"children": []
+},
+{
+"level": 3,
+"title": "The time.sleep() Function",
+"start": 433,
+"end": 433,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Rounding Numbers",
+"start": 434,
+"end": 436,
+"children": []
+},
+{
+"level": 2,
+"title": "Project: Super Stopwatch",
+"start": 434,
+"end": 436,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Set Up the Program to Track Times",
+"start": 435,
+"end": 435,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Track and Print Lap Times",
+"start": 435,
+"end": 435,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 436,
+"end": 436,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The datetime Module",
+"start": 437,
+"end": 440,
+"children": [
+{
+"level": 3,
+"title": "The timedelta Data Type",
+"start": 438,
+"end": 438,
+"children": []
+},
+{
+"level": 3,
+"title": "Pausing Until a Specific Date",
+"start": 439,
+"end": 439,
+"children": []
+},
+{
+"level": 3,
+"title": "Converting datetime Objects into Strings",
+"start": 440,
+"end": 440,
+"children": []
+},
+{
+"level": 3,
+"title": "Converting Strings into datetime Objects",
+"start": 441,
+"end": 441,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Review of Python’s Time Functions",
+"start": 441,
+"end": 441,
+"children": []
+},
+{
+"level": 2,
+"title": "Multithreading",
+"start": 442,
+"end": 444,
+"children": [
+{
+"level": 3,
+"title": "Passing Arguments to the Thread’s Target Function",
+"start": 444,
+"end": 444,
+"children": []
+},
+{
+"level": 3,
+"title": "Concurrency Issues",
+"start": 445,
+"end": 445,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Multithreaded XKCD Downloader",
+"start": 445,
+"end": 447,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Modify the Program to Use a Function",
+"start": 445,
+"end": 446,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Create and Start Threads",
+"start": 447,
+"end": 447,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Wait for All Threads to End",
+"start": 447,
+"end": 447,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Launching Other Programs from Python",
+"start": 448,
+"end": 451,
+"children": [
+{
+"level": 3,
+"title": "Passing Command Line Arguments to the Popen() Function",
+"start": 450,
+"end": 450,
+"children": []
+},
+{
+"level": 3,
+"title": "Task Scheduler, launchd, and cron",
+"start": 450,
+"end": 450,
+"children": []
+},
+{
+"level": 3,
+"title": "Opening Websites with Python",
+"start": 451,
+"end": 451,
+"children": []
+},
+{
+"level": 3,
+"title": "Running Other Python Scripts",
+"start": 451,
+"end": 451,
+"children": []
+},
+{
+"level": 3,
+"title": "Opening Files with Default Applications",
+"start": 451,
+"end": 451,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Simple Countdown Program",
+"start": 452,
+"end": 453,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Count Down",
+"start": 452,
+"end": 452,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Play the Sound File",
+"start": 453,
+"end": 453,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 454,
+"end": 454,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 454,
+"end": 454,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 454,
+"end": 454,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 455,
+"end": 456,
+"children": [
+{
+"level": 3,
+"title": "Prettified Stopwatch",
+"start": 455,
+"end": 456,
+"children": []
+},
+{
+"level": 3,
+"title": "Scheduled Web Comic Downloader",
+"start": 455,
+"end": 456,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 18: Sending Email and Text Messages",
+"start": 457,
+"end": 488,
+"children": [
+{
+"level": 2,
+"title": "Sending and Receiving Email with the Gmail API",
+"start": 458,
+"end": 461,
+"children": [
+{
+"level": 3,
+"title": "Enabling the Gmail API",
+"start": 458,
+"end": 458,
+"children": []
+},
+{
+"level": 3,
+"title": "Sending Mail from a Gmail Account",
+"start": 459,
+"end": 459,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading Mail from a Gmail Account",
+"start": 460,
+"end": 460,
+"children": []
+},
+{
+"level": 3,
+"title": "Searching Mail from a Gmail Account",
+"start": 461,
+"end": 461,
+"children": []
+},
+{
+"level": 3,
+"title": "Downloading Attachments from a Gmail Account",
+"start": 461,
+"end": 461,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "SMTP",
+"start": 462,
+"end": 465,
+"children": []
+},
+{
+"level": 2,
+"title": "Sending Email",
+"start": 462,
+"end": 465,
+"children": [
+{
+"level": 3,
+"title": "Connecting to an SMTP Server",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 3,
+"title": "Sending the SMTP “Hello” Message",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 3,
+"title": "Starting TLS Encryption",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 3,
+"title": "Logging In to the SMTP Server",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 3,
+"title": "Sending an Email",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 3,
+"title": "Disconnecting from the SMTP Server",
+"start": 466,
+"end": 466,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "IMAP",
+"start": 466,
+"end": 474,
+"children": []
+},
+{
+"level": 2,
+"title": "Retrieving and Deleting Emails with IMAP",
+"start": 466,
+"end": 474,
+"children": [
+{
+"level": 3,
+"title": "Connecting to an IMAP Server",
+"start": 467,
+"end": 467,
+"children": []
+},
+{
+"level": 3,
+"title": "Logging In to the IMAP Server",
+"start": 468,
+"end": 471,
+"children": []
+},
+{
+"level": 3,
+"title": "Searching for Email",
+"start": 468,
+"end": 471,
+"children": []
+},
+{
+"level": 3,
+"title": "Fetching an Email and Marking It as Read",
+"start": 472,
+"end": 472,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting Email Addresses from a Raw Message",
+"start": 473,
+"end": 473,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Body from a Raw Message",
+"start": 473,
+"end": 473,
+"children": []
+},
+{
+"level": 3,
+"title": "Deleting Emails",
+"start": 474,
+"end": 474,
+"children": []
+},
+{
+"level": 3,
+"title": "Disconnecting from the IMAP Server",
+"start": 475,
+"end": 475,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Sending Member Dues Reminder Emails",
+"start": 475,
+"end": 478,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Open the Excel File",
+"start": 476,
+"end": 476,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Find All Unpaid Members",
+"start": 477,
+"end": 477,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Send Customized Email Reminders",
+"start": 478,
+"end": 478,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Sending Text Messages with SMS Email Gateways",
+"start": 479,
+"end": 479,
+"children": []
+},
+{
+"level": 2,
+"title": "Sending Text Messages with Twilio",
+"start": 480,
+"end": 482,
+"children": [
+{
+"level": 3,
+"title": "Signing Up for a Twilio Account",
+"start": 481,
+"end": 482,
+"children": []
+},
+{
+"level": 3,
+"title": "Sending Text Messages",
+"start": 481,
+"end": 482,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: “Just Text Me” Module",
+"start": 483,
+"end": 483,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 484,
+"end": 484,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 485,
+"end": 488,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 485,
+"end": 488,
+"children": [
+{
+"level": 3,
+"title": "Random Chore Assignment Emailer",
+"start": 485,
+"end": 485,
+"children": []
+},
+{
+"level": 3,
+"title": "Umbrella Reminder",
+"start": 486,
+"end": 488,
+"children": []
+},
+{
+"level": 3,
+"title": "Auto Unsubscriber",
+"start": 486,
+"end": 488,
+"children": []
+},
+{
+"level": 3,
+"title": "Controlling Your Computer Through Email",
+"start": 486,
+"end": 488,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 19: Manipulating Images",
+"start": 489,
+"end": 514,
+"children": [
+{
+"level": 2,
+"title": "Computer Image Fundamentals",
+"start": 490,
+"end": 491,
+"children": [
+{
+"level": 3,
+"title": "Colors and RGBA Values",
+"start": 490,
+"end": 490,
+"children": []
+},
+{
+"level": 3,
+"title": "Coordinates and Box Tuples",
+"start": 491,
+"end": 491,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Manipulating Images with Pillow",
+"start": 492,
+"end": 501,
+"children": [
+{
+"level": 3,
+"title": "Working with the Image Data Type",
+"start": 493,
+"end": 494,
+"children": []
+},
+{
+"level": 3,
+"title": "Cropping Images",
+"start": 495,
+"end": 495,
+"children": []
+},
+{
+"level": 3,
+"title": "Copying and Pasting Images onto Other Images",
+"start": 496,
+"end": 497,
+"children": []
+},
+{
+"level": 3,
+"title": "Resizing an Image",
+"start": 498,
+"end": 498,
+"children": []
+},
+{
+"level": 3,
+"title": "Rotating and Flipping Images",
+"start": 499,
+"end": 500,
+"children": []
+},
+{
+"level": 3,
+"title": "Changing Individual Pixels",
+"start": 501,
+"end": 501,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Project: Adding a Logo",
+"start": 502,
+"end": 506,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Open the Logo Image",
+"start": 503,
+"end": 503,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Loop Over All Files and Open Images",
+"start": 504,
+"end": 504,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Resize the Images",
+"start": 505,
+"end": 506,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Add the Logo and Save the Changes",
+"start": 505,
+"end": 506,
+"children": []
+},
+{
+"level": 3,
+"title": "Ideas for Similar Programs",
+"start": 507,
+"end": 507,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Drawing on Images",
+"start": 507,
+"end": 510,
+"children": [
+{
+"level": 3,
+"title": "Drawing Shapes",
+"start": 508,
+"end": 509,
+"children": []
+},
+{
+"level": 3,
+"title": "Drawing Text",
+"start": 510,
+"end": 510,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 511,
+"end": 511,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 512,
+"end": 514,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 512,
+"end": 514,
+"children": [
+{
+"level": 3,
+"title": "Extending and Fixing the Chapter Project Programs",
+"start": 512,
+"end": 512,
+"children": []
+},
+{
+"level": 3,
+"title": "Identifying Photo Folders on the Hard Drive",
+"start": 513,
+"end": 513,
+"children": []
+},
+{
+"level": 3,
+"title": "Custom Seating Cards",
+"start": 514,
+"end": 514,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 20: Controlling the Keyboard and Mouse with GUI Automation",
+"start": 515,
+"end": 548,
+"children": [
+{
+"level": 2,
+"title": "Installing the pyautogui Module",
+"start": 516,
+"end": 516,
+"children": []
+},
+{
+"level": 2,
+"title": "Setting Up Accessibility Apps on macOS",
+"start": 516,
+"end": 516,
+"children": []
+},
+{
+"level": 2,
+"title": "Staying on Track",
+"start": 517,
+"end": 519,
+"children": [
+{
+"level": 3,
+"title": "Pauses and Fail-Safes",
+"start": 517,
+"end": 518,
+"children": []
+},
+{
+"level": 3,
+"title": "Shutting Down Everything by Logging Out",
+"start": 517,
+"end": 518,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Controlling Mouse Movement",
+"start": 517,
+"end": 519,
+"children": [
+{
+"level": 3,
+"title": "Moving the Mouse",
+"start": 519,
+"end": 519,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Mouse Position",
+"start": 519,
+"end": 519,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Controlling Mouse Interaction",
+"start": 520,
+"end": 522,
+"children": [
+{
+"level": 3,
+"title": "Clicking the Mouse",
+"start": 520,
+"end": 520,
+"children": []
+},
+{
+"level": 3,
+"title": "Dragging the Mouse",
+"start": 521,
+"end": 521,
+"children": []
+},
+{
+"level": 3,
+"title": "Scrolling the Mouse",
+"start": 522,
+"end": 522,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Planning Your Mouse Movements",
+"start": 523,
+"end": 523,
+"children": []
+},
+{
+"level": 2,
+"title": "Working with the Screen",
+"start": 524,
+"end": 525,
+"children": [
+{
+"level": 3,
+"title": "Getting a Screenshot",
+"start": 524,
+"end": 524,
+"children": []
+},
+{
+"level": 3,
+"title": "Analyzing the Screenshot",
+"start": 525,
+"end": 525,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Image Recognition",
+"start": 526,
+"end": 526,
+"children": []
+},
+{
+"level": 2,
+"title": "Getting Window Information",
+"start": 527,
+"end": 530,
+"children": [
+{
+"level": 3,
+"title": "Obtaining the Active Window",
+"start": 528,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "Other Ways of Obtaining Windows",
+"start": 529,
+"end": 530,
+"children": []
+},
+{
+"level": 3,
+"title": "Manipulating Windows",
+"start": 529,
+"end": 530,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Controlling the Keyboard",
+"start": 531,
+"end": 533,
+"children": [
+{
+"level": 3,
+"title": "Sending a String from the Keyboard",
+"start": 531,
+"end": 531,
+"children": []
+},
+{
+"level": 3,
+"title": "Key Names",
+"start": 532,
+"end": 532,
+"children": []
+},
+{
+"level": 3,
+"title": "Pressing and Releasing the Keyboard",
+"start": 533,
+"end": 533,
+"children": []
+},
+{
+"level": 3,
+"title": "Hotkey Combinations",
+"start": 534,
+"end": 534,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Setting Up Your GUI Automation Scripts",
+"start": 534,
+"end": 534,
+"children": []
+},
+{
+"level": 2,
+"title": "Review of the PyAutoGUI Functions",
+"start": 535,
+"end": 536,
+"children": []
+},
+{
+"level": 2,
+"title": "Project: Automatic Form Filler",
+"start": 537,
+"end": 542,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Figure Out the Steps",
+"start": 538,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Set Up Coordinates",
+"start": 538,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Start Typing Data",
+"start": 540,
+"end": 540,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Handle Select Lists and Radio Buttons",
+"start": 541,
+"end": 541,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 5: Submit the Form and Wait",
+"start": 542,
+"end": 542,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Displaying Message Boxes",
+"start": 543,
+"end": 543,
+"children": []
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 544,
+"end": 544,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Questions",
+"start": 545,
+"end": 548,
+"children": []
+},
+{
+"level": 2,
+"title": "Practice Projects",
+"start": 545,
+"end": 548,
+"children": [
+{
+"level": 3,
+"title": "Looking Busy",
+"start": 545,
+"end": 545,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the Clipboard to Read a Text Field",
+"start": 545,
+"end": 545,
+"children": []
+},
+{
+"level": 3,
+"title": "Instant Messenger Bot",
+"start": 546,
+"end": 546,
+"children": []
+},
+{
+"level": 3,
+"title": "Game-Playing Bot Tutorial",
+"start": 547,
+"end": 548,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix A: Installing Third-Party Modules",
+"start": 549,
+"end": 552,
+"children": [
+{
+"level": 2,
+"title": "The pip Tool",
+"start": 549,
+"end": 549,
+"children": []
+},
+{
+"level": 2,
+"title": "Installing Third-Party Modules",
+"start": 550,
+"end": 551,
+"children": []
+},
+{
+"level": 2,
+"title": "Installing Modules for the Mu Editor",
+"start": 552,
+"end": 552,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix B: Running Programs",
+"start": 553,
+"end": 558,
+"children": [
+{
+"level": 2,
+"title": "Running Programs from the Terminal Window",
+"start": 553,
+"end": 554,
+"children": []
+},
+{
+"level": 2,
+"title": "Running Python Programs on Windows",
+"start": 555,
+"end": 555,
+"children": []
+},
+{
+"level": 2,
+"title": "Running Python Programs on macOS",
+"start": 556,
+"end": 556,
+"children": []
+},
+{
+"level": 2,
+"title": "Running Python Programs on Ubuntu Linux",
+"start": 556,
+"end": 556,
+"children": []
+},
+{
+"level": 2,
+"title": "Running Python Programs with Assertions Disabled",
+"start": 557,
+"end": 558,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix C: Answers to the Practice Questions",
+"start": 559,
+"end": 572,
+"children": [
+{
+"level": 2,
+"title": "Chapter 1",
+"start": 560,
+"end": 561,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 2",
+"start": 560,
+"end": 561,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 3",
+"start": 562,
+"end": 562,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 4",
+"start": 562,
+"end": 562,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 5",
+"start": 563,
+"end": 563,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 6",
+"start": 563,
+"end": 563,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 7",
+"start": 564,
+"end": 564,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 8",
+"start": 565,
+"end": 565,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 9",
+"start": 565,
+"end": 565,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 10",
+"start": 566,
+"end": 566,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 11",
+"start": 566,
+"end": 566,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 12",
+"start": 567,
+"end": 567,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 13",
+"start": 568,
+"end": 568,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 14",
+"start": 569,
+"end": 569,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 15",
+"start": 569,
+"end": 569,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 16",
+"start": 570,
+"end": 570,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 17",
+"start": 570,
+"end": 570,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 18",
+"start": 571,
+"end": 572,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 19",
+"start": 571,
+"end": 572,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter 20",
+"start": 571,
+"end": 572,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Index",
+"start": 573,
+"end": 594,
+"children": []
+}
+],
+"tocEntries": 645
+}

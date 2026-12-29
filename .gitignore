@@ -9,3 +9,7 @@ next-env.d.ts
 public/pyodide/
 test-results/
 playwright-report/
+
+# Book scan cache + regenerable digests (see scripts/book-scan.py)
+.cache/
+docs/book-analysis/digests/

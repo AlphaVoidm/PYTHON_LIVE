@@ -1,0 +1,6540 @@
+{
+"book": "B3",
+"title": "Effective Python, 2nd ed.",
+"pages": 469,
+"toc": [
+[
+1,
+"Half Title",
+4
+],
+[
+1,
+"Title Page",
+6
+],
+[
+1,
+"Copyright Page",
+7
+],
+[
+1,
+"Dedication",
+8
+],
+[
+1,
+"Contents",
+10
+],
+[
+1,
+"Preface",
+16
+],
+[
+1,
+"Acknowledgments",
+20
+],
+[
+1,
+"About the Author",
+22
+],
+[
+1,
+"Chapter 1 Pythonic Thinking",
+24
+],
+[
+2,
+"Item 1: Know Which Version of Python You’re Using",
+24
+],
+[
+2,
+"Item 2: Follow the PEP 8 Style Guide",
+25
+],
+[
+2,
+"Item 3: Know the Differences Between bytes and str",
+28
+],
+[
+2,
+"Item 4: Prefer Interpolated F-Strings Over C-style Format Strings and str.format",
+34
+],
+[
+2,
+"Item 5: Write Helper Functions Instead of Complex Expressions",
+44
+],
+[
+2,
+"Item 6: Prefer Multiple Assignment Unpacking Over Indexing",
+47
+],
+[
+2,
+"Item 7: Prefer enumerate Over range",
+51
+],
+[
+2,
+"Item 8: Use zip to Process Iterators in Parallel",
+53
+],
+[
+2,
+"Item 9: Avoid else Blocks After for and while Loops",
+55
+],
+[
+2,
+"Item 10: Prevent Repetition with Assignment Expressions",
+58
+],
+[
+1,
+"Chapter 2 Lists and Dictionaries",
+66
+],
+[
+2,
+"Item 11: Know How to Slice Sequences",
+66
+],
+[
+2,
+"Item 12: Avoid Striding and Slicing in a Single Expression",
+69
+],
+[
+2,
+"Item 13: Prefer Catch-All Unpacking Over Slicing",
+71
+],
+[
+2,
+"Item 14: Sort by Complex Criteria Using the key Parameter",
+75
+],
+[
+2,
+"Item 15: Be Cautious When Relying on dict Insertion Ordering",
+81
+],
+[
+2,
+"Item 16: Prefer get Over in and KeyError to Handle Missing Dictionary Keys",
+88
+],
+[
+2,
+"Item 17: Prefer defaultdict Over setdefault to Handle Missing Items in Internal State",
+93
+],
+[
+2,
+"Item 18: Know How to Construct Key-Dependent Default Values with __missing__",
+96
+],
+[
+1,
+"Chapter 3 Functions",
+100
+],
+[
+2,
+"Item 19: Never Unpack More Than Three Variables When Functions Return Multiple Values",
+100
+],
+[
+2,
+"Item 20: Prefer Raising Exceptions to Returning None",
+103
+],
+[
+2,
+"Item 21: Know How Closures Interact with Variable Scope",
+106
+],
+[
+2,
+"Item 22: Reduce Visual Noise with Variable Positional Arguments",
+110
+],
+[
+2,
+"Item 23: Provide Optional Behavior with Keyword Arguments",
+113
+],
+[
+2,
+"Item 24: Use None and Docstrings to Specify Dynamic Default Arguments",
+117
+],
+[
+2,
+"Item 25: Enforce Clarity with Keyword-Only and Positional-Only Arguments",
+120
+],
+[
+2,
+"Item 26: Define Function Decorators with functools.wraps",
+125
+],
+[
+1,
+"Chapter 4 Comprehensions and Generators",
+130
+],
+[
+2,
+"Item 27: Use Comprehensions Instead of map and filter",
+130
+],
+[
+2,
+"Item 28: Avoid More Than Two Control Subexpressions in Comprehensions",
+132
+],
+[
+2,
+"Item 29: Avoid Repeated Work in Comprehensions by Using Assignment Expressions",
+134
+],
+[
+2,
+"Item 30: Consider Generators Instead of Returning Lists",
+137
+],
+[
+2,
+"Item 31: Be Defensive When Iterating Over Arguments",
+140
+],
+[
+2,
+"Item 32: Consider Generator Expressions for Large List Comprehensions",
+145
+],
+[
+2,
+"Item 33: Compose Multiple Generators with yield from",
+147
+],
+[
+2,
+"Item 34: Avoid Injecting Data into Generators with send",
+150
+],
+[
+2,
+"Item 35: Avoid Causing State Transitions in Generators with throw",
+156
+],
+[
+2,
+"Item 36: Consider itertools for Working with Iterators and Generators",
+161
+],
+[
+1,
+"Chapter 5 Classes and Interfaces",
+168
+],
+[
+2,
+"Item 37: Compose Classes Instead of Nesting Many Levels of Built-in Types",
+168
+],
+[
+2,
+"Item 38: Accept Functions Instead of Classes for Simple Interfaces",
+175
+],
+[
+2,
+"Item 39: Use @classmethod Polymorphism to Construct Objects Generically",
+178
+],
+[
+2,
+"Item 40: Initialize Parent Classes with super",
+183
+],
+[
+2,
+"Item 41: Consider Composing Functionality with Mix-in Classes",
+188
+],
+[
+2,
+"Item 42: Prefer Public Attributes Over Private Ones",
+193
+],
+[
+2,
+"Item 43: Inherit from collections.abc for Custom Container Types",
+198
+],
+[
+1,
+"Chapter 6 Metaclasses and Attributes",
+204
+],
+[
+2,
+"Item 44: Use Plain Attributes Instead of Setter and Getter Methods",
+204
+],
+[
+2,
+"Item 45: Consider @property Instead of Refactoring Attributes",
+209
+],
+[
+2,
+"Item 46: Use Descriptors for Reusable @property Methods",
+213
+],
+[
+2,
+"Item 47: Use__getattr__, __getattribute__, and __setattr__ for Lazy Attributes",
+218
+],
+[
+2,
+"Item 48: Validate Subclasses with __init_subclass__",
+224
+],
+[
+2,
+"Item 49: Register Class Existence with __init_subclass__",
+231
+],
+[
+2,
+"Item 50: Annotate Class Attributes with __set_name__",
+237
+],
+[
+2,
+"Item 51: Prefer Class Decorators Over Metaclasses for Composable Class Extensions",
+241
+],
+[
+1,
+"Chapter 7 Concurrency and Parallelism",
+248
+],
+[
+2,
+"Item 52: Use subprocess to Manage Child Processes",
+249
+],
+[
+2,
+"Item 53: Use Threads for Blocking I/O, Avoid for Parallelism",
+253
+],
+[
+2,
+"Item 54: Use Lock to Prevent Data Races in Threads",
+258
+],
+[
+2,
+"Item 55: Use Queue to Coordinate Work Between Threads",
+261
+],
+[
+2,
+"Item 56: Know How to Recognize When Concurrency Is Necessary",
+271
+],
+[
+2,
+"Item 57: Avoid Creating New Thread Instances for On-demand Fan-out",
+275
+],
+[
+2,
+"Item 58: Understand How Using Queue for Concurrency Requires Refactoring",
+280
+],
+[
+2,
+"Item 59: Consider ThreadPoolExecutor When Threads Are Necessary for Concurrency",
+287
+],
+[
+2,
+"Item 60: Achieve Highly Concurrent I/O with Coroutines",
+289
+],
+[
+2,
+"Item 61: Know How to Port Threaded I/O to asyncio",
+294
+],
+[
+2,
+"Item 62: Mix Threads and Coroutines to Ease the Transition to asyncio",
+305
+],
+[
+2,
+"Item 63: Avoid Blocking the asyncio Event Loop to Maximize Responsiveness",
+312
+],
+[
+2,
+"Item 64: Consider concurrent.futures for True Parallelism",
+315
+],
+[
+1,
+"Chapter 8 Robustness and Performance",
+322
+],
+[
+2,
+"Item 65: Take Advantage of Each Block in try/except /else/finally",
+322
+],
+[
+2,
+"Item 66: Consider contextlib and with Statements for Reusable try/finally Behavior",
+327
+],
+[
+2,
+"Item 67: Use datetime Instead of time for Local Clocks",
+331
+],
+[
+2,
+"Item 68: Make pickle Reliable with copyreg",
+335
+],
+[
+2,
+"Item 69: Use decimal When Precision Is Paramount",
+342
+],
+[
+2,
+"Item 70: Profile Before Optimizing",
+345
+],
+[
+2,
+"Item 71: Prefer deque for Producer–Consumer Queues",
+349
+],
+[
+2,
+"Item 72: Consider Searching Sorted Sequences with bisect",
+357
+],
+[
+2,
+"Item 73: Know How to Use heapq for Priority Queues",
+359
+],
+[
+2,
+"Item 74: Consider memoryview and bytearray for Zero-Copy Interactions with bytes",
+369
+],
+[
+1,
+"Chapter 9 Testing and Debugging",
+376
+],
+[
+2,
+"Item 75: Use repr Strings for Debugging Output",
+377
+],
+[
+2,
+"Item 76: Verify Related Behaviors in TestCase Subclasses",
+380
+],
+[
+2,
+"Item 77: Isolate Tests from Each Other with setUp, tearDown, setUpModule, and tearDownModule",
+388
+],
+[
+2,
+"Item 78: Use Mocks to Test Code with Complex Dependencies",
+390
+],
+[
+2,
+"Item 79: Encapsulate Dependencies to Facilitate Mocking and Testing",
+398
+],
+[
+2,
+"Item 80: Consider Interactive Debugging with pdb",
+402
+],
+[
+2,
+"Item 81: Use tracemalloc to Understand Memory Usage and Leaks",
+407
+],
+[
+1,
+"Chapter 10 Collaboration",
+412
+],
+[
+2,
+"Item 82: Know Where to Find Community-Built Modules",
+412
+],
+[
+2,
+"Item 83: Use Virtual Environments for Isolated and Reproducible Dependencies",
+413
+],
+[
+2,
+"Item 84: Write Docstrings for Every Function, Class, and Module",
+419
+],
+[
+2,
+"Item 85: Use Packages to Organize Modules and Provide Stable APIs",
+424
+],
+[
+2,
+"Item 86: Consider Module-Scoped Code to Configure Deployment Environments",
+429
+],
+[
+2,
+"Item 87: Define a Root Exception to Insulate Callers from APIs",
+431
+],
+[
+2,
+"Item 88: Know How to Break Circular Dependencies",
+436
+],
+[
+2,
+"Item 89: Consider warnings to Refactor and Migrate Usage",
+441
+],
+[
+2,
+"Item 90: Consider Static Analysis via typing to Obviate Bugs",
+448
+],
+[
+1,
+"Index",
+458
+],
+[
+2,
+"A",
+458
+],
+[
+2,
+"B",
+459
+],
+[
+2,
+"C",
+459
+],
+[
+2,
+"D",
+460
+],
+[
+2,
+"E",
+461
+],
+[
+2,
+"F",
+461
+],
+[
+2,
+"G",
+462
+],
+[
+2,
+"H",
+462
+],
+[
+2,
+"I",
+462
+],
+[
+2,
+"J",
+463
+],
+[
+2,
+"K",
+463
+],
+[
+2,
+"L",
+463
+],
+[
+2,
+"M",
+463
+],
+[
+2,
+"N",
+464
+],
+[
+2,
+"O",
+464
+],
+[
+2,
+"P",
+464
+],
+[
+2,
+"Q",
+465
+],
+[
+2,
+"R",
+465
+],
+[
+2,
+"S",
+465
+],
+[
+2,
+"T",
+466
+],
+[
+2,
+"U",
+467
+],
+[
+2,
+"V",
+467
+],
+[
+2,
+"W",
+467
+],
+[
+2,
+"Y",
+467
+],
+[
+2,
+"Z",
+467
+]
+],
+"index": [
+{
+"p": 1,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 1,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 2,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 2,
+"pr": null,
+"chars": 3038,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "Praise for Effective Python"
+}
+],
+"blank": false
+},
+{
+"p": 3,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 3,
+"pr": null,
+"chars": 807,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 4,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 4,
+"pr": null,
+"chars": 30,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 5,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 5,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 6,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 6,
+"pr": null,
+"chars": 82,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Effective Python"
+}
+],
+"blank": false
+},
+{
+"p": 7,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 7,
+"pr": null,
+"chars": 2119,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "ScoutAutomatedPrintCode"
+}
+],
+"blank": false
+},
+{
+"p": 8,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 8,
+"pr": null,
+"chars": 13,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 9,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 9,
+"pr": "435",
+"chars": 427,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Contents at a Glance"
+}
+],
+"blank": false
+},
+{
+"p": 10,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 10,
+"pr": "52",
+"chars": 870,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Contents"
+},
+{
+"c": "h3",
+"t": "Preface"
+},
+{
+"c": "h3",
+"t": "xvii"
+},
+{
+"c": "h3",
+"t": "Acknowledgments"
+},
+{
+"c": "h3",
+"t": "xxi"
+},
+{
+"c": "h3",
+"t": "About the Author"
+}
+],
+"blank": false
+},
+{
+"p": 11,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 11,
+"pr": "xii",
+"chars": 1483,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Chapter 3 Functions"
+},
+{
+"c": "h3",
+"t": "77"
+},
+{
+"c": "h3",
+"t": "Chapter 4 Comprehensions and Generators"
+},
+{
+"c": "h3",
+"t": "107"
+}
+],
+"blank": false
+},
+{
+"p": 12,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 12,
+"pr": "xiii",
+"chars": 1466,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Chapter 5 Classes and Interfaces"
+},
+{
+"c": "h3",
+"t": "145"
+},
+{
+"c": "h3",
+"t": "Chapter 6 Metaclasses and Attributes"
+},
+{
+"c": "h3",
+"t": "181"
+},
+{
+"c": "h3",
+"t": "Chapter 7 Concurrency and Parallelism"
+},
+{
+"c": "h3",
+"t": "225"
+}
+],
+"blank": false
+},
+{
+"p": 13,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 13,
+"pr": "xiv",
+"chars": 1485,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Chapter 8 Robustness and Performance"
+},
+{
+"c": "h3",
+"t": "299"
+},
+{
+"c": "h3",
+"t": "Chapter 9 Testing and Debugging"
+},
+{
+"c": "h3",
+"t": "353"
+}
+],
+"blank": false
+},
+{
+"p": 14,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 14,
+"pr": "xv",
+"chars": 814,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Chapter 10 Collaboration"
+},
+{
+"c": "h3",
+"t": "389"
+},
+{
+"c": "h3",
+"t": "Index"
+},
+{
+"c": "h3",
+"t": "435"
+}
+],
+"blank": false
+},
+{
+"p": 15,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 15,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 16,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 16,
+"pr": null,
+"chars": 1679,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Preface"
+},
+{
+"c": "h3",
+"t": "What This Book Covers"
+}
+],
+"blank": false
+},
+{
+"p": 17,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 17,
+"pr": "xviii",
+"chars": 2062,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 18,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 18,
+"pr": "xix",
+"chars": 1953,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Conventions Used in This Book"
+}
+],
+"blank": false
+},
+{
+"p": 19,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 19,
+"pr": "xx",
+"chars": 2098,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 20,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 20,
+"pr": null,
+"chars": 1804,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Acknowledgments"
+}
+],
+"blank": false
+},
+{
+"p": 21,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 21,
+"pr": "xxii",
+"chars": 1320,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 22,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 22,
+"pr": null,
+"chars": 625,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "About the Author"
+}
+],
+"blank": false
+},
+{
+"p": 23,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 23,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 24,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 24,
+"pr": "1",
+"chars": 1652,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "1"
+},
+{
+"c": "h1",
+"t": "Pythonic Thinking"
+},
+{
+"c": "h3",
+"t": "Item 1: Know Which Version of Python You’re Using"
+}
+],
+"blank": false
+},
+{
+"p": 25,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 25,
+"pr": "2",
+"chars": 1801,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 2: Follow the PEP 8 Style Guide"
+}
+],
+"blank": false
+},
+{
+"p": 26,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 26,
+"pr": "3",
+"chars": 1884,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 27,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 27,
+"pr": "4",
+"chars": 1669,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 28,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 28,
+"pr": "5",
+"chars": 1590,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 3: Know the Differences Between bytes and str"
+}
+],
+"blank": false
+},
+{
+"p": 29,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 29,
+"pr": "6",
+"chars": 1805,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 30,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 30,
+"pr": "7",
+"chars": 1087,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 31,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 31,
+"pr": "8",
+"chars": 1047,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 32,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 32,
+"pr": "9",
+"chars": 1740,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 33,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 33,
+"pr": "10",
+"chars": 1864,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 34,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 34,
+"pr": "11",
+"chars": 2231,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 4:  Prefer Interpolated F-Strings Over C-style"
+},
+{
+"c": "h3",
+"t": "Format Strings and str.format"
+}
+],
+"blank": false
+},
+{
+"p": 35,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 35,
+"pr": "12",
+"chars": 1305,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 36,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 36,
+"pr": "13",
+"chars": 1612,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 37,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 37,
+"pr": "14",
+"chars": 1286,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 38,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 38,
+"pr": "15",
+"chars": 1782,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 39,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 39,
+"pr": "16",
+"chars": 1389,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 40,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 40,
+"pr": "17",
+"chars": 1508,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 41,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 41,
+"pr": "18",
+"chars": 1478,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 42,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 42,
+"pr": "19",
+"chars": 1780,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 43,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 43,
+"pr": "20",
+"chars": 1304,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 44,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 44,
+"pr": "21",
+"chars": 1591,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 5:  Write Helper Functions Instead of Complex"
+},
+{
+"c": "h3",
+"t": "Expressions"
+}
+],
+"blank": false
+},
+{
+"p": 45,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 45,
+"pr": "22",
+"chars": 1620,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 46,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 46,
+"pr": "23",
+"chars": 2203,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 47,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 47,
+"pr": "24",
+"chars": 1522,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 6:  Prefer Multiple Assignment Unpacking Over"
+},
+{
+"c": "h3",
+"t": "Indexing"
+}
+],
+"blank": false
+},
+{
+"p": 48,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 48,
+"pr": "25",
+"chars": 1376,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 49,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 49,
+"pr": "26",
+"chars": 1400,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 50,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 50,
+"pr": "27",
+"chars": 2133,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 51,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 51,
+"pr": "28",
+"chars": 1263,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 7: Prefer enumerate Over range"
+}
+],
+"blank": false
+},
+{
+"p": 52,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 52,
+"pr": "29",
+"chars": 1408,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 53,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 53,
+"pr": "30",
+"chars": 1350,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 8: Use zip to Process Iterators in Parallel"
+}
+],
+"blank": false
+},
+{
+"p": 54,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 54,
+"pr": "31",
+"chars": 1730,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 55,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 55,
+"pr": "32",
+"chars": 1295,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 9: Avoid else Blocks After for and while Loops"
+}
+],
+"blank": false
+},
+{
+"p": 56,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 56,
+"pr": "33",
+"chars": 1341,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 57,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 57,
+"pr": "34",
+"chars": 1057,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 58,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 58,
+"pr": "35",
+"chars": 1780,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 10:  Prevent Repetition with Assignment"
+},
+{
+"c": "h3",
+"t": "Expressions"
+}
+],
+"blank": false
+},
+{
+"p": 59,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 59,
+"pr": "36",
+"chars": 1904,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 60,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 60,
+"pr": "37",
+"chars": 1658,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 61,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 61,
+"pr": "38",
+"chars": 1278,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 62,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 62,
+"pr": "39",
+"chars": 1587,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 63,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 63,
+"pr": "40",
+"chars": 1607,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 64,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 64,
+"pr": "41",
+"chars": 1412,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 65,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 65,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 66,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 66,
+"pr": "2",
+"chars": 1562,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "2"
+},
+{
+"c": "h1",
+"t": "Lists and"
+},
+{
+"c": "h1",
+"t": "Dictionaries"
+},
+{
+"c": "h3",
+"t": "Item 11: Know How to Slice Sequences"
+}
+],
+"blank": false
+},
+{
+"p": 67,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 67,
+"pr": "44",
+"chars": 1665,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 68,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 68,
+"pr": "45",
+"chars": 1336,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 69,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 69,
+"pr": "46",
+"chars": 1538,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 12:  Avoid Striding and Slicing in"
+},
+{
+"c": "h3",
+"t": "a Single Expression"
+}
+],
+"blank": false
+},
+{
+"p": 70,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 70,
+"pr": "47",
+"chars": 1184,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 71,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 71,
+"pr": "48",
+"chars": 2153,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 13: Prefer Catch-All Unpacking Over Slicing"
+}
+],
+"blank": false
+},
+{
+"p": 72,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 72,
+"pr": "49",
+"chars": 1796,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 73,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 73,
+"pr": "50",
+"chars": 1725,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 74,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 74,
+"pr": "51",
+"chars": 1438,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 75,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 75,
+"pr": "52",
+"chars": 1802,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 14:  Sort by Complex Criteria Using the key"
+},
+{
+"c": "h3",
+"t": "Parameter"
+}
+],
+"blank": false
+},
+{
+"p": 76,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 76,
+"pr": "53",
+"chars": 1547,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 77,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 77,
+"pr": "54",
+"chars": 1596,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 78,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 78,
+"pr": "55",
+"chars": 1910,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 79,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 79,
+"pr": "56",
+"chars": 1611,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 80,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 80,
+"pr": "57",
+"chars": 1527,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 81,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 81,
+"pr": "58",
+"chars": 1750,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 15:  Be Cautious When Relying on dict Insertion"
+},
+{
+"c": "h3",
+"t": "Ordering"
+}
+],
+"blank": false
+},
+{
+"p": 82,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 82,
+"pr": "59",
+"chars": 1523,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 83,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 83,
+"pr": "60",
+"chars": 1209,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 84,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 84,
+"pr": "61",
+"chars": 1916,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 85,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 85,
+"pr": "62",
+"chars": 1409,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 86,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 86,
+"pr": "63",
+"chars": 1285,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 87,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 87,
+"pr": "64",
+"chars": 1330,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 88,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 88,
+"pr": null,
+"chars": 2015,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 16:  Prefer get Over in and KeyError to Handle"
+},
+{
+"c": "h3",
+"t": "Missing Dictionary Keys"
+}
+],
+"blank": false
+},
+{
+"p": 89,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 89,
+"pr": "66",
+"chars": 1285,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 90,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 90,
+"pr": null,
+"chars": 1516,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 91,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 91,
+"pr": "68",
+"chars": 1626,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 92,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 92,
+"pr": null,
+"chars": 1999,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 93,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 93,
+"pr": "70",
+"chars": 2063,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 17:  Prefer defaultdict Over setdefault to"
+},
+{
+"c": "h3",
+"t": "Handle Missing Items in Internal State"
+}
+],
+"blank": false
+},
+{
+"p": 94,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 94,
+"pr": "71",
+"chars": 1543,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 95,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 95,
+"pr": "72",
+"chars": 2062,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 96,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 96,
+"pr": "73",
+"chars": 2080,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 18:  Know How to Construct Key-Dependent"
+},
+{
+"c": "h3",
+"t": "Default Values with __missing__"
+}
+],
+"blank": false
+},
+{
+"p": 97,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 97,
+"pr": "74",
+"chars": 1607,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 98,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 98,
+"pr": "75",
+"chars": 1638,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 99,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 99,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 100,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 100,
+"pr": "3",
+"chars": 1454,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "3"
+},
+{
+"c": "h1",
+"t": "Functions"
+},
+{
+"c": "h3",
+"t": "Item 19:  Never Unpack More Than Three Variables"
+},
+{
+"c": "h3",
+"t": "When Functions Return Multiple Values"
+}
+],
+"blank": false
+},
+{
+"p": 101,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 101,
+"pr": "78",
+"chars": 1386,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 102,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 102,
+"pr": "79",
+"chars": 1462,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 103,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 103,
+"pr": "80",
+"chars": 1704,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 20: Prefer Raising Exceptions to Returning None"
+}
+],
+"blank": false
+},
+{
+"p": 104,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 104,
+"pr": "81",
+"chars": 1840,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 105,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 105,
+"pr": "82",
+"chars": 1670,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 106,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 106,
+"pr": "83",
+"chars": 1639,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 21:  Know How Closures Interact with"
+},
+{
+"c": "h3",
+"t": "Variable Scope"
+}
+],
+"blank": false
+},
+{
+"p": 107,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 107,
+"pr": "84",
+"chars": 1693,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 108,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 108,
+"pr": "85",
+"chars": 1758,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 109,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 109,
+"pr": "86",
+"chars": 1929,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 110,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 110,
+"pr": "87",
+"chars": 1269,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 22:  Reduce Visual Noise with Variable Positional"
+},
+{
+"c": "h3",
+"t": "Arguments"
+}
+],
+"blank": false
+},
+{
+"p": 111,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 111,
+"pr": "88",
+"chars": 1612,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 112,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 112,
+"pr": "89",
+"chars": 1590,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 113,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 113,
+"pr": "90",
+"chars": 1540,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 23:  Provide Optional Behavior with"
+},
+{
+"c": "h3",
+"t": "Keyword Arguments"
+}
+],
+"blank": false
+},
+{
+"p": 114,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 114,
+"pr": "91",
+"chars": 1368,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 115,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 115,
+"pr": "92",
+"chars": 1839,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 116,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 116,
+"pr": "93",
+"chars": 2161,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 117,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 117,
+"pr": "94",
+"chars": 1596,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 24:  Use None and Docstrings to Specify Dynamic"
+},
+{
+"c": "h3",
+"t": "Default Arguments"
+}
+],
+"blank": false
+},
+{
+"p": 118,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 118,
+"pr": "95",
+"chars": 1412,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 119,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 119,
+"pr": "96",
+"chars": 1160,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 120,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 120,
+"pr": "97",
+"chars": 1590,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 25:  Enforce Clarity with Keyword-Only and"
+},
+{
+"c": "h3",
+"t": "Positional-Only Arguments"
+}
+],
+"blank": false
+},
+{
+"p": 121,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 121,
+"pr": "98",
+"chars": 1165,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 122,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 122,
+"pr": "99",
+"chars": 1619,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 123,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 123,
+"pr": "100",
+"chars": 1737,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 124,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 124,
+"pr": "101",
+"chars": 1546,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 125,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 125,
+"pr": "102",
+"chars": 1517,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 26:  Define Function Decorators with"
+}
+],
+"blank": false
+},
+{
+"p": 126,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 126,
+"pr": "103",
+"chars": 1290,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 127,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 127,
+"pr": "104",
+"chars": 1464,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 128,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 128,
+"pr": "105",
+"chars": 1117,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 129,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 129,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 130,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 130,
+"pr": "4",
+"chars": 1189,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "4"
+},
+{
+"c": "h1",
+"t": "Comprehensions"
+},
+{
+"c": "h1",
+"t": "and Generators"
+},
+{
+"c": "h3",
+"t": "Item 27:  Use Comprehensions Instead of map"
+},
+{
+"c": "h3",
+"t": "and filter"
+}
+],
+"blank": false
+},
+{
+"p": 131,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 131,
+"pr": "108",
+"chars": 1702,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 132,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 132,
+"pr": "109",
+"chars": 1724,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 28:  Avoid More Than Two Control"
+},
+{
+"c": "h3",
+"t": "Subexpressions in Comprehensions"
+}
+],
+"blank": false
+},
+{
+"p": 133,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 133,
+"pr": "110",
+"chars": 1757,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 134,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 134,
+"pr": "111",
+"chars": 1496,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 29:  Avoid Repeated Work in Comprehensions by"
+},
+{
+"c": "h3",
+"t": "Using Assignment Expressions"
+}
+],
+"blank": false
+},
+{
+"p": 135,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 135,
+"pr": "112",
+"chars": 1591,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 136,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 136,
+"pr": "113",
+"chars": 1738,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 137,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 137,
+"pr": "114",
+"chars": 1490,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 30:  Consider Generators Instead of Returning"
+},
+{
+"c": "h3",
+"t": "Lists"
+}
+],
+"blank": false
+},
+{
+"p": 138,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 138,
+"pr": "115",
+"chars": 1628,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 139,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 139,
+"pr": "116",
+"chars": 1535,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 140,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 140,
+"pr": "117",
+"chars": 1664,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 31: Be Defensive When Iterating Over Arguments"
+}
+],
+"blank": false
+},
+{
+"p": 141,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 141,
+"pr": "118",
+"chars": 1747,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 142,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 142,
+"pr": "119",
+"chars": 1500,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 143,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 143,
+"pr": "120",
+"chars": 1971,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 144,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 144,
+"pr": "121",
+"chars": 1470,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 145,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 145,
+"pr": "122",
+"chars": 1914,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 32:  Consider Generator Expressions for Large"
+},
+{
+"c": "h3",
+"t": "List Comprehensions"
+}
+],
+"blank": false
+},
+{
+"p": 146,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 146,
+"pr": "123",
+"chars": 1621,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 147,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 147,
+"pr": "124",
+"chars": 1823,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 33: Compose Multiple Generators with yield from"
+}
+],
+"blank": false
+},
+{
+"p": 148,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 148,
+"pr": "125",
+"chars": 1145,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 149,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 149,
+"pr": "126",
+"chars": 944,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 150,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 150,
+"pr": "127",
+"chars": 1476,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 34:  Avoid Injecting Data into Generators"
+},
+{
+"c": "h3",
+"t": "with send"
+}
+],
+"blank": false
+},
+{
+"p": 151,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 151,
+"pr": "128",
+"chars": 1173,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 152,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 152,
+"pr": "129",
+"chars": 1439,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 153,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 153,
+"pr": "130",
+"chars": 1515,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 154,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 154,
+"pr": "131",
+"chars": 850,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 155,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 155,
+"pr": "132",
+"chars": 2237,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 156,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 156,
+"pr": "133",
+"chars": 1476,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 35:  Avoid Causing State Transitions in"
+},
+{
+"c": "h3",
+"t": "Generators with throw"
+}
+],
+"blank": false
+},
+{
+"p": 157,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 157,
+"pr": "134",
+"chars": 1030,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 158,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 158,
+"pr": "135",
+"chars": 1202,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 159,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 159,
+"pr": "136",
+"chars": 1040,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 160,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 160,
+"pr": "137",
+"chars": 1406,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 161,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 161,
+"pr": "138",
+"chars": 1289,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 36:  Consider itertools for Working with Iterators"
+},
+{
+"c": "h3",
+"t": "and Generators"
+}
+],
+"blank": false
+},
+{
+"p": 162,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 162,
+"pr": "139",
+"chars": 1188,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 163,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 163,
+"pr": "140",
+"chars": 1186,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "islice"
+},
+{
+"c": "h3",
+"t": "takewhile"
+},
+{
+"c": "h3",
+"t": "dropwhile"
+}
+],
+"blank": false
+},
+{
+"p": 164,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 164,
+"pr": "141",
+"chars": 1449,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "filterfalse"
+},
+{
+"c": "h3",
+"t": "Producing Combinations of Items from Iterators"
+},
+{
+"c": "h3",
+"t": "accumulate"
+}
+],
+"blank": false
+},
+{
+"p": 165,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 165,
+"pr": "142",
+"chars": 1021,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "product"
+},
+{
+"c": "h3",
+"t": "permutations"
+},
+{
+"c": "h3",
+"t": "combinations"
+}
+],
+"blank": false
+},
+{
+"p": 166,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 166,
+"pr": "143",
+"chars": 681,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 167,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 167,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 168,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 168,
+"pr": "5",
+"chars": 1285,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "5"
+},
+{
+"c": "h1",
+"t": "Classes and"
+},
+{
+"c": "h1",
+"t": "Interfaces"
+},
+{
+"c": "h3",
+"t": "Item 37:  Compose Classes Instead of Nesting Many"
+},
+{
+"c": "h3",
+"t": "Levels of Built-in Types"
+}
+],
+"blank": false
+},
+{
+"p": 169,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 169,
+"pr": "146",
+"chars": 1603,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 170,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 170,
+"pr": "147",
+"chars": 1520,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 171,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 171,
+"pr": "148",
+"chars": 1770,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 172,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 172,
+"pr": "149",
+"chars": 2037,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 173,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 173,
+"pr": "150",
+"chars": 1387,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Limitations of namedtuple"
+}
+],
+"blank": false
+},
+{
+"p": 174,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 174,
+"pr": "151",
+"chars": 1393,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 175,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 175,
+"pr": "152",
+"chars": 1916,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 38:  Accept Functions Instead of Classes for"
+},
+{
+"c": "h3",
+"t": "Simple Interfaces"
+}
+],
+"blank": false
+},
+{
+"p": 176,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 176,
+"pr": "153",
+"chars": 1433,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 177,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 177,
+"pr": "154",
+"chars": 1758,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 178,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 178,
+"pr": "155",
+"chars": 1977,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 39:  Use @classmethod Polymorphism to Construct"
+},
+{
+"c": "h3",
+"t": "Objects Generically"
+}
+],
+"blank": false
+},
+{
+"p": 179,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 179,
+"pr": "156",
+"chars": 1454,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 180,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 180,
+"pr": "157",
+"chars": 1505,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 181,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 181,
+"pr": "158",
+"chars": 1555,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 182,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 182,
+"pr": "159",
+"chars": 1436,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 183,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 183,
+"pr": "160",
+"chars": 1646,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 40: Initialize Parent Classes with super"
+}
+],
+"blank": false
+},
+{
+"p": 184,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 184,
+"pr": "161",
+"chars": 1403,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 185,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 185,
+"pr": "162",
+"chars": 1734,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 186,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 186,
+"pr": "163",
+"chars": 1593,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 187,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 187,
+"pr": "164",
+"chars": 1918,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 188,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 188,
+"pr": "165",
+"chars": 1952,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 41:  Consider Composing Functionality with"
+},
+{
+"c": "h3",
+"t": "Mix-in Classes"
+}
+],
+"blank": false
+},
+{
+"p": 189,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 189,
+"pr": "166",
+"chars": 1310,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 190,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 190,
+"pr": "167",
+"chars": 1467,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 191,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 191,
+"pr": "168",
+"chars": 1517,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 192,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 192,
+"pr": "169",
+"chars": 1449,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Things to Remember"
+}
+],
+"blank": false
+},
+{
+"p": 193,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 193,
+"pr": "170",
+"chars": 1229,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 42: Prefer Public Attributes Over Private Ones"
+}
+],
+"blank": false
+},
+{
+"p": 194,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 194,
+"pr": "171",
+"chars": 1595,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 195,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 195,
+"pr": "172",
+"chars": 2079,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 196,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 196,
+"pr": "173",
+"chars": 1582,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 197,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 197,
+"pr": "174",
+"chars": 1191,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 198,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 198,
+"pr": "175",
+"chars": 1726,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 43:  Inherit from collections.abc for Custom"
+},
+{
+"c": "h3",
+"t": "Container Types"
+}
+],
+"blank": false
+},
+{
+"p": 199,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 199,
+"pr": "176",
+"chars": 1343,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 200,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 200,
+"pr": "177",
+"chars": 1157,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 201,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 201,
+"pr": "178",
+"chars": 1289,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 202,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 202,
+"pr": "179",
+"chars": 1162,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 203,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 203,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 204,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 204,
+"pr": "6",
+"chars": 1273,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "6"
+},
+{
+"c": "h1",
+"t": "Metaclasses and"
+},
+{
+"c": "h1",
+"t": "Attributes"
+},
+{
+"c": "h3",
+"t": "Item 44:  Use Plain Attributes Instead of Setter and"
+},
+{
+"c": "h3",
+"t": "Getter Methods"
+}
+],
+"blank": false
+},
+{
+"p": 205,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 205,
+"pr": "182",
+"chars": 1568,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 206,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 206,
+"pr": "183",
+"chars": 1095,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 207,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 207,
+"pr": "184",
+"chars": 1220,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 208,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 208,
+"pr": "185",
+"chars": 1637,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 209,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 209,
+"pr": "186",
+"chars": 1808,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 45:  Consider @property Instead of Refactoring"
+},
+{
+"c": "h3",
+"t": "Attributes"
+}
+],
+"blank": false
+},
+{
+"p": 210,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 210,
+"pr": "187",
+"chars": 1352,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 211,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 211,
+"pr": "188",
+"chars": 1201,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 212,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 212,
+"pr": "189",
+"chars": 1769,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 213,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 213,
+"pr": "190",
+"chars": 1151,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 46:  Use Descriptors for Reusable @property"
+},
+{
+"c": "h3",
+"t": "Methods"
+}
+],
+"blank": false
+},
+{
+"p": 214,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 214,
+"pr": "191",
+"chars": 1410,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 215,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 215,
+"pr": "192",
+"chars": 1359,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 216,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 216,
+"pr": "193",
+"chars": 1354,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 217,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 217,
+"pr": "194",
+"chars": 1665,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 218,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 218,
+"pr": "195",
+"chars": 1662,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 47:  Use __getattr__, __getattribute__,"
+},
+{
+"c": "h3",
+"t": "and __setattr__ for Lazy Attributes"
+}
+],
+"blank": false
+},
+{
+"p": 219,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 219,
+"pr": "196",
+"chars": 1779,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 220,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 220,
+"pr": "197",
+"chars": 1516,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 221,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 221,
+"pr": "198",
+"chars": 1602,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 222,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 222,
+"pr": "199",
+"chars": 1616,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 223,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 223,
+"pr": "200",
+"chars": 1396,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Things to Remember"
+}
+],
+"blank": false
+},
+{
+"p": 224,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 224,
+"pr": "201",
+"chars": 1842,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 48: Validate Subclasses with __init_subclass__"
+}
+],
+"blank": false
+},
+{
+"p": 225,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 225,
+"pr": "202",
+"chars": 1503,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 226,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 226,
+"pr": "203",
+"chars": 1321,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 227,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 227,
+"pr": "204",
+"chars": 1279,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 228,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 228,
+"pr": "205",
+"chars": 1414,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 229,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 229,
+"pr": "206",
+"chars": 1637,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 230,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 230,
+"pr": "207",
+"chars": 1012,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 231,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 231,
+"pr": "208",
+"chars": 1584,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 49:  Register Class Existence with"
+}
+],
+"blank": false
+},
+{
+"p": 232,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 232,
+"pr": "209",
+"chars": 1135,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 233,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 233,
+"pr": "210",
+"chars": 1269,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 234,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 234,
+"pr": "211",
+"chars": 1239,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 235,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 235,
+"pr": "212",
+"chars": 1620,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 236,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 236,
+"pr": "213",
+"chars": 1618,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 237,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 237,
+"pr": "214",
+"chars": 1803,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 50: Annotate Class Attributes with __set_name__"
+}
+],
+"blank": false
+},
+{
+"p": 238,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 238,
+"pr": "215",
+"chars": 1874,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 239,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 239,
+"pr": "216",
+"chars": 1353,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 240,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 240,
+"pr": "217",
+"chars": 1424,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 241,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 241,
+"pr": "218",
+"chars": 1444,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 51:  Prefer Class Decorators Over Metaclasses for"
+},
+{
+"c": "h3",
+"t": "Composable Class Extensions"
+}
+],
+"blank": false
+},
+{
+"p": 242,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 242,
+"pr": "219",
+"chars": 1301,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 243,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 243,
+"pr": "220",
+"chars": 1190,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 244,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 244,
+"pr": "221",
+"chars": 1069,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 245,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 245,
+"pr": "222",
+"chars": 1382,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 246,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 246,
+"pr": "223",
+"chars": 1171,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 247,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 247,
+"pr": "224",
+"chars": 558,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 248,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 248,
+"pr": "7",
+"chars": 1825,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "7"
+},
+{
+"c": "h1",
+"t": "Concurrency and"
+},
+{
+"c": "h1",
+"t": "Parallelism"
+}
+],
+"blank": false
+},
+{
+"p": 249,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 249,
+"pr": "226",
+"chars": 1915,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 52: Use subprocess to Manage Child Processes"
+}
+],
+"blank": false
+},
+{
+"p": 250,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 250,
+"pr": "227",
+"chars": 1219,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 251,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 251,
+"pr": "228",
+"chars": 1520,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 252,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 252,
+"pr": "229",
+"chars": 1423,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 253,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 253,
+"pr": "230",
+"chars": 1870,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 53:  Use Threads for Blocking I/O, Avoid for"
+},
+{
+"c": "h3",
+"t": "Parallelism"
+}
+],
+"blank": false
+},
+{
+"p": 254,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 254,
+"pr": "231",
+"chars": 1316,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 255,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 255,
+"pr": "232",
+"chars": 1920,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 256,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 256,
+"pr": "233",
+"chars": 1864,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 257,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 257,
+"pr": "234",
+"chars": 1547,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 258,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 258,
+"pr": "235",
+"chars": 2036,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 54: Use Lock to Prevent Data Races in Threads"
+}
+],
+"blank": false
+},
+{
+"p": 259,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 259,
+"pr": "236",
+"chars": 1559,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 260,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 260,
+"pr": "237",
+"chars": 1671,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 261,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 261,
+"pr": "238",
+"chars": 1396,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 55:  Use Queue to Coordinate Work Between"
+},
+{
+"c": "h3",
+"t": "Threads"
+}
+],
+"blank": false
+},
+{
+"p": 262,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 262,
+"pr": "239",
+"chars": 1650,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 263,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 263,
+"pr": "240",
+"chars": 1385,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 264,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 264,
+"pr": "241",
+"chars": 1839,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 265,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 265,
+"pr": "242",
+"chars": 1548,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 266,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 266,
+"pr": "243",
+"chars": 1452,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 267,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 267,
+"pr": "244",
+"chars": 1369,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 268,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 268,
+"pr": "245",
+"chars": 1242,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 269,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 269,
+"pr": "246",
+"chars": 1215,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 270,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 270,
+"pr": "247",
+"chars": 1438,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 271,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 271,
+"pr": "248",
+"chars": 1807,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 56:  Know How to Recognize When Concurrency"
+},
+{
+"c": "h3",
+"t": "Is Necessary"
+}
+],
+"blank": false
+},
+{
+"p": 272,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 272,
+"pr": "249",
+"chars": 1250,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 273,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 273,
+"pr": "250",
+"chars": 1779,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 274,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 274,
+"pr": "251",
+"chars": 1749,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 275,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 275,
+"pr": "252",
+"chars": 2366,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 57:  Avoid Creating New Thread Instances for"
+},
+{
+"c": "h3",
+"t": "On-demand Fan-out"
+}
+],
+"blank": false
+},
+{
+"p": 276,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 276,
+"pr": "253",
+"chars": 1174,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 277,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 277,
+"pr": "254",
+"chars": 1004,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 278,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 278,
+"pr": "255",
+"chars": 2014,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 279,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 279,
+"pr": "256",
+"chars": 1727,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 280,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 280,
+"pr": "257",
+"chars": 1679,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 58:  Understand How Using Queue for Concurrency"
+},
+{
+"c": "h3",
+"t": "Requires Refactoring"
+}
+],
+"blank": false
+},
+{
+"p": 281,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 281,
+"pr": "258",
+"chars": 1036,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 282,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 282,
+"pr": "259",
+"chars": 1297,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 283,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 283,
+"pr": "260",
+"chars": 1682,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 284,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 284,
+"pr": "261",
+"chars": 1268,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 285,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 285,
+"pr": "262",
+"chars": 1182,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 286,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 286,
+"pr": "263",
+"chars": 1630,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 287,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 287,
+"pr": "264",
+"chars": 1335,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 59:  Consider ThreadPoolExecutor When Threads"
+},
+{
+"c": "h3",
+"t": "Are Necessary for Concurrency"
+}
+],
+"blank": false
+},
+{
+"p": 288,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 288,
+"pr": "265",
+"chars": 1331,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 289,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 289,
+"pr": "266",
+"chars": 1951,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 60:  Achieve Highly Concurrent I/O with"
+},
+{
+"c": "h3",
+"t": "Coroutines"
+}
+],
+"blank": false
+},
+{
+"p": 290,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 290,
+"pr": "267",
+"chars": 2339,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 291,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 291,
+"pr": "268",
+"chars": 1271,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 292,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 292,
+"pr": "269",
+"chars": 1745,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 293,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 293,
+"pr": "270",
+"chars": 1303,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 294,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 294,
+"pr": "271",
+"chars": 2121,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 61: Know How to Port Threaded I/O to asyncio"
+}
+],
+"blank": false
+},
+{
+"p": 295,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 295,
+"pr": "272",
+"chars": 1082,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 296,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 296,
+"pr": "273",
+"chars": 1206,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 297,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 297,
+"pr": "274",
+"chars": 1248,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 298,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 298,
+"pr": "275",
+"chars": 1039,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 299,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 299,
+"pr": "276",
+"chars": 1254,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 300,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 300,
+"pr": "277",
+"chars": 1568,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 301,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 301,
+"pr": "278",
+"chars": 1403,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 302,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 302,
+"pr": "279",
+"chars": 1351,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 303,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 303,
+"pr": "280",
+"chars": 2095,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 304,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 304,
+"pr": "281",
+"chars": 1312,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 305,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 305,
+"pr": "282",
+"chars": 2339,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 62:  Mix Threads and Coroutines to Ease the"
+},
+{
+"c": "h3",
+"t": "Transition to asyncio"
+}
+],
+"blank": false
+},
+{
+"p": 306,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 306,
+"pr": "283",
+"chars": 1378,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 307,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 307,
+"pr": "284",
+"chars": 1770,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 308,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 308,
+"pr": "285",
+"chars": 1626,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 309,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 309,
+"pr": "286",
+"chars": 1786,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 310,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 310,
+"pr": "287",
+"chars": 1862,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 311,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 311,
+"pr": "288",
+"chars": 1724,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 312,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 312,
+"pr": "289",
+"chars": 1681,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 63:  Avoid Blocking the asyncio Event Loop to"
+},
+{
+"c": "h3",
+"t": "Maximize Responsiveness"
+}
+],
+"blank": false
+},
+{
+"p": 313,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 313,
+"pr": "290",
+"chars": 1458,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 314,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 314,
+"pr": "291",
+"chars": 1323,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 315,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 315,
+"pr": "292",
+"chars": 2045,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 64:  Consider concurrent.futures for True"
+},
+{
+"c": "h3",
+"t": "Parallelism"
+}
+],
+"blank": false
+},
+{
+"p": 316,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 316,
+"pr": "293",
+"chars": 2166,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 317,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 317,
+"pr": "294",
+"chars": 1070,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 318,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 318,
+"pr": "295",
+"chars": 1304,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 319,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 319,
+"pr": "296",
+"chars": 2348,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 320,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 320,
+"pr": "297",
+"chars": 761,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 321,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 321,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 322,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 322,
+"pr": "8",
+"chars": 1610,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "8"
+},
+{
+"c": "h1",
+"t": "Robustness and"
+},
+{
+"c": "h1",
+"t": "Performance"
+},
+{
+"c": "h3",
+"t": "Item 65:  Take Advantage of Each Block in try/except"
+},
+{
+"c": "h3",
+"t": "/else/finally"
+}
+],
+"blank": false
+},
+{
+"p": 323,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 323,
+"pr": "300",
+"chars": 1362,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "else Blocks"
+}
+],
+"blank": false
+},
+{
+"p": 324,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 324,
+"pr": "301",
+"chars": 1397,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 325,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 325,
+"pr": "302",
+"chars": 1332,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Everything Together"
+}
+],
+"blank": false
+},
+{
+"p": 326,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 326,
+"pr": "303",
+"chars": 1142,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 327,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 327,
+"pr": "304",
+"chars": 1491,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 66:  Consider contextlib and with Statements for"
+},
+{
+"c": "h3",
+"t": "Reusable try/finally Behavior"
+}
+],
+"blank": false
+},
+{
+"p": 328,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 328,
+"pr": "305",
+"chars": 1483,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 329,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 329,
+"pr": "306",
+"chars": 1429,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 330,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 330,
+"pr": "307",
+"chars": 1883,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 331,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 331,
+"pr": "308",
+"chars": 1741,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 67: Use datetime Instead of time for Local Clocks"
+}
+],
+"blank": false
+},
+{
+"p": 332,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 332,
+"pr": "309",
+"chars": 1917,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 333,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 333,
+"pr": "310",
+"chars": 1895,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 334,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 334,
+"pr": "311",
+"chars": 1655,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 335,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 335,
+"pr": "312",
+"chars": 1429,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 68: Make pickle Reliable with copyreg"
+}
+],
+"blank": false
+},
+{
+"p": 336,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 336,
+"pr": "313",
+"chars": 1646,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 337,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 337,
+"pr": "314",
+"chars": 1592,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 338,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 338,
+"pr": "315",
+"chars": 1602,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 339,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 339,
+"pr": "316",
+"chars": 1901,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 340,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 340,
+"pr": "317",
+"chars": 1509,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 341,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 341,
+"pr": "318",
+"chars": 1544,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 342,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 342,
+"pr": "319",
+"chars": 1938,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 69: Use decimal When Precision Is Paramount"
+}
+],
+"blank": false
+},
+{
+"p": 343,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 343,
+"pr": "320",
+"chars": 1369,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 344,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 344,
+"pr": "321",
+"chars": 1459,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 345,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 345,
+"pr": "322",
+"chars": 1874,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 70: Profile Before Optimizing"
+}
+],
+"blank": false
+},
+{
+"p": 346,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 346,
+"pr": "323",
+"chars": 1690,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 347,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 347,
+"pr": "324",
+"chars": 2027,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 348,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 348,
+"pr": "325",
+"chars": 1660,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 70: Profile Before Optimizing"
+},
+{
+"c": "h3",
+"t": "325"
+},
+{
+"c": "h2",
+"t": "Sometimes when you’re profiling an entire program, you might find"
+},
+{
+"c": "h2",
+"t": "that a common utility function is responsible for the majority of exe-"
+},
+{
+"c": "h2",
+"t": "cution time. The default output from the profiler makes such a situ-"
+},
+{
+"c": "h2",
+"t": "ation difficult to understand because it doesn’t show that the utility"
+}
+],
+"blank": false
+},
+{
+"p": 349,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 349,
+"pr": "326",
+"chars": 2000,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 71: Prefer deque for Producer–Consumer Queues"
+}
+],
+"blank": false
+},
+{
+"p": 350,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 350,
+"pr": "327",
+"chars": 1582,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 351,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 351,
+"pr": "328",
+"chars": 1766,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 352,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 352,
+"pr": "329",
+"chars": 1067,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 353,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 353,
+"pr": "330",
+"chars": 1218,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 354,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 354,
+"pr": "331",
+"chars": 1716,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 355,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 355,
+"pr": "332",
+"chars": 941,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 356,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 356,
+"pr": "333",
+"chars": 1278,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 357,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 357,
+"pr": "334",
+"chars": 1730,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 72:  Consider Searching Sorted Sequences"
+},
+{
+"c": "h3",
+"t": "with bisect"
+}
+],
+"blank": false
+},
+{
+"p": 358,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 358,
+"pr": "335",
+"chars": 1197,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 359,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 359,
+"pr": "336",
+"chars": 1996,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 73: Know How to Use heapq for Priority Queues"
+}
+],
+"blank": false
+},
+{
+"p": 360,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 360,
+"pr": "337",
+"chars": 1198,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 361,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 361,
+"pr": "338",
+"chars": 1432,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 362,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 362,
+"pr": "339",
+"chars": 933,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 363,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 363,
+"pr": "340",
+"chars": 1185,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 364,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 364,
+"pr": "341",
+"chars": 1932,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 365,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 365,
+"pr": "342",
+"chars": 1362,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 366,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 366,
+"pr": "343",
+"chars": 1049,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 367,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 367,
+"pr": "344",
+"chars": 1258,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 368,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 368,
+"pr": "345",
+"chars": 1668,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 369,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 369,
+"pr": "346",
+"chars": 1898,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 74:  Consider memoryview and bytearray for"
+},
+{
+"c": "h3",
+"t": "Zero-Copy Interactions with bytes"
+}
+],
+"blank": false
+},
+{
+"p": 370,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 370,
+"pr": "347",
+"chars": 1709,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 371,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 371,
+"pr": "348",
+"chars": 2025,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 372,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 372,
+"pr": "349",
+"chars": 1842,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 373,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 373,
+"pr": "350",
+"chars": 1482,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 374,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 374,
+"pr": "351",
+"chars": 1713,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 375,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 375,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 376,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 376,
+"pr": "9",
+"chars": 1931,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "9"
+},
+{
+"c": "h1",
+"t": "Testing and"
+},
+{
+"c": "h1",
+"t": "Debugging"
+}
+],
+"blank": false
+},
+{
+"p": 377,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 377,
+"pr": "354",
+"chars": 1658,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 75: Use repr Strings for Debugging Output"
+}
+],
+"blank": false
+},
+{
+"p": 378,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 378,
+"pr": "355",
+"chars": 1256,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 379,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 379,
+"pr": "356",
+"chars": 1231,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 380,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 380,
+"pr": "357",
+"chars": 1506,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 76:  Verify Related Behaviors in TestCase"
+},
+{
+"c": "h3",
+"t": "Subclasses"
+}
+],
+"blank": false
+},
+{
+"p": 381,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 381,
+"pr": "358",
+"chars": 1314,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 382,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 382,
+"pr": "359",
+"chars": 1754,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 383,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 383,
+"pr": "360",
+"chars": 1429,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 384,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 384,
+"pr": "361",
+"chars": 1234,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 385,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 385,
+"pr": "362",
+"chars": 1048,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 386,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 386,
+"pr": "363",
+"chars": 1696,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 387,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 387,
+"pr": "364",
+"chars": 1469,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Note"
+},
+{
+"c": "h3",
+"t": "Things to Remember"
+}
+],
+"blank": false
+},
+{
+"p": 388,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 388,
+"pr": "365",
+"chars": 1715,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 77:  Isolate Tests from Each Other with setUp,"
+},
+{
+"c": "h3",
+"t": "tearDown, setUpModule, and tearDownModule"
+}
+],
+"blank": false
+},
+{
+"p": 389,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 389,
+"pr": "366",
+"chars": 1404,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 390,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 390,
+"pr": "367",
+"chars": 1518,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 78:  Use Mocks to Test Code with Complex"
+},
+{
+"c": "h3",
+"t": "Dependencies"
+}
+],
+"blank": false
+},
+{
+"p": 391,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 391,
+"pr": "368",
+"chars": 1866,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 392,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 392,
+"pr": "369",
+"chars": 1902,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 393,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 393,
+"pr": "370",
+"chars": 1410,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 394,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 394,
+"pr": "371",
+"chars": 1637,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 395,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 395,
+"pr": "372",
+"chars": 1313,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 396,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 396,
+"pr": "373",
+"chars": 1939,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 397,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 397,
+"pr": "374",
+"chars": 1260,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 398,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 398,
+"pr": "375",
+"chars": 1971,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 79:  Encapsulate Dependencies to Facilitate"
+},
+{
+"c": "h3",
+"t": "Mocking and Testing"
+}
+],
+"blank": false
+},
+{
+"p": 399,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 399,
+"pr": "376",
+"chars": 1545,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 400,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 400,
+"pr": "377",
+"chars": 1455,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 401,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 401,
+"pr": "378",
+"chars": 1679,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 402,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 402,
+"pr": "379",
+"chars": 1595,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 80: Consider Interactive Debugging with pdb"
+}
+],
+"blank": false
+},
+{
+"p": 403,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 403,
+"pr": "380",
+"chars": 1626,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 404,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 404,
+"pr": "381",
+"chars": 2100,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 405,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 405,
+"pr": "382",
+"chars": 1379,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 406,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 406,
+"pr": "383",
+"chars": 1673,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 407,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 407,
+"pr": "384",
+"chars": 1825,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 81:  Use tracemalloc to Understand Memory"
+},
+{
+"c": "h3",
+"t": "Usage and Leaks"
+}
+],
+"blank": false
+},
+{
+"p": 408,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 408,
+"pr": "385",
+"chars": 967,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 409,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 409,
+"pr": "386",
+"chars": 1663,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 410,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 410,
+"pr": "387",
+"chars": 1307,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 411,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 411,
+"pr": null,
+"chars": 34,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 412,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 412,
+"pr": "10",
+"chars": 1604,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "10"
+},
+{
+"c": "h1",
+"t": "Collaboration"
+},
+{
+"c": "h3",
+"t": "Item 82:  Know Where to Find Community-Built"
+},
+{
+"c": "h3",
+"t": "Modules"
+}
+],
+"blank": false
+},
+{
+"p": 413,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 413,
+"pr": "390",
+"chars": 1923,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 83:  Use Virtual Environments for Isolated and"
+},
+{
+"c": "h3",
+"t": "Reproducible Dependencies"
+}
+],
+"blank": false
+},
+{
+"p": 414,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 414,
+"pr": "391",
+"chars": 2143,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 415,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 415,
+"pr": "392",
+"chars": 1992,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 416,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 416,
+"pr": "393",
+"chars": 1651,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 417,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 417,
+"pr": "394",
+"chars": 1480,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 418,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 418,
+"pr": "395",
+"chars": 1660,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 419,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 419,
+"pr": "396",
+"chars": 1816,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 84:  Write Docstrings for Every Function,"
+},
+{
+"c": "h3",
+"t": "Class, and Module"
+}
+],
+"blank": false
+},
+{
+"p": 420,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 420,
+"pr": "397",
+"chars": 2303,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 421,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 421,
+"pr": "398",
+"chars": 1677,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 422,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 422,
+"pr": "399",
+"chars": 1686,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 423,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 423,
+"pr": "400",
+"chars": 2059,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 424,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 424,
+"pr": "401",
+"chars": 1787,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 85:  Use Packages to Organize Modules and"
+},
+{
+"c": "h3",
+"t": "Provide Stable APIs"
+}
+],
+"blank": false
+},
+{
+"p": 425,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 425,
+"pr": "402",
+"chars": 1699,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 426,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 426,
+"pr": "403",
+"chars": 1921,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 427,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 427,
+"pr": "404",
+"chars": 1819,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 428,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 428,
+"pr": null,
+"chars": 1942,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Beware of import *"
+}
+],
+"blank": false
+},
+{
+"p": 429,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 429,
+"pr": "406",
+"chars": 2268,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 86:  Consider Module-Scoped Code to Configure"
+},
+{
+"c": "h3",
+"t": "Deployment Environments"
+}
+],
+"blank": false
+},
+{
+"p": 430,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 430,
+"pr": "407",
+"chars": 1434,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 431,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 431,
+"pr": "408",
+"chars": 1551,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 87:  Define a Root Exception to Insulate Callers"
+},
+{
+"c": "h3",
+"t": "from APIs"
+}
+],
+"blank": false
+},
+{
+"p": 432,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 432,
+"pr": "409",
+"chars": 1617,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 433,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 433,
+"pr": "410",
+"chars": 2106,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 434,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 434,
+"pr": "411",
+"chars": 1376,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 435,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 435,
+"pr": "412",
+"chars": 1399,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 436,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 436,
+"pr": "413",
+"chars": 1576,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 88: Know How to Break Circular Dependencies"
+}
+],
+"blank": false
+},
+{
+"p": 437,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 437,
+"pr": "414",
+"chars": 1245,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 438,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 438,
+"pr": "415",
+"chars": 1925,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 439,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 439,
+"pr": "416",
+"chars": 1174,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 440,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 440,
+"pr": "417",
+"chars": 1391,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 441,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 441,
+"pr": "418",
+"chars": 1761,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 89:  Consider warnings to Refactor and"
+},
+{
+"c": "h3",
+"t": "Migrate Usage"
+}
+],
+"blank": false
+},
+{
+"p": 442,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 442,
+"pr": "419",
+"chars": 1813,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 443,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 443,
+"pr": "420",
+"chars": 1591,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 444,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 444,
+"pr": "421",
+"chars": 1363,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 445,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 445,
+"pr": "422",
+"chars": 1607,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 446,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 446,
+"pr": "423",
+"chars": 1468,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 447,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 447,
+"pr": "424",
+"chars": 1654,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 448,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 448,
+"pr": "425",
+"chars": 2049,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Item 90:  Consider Static Analysis via typing to"
+},
+{
+"c": "h3",
+"t": "Obviate Bugs"
+}
+],
+"blank": false
+},
+{
+"p": 449,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 449,
+"pr": "426",
+"chars": 2275,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 450,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 450,
+"pr": "427",
+"chars": 1437,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 451,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 451,
+"pr": "428",
+"chars": 888,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 452,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 452,
+"pr": "429",
+"chars": 1240,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 453,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 453,
+"pr": "430",
+"chars": 1347,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 454,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 454,
+"pr": "431",
+"chars": 1435,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 455,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 455,
+"pr": "432",
+"chars": 1412,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 456,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 456,
+"pr": "433",
+"chars": 2189,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 457,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 457,
+"pr": "434",
+"chars": 467,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 458,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 458,
+"pr": null,
+"chars": 1562,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Index"
+},
+{
+"c": "h3",
+"t": "Symbols"
+},
+{
+"c": "h3",
+"t": "A"
+}
+],
+"blank": false
+},
+{
+"p": 459,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 459,
+"pr": "436",
+"chars": 1949,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "B"
+},
+{
+"c": "h3",
+"t": "C"
+}
+],
+"blank": false
+},
+{
+"p": 460,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 460,
+"pr": "437",
+"chars": 1971,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "D"
+}
+],
+"blank": false
+},
+{
+"p": 461,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 461,
+"pr": "438",
+"chars": 1987,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "E"
+},
+{
+"c": "h3",
+"t": "F"
+}
+],
+"blank": false
+},
+{
+"p": 462,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 462,
+"pr": "439",
+"chars": 2074,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "G"
+},
+{
+"c": "h3",
+"t": "H"
+},
+{
+"c": "h3",
+"t": "I"
+}
+],
+"blank": false
+},
+{
+"p": 463,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 463,
+"pr": "440",
+"chars": 2003,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "J"
+},
+{
+"c": "h3",
+"t": "K"
+},
+{
+"c": "h3",
+"t": "L"
+},
+{
+"c": "h3",
+"t": "M"
+}
+],
+"blank": false
+},
+{
+"p": 464,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 464,
+"pr": "441",
+"chars": 1991,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "N"
+},
+{
+"c": "h3",
+"t": "O"
+},
+{
+"c": "h3",
+"t": "P"
+}
+],
+"blank": false
+},
+{
+"p": 465,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 465,
+"pr": "442",
+"chars": 1830,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Q"
+},
+{
+"c": "h3",
+"t": "R"
+},
+{
+"c": "h3",
+"t": "S"
+}
+],
+"blank": false
+},
+{
+"p": 466,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 466,
+"pr": "443",
+"chars": 1934,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "T"
+}
+],
+"blank": false
+},
+{
+"p": 467,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 467,
+"pr": "444",
+"chars": 1171,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "U"
+},
+{
+"c": "h3",
+"t": "V"
+},
+{
+"c": "h3",
+"t": "W"
+},
+{
+"c": "h3",
+"t": "Y"
+},
+{
+"c": "h3",
+"t": "Z"
+}
+],
+"blank": false
+},
+{
+"p": 468,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 468,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 469,
+"f": "Effective-Python/Effective-Python.pdf",
+"fp": 469,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+}
+],
+"tocSource": "merged-per-file-with-offset"
+}

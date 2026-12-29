@@ -1,0 +1,3925 @@
+{
+"book": "B2",
+"title": "Fluent Python, 2nd ed. (Early Release chunks)",
+"pages": 1390,
+"chapterLevel": 1,
+"nodes": [
+{
+"level": 1,
+"title": "Preface",
+"start": 6,
+"end": 19,
+"children": [
+{
+"level": 2,
+"title": "Who This Book Is For",
+"start": 7,
+"end": 7,
+"children": []
+},
+{
+"level": 2,
+"title": "Who This Book Is Not For",
+"start": 8,
+"end": 8,
+"children": []
+},
+{
+"level": 2,
+"title": "How This Book Is Organized",
+"start": 9,
+"end": 11,
+"children": []
+},
+{
+"level": 2,
+"title": "Hands-On Approach",
+"start": 12,
+"end": 12,
+"children": []
+},
+{
+"level": 2,
+"title": "Hardware Used for Timings",
+"start": 13,
+"end": 13,
+"children": []
+},
+{
+"level": 2,
+"title": "Soapbox: My Personal Perspective",
+"start": 13,
+"end": 13,
+"children": []
+},
+{
+"level": 2,
+"title": "Python Jargon",
+"start": 14,
+"end": 14,
+"children": []
+},
+{
+"level": 2,
+"title": "Python Version Covered",
+"start": 14,
+"end": 14,
+"children": []
+},
+{
+"level": 2,
+"title": "Conventions Used in This Book",
+"start": 14,
+"end": 14,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Code Examples",
+"start": 15,
+"end": 15,
+"children": []
+},
+{
+"level": 2,
+"title": "How to Contact Us",
+"start": 16,
+"end": 16,
+"children": []
+},
+{
+"level": 2,
+"title": "Acknowledgments",
+"start": 17,
+"end": 19,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "I. Prologue",
+"start": 20,
+"end": 20,
+"children": []
+},
+{
+"level": 1,
+"title": "1. The Python Data Model",
+"start": 21,
+"end": 50,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 23,
+"end": 23,
+"children": []
+},
+{
+"level": 2,
+"title": "A Pythonic Card Deck",
+"start": 24,
+"end": 27,
+"children": []
+},
+{
+"level": 2,
+"title": "How Special Methods Are Used",
+"start": 28,
+"end": 38,
+"children": [
+{
+"level": 3,
+"title": "Emulating Numeric Types",
+"start": 29,
+"end": 32,
+"children": []
+},
+{
+"level": 3,
+"title": "String Representation",
+"start": 33,
+"end": 34,
+"children": []
+},
+{
+"level": 3,
+"title": "Boolean Value of a Custom Type",
+"start": 35,
+"end": 38,
+"children": []
+},
+{
+"level": 3,
+"title": "Collection API",
+"start": 35,
+"end": 38,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Overview of Special Methods",
+"start": 39,
+"end": 44,
+"children": []
+},
+{
+"level": 2,
+"title": "Why len Is Not a Method",
+"start": 45,
+"end": 45,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 46,
+"end": 46,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 47,
+"end": 50,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "II. Data Structures",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 1,
+"title": "2. An Array of Sequences",
+"start": 52,
+"end": 140,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 53,
+"end": 53,
+"children": []
+},
+{
+"level": 2,
+"title": "Overview of Built-In Sequences",
+"start": 54,
+"end": 57,
+"children": []
+},
+{
+"level": 2,
+"title": "List Comprehensions and Generator Expressions",
+"start": 58,
+"end": 65,
+"children": [
+{
+"level": 3,
+"title": "List Comprehensions and Readability",
+"start": 58,
+"end": 61,
+"children": []
+},
+{
+"level": 3,
+"title": "Listcomps Versus map and filter",
+"start": 62,
+"end": 64,
+"children": []
+},
+{
+"level": 3,
+"title": "Cartesian Products",
+"start": 62,
+"end": 64,
+"children": []
+},
+{
+"level": 3,
+"title": "Generator Expressions",
+"start": 65,
+"end": 65,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Tuples Are Not Just Immutable Lists",
+"start": 66,
+"end": 77,
+"children": [
+{
+"level": 3,
+"title": "Tuples as Records",
+"start": 67,
+"end": 68,
+"children": []
+},
+{
+"level": 3,
+"title": "Tuples as Immutable Lists",
+"start": 69,
+"end": 72,
+"children": []
+},
+{
+"level": 3,
+"title": "Comparing Tuple and List Methods",
+"start": 73,
+"end": 77,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Unpacking sequences and iterables",
+"start": 78,
+"end": 81,
+"children": [
+{
+"level": 3,
+"title": "Using * to grab excess items",
+"start": 79,
+"end": 79,
+"children": []
+},
+{
+"level": 3,
+"title": "Unpacking with * in function calls and sequence literals",
+"start": 80,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "Nested Unpacking",
+"start": 81,
+"end": 81,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Pattern Matching with Sequences",
+"start": 82,
+"end": 91,
+"children": [
+{
+"level": 3,
+"title": "Pattern Matching Sequences in an Interpreter",
+"start": 85,
+"end": 91,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Slicing",
+"start": 92,
+"end": 96,
+"children": [
+{
+"level": 3,
+"title": "Why Slices and Range Exclude the Last Item",
+"start": 92,
+"end": 92,
+"children": []
+},
+{
+"level": 3,
+"title": "Slice Objects",
+"start": 93,
+"end": 94,
+"children": []
+},
+{
+"level": 3,
+"title": "Multidimensional Slicing and Ellipsis",
+"start": 95,
+"end": 95,
+"children": []
+},
+{
+"level": 3,
+"title": "Assigning to Slices",
+"start": 96,
+"end": 96,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using + and * with Sequences",
+"start": 97,
+"end": 103,
+"children": [
+{
+"level": 3,
+"title": "Building Lists of Lists",
+"start": 98,
+"end": 98,
+"children": []
+},
+{
+"level": 3,
+"title": "Augmented Assignment with Sequences",
+"start": 99,
+"end": 100,
+"children": []
+},
+{
+"level": 3,
+"title": "A += Assignment Puzzler",
+"start": 101,
+"end": 103,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "list.sort versus the sorted Built-In",
+"start": 104,
+"end": 106,
+"children": []
+},
+{
+"level": 2,
+"title": "When a List Is Not the Answer",
+"start": 107,
+"end": 130,
+"children": [
+{
+"level": 3,
+"title": "Arrays",
+"start": 108,
+"end": 116,
+"children": []
+},
+{
+"level": 3,
+"title": "Memory Views",
+"start": 117,
+"end": 118,
+"children": []
+},
+{
+"level": 3,
+"title": "NumPy",
+"start": 119,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "Deques and Other Queues",
+"start": 123,
+"end": 130,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 131,
+"end": 132,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 133,
+"end": 140,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "3. Dictionaries and Sets",
+"start": 141,
+"end": 201,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 142,
+"end": 142,
+"children": []
+},
+{
+"level": 2,
+"title": "Modern dict Syntax",
+"start": 143,
+"end": 147,
+"children": [
+{
+"level": 3,
+"title": "dict Comprehensions",
+"start": 143,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Unpacking Mappings",
+"start": 144,
+"end": 144,
+"children": []
+},
+{
+"level": 3,
+"title": "Merging Mappings with |",
+"start": 145,
+"end": 145,
+"children": []
+},
+{
+"level": 3,
+"title": "Pattern Matching with Mappings",
+"start": 146,
+"end": 147,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Standard API of Mapping Types",
+"start": 148,
+"end": 158,
+"children": [
+{
+"level": 3,
+"title": "What is Hashable",
+"start": 150,
+"end": 150,
+"children": []
+},
+{
+"level": 3,
+"title": "Overview of Common Mapping Methods",
+"start": 151,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Inserting or Updating Mutable Values",
+"start": 156,
+"end": 158,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Automatic Handling of Missing Keys",
+"start": 159,
+"end": 163,
+"children": [
+{
+"level": 3,
+"title": "defaultdict: Another Take on Missing Keys",
+"start": 159,
+"end": 160,
+"children": []
+},
+{
+"level": 3,
+"title": "The __missing__ Method",
+"start": 161,
+"end": 163,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Variations of dict",
+"start": 164,
+"end": 169,
+"children": [
+{
+"level": 3,
+"title": "collections.OrderedDict",
+"start": 164,
+"end": 164,
+"children": []
+},
+{
+"level": 3,
+"title": "collections.ChainMap",
+"start": 165,
+"end": 165,
+"children": []
+},
+{
+"level": 3,
+"title": "collections.Counter",
+"start": 166,
+"end": 166,
+"children": []
+},
+{
+"level": 3,
+"title": "shelve.Shelf",
+"start": 167,
+"end": 167,
+"children": []
+},
+{
+"level": 3,
+"title": "Subclassing UserDict Instead of dict",
+"start": 168,
+"end": 169,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Immutable Mappings",
+"start": 170,
+"end": 170,
+"children": []
+},
+{
+"level": 2,
+"title": "Dictionary views",
+"start": 171,
+"end": 172,
+"children": []
+},
+{
+"level": 2,
+"title": "Practical Consequences of How dict Works",
+"start": 173,
+"end": 173,
+"children": []
+},
+{
+"level": 2,
+"title": "Set Theory",
+"start": 174,
+"end": 177,
+"children": [
+{
+"level": 3,
+"title": "Set Literals",
+"start": 176,
+"end": 176,
+"children": []
+},
+{
+"level": 3,
+"title": "Set Comprehensions",
+"start": 177,
+"end": 177,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Practical Consequences of How Sets Work",
+"start": 178,
+"end": 189,
+"children": [
+{
+"level": 3,
+"title": "Set Operations",
+"start": 179,
+"end": 189,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Set operations on dict views",
+"start": 190,
+"end": 194,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 195,
+"end": 196,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 197,
+"end": 201,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "4. Text Versus Bytes",
+"start": 202,
+"end": 265,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 203,
+"end": 203,
+"children": []
+},
+{
+"level": 2,
+"title": "Character Issues",
+"start": 204,
+"end": 205,
+"children": []
+},
+{
+"level": 2,
+"title": "Byte Essentials",
+"start": 206,
+"end": 208,
+"children": []
+},
+{
+"level": 2,
+"title": "Basic Encoders/Decoders",
+"start": 209,
+"end": 212,
+"children": []
+},
+{
+"level": 2,
+"title": "Understanding Encode/Decode Problems",
+"start": 213,
+"end": 220,
+"children": [
+{
+"level": 3,
+"title": "Coping with UnicodeEncodeError",
+"start": 213,
+"end": 214,
+"children": []
+},
+{
+"level": 3,
+"title": "Coping with UnicodeDecodeError",
+"start": 215,
+"end": 215,
+"children": []
+},
+{
+"level": 3,
+"title": "SyntaxError When Loading Modules with Unexpected Encoding",
+"start": 216,
+"end": 216,
+"children": []
+},
+{
+"level": 3,
+"title": "How to Discover the Encoding of a Byte Sequence",
+"start": 217,
+"end": 218,
+"children": []
+},
+{
+"level": 3,
+"title": "BOM: A Useful Gremlin",
+"start": 219,
+"end": 220,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Handling Text Files",
+"start": 221,
+"end": 232,
+"children": [
+{
+"level": 3,
+"title": "Beware of Encoding Defaults",
+"start": 225,
+"end": 232,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Normalizing Unicode for Reliable Comparisons",
+"start": 233,
+"end": 243,
+"children": [
+{
+"level": 3,
+"title": "Case Folding",
+"start": 237,
+"end": 237,
+"children": []
+},
+{
+"level": 3,
+"title": "Utility Functions for Normalized Text Matching",
+"start": 238,
+"end": 238,
+"children": []
+},
+{
+"level": 3,
+"title": "Extreme “Normalization”: Taking Out Diacritics",
+"start": 239,
+"end": 243,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Sorting Unicode Text",
+"start": 244,
+"end": 246,
+"children": [
+{
+"level": 3,
+"title": "Sorting with the Unicode Collation Algorithm",
+"start": 246,
+"end": 246,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The Unicode Database",
+"start": 247,
+"end": 252,
+"children": [
+{
+"level": 3,
+"title": "Finding characters by name",
+"start": 247,
+"end": 249,
+"children": []
+},
+{
+"level": 3,
+"title": "Numeric meaning of characters",
+"start": 250,
+"end": 252,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Dual-Mode str and bytes APIs",
+"start": 253,
+"end": 256,
+"children": [
+{
+"level": 3,
+"title": "str Versus bytes in Regular Expressions",
+"start": 253,
+"end": 254,
+"children": []
+},
+{
+"level": 3,
+"title": "str Versus bytes in os Functions",
+"start": 255,
+"end": 256,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 257,
+"end": 258,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 259,
+"end": 265,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "5. Data Class Builders",
+"start": 266,
+"end": 276,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 267,
+"end": 276,
+"children": []
+},
+{
+"level": 2,
+"title": "Overview of data class builders",
+"start": 267,
+"end": 276,
+"children": [
+{
+"level": 3,
+"title": "Main features",
+"start": 271,
+"end": 276,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Classic Named Tuples",
+"start": 277,
+"end": 277,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "5. Data Class Builders",
+"start": 277,
+"end": 323,
+"children": [
+{
+"level": 2,
+"title": "Typed Named Tuples",
+"start": 282,
+"end": 282,
+"children": []
+},
+{
+"level": 2,
+"title": "Type hints 101",
+"start": 283,
+"end": 289,
+"children": [
+{
+"level": 3,
+"title": "No runtime effect",
+"start": 283,
+"end": 283,
+"children": []
+},
+{
+"level": 3,
+"title": "Variable annotation syntax",
+"start": 284,
+"end": 284,
+"children": []
+},
+{
+"level": 3,
+"title": "The meaning of variable annotations",
+"start": 285,
+"end": 289,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "More about @dataclass",
+"start": 290,
+"end": 307,
+"children": [
+{
+"level": 3,
+"title": "Field options",
+"start": 294,
+"end": 299,
+"children": []
+},
+{
+"level": 3,
+"title": "Post-init processing",
+"start": 300,
+"end": 302,
+"children": []
+},
+{
+"level": 3,
+"title": "Typed class attributes",
+"start": 303,
+"end": 303,
+"children": []
+},
+{
+"level": 3,
+"title": "Initialization variables that are not fields",
+"start": 304,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "@dataclass Example: Dublin Core Resource Record",
+"start": 305,
+"end": 307,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Data class as a code smell",
+"start": 308,
+"end": 311,
+"children": [
+{
+"level": 3,
+"title": "Data class as scaffolding",
+"start": 311,
+"end": 311,
+"children": []
+},
+{
+"level": 3,
+"title": "Data class as intermediate representation",
+"start": 311,
+"end": 311,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Pattern Matching Class Instances",
+"start": 312,
+"end": 315,
+"children": [
+{
+"level": 3,
+"title": "Simple Class Patterns",
+"start": 312,
+"end": 312,
+"children": []
+},
+{
+"level": 3,
+"title": "Keyword Class Patterns",
+"start": 313,
+"end": 314,
+"children": []
+},
+{
+"level": 3,
+"title": "Positional Class Patterns",
+"start": 315,
+"end": 315,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 316,
+"end": 317,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 318,
+"end": 323,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "6. Object References, Mutability, and Recycling",
+"start": 324,
+"end": 359,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 325,
+"end": 325,
+"children": []
+},
+{
+"level": 2,
+"title": "Variables Are Not Boxes",
+"start": 326,
+"end": 328,
+"children": []
+},
+{
+"level": 2,
+"title": "Identity, Equality, and Aliases",
+"start": 329,
+"end": 333,
+"children": [
+{
+"level": 3,
+"title": "Choosing Between == and is",
+"start": 332,
+"end": 332,
+"children": []
+},
+{
+"level": 3,
+"title": "The Relative Immutability of Tuples",
+"start": 333,
+"end": 333,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Copies Are Shallow by Default",
+"start": 334,
+"end": 339,
+"children": [
+{
+"level": 3,
+"title": "Deep and Shallow Copies of Arbitrary Objects",
+"start": 338,
+"end": 339,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Function Parameters as References",
+"start": 340,
+"end": 346,
+"children": [
+{
+"level": 3,
+"title": "Mutable Types as Parameter Defaults: Bad Idea",
+"start": 341,
+"end": 343,
+"children": []
+},
+{
+"level": 3,
+"title": "Defensive Programming with Mutable Parameters",
+"start": 344,
+"end": 346,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "del and Garbage Collection",
+"start": 347,
+"end": 349,
+"children": []
+},
+{
+"level": 2,
+"title": "Tricks Python Plays with Immutables",
+"start": 350,
+"end": 351,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 352,
+"end": 353,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 354,
+"end": 359,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "III. Functions as Objects",
+"start": 360,
+"end": 360,
+"children": []
+},
+{
+"level": 1,
+"title": "7. Functions as First-Class Objects",
+"start": 361,
+"end": 388,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 362,
+"end": 362,
+"children": []
+},
+{
+"level": 2,
+"title": "Treating a Function Like an Object",
+"start": 363,
+"end": 363,
+"children": []
+},
+{
+"level": 2,
+"title": "Higher-Order Functions",
+"start": 364,
+"end": 367,
+"children": [
+{
+"level": 3,
+"title": "Modern Replacements for map, filter, and reduce",
+"start": 365,
+"end": 367,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Anonymous Functions",
+"start": 368,
+"end": 368,
+"children": []
+},
+{
+"level": 2,
+"title": "The Nine Flavors of Callable Objects",
+"start": 369,
+"end": 370,
+"children": []
+},
+{
+"level": 2,
+"title": "User-Defined Callable Types",
+"start": 371,
+"end": 372,
+"children": []
+},
+{
+"level": 2,
+"title": "From Positional to Keyword-Only Parameters",
+"start": 373,
+"end": 375,
+"children": [
+{
+"level": 3,
+"title": "Positional-only parameters",
+"start": 375,
+"end": 375,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Packages for Functional Programming",
+"start": 376,
+"end": 382,
+"children": [
+{
+"level": 3,
+"title": "The operator Module",
+"start": 376,
+"end": 380,
+"children": []
+},
+{
+"level": 3,
+"title": "Freezing Arguments with functools.partial",
+"start": 381,
+"end": 382,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 383,
+"end": 383,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 384,
+"end": 388,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "8. Type Hints in Functions",
+"start": 389,
+"end": 415,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 390,
+"end": 390,
+"children": []
+},
+{
+"level": 2,
+"title": "About gradual typing",
+"start": 391,
+"end": 391,
+"children": []
+},
+{
+"level": 2,
+"title": "Gradual typing in practice",
+"start": 392,
+"end": 398,
+"children": [
+{
+"level": 3,
+"title": "Starting with Mypy",
+"start": 393,
+"end": 393,
+"children": []
+},
+{
+"level": 3,
+"title": "Making Mypy More Strict",
+"start": 394,
+"end": 394,
+"children": []
+},
+{
+"level": 3,
+"title": "A Default Parameter Value",
+"start": 395,
+"end": 397,
+"children": []
+},
+{
+"level": 3,
+"title": "Using None as a default",
+"start": 398,
+"end": 398,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Types are defined by supported operations",
+"start": 399,
+"end": 405,
+"children": []
+},
+{
+"level": 2,
+"title": "Types usable in annotations",
+"start": 406,
+"end": 415,
+"children": [
+{
+"level": 3,
+"title": "The Any type",
+"start": 407,
+"end": 409,
+"children": []
+},
+{
+"level": 3,
+"title": "Simple types and classes",
+"start": 410,
+"end": 410,
+"children": []
+},
+{
+"level": 3,
+"title": "Optional and Union types",
+"start": 411,
+"end": 412,
+"children": []
+},
+{
+"level": 3,
+"title": "Generic collections",
+"start": 413,
+"end": 415,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "8. Type Hints in Functions",
+"start": 416,
+"end": 456,
+"children": [
+{
+"level": 2,
+"title": "Types usable in annotations",
+"start": 416,
+"end": 442,
+"children": [
+{
+"level": 3,
+"title": "Tuple types",
+"start": 418,
+"end": 421,
+"children": []
+},
+{
+"level": 3,
+"title": "Generic mappings",
+"start": 422,
+"end": 422,
+"children": []
+},
+{
+"level": 3,
+"title": "Abstract Base Classes",
+"start": 423,
+"end": 425,
+"children": []
+},
+{
+"level": 3,
+"title": "Iterable",
+"start": 426,
+"end": 427,
+"children": []
+},
+{
+"level": 3,
+"title": "Parameterized generics and TypeVar",
+"start": 428,
+"end": 433,
+"children": []
+},
+{
+"level": 3,
+"title": "Static Protocols",
+"start": 434,
+"end": 439,
+"children": []
+},
+{
+"level": 3,
+"title": "Callable",
+"start": 440,
+"end": 441,
+"children": []
+},
+{
+"level": 3,
+"title": "NoReturn",
+"start": 442,
+"end": 442,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Annotating positional-only and variadic parameters",
+"start": 443,
+"end": 443,
+"children": []
+},
+{
+"level": 2,
+"title": "Flawed Typing and Strong Testing",
+"start": 444,
+"end": 445,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter summary",
+"start": 446,
+"end": 447,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 448,
+"end": 456,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "9. Decorators and Closures",
+"start": 457,
+"end": 504,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 458,
+"end": 458,
+"children": []
+},
+{
+"level": 2,
+"title": "Decorators 101",
+"start": 459,
+"end": 460,
+"children": []
+},
+{
+"level": 2,
+"title": "When Python Executes Decorators",
+"start": 461,
+"end": 462,
+"children": []
+},
+{
+"level": 2,
+"title": "Registration decorators",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 2,
+"title": "Variable Scope Rules",
+"start": 464,
+"end": 467,
+"children": []
+},
+{
+"level": 2,
+"title": "Closures",
+"start": 468,
+"end": 471,
+"children": []
+},
+{
+"level": 2,
+"title": "The nonlocal Declaration",
+"start": 472,
+"end": 474,
+"children": []
+},
+{
+"level": 2,
+"title": "Implementing a Simple Decorator",
+"start": 475,
+"end": 477,
+"children": [
+{
+"level": 3,
+"title": "How It Works",
+"start": 476,
+"end": 477,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Decorators in the Standard Library",
+"start": 478,
+"end": 488,
+"children": [
+{
+"level": 3,
+"title": "Memoization with functools.cache",
+"start": 479,
+"end": 481,
+"children": []
+},
+{
+"level": 3,
+"title": "Using lru_cache",
+"start": 482,
+"end": 483,
+"children": []
+},
+{
+"level": 3,
+"title": "Single Dispatch Generic Functions",
+"start": 484,
+"end": 488,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Parameterized Decorators",
+"start": 489,
+"end": 496,
+"children": [
+{
+"level": 3,
+"title": "A Parameterized Registration Decorator",
+"start": 490,
+"end": 492,
+"children": []
+},
+{
+"level": 3,
+"title": "The Parameterized Clock Decorator",
+"start": 493,
+"end": 495,
+"children": []
+},
+{
+"level": 3,
+"title": "A class-based clock decorator",
+"start": 496,
+"end": 496,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 497,
+"end": 497,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 498,
+"end": 504,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "10. Design Patterns with First-Class Functions",
+"start": 505,
+"end": 532,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 506,
+"end": 506,
+"children": []
+},
+{
+"level": 2,
+"title": "Case Study: Refactoring Strategy",
+"start": 507,
+"end": 520,
+"children": [
+{
+"level": 3,
+"title": "Classic Strategy",
+"start": 507,
+"end": 512,
+"children": []
+},
+{
+"level": 3,
+"title": "Function-Oriented Strategy",
+"start": 513,
+"end": 516,
+"children": []
+},
+{
+"level": 3,
+"title": "Choosing the Best Strategy: Simple Approach",
+"start": 517,
+"end": 517,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding Strategies in a Module",
+"start": 518,
+"end": 520,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Decorator-Enhanced Strategy Pattern",
+"start": 521,
+"end": 522,
+"children": []
+},
+{
+"level": 2,
+"title": "The Command Pattern",
+"start": 523,
+"end": 525,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 526,
+"end": 526,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 527,
+"end": 532,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "IV. Classes and Protocols",
+"start": 533,
+"end": 533,
+"children": []
+},
+{
+"level": 1,
+"title": "11. A Pythonic Object",
+"start": 534,
+"end": 554,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 535,
+"end": 535,
+"children": []
+},
+{
+"level": 2,
+"title": "Object Representations",
+"start": 536,
+"end": 536,
+"children": []
+},
+{
+"level": 2,
+"title": "Vector Class Redux",
+"start": 537,
+"end": 540,
+"children": []
+},
+{
+"level": 2,
+"title": "An Alternative Constructor",
+"start": 541,
+"end": 541,
+"children": []
+},
+{
+"level": 2,
+"title": "classmethod Versus staticmethod",
+"start": 542,
+"end": 542,
+"children": []
+},
+{
+"level": 2,
+"title": "Formatted Displays",
+"start": 543,
+"end": 547,
+"children": []
+},
+{
+"level": 2,
+"title": "A Hashable Vector2d",
+"start": 548,
+"end": 550,
+"children": []
+},
+{
+"level": 2,
+"title": "Supporting Positional Patterns",
+"start": 551,
+"end": 552,
+"children": []
+},
+{
+"level": 2,
+"title": "Complete Listing of Vector2d, version 3",
+"start": 553,
+"end": 554,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "11. A Pythonic Object",
+"start": 555,
+"end": 577,
+"children": [
+{
+"level": 2,
+"title": "Private and “Protected” Attributes in Python",
+"start": 557,
+"end": 560,
+"children": []
+},
+{
+"level": 2,
+"title": "Saving Memory with __slots__",
+"start": 561,
+"end": 565,
+"children": [
+{
+"level": 3,
+"title": "Simple Measure of __slot__ Savings",
+"start": 564,
+"end": 565,
+"children": []
+},
+{
+"level": 3,
+"title": "Summarizing The Issues with __slots__",
+"start": 566,
+"end": 566,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Overriding Class Attributes",
+"start": 566,
+"end": 568,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 569,
+"end": 570,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 571,
+"end": 577,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "12. Writing Special Methods for Sequences",
+"start": 578,
+"end": 622,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 579,
+"end": 579,
+"children": []
+},
+{
+"level": 2,
+"title": "Vector: A User-Defined Sequence Type",
+"start": 579,
+"end": 579,
+"children": []
+},
+{
+"level": 2,
+"title": "Vector Take #1: Vector2d Compatible",
+"start": 580,
+"end": 583,
+"children": []
+},
+{
+"level": 2,
+"title": "Protocols and Duck Typing",
+"start": 584,
+"end": 585,
+"children": []
+},
+{
+"level": 2,
+"title": "Vector Take #2: A Sliceable Sequence",
+"start": 586,
+"end": 590,
+"children": [
+{
+"level": 3,
+"title": "How Slicing Works",
+"start": 587,
+"end": 588,
+"children": []
+},
+{
+"level": 3,
+"title": "A Slice-Aware __getitem__",
+"start": 589,
+"end": 590,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Vector Take #3: Dynamic Attribute Access",
+"start": 591,
+"end": 595,
+"children": []
+},
+{
+"level": 2,
+"title": "Vector Take #4: Hashing and a Faster ==",
+"start": 596,
+"end": 604,
+"children": []
+},
+{
+"level": 2,
+"title": "Vector Take #5: Formatting",
+"start": 605,
+"end": 613,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 614,
+"end": 615,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 616,
+"end": 622,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "13. Interfaces, Protocols, and ABCs",
+"start": 623,
+"end": 701,
+"children": [
+{
+"level": 2,
+"title": "The Typing Map",
+"start": 624,
+"end": 625,
+"children": []
+},
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 626,
+"end": 626,
+"children": []
+},
+{
+"level": 2,
+"title": "Two kinds of protocols",
+"start": 627,
+"end": 629,
+"children": []
+},
+{
+"level": 2,
+"title": "Programming ducks",
+"start": 630,
+"end": 638,
+"children": [
+{
+"level": 3,
+"title": "Python Digs Sequences",
+"start": 630,
+"end": 632,
+"children": []
+},
+{
+"level": 3,
+"title": "Monkey-Patching: Implementing a Protocol at Runtime",
+"start": 633,
+"end": 635,
+"children": []
+},
+{
+"level": 3,
+"title": "Defensive programming and “fail fast”",
+"start": 636,
+"end": 638,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Goose typing",
+"start": 639,
+"end": 672,
+"children": [
+{
+"level": 3,
+"title": "Subclassing an ABC",
+"start": 645,
+"end": 647,
+"children": []
+},
+{
+"level": 3,
+"title": "ABCs in the Standard Library",
+"start": 648,
+"end": 652,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining and Using an ABC",
+"start": 653,
+"end": 661,
+"children": []
+},
+{
+"level": 3,
+"title": "ABC Syntax Details",
+"start": 662,
+"end": 665,
+"children": []
+},
+{
+"level": 3,
+"title": "A Virtual Subclass of an ABC",
+"start": 666,
+"end": 668,
+"children": []
+},
+{
+"level": 3,
+"title": "Usage of register in Practice",
+"start": 669,
+"end": 669,
+"children": []
+},
+{
+"level": 3,
+"title": "Structural typing with ABCs",
+"start": 670,
+"end": 672,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Static protocols",
+"start": 673,
+"end": 690,
+"children": [
+{
+"level": 3,
+"title": "The typed double function",
+"start": 673,
+"end": 674,
+"children": []
+},
+{
+"level": 3,
+"title": "Runtime checkable static protocols",
+"start": 675,
+"end": 679,
+"children": []
+},
+{
+"level": 3,
+"title": "Supporting a static protocol",
+"start": 680,
+"end": 682,
+"children": []
+},
+{
+"level": 3,
+"title": "Designing a static protocol",
+"start": 683,
+"end": 685,
+"children": []
+},
+{
+"level": 3,
+"title": "Extending a protocol",
+"start": 686,
+"end": 686,
+"children": []
+},
+{
+"level": 3,
+"title": "Protocol naming conventions",
+"start": 687,
+"end": 690,
+"children": []
+},
+{
+"level": 3,
+"title": "The numbers ABCs and numeric protocols",
+"start": 687,
+"end": 690,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 691,
+"end": 692,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 693,
+"end": 701,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "14. Inheritance: For Good or For Worse",
+"start": 702,
+"end": 738,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 703,
+"end": 706,
+"children": []
+},
+{
+"level": 2,
+"title": "Subclassing Built-In Types Is Tricky",
+"start": 703,
+"end": 706,
+"children": []
+},
+{
+"level": 2,
+"title": "Multiple Inheritance and Method Resolution Order",
+"start": 707,
+"end": 715,
+"children": []
+},
+{
+"level": 2,
+"title": "Multiple Inheritance in the Real World",
+"start": 716,
+"end": 718,
+"children": []
+},
+{
+"level": 2,
+"title": "Coping with Multiple Inheritance",
+"start": 719,
+"end": 723,
+"children": [
+{
+"level": 3,
+"title": "1. Distinguish Interface Inheritance from Implementation Inheritance",
+"start": 720,
+"end": 720,
+"children": []
+},
+{
+"level": 3,
+"title": "2. Make Interfaces Explicit with ABCs",
+"start": 720,
+"end": 720,
+"children": []
+},
+{
+"level": 3,
+"title": "3. Use Mixins for Code Reuse",
+"start": 720,
+"end": 720,
+"children": []
+},
+{
+"level": 3,
+"title": "4. Make Mixins Explicit by Naming",
+"start": 721,
+"end": 721,
+"children": []
+},
+{
+"level": 3,
+"title": "5. An ABC May Also Be a Mixin; The Reverse Is Not True",
+"start": 721,
+"end": 721,
+"children": []
+},
+{
+"level": 3,
+"title": "6. Don’t Subclass from More Than One Concrete Class",
+"start": 721,
+"end": 721,
+"children": []
+},
+{
+"level": 3,
+"title": "7. Provide Aggregate Classes to Users",
+"start": 721,
+"end": 721,
+"children": []
+},
+{
+"level": 3,
+"title": "8. “Favor Object Composition Over Class Inheritance.”",
+"start": 722,
+"end": 722,
+"children": []
+},
+{
+"level": 3,
+"title": "Tkinter: The Good, the Bad, and the Ugly",
+"start": 723,
+"end": 723,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Modern Example: Mixins in Django Generic Views",
+"start": 724,
+"end": 730,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 731,
+"end": 732,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 733,
+"end": 738,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "15. More About Type Hints",
+"start": 739,
+"end": 797,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 740,
+"end": 746,
+"children": []
+},
+{
+"level": 2,
+"title": "Overloaded signatures",
+"start": 740,
+"end": 746,
+"children": [
+{
+"level": 3,
+"title": "Max Overload",
+"start": 742,
+"end": 746,
+"children": []
+},
+{
+"level": 3,
+"title": "Takeaways from Overloading max",
+"start": 747,
+"end": 747,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "TypedDict",
+"start": 747,
+"end": 757,
+"children": []
+},
+{
+"level": 2,
+"title": "Type Casting",
+"start": 758,
+"end": 760,
+"children": []
+},
+{
+"level": 2,
+"title": "Reading Type Hints at Runtime",
+"start": 761,
+"end": 764,
+"children": [
+{
+"level": 3,
+"title": "Problems with Annotations at Runtime",
+"start": 761,
+"end": 764,
+"children": []
+},
+{
+"level": 3,
+"title": "Dealing with the Problem",
+"start": 765,
+"end": 765,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Implementing a generic class",
+"start": 765,
+"end": 768,
+"children": [
+{
+"level": 3,
+"title": "Basic Jargon for Generic Types",
+"start": 768,
+"end": 768,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Variance",
+"start": 769,
+"end": 776,
+"children": [
+{
+"level": 3,
+"title": "An Invariant Dispenser",
+"start": 769,
+"end": 770,
+"children": []
+},
+{
+"level": 3,
+"title": "A Covariant Dispenser",
+"start": 771,
+"end": 771,
+"children": []
+},
+{
+"level": 3,
+"title": "A Contravariant Trash Can",
+"start": 772,
+"end": 773,
+"children": []
+},
+{
+"level": 3,
+"title": "Variance Review",
+"start": 774,
+"end": 776,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Implementing a generic static protocol",
+"start": 777,
+"end": 779,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter summary",
+"start": 780,
+"end": 781,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 782,
+"end": 797,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "16. Operator Overloading: Doing It Right",
+"start": 798,
+"end": 840,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 799,
+"end": 799,
+"children": []
+},
+{
+"level": 2,
+"title": "Operator Overloading 101",
+"start": 799,
+"end": 799,
+"children": []
+},
+{
+"level": 2,
+"title": "Unary Operators",
+"start": 800,
+"end": 803,
+"children": []
+},
+{
+"level": 2,
+"title": "Overloading + for Vector Addition",
+"start": 804,
+"end": 810,
+"children": []
+},
+{
+"level": 2,
+"title": "Overloading * for Scalar Multiplication",
+"start": 811,
+"end": 813,
+"children": []
+},
+{
+"level": 2,
+"title": "Using @ as an infix operator",
+"start": 814,
+"end": 814,
+"children": []
+},
+{
+"level": 2,
+"title": "Wrapping-up arithmetic operators",
+"start": 815,
+"end": 818,
+"children": []
+},
+{
+"level": 2,
+"title": "Rich Comparison Operators",
+"start": 819,
+"end": 826,
+"children": []
+},
+{
+"level": 2,
+"title": "Augmented Assignment Operators",
+"start": 827,
+"end": 831,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 832,
+"end": 833,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 834,
+"end": 840,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "17. Iterables, Iterators, and Generators",
+"start": 841,
+"end": 923,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 843,
+"end": 844,
+"children": []
+},
+{
+"level": 2,
+"title": "A Sequence of Words",
+"start": 843,
+"end": 844,
+"children": []
+},
+{
+"level": 2,
+"title": "Why Sequences Are Iterable: The iter Function",
+"start": 845,
+"end": 846,
+"children": []
+},
+{
+"level": 2,
+"title": "Iterables Versus Iterators",
+"start": 847,
+"end": 852,
+"children": []
+},
+{
+"level": 2,
+"title": "Sentence classes with __iter__",
+"start": 853,
+"end": 861,
+"children": [
+{
+"level": 3,
+"title": "Sentence Take #2: A Classic Iterator",
+"start": 853,
+"end": 855,
+"children": []
+},
+{
+"level": 3,
+"title": "Don’t make the iterable an iterator for itself",
+"start": 856,
+"end": 856,
+"children": []
+},
+{
+"level": 3,
+"title": "Sentence Take #3: A Generator Function",
+"start": 857,
+"end": 857,
+"children": []
+},
+{
+"level": 3,
+"title": "How a Generator Works",
+"start": 858,
+"end": 861,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Lazy sentences",
+"start": 862,
+"end": 865,
+"children": [
+{
+"level": 3,
+"title": "Sentence Take #4: Lazy Generator",
+"start": 863,
+"end": 863,
+"children": []
+},
+{
+"level": 3,
+"title": "Sentence Take #5: Lazy Generator Expression",
+"start": 864,
+"end": 865,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Generator Expressions: When to Use Them",
+"start": 866,
+"end": 866,
+"children": []
+},
+{
+"level": 2,
+"title": "Another Example: Arithmetic Progression Generator",
+"start": 867,
+"end": 871,
+"children": [
+{
+"level": 3,
+"title": "Arithmetic Progression with itertools",
+"start": 871,
+"end": 871,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Generator Functions in the Standard Library",
+"start": 872,
+"end": 894,
+"children": []
+},
+{
+"level": 2,
+"title": "Subgenerators with yield from",
+"start": 895,
+"end": 903,
+"children": [
+{
+"level": 3,
+"title": "Reinventing chain.",
+"start": 897,
+"end": 903,
+"children": []
+},
+{
+"level": 3,
+"title": "Traversing a tree",
+"start": 897,
+"end": 903,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Iterable Reducing Functions",
+"start": 904,
+"end": 907,
+"children": []
+},
+{
+"level": 2,
+"title": "A Closer Look at the iter Function",
+"start": 908,
+"end": 909,
+"children": []
+},
+{
+"level": 2,
+"title": "Case Study: Generators in a Database Conversion Utility",
+"start": 910,
+"end": 911,
+"children": []
+},
+{
+"level": 2,
+"title": "Generators as Coroutines",
+"start": 912,
+"end": 913,
+"children": []
+},
+{
+"level": 2,
+"title": "Generic Iterable Types",
+"start": 914,
+"end": 914,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 914,
+"end": 914,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 915,
+"end": 923,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "18. Context Managers and else Blocks",
+"start": 924,
+"end": 953,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 925,
+"end": 927,
+"children": []
+},
+{
+"level": 2,
+"title": "Do This, Then That: else Blocks Beyond if",
+"start": 925,
+"end": 927,
+"children": []
+},
+{
+"level": 2,
+"title": "Context Managers and with Blocks",
+"start": 928,
+"end": 933,
+"children": []
+},
+{
+"level": 2,
+"title": "The contextlib Utilities",
+"start": 934,
+"end": 935,
+"children": []
+},
+{
+"level": 2,
+"title": "Using @contextmanager",
+"start": 936,
+"end": 940,
+"children": []
+},
+{
+"level": 2,
+"title": "Pattern Matching: a Case Study",
+"start": 941,
+"end": 948,
+"children": [
+{
+"level": 3,
+"title": "Scheme Syntax",
+"start": 941,
+"end": 941,
+"children": []
+},
+{
+"level": 3,
+"title": "The Parser",
+"start": 942,
+"end": 942,
+"children": []
+},
+{
+"level": 3,
+"title": "An Expression Evaluator",
+"start": 943,
+"end": 946,
+"children": []
+},
+{
+"level": 3,
+"title": "OR-patterns",
+"start": 947,
+"end": 948,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 949,
+"end": 949,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 950,
+"end": 953,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "19. Classic Coroutines",
+"start": 954,
+"end": 971,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 956,
+"end": 956,
+"children": []
+},
+{
+"level": 2,
+"title": "How Coroutines Evolved from Generators",
+"start": 957,
+"end": 957,
+"children": []
+},
+{
+"level": 2,
+"title": "Basic Behavior of a Generator Used as a Coroutine",
+"start": 958,
+"end": 962,
+"children": []
+},
+{
+"level": 2,
+"title": "Example: Coroutine to Compute a Running Average",
+"start": 963,
+"end": 964,
+"children": []
+},
+{
+"level": 2,
+"title": "Decorators for Coroutine Priming",
+"start": 965,
+"end": 967,
+"children": []
+},
+{
+"level": 2,
+"title": "Coroutine Termination and Exception Handling",
+"start": 968,
+"end": 971,
+"children": []
+},
+{
+"level": 2,
+"title": "Returning a Value from a Coroutine",
+"start": 972,
+"end": 972,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "19. Classic Coroutines",
+"start": 972,
+"end": 1019,
+"children": [
+{
+"level": 2,
+"title": "Using yield from",
+"start": 975,
+"end": 982,
+"children": [
+{
+"level": 3,
+"title": "Pipelines of coroutines",
+"start": 983,
+"end": 983,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The Meaning of yield from",
+"start": 983,
+"end": 991,
+"children": [
+{
+"level": 3,
+"title": "Basic behavior of yield from",
+"start": 984,
+"end": 987,
+"children": []
+},
+{
+"level": 3,
+"title": "Exception handling in yield from",
+"start": 988,
+"end": 991,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Use Case: Coroutines for Discrete Event Simulation",
+"start": 992,
+"end": 1005,
+"children": [
+{
+"level": 3,
+"title": "About Discrete Event Simulations",
+"start": 993,
+"end": 993,
+"children": []
+},
+{
+"level": 3,
+"title": "The Taxi Fleet Simulation",
+"start": 994,
+"end": 1005,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Generic Type Hints for Classic Coroutines",
+"start": 1006,
+"end": 1007,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1008,
+"end": 1008,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1009,
+"end": 1019,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "20. Concurrency Models in Python",
+"start": 1020,
+"end": 1079,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 1021,
+"end": 1021,
+"children": []
+},
+{
+"level": 2,
+"title": "A Bit of Jargon",
+"start": 1022,
+"end": 1025,
+"children": [
+{
+"level": 3,
+"title": "Processes, threads, and Python’s Infamous GIL",
+"start": 1023,
+"end": 1025,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Concurrent Hello World",
+"start": 1026,
+"end": 1039,
+"children": [
+{
+"level": 3,
+"title": "Spinner with threading",
+"start": 1026,
+"end": 1029,
+"children": []
+},
+{
+"level": 3,
+"title": "Spinner with multiprocessing",
+"start": 1030,
+"end": 1031,
+"children": []
+},
+{
+"level": 3,
+"title": "Spinner with asyncio",
+"start": 1032,
+"end": 1037,
+"children": []
+},
+{
+"level": 3,
+"title": "Supervisors Side-by-side",
+"start": 1038,
+"end": 1039,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The Real Impact of the GIL",
+"start": 1040,
+"end": 1044,
+"children": [
+{
+"level": 3,
+"title": "Quick Quiz",
+"start": 1041,
+"end": 1044,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Homegrown Process Pool",
+"start": 1045,
+"end": 1054,
+"children": [
+{
+"level": 3,
+"title": "Process-based Solution",
+"start": 1047,
+"end": 1047,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding the Elapsed Times",
+"start": 1048,
+"end": 1048,
+"children": []
+},
+{
+"level": 3,
+"title": "Code for the Multi-core Prime Checker",
+"start": 1049,
+"end": 1054,
+"children": []
+},
+{
+"level": 3,
+"title": "Thread-based Non-solution",
+"start": 1055,
+"end": 1055,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The Big Picture",
+"start": 1055,
+"end": 1064,
+"children": [
+{
+"level": 3,
+"title": "System Administration",
+"start": 1056,
+"end": 1056,
+"children": []
+},
+{
+"level": 3,
+"title": "Data Science",
+"start": 1057,
+"end": 1057,
+"children": []
+},
+{
+"level": 3,
+"title": "Server-side Web/Mobile Development",
+"start": 1058,
+"end": 1060,
+"children": []
+},
+{
+"level": 3,
+"title": "WSGI Application servers",
+"start": 1061,
+"end": 1063,
+"children": []
+},
+{
+"level": 3,
+"title": "Distributed task queues",
+"start": 1064,
+"end": 1064,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1065,
+"end": 1066,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1067,
+"end": 1079,
+"children": [
+{
+"level": 3,
+"title": "Concurrency with threads and processes",
+"start": 1067,
+"end": 1068,
+"children": []
+},
+{
+"level": 3,
+"title": "The GIL",
+"start": 1069,
+"end": 1070,
+"children": []
+},
+{
+"level": 3,
+"title": "Concurrency beyond the standard library",
+"start": 1069,
+"end": 1070,
+"children": []
+},
+{
+"level": 3,
+"title": "Concurrency and scalability beyond Python",
+"start": 1071,
+"end": 1079,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "21. Concurrency with Futures",
+"start": 1080,
+"end": 1110,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 1081,
+"end": 1093,
+"children": []
+},
+{
+"level": 2,
+"title": "Concurrent Web Downloads",
+"start": 1081,
+"end": 1093,
+"children": [
+{
+"level": 3,
+"title": "A Sequential Download Script",
+"start": 1084,
+"end": 1085,
+"children": []
+},
+{
+"level": 3,
+"title": "Downloading with concurrent.futures",
+"start": 1086,
+"end": 1088,
+"children": []
+},
+{
+"level": 3,
+"title": "Where Are the Futures?",
+"start": 1089,
+"end": 1093,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Launching Processes with concurrent.futures",
+"start": 1094,
+"end": 1098,
+"children": [
+{
+"level": 3,
+"title": "Multi-core Prime Checker Redux",
+"start": 1094,
+"end": 1098,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Experimenting with Executor.map",
+"start": 1099,
+"end": 1101,
+"children": []
+},
+{
+"level": 2,
+"title": "Downloads with Progress Display and Error Handling",
+"start": 1102,
+"end": 1110,
+"children": [
+{
+"level": 3,
+"title": "Error Handling in the flags2 Examples",
+"start": 1110,
+"end": 1110,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "21. Concurrency with Futures",
+"start": 1111,
+"end": 1122,
+"children": [
+{
+"level": 2,
+"title": "Downloads with Progress Display and Error Handling",
+"start": 1111,
+"end": 1116,
+"children": [
+{
+"level": 3,
+"title": "Using futures.as_completed",
+"start": 1113,
+"end": 1116,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1117,
+"end": 1117,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1118,
+"end": 1122,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "22. Asynchronous Programming",
+"start": 1123,
+"end": 1203,
+"children": [
+{
+"level": 2,
+"title": "What’s New in this Chapter",
+"start": 1124,
+"end": 1124,
+"children": []
+},
+{
+"level": 2,
+"title": "A few definitions",
+"start": 1125,
+"end": 1125,
+"children": []
+},
+{
+"level": 2,
+"title": "Example: Probing Domains",
+"start": 1126,
+"end": 1129,
+"children": [
+{
+"level": 3,
+"title": "Guido’s trick to read asynchronous code",
+"start": 1129,
+"end": 1129,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "New concept: awaitable",
+"start": 1130,
+"end": 1130,
+"children": []
+},
+{
+"level": 2,
+"title": "Downloading with asyncio and aiohttp",
+"start": 1131,
+"end": 1137,
+"children": [
+{
+"level": 3,
+"title": "The Secret of Native Coroutines: Humble Generators",
+"start": 1134,
+"end": 1136,
+"children": []
+},
+{
+"level": 3,
+"title": "The all-or-nothing problem",
+"start": 1137,
+"end": 1137,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Asynchronous Context Managers",
+"start": 1138,
+"end": 1139,
+"children": []
+},
+{
+"level": 2,
+"title": "Enhancing the asyncio downloader",
+"start": 1140,
+"end": 1154,
+"children": [
+{
+"level": 3,
+"title": "Using asyncio.as_completed and a semaphore",
+"start": 1141,
+"end": 1148,
+"children": []
+},
+{
+"level": 3,
+"title": "Using an Executor to Avoid Blocking the Event Loop",
+"start": 1149,
+"end": 1151,
+"children": []
+},
+{
+"level": 3,
+"title": "Making Multiple Requests for Each Download",
+"start": 1152,
+"end": 1154,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Writing asyncio Servers",
+"start": 1155,
+"end": 1170,
+"children": [
+{
+"level": 3,
+"title": "A FastAPI Web Service",
+"start": 1158,
+"end": 1162,
+"children": []
+},
+{
+"level": 3,
+"title": "An asyncio TCP Server",
+"start": 1163,
+"end": 1170,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Asynchronous iteration and asynchronous iterables",
+"start": 1171,
+"end": 1183,
+"children": [
+{
+"level": 3,
+"title": "Asynchronous Generator Functions",
+"start": 1172,
+"end": 1180,
+"children": []
+},
+{
+"level": 3,
+"title": "Async Comprehensions and Async Generator Expressions",
+"start": 1181,
+"end": 1183,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Generic Asynchronous Types",
+"start": 1184,
+"end": 1184,
+"children": []
+},
+{
+"level": 2,
+"title": "Async beyond asyncio: Curio",
+"start": 1185,
+"end": 1188,
+"children": []
+},
+{
+"level": 2,
+"title": "How Async Works and How It Doesn’t",
+"start": 1189,
+"end": 1195,
+"children": [
+{
+"level": 3,
+"title": "Running Circles Around Blocking Calls",
+"start": 1189,
+"end": 1193,
+"children": []
+},
+{
+"level": 3,
+"title": "The Myth of I/O Bound Systems",
+"start": 1194,
+"end": 1194,
+"children": []
+},
+{
+"level": 3,
+"title": "Avoiding CPU-bound Traps",
+"start": 1195,
+"end": 1195,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1196,
+"end": 1196,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1197,
+"end": 1203,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "23. Dynamic Attributes and Properties",
+"start": 1204,
+"end": 1249,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 1205,
+"end": 1215,
+"children": []
+},
+{
+"level": 2,
+"title": "Data Wrangling with Dynamic Attributes",
+"start": 1205,
+"end": 1215,
+"children": [
+{
+"level": 3,
+"title": "Exploring JSON-Like Data with Dynamic Attributes",
+"start": 1208,
+"end": 1211,
+"children": []
+},
+{
+"level": 3,
+"title": "The Invalid Attribute Name Problem",
+"start": 1212,
+"end": 1213,
+"children": []
+},
+{
+"level": 3,
+"title": "Flexible Object Creation with __new__",
+"start": 1214,
+"end": 1215,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Computed Properties",
+"start": 1216,
+"end": 1230,
+"children": [
+{
+"level": 3,
+"title": "Step 1: Data-driven Attribute Creation",
+"start": 1218,
+"end": 1219,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 2: Property to Retrieve a Linked Record",
+"start": 1220,
+"end": 1224,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 3: Property Overriding an Existing Attribute",
+"start": 1225,
+"end": 1226,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 4: Bespoke Property Cache",
+"start": 1227,
+"end": 1227,
+"children": []
+},
+{
+"level": 3,
+"title": "Step 5: Caching Properties with functools",
+"start": 1228,
+"end": 1230,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using a Property for Attribute Validation",
+"start": 1231,
+"end": 1233,
+"children": [
+{
+"level": 3,
+"title": "LineItem Take #1: Class for an Item in an Order",
+"start": 1231,
+"end": 1231,
+"children": []
+},
+{
+"level": 3,
+"title": "LineItem Take #2: A Validating Property",
+"start": 1232,
+"end": 1233,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Proper Look at Properties",
+"start": 1234,
+"end": 1240,
+"children": [
+{
+"level": 3,
+"title": "Properties Override Instance Attributes",
+"start": 1236,
+"end": 1238,
+"children": []
+},
+{
+"level": 3,
+"title": "Property Documentation",
+"start": 1239,
+"end": 1240,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Coding a Property Factory",
+"start": 1241,
+"end": 1244,
+"children": []
+},
+{
+"level": 2,
+"title": "Handling Attribute Deletion",
+"start": 1245,
+"end": 1245,
+"children": []
+},
+{
+"level": 2,
+"title": "Essential Attributes and Functions for Attribute Handling",
+"start": 1246,
+"end": 1249,
+"children": [
+{
+"level": 3,
+"title": "Special Attributes that Affect Attribute Handling",
+"start": 1247,
+"end": 1247,
+"children": []
+},
+{
+"level": 3,
+"title": "Built-In Functions for Attribute Handling",
+"start": 1247,
+"end": 1247,
+"children": []
+},
+{
+"level": 3,
+"title": "Special Methods for Attribute Handling",
+"start": 1248,
+"end": 1249,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1251,
+"end": 1251,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "23. Dynamic Attributes and Properties",
+"start": 1250,
+"end": 1258,
+"children": [
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1252,
+"end": 1258,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "24. Attribute Descriptors",
+"start": 1259,
+"end": 1296,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 1260,
+"end": 1274,
+"children": []
+},
+{
+"level": 2,
+"title": "Descriptor Example: Attribute Validation",
+"start": 1260,
+"end": 1274,
+"children": [
+{
+"level": 3,
+"title": "LineItem Take #3: A Simple Descriptor",
+"start": 1261,
+"end": 1269,
+"children": []
+},
+{
+"level": 3,
+"title": "LineItem Take #4: Automatic Storage Attribute Names",
+"start": 1270,
+"end": 1271,
+"children": []
+},
+{
+"level": 3,
+"title": "LineItem Take #5: A New Descriptor Type",
+"start": 1272,
+"end": 1274,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Overriding Versus Non-Overriding Descriptors",
+"start": 1275,
+"end": 1282,
+"children": [
+{
+"level": 3,
+"title": "Overriding Descriptors",
+"start": 1278,
+"end": 1278,
+"children": []
+},
+{
+"level": 3,
+"title": "Overriding Descriptor Without __get__",
+"start": 1279,
+"end": 1280,
+"children": []
+},
+{
+"level": 3,
+"title": "Non-overriding Descriptor",
+"start": 1281,
+"end": 1281,
+"children": []
+},
+{
+"level": 3,
+"title": "Overwriting a Descriptor in the Class",
+"start": 1282,
+"end": 1282,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Methods Are Descriptors",
+"start": 1283,
+"end": 1285,
+"children": []
+},
+{
+"level": 2,
+"title": "Descriptor Usage Tips",
+"start": 1286,
+"end": 1288,
+"children": []
+},
+{
+"level": 2,
+"title": "Descriptor docstring and Overriding Deletion",
+"start": 1289,
+"end": 1290,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1291,
+"end": 1292,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1293,
+"end": 1296,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "25. Class Metaprogramming",
+"start": 1297,
+"end": 1390,
+"children": [
+{
+"level": 2,
+"title": "What’s new in this chapter",
+"start": 1298,
+"end": 1298,
+"children": []
+},
+{
+"level": 2,
+"title": "Classes as Objects",
+"start": 1299,
+"end": 1299,
+"children": []
+},
+{
+"level": 2,
+"title": "type: The Built-in Class Factory",
+"start": 1300,
+"end": 1301,
+"children": []
+},
+{
+"level": 2,
+"title": "A Class Factory Function",
+"start": 1302,
+"end": 1305,
+"children": []
+},
+{
+"level": 2,
+"title": "Introducing __init_subclass__",
+"start": 1306,
+"end": 1314,
+"children": [
+{
+"level": 3,
+"title": "Why __init_subclass__ cannot configure __slots__",
+"start": 1314,
+"end": 1314,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Enhancing Classes with a Class Decorator",
+"start": 1315,
+"end": 1318,
+"children": []
+},
+{
+"level": 2,
+"title": "What Happens When: Import Time Versus Runtime",
+"start": 1319,
+"end": 1325,
+"children": [
+{
+"level": 3,
+"title": "Evaluation Time Experiments",
+"start": 1320,
+"end": 1325,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Metaclasses 101",
+"start": 1326,
+"end": 1341,
+"children": [
+{
+"level": 3,
+"title": "How a Metaclass Customizes a Class",
+"start": 1331,
+"end": 1331,
+"children": []
+},
+{
+"level": 3,
+"title": "A Nice Metaclass Example",
+"start": 1332,
+"end": 1334,
+"children": []
+},
+{
+"level": 3,
+"title": "Metaclass Evaluation Time Experiment",
+"start": 1335,
+"end": 1341,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Metaclass solution for Checked",
+"start": 1342,
+"end": 1348,
+"children": []
+},
+{
+"level": 2,
+"title": "Metaclasses in the Real world",
+"start": 1349,
+"end": 1351,
+"children": [
+{
+"level": 3,
+"title": "Modern Features Simplify or Replace Metaclasses",
+"start": 1349,
+"end": 1349,
+"children": []
+},
+{
+"level": 3,
+"title": "Metaclasses are Stable Language Features",
+"start": 1350,
+"end": 1350,
+"children": []
+},
+{
+"level": 3,
+"title": "A Class Can Only Have One Metaclass",
+"start": 1350,
+"end": 1350,
+"children": []
+},
+{
+"level": 3,
+"title": "Metaclasses Should be Implementation Details",
+"start": 1351,
+"end": 1351,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "A Metaclass Hack with __prepare__",
+"start": 1352,
+"end": 1353,
+"children": []
+},
+{
+"level": 2,
+"title": "Wrapping up",
+"start": 1354,
+"end": 1355,
+"children": []
+},
+{
+"level": 2,
+"title": "Chapter Summary",
+"start": 1356,
+"end": 1357,
+"children": []
+},
+{
+"level": 2,
+"title": "Further Reading",
+"start": 1358,
+"end": 1390,
+"children": []
+}
+]
+}
+],
+"tocEntries": 543
+}

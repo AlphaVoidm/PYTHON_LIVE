@@ -5,7 +5,7 @@ import {
   MUTATION_VIZ,
   type VizModel,
 } from "@/lib/viz-models";
-import { ALL_LESSONS } from "@/lib/curriculum";
+import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 
 const MODELS: { model: VizModel; expectedFinalConsole: string[] }[] = [
   {
@@ -87,35 +87,32 @@ describe("viz truth models", () => {
 });
 
 describe("curriculum registry", () => {
-  it("has Modules 01-08 (twenty-four lessons) in order", () => {
-    expect(ALL_LESSONS.map((l) => l.slug)).toEqual([
-      "running-programs",
-      "names-and-objects",
-      "mutable-and-immutable",
-      "numbers-and-operators",
-      "strings-and-conversions",
-      "booleans-and-none",
-      "lists-and-copying",
-      "tuples-and-immutability",
-      "dicts-sets-and-hashability",
-      "conditionals-and-match",
-      "loops-and-iteration",
-      "comprehensions-and-loop-hazards",
-      "defining-and-calling",
-      "scope-legb-and-closures",
-      "call-by-sharing-and-mutable-defaults",
-      "exceptions-and-try-except",
-      "custom-exceptions-and-validation",
-      "traceback-debugging-workflow",
-      "files-encodings-and-with",
-      "paths-with-pathlib",
-      "csv-json-and-serialization",
-      "imports-and-namespaces",
-      "packages-and-main-guard",
-      "environments-and-packaging",
-    ]);
-    for (const lesson of ALL_LESSONS) {
-      expect(lesson.href).toBe(`/learn/${lesson.moduleSlug}/${lesson.slug}`);
+  it("registers twelve modules with three ordered lessons each", () => {
+    expect(MODULES).toHaveLength(12);
+    expect(ALL_LESSONS).toHaveLength(36);
+    for (const mod of MODULES) {
+      expect(mod.lessons).toHaveLength(3);
+      mod.lessons.forEach((lesson, i) => {
+        expect(lesson.moduleSlug).toBe(mod.slug);
+        expect(lesson.order).toBe(i + 1);
+        expect(lesson.href).toBe(`/learn/${lesson.moduleSlug}/${lesson.slug}`);
+      });
     }
+    // Module order 1..12 with the expected slugs, in order.
+    expect(MODULES.map((m) => m.slug)).toEqual([
+      "foundations",
+      "values",
+      "collections",
+      "control-flow",
+      "functions",
+      "errors",
+      "files",
+      "modules",
+      "oop",
+      "iteration",
+      "testing",
+      "capstone",
+    ]);
+    expect(new Set(ALL_LESSONS.map((l) => l.slug)).size).toBe(36);
   });
 });

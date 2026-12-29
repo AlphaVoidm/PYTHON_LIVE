@@ -1,0 +1,4745 @@
+{
+"book": "B8",
+"title": "Python Programming for the Absolute Beginner, 3rd ed.",
+"pages": 480,
+"chapterLevel": 1,
+"nodes": [
+{
+"level": 1,
+"title": "TABLE OF CONTENTS",
+"start": 6,
+"end": 25,
+"children": []
+},
+{
+"level": 1,
+"title": "Chapter 1 GETTING STARTED: THE GAME OVER PROGRAM",
+"start": 26,
+"end": 39,
+"children": [
+{
+"level": 2,
+"title": "Examining the Game Over Program",
+"start": 26,
+"end": 27,
+"children": []
+},
+{
+"level": 2,
+"title": "Introducing Python",
+"start": 28,
+"end": 29,
+"children": [
+{
+"level": 3,
+"title": "Python Is Easy to Use",
+"start": 28,
+"end": 28,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Is Powerful",
+"start": 28,
+"end": 28,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Is Object-Oriented",
+"start": 28,
+"end": 28,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Is a \"Glue\" Language",
+"start": 29,
+"end": 29,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Runs Everywhere",
+"start": 29,
+"end": 29,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Has a Strong Community",
+"start": 29,
+"end": 29,
+"children": []
+},
+{
+"level": 3,
+"title": "Python Is Free and Open Source",
+"start": 30,
+"end": 30,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Setting Up Python on Windows",
+"start": 30,
+"end": 30,
+"children": [
+{
+"level": 3,
+"title": "Installing Python on Windows",
+"start": 30,
+"end": 30,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Setting Up Python on Other Operating Systems",
+"start": 31,
+"end": 31,
+"children": []
+},
+{
+"level": 2,
+"title": "Introducing IDLE",
+"start": 32,
+"end": 36,
+"children": [
+{
+"level": 3,
+"title": "Programming in Interactive Mode",
+"start": 32,
+"end": 34,
+"children": []
+},
+{
+"level": 3,
+"title": "Programming in Script Mode",
+"start": 35,
+"end": 36,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Game Over Program",
+"start": 37,
+"end": 38,
+"children": [
+{
+"level": 3,
+"title": "Using Comments",
+"start": 37,
+"end": 37,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Blank Lines",
+"start": 38,
+"end": 38,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing the String",
+"start": 38,
+"end": 38,
+"children": []
+},
+{
+"level": 3,
+"title": "Waiting for the User",
+"start": 39,
+"end": 39,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 39,
+"end": 39,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 2 TYPES, VARIABLES, AND SIMPLE I/O: THE USELESS TRIVIA PROGRAM",
+"start": 40,
+"end": 73,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Useless Trivia Program",
+"start": 40,
+"end": 40,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Quotes with Strings",
+"start": 41,
+"end": 45,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Game Over 2.0 Program",
+"start": 41,
+"end": 42,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Quotes Inside Strings",
+"start": 43,
+"end": 43,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing Multiple Values",
+"start": 44,
+"end": 44,
+"children": []
+},
+{
+"level": 3,
+"title": "Specifying a Final String to Print",
+"start": 44,
+"end": 44,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Triple-Quoted Strings",
+"start": 45,
+"end": 45,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Escape Sequences with Strings",
+"start": 46,
+"end": 48,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Fancy Credits Program",
+"start": 46,
+"end": 46,
+"children": []
+},
+{
+"level": 3,
+"title": "Moving Forward a Tab Stop",
+"start": 47,
+"end": 47,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing a Backslash",
+"start": 47,
+"end": 47,
+"children": []
+},
+{
+"level": 3,
+"title": "Inserting a Newline",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "Inserting a Quote",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "Sounding the System Bell",
+"start": 48,
+"end": 48,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Concatenating and Repeating Strings",
+"start": 49,
+"end": 51,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Silly Strings Program",
+"start": 49,
+"end": 49,
+"children": []
+},
+{
+"level": 3,
+"title": "Concatenating Strings",
+"start": 50,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the Line Continuation Character",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 3,
+"title": "Repeating Strings",
+"start": 51,
+"end": 51,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Working with Numbers",
+"start": 52,
+"end": 54,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Word Problems Program",
+"start": 52,
+"end": 52,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Numeric Types",
+"start": 53,
+"end": 53,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Mathematical Operators",
+"start": 54,
+"end": 54,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding Variables",
+"start": 55,
+"end": 57,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Greeter Program",
+"start": 55,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Variables",
+"start": 56,
+"end": 56,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Variables",
+"start": 56,
+"end": 56,
+"children": []
+},
+{
+"level": 3,
+"title": "Naming Variables",
+"start": 57,
+"end": 57,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Getting User Input",
+"start": 58,
+"end": 59,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Personal Greeter Program",
+"start": 58,
+"end": 58,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the input() Function",
+"start": 59,
+"end": 59,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using String Methods",
+"start": 60,
+"end": 62,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Quotation Manipulation Program",
+"start": 60,
+"end": 60,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating New Strings with String Methods",
+"start": 61,
+"end": 62,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using the Right Types",
+"start": 63,
+"end": 65,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Trust Fund Buddy–Bad Program",
+"start": 63,
+"end": 64,
+"children": []
+},
+{
+"level": 3,
+"title": "Tracking Down Logical Errors",
+"start": 65,
+"end": 65,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Converting Values",
+"start": 66,
+"end": 68,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Trust Fund Buddy–Good Program",
+"start": 66,
+"end": 66,
+"children": []
+},
+{
+"level": 3,
+"title": "Converting Strings to Integers",
+"start": 67,
+"end": 68,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Augmented Assignment Operators",
+"start": 69,
+"end": 69,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Useless Trivia Program",
+"start": 69,
+"end": 71,
+"children": [
+{
+"level": 3,
+"title": "Creating the Initial Comments",
+"start": 69,
+"end": 69,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the User Input",
+"start": 70,
+"end": 70,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing Lowercase and Uppercase Versions of name",
+"start": 70,
+"end": 70,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing name Five Times",
+"start": 71,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "Calculating seconds",
+"start": 71,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "Calculating moon_weight and sun_weight",
+"start": 71,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "Waiting for the User",
+"start": 71,
+"end": 71,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 72,
+"end": 73,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 3 BRANCHING, WHILE LOOPS, AND PROGRAM PLANNING: THE GUESS MY NUMBER GAME",
+"start": 74,
+"end": 111,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Guess My Number Game",
+"start": 75,
+"end": 77,
+"children": []
+},
+{
+"level": 2,
+"title": "Generating Random Numbers",
+"start": 75,
+"end": 77,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Craps Roller Program",
+"start": 75,
+"end": 75,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the random Module",
+"start": 76,
+"end": 76,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the randint() Function",
+"start": 77,
+"end": 77,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the randrange() Function",
+"start": 77,
+"end": 77,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using the if Statement",
+"start": 78,
+"end": 81,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Password Program",
+"start": 78,
+"end": 79,
+"children": []
+},
+{
+"level": 3,
+"title": "Examining the if Statement",
+"start": 80,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Conditions",
+"start": 80,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Comparison Operators",
+"start": 80,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Indentation to Create Blocks",
+"start": 81,
+"end": 81,
+"children": []
+},
+{
+"level": 3,
+"title": "Building Your Own if Statement",
+"start": 82,
+"end": 82,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using the else Clause",
+"start": 82,
+"end": 83,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Granted or Denied Program",
+"start": 82,
+"end": 83,
+"children": []
+},
+{
+"level": 3,
+"title": "Examining the else Clause",
+"start": 84,
+"end": 84,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using the elif Clause",
+"start": 84,
+"end": 87,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Mood Computer Program",
+"start": 84,
+"end": 86,
+"children": []
+},
+{
+"level": 3,
+"title": "Examining the elif Clause",
+"start": 87,
+"end": 87,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Creating while Loops",
+"start": 88,
+"end": 90,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Three-Year-Old Simulator Program",
+"start": 88,
+"end": 88,
+"children": []
+},
+{
+"level": 3,
+"title": "Examining the while Loop",
+"start": 89,
+"end": 89,
+"children": []
+},
+{
+"level": 3,
+"title": "Initializing the Sentry Variable",
+"start": 90,
+"end": 90,
+"children": []
+},
+{
+"level": 3,
+"title": "Checking the Sentry Variable",
+"start": 90,
+"end": 90,
+"children": []
+},
+{
+"level": 3,
+"title": "Updating the Sentry Variable",
+"start": 91,
+"end": 91,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Avoiding Infinite Loops",
+"start": 91,
+"end": 93,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Losing Battle Program",
+"start": 91,
+"end": 92,
+"children": []
+},
+{
+"level": 3,
+"title": "Tracing the Program",
+"start": 93,
+"end": 93,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Conditions That Can Become False",
+"start": 94,
+"end": 94,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Treating Values as Conditions",
+"start": 94,
+"end": 96,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Maitre D' Program",
+"start": 95,
+"end": 95,
+"children": []
+},
+{
+"level": 3,
+"title": "Interpreting Any Value as True or False",
+"start": 96,
+"end": 96,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Creating Intentional Infinite Loops",
+"start": 97,
+"end": 98,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Finicky Counter Program",
+"start": 97,
+"end": 97,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the break Statement to Exit a Loop",
+"start": 98,
+"end": 98,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the continue Statement to Jump Back to the Top of a Loop",
+"start": 98,
+"end": 98,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding When to Use break and continue",
+"start": 98,
+"end": 98,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Compound Conditions",
+"start": 99,
+"end": 104,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Exclusive Network Program",
+"start": 99,
+"end": 101,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding the not Logical Operator",
+"start": 102,
+"end": 102,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding the and Logical Operator",
+"start": 103,
+"end": 103,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding the or Logical Operator",
+"start": 104,
+"end": 104,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Planning Your Programs",
+"start": 105,
+"end": 105,
+"children": [
+{
+"level": 3,
+"title": "Creating Algorithms with Pseudocode",
+"start": 105,
+"end": 105,
+"children": []
+},
+{
+"level": 3,
+"title": "Applying Stepwise Refinement to Your Algorithms",
+"start": 106,
+"end": 106,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Returning to the Guess My Number Game",
+"start": 106,
+"end": 108,
+"children": [
+{
+"level": 3,
+"title": "Planning the Program",
+"start": 106,
+"end": 106,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Initial Comment Block",
+"start": 107,
+"end": 107,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the random Module",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Explaining the Game",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting the Initial Values",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Guessing Loop",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Congratulating the Player",
+"start": 109,
+"end": 109,
+"children": []
+},
+{
+"level": 3,
+"title": "Waiting for the Player to Quit",
+"start": 109,
+"end": 109,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 109,
+"end": 111,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 4 FOR LOOPS, STRINGS, AND TUPLES: THE WORD JUMBLE GAME",
+"start": 112,
+"end": 145,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Word Jumble Game",
+"start": 112,
+"end": 112,
+"children": []
+},
+{
+"level": 2,
+"title": "Using for Loops",
+"start": 113,
+"end": 114,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Loopy String Program",
+"start": 113,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding for Loops",
+"start": 114,
+"end": 114,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a for Loop",
+"start": 115,
+"end": 115,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Counting with a for Loop",
+"start": 115,
+"end": 117,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Counter Program",
+"start": 115,
+"end": 116,
+"children": []
+},
+{
+"level": 3,
+"title": "Counting Forwards",
+"start": 117,
+"end": 117,
+"children": []
+},
+{
+"level": 3,
+"title": "Counting by Fives",
+"start": 118,
+"end": 118,
+"children": []
+},
+{
+"level": 3,
+"title": "Counting Backwards",
+"start": 118,
+"end": 118,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Sequence Operators and Functions with Strings",
+"start": 118,
+"end": 119,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Message Analyzer Program",
+"start": 119,
+"end": 119,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the len() Function",
+"start": 120,
+"end": 120,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the in Operator",
+"start": 120,
+"end": 120,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Indexing Strings",
+"start": 120,
+"end": 124,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Random Access Program",
+"start": 121,
+"end": 121,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Positive Position Numbers",
+"start": 122,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Negative Position Numbers",
+"start": 123,
+"end": 123,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing a Random String Element",
+"start": 124,
+"end": 124,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding String Immutability",
+"start": 125,
+"end": 125,
+"children": []
+},
+{
+"level": 2,
+"title": "Building a New String",
+"start": 126,
+"end": 128,
+"children": [
+{
+"level": 3,
+"title": "Introducing the No Vowels Program",
+"start": 126,
+"end": 126,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Constants",
+"start": 127,
+"end": 127,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating New Strings from Existing Ones",
+"start": 128,
+"end": 128,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Slicing Strings",
+"start": 129,
+"end": 136,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Pizza Slicer Program",
+"start": 129,
+"end": 130,
+"children": []
+},
+{
+"level": 3,
+"title": "Introducing None",
+"start": 131,
+"end": 131,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Slicing",
+"start": 131,
+"end": 131,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Slices",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Slicing Shorthand",
+"start": 133,
+"end": 133,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Tuples",
+"start": 133,
+"end": 133,
+"children": []
+},
+{
+"level": 3,
+"title": "Introducing the Hero's Inventory Program",
+"start": 134,
+"end": 134,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating an Empty Tuple",
+"start": 135,
+"end": 135,
+"children": []
+},
+{
+"level": 3,
+"title": "Treating a Tuple as a Condition",
+"start": 135,
+"end": 135,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Tuple with Elements",
+"start": 136,
+"end": 136,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing a Tuple",
+"start": 136,
+"end": 136,
+"children": []
+},
+{
+"level": 3,
+"title": "Looping Through a Tuple's Elements",
+"start": 136,
+"end": 136,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Tuples",
+"start": 137,
+"end": 140,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Hero's Inventory",
+"start": 137,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 138,
+"end": 138,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the len() Function with Tuples",
+"start": 138,
+"end": 138,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the in Operator with Tuples",
+"start": 139,
+"end": 139,
+"children": []
+},
+{
+"level": 3,
+"title": "Indexing Tuples",
+"start": 139,
+"end": 139,
+"children": []
+},
+{
+"level": 3,
+"title": "Slicing Tuples",
+"start": 139,
+"end": 139,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Tuple Immutability",
+"start": 140,
+"end": 140,
+"children": []
+},
+{
+"level": 3,
+"title": "Concatenating Tuples",
+"start": 140,
+"end": 140,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Word Jumble Game",
+"start": 141,
+"end": 143,
+"children": [
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 141,
+"end": 141,
+"children": []
+},
+{
+"level": 3,
+"title": "Planning the Jumble Creation Section",
+"start": 142,
+"end": 142,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating an Empty Jumble String",
+"start": 142,
+"end": 142,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Loop",
+"start": 143,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Generating a Random Position in word",
+"start": 143,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a New Version of jumble",
+"start": 143,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a New Version of word",
+"start": 143,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Welcoming the Player",
+"start": 143,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Player's Guess",
+"start": 144,
+"end": 144,
+"children": []
+},
+{
+"level": 3,
+"title": "Congratulating the Player",
+"start": 144,
+"end": 144,
+"children": []
+},
+{
+"level": 3,
+"title": "Ending the Game",
+"start": 144,
+"end": 144,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 144,
+"end": 145,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 5 LISTS AND DICTIONARIES: THE HANGMAN GAME",
+"start": 146,
+"end": 181,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Hangman Game",
+"start": 146,
+"end": 147,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Lists",
+"start": 148,
+"end": 152,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Hero's Inventory 3.0 Program",
+"start": 148,
+"end": 148,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a List",
+"start": 149,
+"end": 149,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the len() Function with Lists",
+"start": 150,
+"end": 150,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the in Operator with Lists",
+"start": 150,
+"end": 150,
+"children": []
+},
+{
+"level": 3,
+"title": "Indexing Lists",
+"start": 150,
+"end": 150,
+"children": []
+},
+{
+"level": 3,
+"title": "Slicing Lists",
+"start": 150,
+"end": 150,
+"children": []
+},
+{
+"level": 3,
+"title": "Concatenating Lists",
+"start": 151,
+"end": 151,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding List Mutability",
+"start": 151,
+"end": 151,
+"children": []
+},
+{
+"level": 3,
+"title": "Assigning a New List Element by Index",
+"start": 151,
+"end": 151,
+"children": []
+},
+{
+"level": 3,
+"title": "Assigning a New List Slice",
+"start": 152,
+"end": 152,
+"children": []
+},
+{
+"level": 3,
+"title": "Deleting a List Element",
+"start": 152,
+"end": 152,
+"children": []
+},
+{
+"level": 3,
+"title": "Deleting a List Slice",
+"start": 153,
+"end": 153,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using List Methods",
+"start": 153,
+"end": 157,
+"children": [
+{
+"level": 3,
+"title": "Introducing the High Scores Program",
+"start": 153,
+"end": 153,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 154,
+"end": 154,
+"children": []
+},
+{
+"level": 3,
+"title": "Displaying the Menu",
+"start": 154,
+"end": 154,
+"children": []
+},
+{
+"level": 3,
+"title": "Exiting the Program",
+"start": 155,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Displaying the Scores",
+"start": 155,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Score",
+"start": 155,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Removing a Score",
+"start": 156,
+"end": 156,
+"children": []
+},
+{
+"level": 3,
+"title": "Sorting the Scores",
+"start": 156,
+"end": 156,
+"children": []
+},
+{
+"level": 3,
+"title": "Dealing with an Invalid Choice",
+"start": 157,
+"end": 157,
+"children": []
+},
+{
+"level": 3,
+"title": "Waiting for the User",
+"start": 157,
+"end": 157,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding When to Use Tuples Instead of Lists",
+"start": 158,
+"end": 162,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Nested Sequences",
+"start": 158,
+"end": 162,
+"children": [
+{
+"level": 3,
+"title": "Introducing the High Scores 2.0 Program",
+"start": 158,
+"end": 158,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Nested Sequences",
+"start": 159,
+"end": 159,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing Nested Elements",
+"start": 160,
+"end": 160,
+"children": []
+},
+{
+"level": 3,
+"title": "Unpacking a Sequence",
+"start": 161,
+"end": 161,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 161,
+"end": 161,
+"children": []
+},
+{
+"level": 3,
+"title": "Displaying the Scores by Accessing Nested Tuples",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Score by Appending a Nested Tuple",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Dealing with an Invalid Choice",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Waiting for the User",
+"start": 163,
+"end": 163,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding Shared References",
+"start": 163,
+"end": 164,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Dictionaries",
+"start": 165,
+"end": 172,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Geek Translator Program",
+"start": 165,
+"end": 165,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Dictionaries",
+"start": 166,
+"end": 166,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing Dictionary Values",
+"start": 167,
+"end": 168,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting a Value",
+"start": 170,
+"end": 170,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Key-Value Pair",
+"start": 170,
+"end": 170,
+"children": []
+},
+{
+"level": 3,
+"title": "Replacing a Key-Value Pair",
+"start": 171,
+"end": 171,
+"children": []
+},
+{
+"level": 3,
+"title": "Deleting a Key-Value Pair",
+"start": 171,
+"end": 171,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 172,
+"end": 172,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Dictionary Requirements",
+"start": 172,
+"end": 172,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Hangman Game",
+"start": 173,
+"end": 178,
+"children": [
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 173,
+"end": 173,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Constants",
+"start": 174,
+"end": 176,
+"children": []
+},
+{
+"level": 3,
+"title": "Initializing the Variables",
+"start": 177,
+"end": 177,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Main Loop",
+"start": 177,
+"end": 177,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Player's Guess",
+"start": 178,
+"end": 178,
+"children": []
+},
+{
+"level": 3,
+"title": "Checking the Guess",
+"start": 178,
+"end": 178,
+"children": []
+},
+{
+"level": 3,
+"title": "Ending the Game",
+"start": 179,
+"end": 179,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 179,
+"end": 181,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 6 FUNCTIONS: THE TIC-TAC-TOE GAME",
+"start": 182,
+"end": 213,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Tic-Tac-Toe Game",
+"start": 182,
+"end": 183,
+"children": []
+},
+{
+"level": 2,
+"title": "Creating Functions",
+"start": 184,
+"end": 186,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Instructions Program",
+"start": 184,
+"end": 185,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining a Function",
+"start": 186,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "Documenting a Function",
+"start": 186,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "Calling a Programmer-Created Function",
+"start": 186,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Abstraction",
+"start": 187,
+"end": 187,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Parameters and Return Values",
+"start": 187,
+"end": 191,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Receive and Return Program",
+"start": 187,
+"end": 187,
+"children": []
+},
+{
+"level": 3,
+"title": "Receiving Information through Parameters",
+"start": 188,
+"end": 188,
+"children": []
+},
+{
+"level": 3,
+"title": "Returning Information through Return Values",
+"start": 189,
+"end": 189,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Encapsulation",
+"start": 190,
+"end": 190,
+"children": []
+},
+{
+"level": 3,
+"title": "Receiving and Returning Values in the Same Function",
+"start": 190,
+"end": 190,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding Software Reuse",
+"start": 191,
+"end": 191,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Keyword Arguments and Default Parameter Values",
+"start": 192,
+"end": 195,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Birthday Wishes Program",
+"start": 192,
+"end": 192,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Positional Parameters and Positional Arguments",
+"start": 193,
+"end": 193,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Positional Parameters and Keyword Arguments",
+"start": 194,
+"end": 195,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Default Parameter Values",
+"start": 194,
+"end": 195,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Global Variables and Constants",
+"start": 196,
+"end": 199,
+"children": [
+{
+"level": 3,
+"title": "Understanding Scopes",
+"start": 196,
+"end": 196,
+"children": []
+},
+{
+"level": 3,
+"title": "Introducing the Global Reach Program",
+"start": 197,
+"end": 198,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading a Global Variable from Inside a Function",
+"start": 199,
+"end": 199,
+"children": []
+},
+{
+"level": 3,
+"title": "Shadowing a Global Variable from Inside a Function",
+"start": 199,
+"end": 199,
+"children": []
+},
+{
+"level": 3,
+"title": "Changing a Global Variable from Inside a Function",
+"start": 200,
+"end": 200,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding When to Use Global Variables and Constants",
+"start": 200,
+"end": 200,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Tic-Tac-Toe Game",
+"start": 200,
+"end": 211,
+"children": [
+{
+"level": 3,
+"title": "Planning the Tic-Tac-Toe Game",
+"start": 200,
+"end": 202,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 203,
+"end": 203,
+"children": []
+},
+{
+"level": 3,
+"title": "The display_instruct() Function",
+"start": 203,
+"end": 203,
+"children": []
+},
+{
+"level": 3,
+"title": "The ask_yes_no() Function",
+"start": 204,
+"end": 204,
+"children": []
+},
+{
+"level": 3,
+"title": "The ask_number() Function",
+"start": 204,
+"end": 204,
+"children": []
+},
+{
+"level": 3,
+"title": "The pieces() Function",
+"start": 204,
+"end": 204,
+"children": []
+},
+{
+"level": 3,
+"title": "The new_board() Function",
+"start": 205,
+"end": 205,
+"children": []
+},
+{
+"level": 3,
+"title": "The display_board() Function",
+"start": 205,
+"end": 205,
+"children": []
+},
+{
+"level": 3,
+"title": "The legal_moves() Function",
+"start": 205,
+"end": 205,
+"children": []
+},
+{
+"level": 3,
+"title": "The winner() Function",
+"start": 206,
+"end": 206,
+"children": []
+},
+{
+"level": 3,
+"title": "The human_move() Function",
+"start": 207,
+"end": 207,
+"children": []
+},
+{
+"level": 3,
+"title": "The computer_move() Function",
+"start": 208,
+"end": 209,
+"children": []
+},
+{
+"level": 3,
+"title": "The next_turn() Function",
+"start": 210,
+"end": 210,
+"children": []
+},
+{
+"level": 3,
+"title": "The congrat_winner() Function",
+"start": 211,
+"end": 211,
+"children": []
+},
+{
+"level": 3,
+"title": "The main() Function",
+"start": 211,
+"end": 211,
+"children": []
+},
+{
+"level": 3,
+"title": "Starting the Program",
+"start": 212,
+"end": 212,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 212,
+"end": 213,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 7 FILES AND EXCEPTIONS: THE TRIVIA CHALLENGE GAME",
+"start": 214,
+"end": 241,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Trivia Challenge Game",
+"start": 214,
+"end": 214,
+"children": []
+},
+{
+"level": 2,
+"title": "Reading from Text Files",
+"start": 215,
+"end": 221,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Read It Program",
+"start": 215,
+"end": 217,
+"children": []
+},
+{
+"level": 3,
+"title": "Opening and Closing a File",
+"start": 218,
+"end": 218,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading Characters from a File",
+"start": 219,
+"end": 219,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading Characters from a Line",
+"start": 220,
+"end": 220,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading All Lines into a List",
+"start": 221,
+"end": 221,
+"children": []
+},
+{
+"level": 3,
+"title": "Looping through a File",
+"start": 221,
+"end": 221,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Writing to a Text File",
+"start": 222,
+"end": 224,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Write It Program",
+"start": 222,
+"end": 222,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing Strings to a File",
+"start": 222,
+"end": 222,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing a List of Strings to a File",
+"start": 223,
+"end": 224,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Storing Complex Data in Files",
+"start": 225,
+"end": 229,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Pickle It Program",
+"start": 225,
+"end": 226,
+"children": []
+},
+{
+"level": 3,
+"title": "Pickling Data and Writing It to a File",
+"start": 225,
+"end": 226,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading Data from a File and Unpickling It",
+"start": 227,
+"end": 227,
+"children": []
+},
+{
+"level": 3,
+"title": "Using a Shelf to Store Pickled Data",
+"start": 228,
+"end": 228,
+"children": []
+},
+{
+"level": 3,
+"title": "Using a Shelf to Retrieve Pickled Data",
+"start": 229,
+"end": 229,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Handling Exceptions",
+"start": 230,
+"end": 234,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Handle It Program",
+"start": 230,
+"end": 230,
+"children": []
+},
+{
+"level": 3,
+"title": "Using a try Statement with an except Clause",
+"start": 231,
+"end": 231,
+"children": []
+},
+{
+"level": 3,
+"title": "Specifying an Exception Type",
+"start": 232,
+"end": 232,
+"children": []
+},
+{
+"level": 3,
+"title": "Handling Multiple Exception Types",
+"start": 233,
+"end": 233,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting an Exception's Argument",
+"start": 234,
+"end": 234,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding an else Clause",
+"start": 235,
+"end": 235,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Trivia Challenge Game",
+"start": 235,
+"end": 240,
+"children": [
+{
+"level": 3,
+"title": "Understanding the Data File Layout",
+"start": 235,
+"end": 236,
+"children": []
+},
+{
+"level": 3,
+"title": "The open_file() Function",
+"start": 237,
+"end": 237,
+"children": []
+},
+{
+"level": 3,
+"title": "The next_line() Function",
+"start": 237,
+"end": 237,
+"children": []
+},
+{
+"level": 3,
+"title": "The next_block() Function",
+"start": 238,
+"end": 238,
+"children": []
+},
+{
+"level": 3,
+"title": "The welcome() Function",
+"start": 238,
+"end": 238,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Game",
+"start": 239,
+"end": 239,
+"children": []
+},
+{
+"level": 3,
+"title": "Asking a Question",
+"start": 239,
+"end": 239,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting an Answer",
+"start": 239,
+"end": 239,
+"children": []
+},
+{
+"level": 3,
+"title": "Checking an Answer",
+"start": 240,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Next Question",
+"start": 240,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Ending the Game",
+"start": 240,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Starting the main() Function",
+"start": 240,
+"end": 240,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 241,
+"end": 241,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 8 SOFTWARE OBJECTS: THE CRITTER CARETAKER PROGRAM",
+"start": 242,
+"end": 271,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Critter Caretaker Program",
+"start": 242,
+"end": 243,
+"children": []
+},
+{
+"level": 2,
+"title": "Understanding Object-Oriented Basics",
+"start": 244,
+"end": 244,
+"children": []
+},
+{
+"level": 2,
+"title": "Creating Classes, Methods, and Objects",
+"start": 245,
+"end": 246,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Simple Critter Program",
+"start": 245,
+"end": 245,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining a Class",
+"start": 246,
+"end": 246,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining a Method",
+"start": 246,
+"end": 246,
+"children": []
+},
+{
+"level": 3,
+"title": "Instantiating an Object",
+"start": 247,
+"end": 247,
+"children": []
+},
+{
+"level": 3,
+"title": "Invoking a Method",
+"start": 247,
+"end": 247,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Constructors",
+"start": 247,
+"end": 249,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Constructor Critter Program",
+"start": 247,
+"end": 248,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Constructor",
+"start": 249,
+"end": 249,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Multiple Objects",
+"start": 249,
+"end": 249,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Attributes",
+"start": 250,
+"end": 252,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Attribute Critter Program",
+"start": 250,
+"end": 250,
+"children": []
+},
+{
+"level": 3,
+"title": "Initializing Attributes",
+"start": 251,
+"end": 251,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing Attributes",
+"start": 252,
+"end": 252,
+"children": []
+},
+{
+"level": 3,
+"title": "Printing an Object",
+"start": 253,
+"end": 253,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Class Attributes and Static Methods",
+"start": 253,
+"end": 256,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Classy Critter Program",
+"start": 254,
+"end": 254,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Class Attribute",
+"start": 255,
+"end": 255,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing a Class Attribute",
+"start": 256,
+"end": 256,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Static Method",
+"start": 256,
+"end": 256,
+"children": []
+},
+{
+"level": 3,
+"title": "Invoking a Static Method",
+"start": 257,
+"end": 257,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding Object Encapsulation",
+"start": 257,
+"end": 257,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Private Attributes and Private Methods",
+"start": 258,
+"end": 262,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Private Critter Program",
+"start": 258,
+"end": 258,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Private Attributes",
+"start": 259,
+"end": 259,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing Private Attributes",
+"start": 259,
+"end": 259,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Private Methods",
+"start": 260,
+"end": 260,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing Private Methods",
+"start": 261,
+"end": 261,
+"children": []
+},
+{
+"level": 3,
+"title": "Respecting an Object's Privacy",
+"start": 262,
+"end": 262,
+"children": []
+},
+{
+"level": 3,
+"title": "Understanding When to Implement Privacy",
+"start": 262,
+"end": 262,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Controlling Attribute Access",
+"start": 263,
+"end": 265,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Property Critter",
+"start": 263,
+"end": 264,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Properties",
+"start": 263,
+"end": 264,
+"children": []
+},
+{
+"level": 3,
+"title": "Accessing Properties",
+"start": 265,
+"end": 265,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Critter Caretaker Program",
+"start": 266,
+"end": 269,
+"children": [
+{
+"level": 3,
+"title": "The Critter Class",
+"start": 267,
+"end": 268,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Critter",
+"start": 269,
+"end": 269,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Menu System",
+"start": 269,
+"end": 269,
+"children": []
+},
+{
+"level": 3,
+"title": "Starting the Program",
+"start": 270,
+"end": 270,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 270,
+"end": 271,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 9 OBJECT-ORIENTED PROGRAMMING: THE BLACKJACK GAME",
+"start": 272,
+"end": 309,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Blackjack Game",
+"start": 272,
+"end": 272,
+"children": []
+},
+{
+"level": 2,
+"title": "Sending and Receiving Messages",
+"start": 273,
+"end": 275,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Alien Blaster Program",
+"start": 274,
+"end": 275,
+"children": []
+},
+{
+"level": 3,
+"title": "Sending a Message",
+"start": 276,
+"end": 276,
+"children": []
+},
+{
+"level": 3,
+"title": "Receiving a Message",
+"start": 276,
+"end": 276,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Combining Objects",
+"start": 276,
+"end": 280,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Playing Cards Program",
+"start": 276,
+"end": 276,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Card Class",
+"start": 277,
+"end": 277,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Hand Class",
+"start": 278,
+"end": 278,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Card Objects",
+"start": 279,
+"end": 279,
+"children": []
+},
+{
+"level": 3,
+"title": "Combining Card Objects Using a Hand Object",
+"start": 280,
+"end": 280,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Inheritance to Create New Classes",
+"start": 281,
+"end": 286,
+"children": []
+},
+{
+"level": 2,
+"title": "Extending a Class through Inheritance",
+"start": 281,
+"end": 286,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Playing Cards 2.0 Program",
+"start": 281,
+"end": 281,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Base Class",
+"start": 282,
+"end": 282,
+"children": []
+},
+{
+"level": 3,
+"title": "Inheriting from a Base Class",
+"start": 283,
+"end": 283,
+"children": []
+},
+{
+"level": 3,
+"title": "Extending a Derived Class",
+"start": 284,
+"end": 284,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the Derived Class",
+"start": 285,
+"end": 286,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Altering the Behavior of Inherited Methods",
+"start": 287,
+"end": 291,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Playing Cards 3.0 Program",
+"start": 287,
+"end": 287,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Base Class",
+"start": 288,
+"end": 288,
+"children": []
+},
+{
+"level": 3,
+"title": "Overriding Base Class Methods",
+"start": 289,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "Invoking Base Class Methods",
+"start": 289,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the Derived Classes",
+"start": 290,
+"end": 291,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding Polymorphism",
+"start": 292,
+"end": 295,
+"children": []
+},
+{
+"level": 2,
+"title": "Creating Modules",
+"start": 292,
+"end": 295,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Simple Game Program",
+"start": 292,
+"end": 292,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing Modules",
+"start": 293,
+"end": 293,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing Modules",
+"start": 294,
+"end": 294,
+"children": []
+},
+{
+"level": 3,
+"title": "Using Imported Functions and Classes",
+"start": 295,
+"end": 295,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Blackjack Game",
+"start": 296,
+"end": 307,
+"children": [
+{
+"level": 3,
+"title": "The cards Module",
+"start": 296,
+"end": 297,
+"children": []
+},
+{
+"level": 3,
+"title": "Designing the Classes",
+"start": 298,
+"end": 298,
+"children": []
+},
+{
+"level": 3,
+"title": "Writing Pseudocode for the Game Loop",
+"start": 299,
+"end": 299,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the cards and games Modules",
+"start": 300,
+"end": 300,
+"children": []
+},
+{
+"level": 3,
+"title": "The BJ_Card Class",
+"start": 300,
+"end": 300,
+"children": []
+},
+{
+"level": 3,
+"title": "The BJ_Deck Class",
+"start": 301,
+"end": 302,
+"children": []
+},
+{
+"level": 3,
+"title": "The BJ_Hand Class",
+"start": 301,
+"end": 302,
+"children": []
+},
+{
+"level": 3,
+"title": "The BJ_Player Class",
+"start": 303,
+"end": 303,
+"children": []
+},
+{
+"level": 3,
+"title": "The BJ_Dealer Class",
+"start": 304,
+"end": 306,
+"children": []
+},
+{
+"level": 3,
+"title": "The BJ_Game Class",
+"start": 304,
+"end": 306,
+"children": []
+},
+{
+"level": 3,
+"title": "The main() Function",
+"start": 307,
+"end": 307,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 308,
+"end": 309,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 10 GUI DEVELOPMENT: THE MAD LIB PROGRAM",
+"start": 310,
+"end": 345,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Mad Lib Program",
+"start": 310,
+"end": 311,
+"children": []
+},
+{
+"level": 2,
+"title": "Examining a GUI",
+"start": 312,
+"end": 312,
+"children": []
+},
+{
+"level": 2,
+"title": "Understanding Event-Driven Programming",
+"start": 313,
+"end": 313,
+"children": []
+},
+{
+"level": 2,
+"title": "Using a Root Window",
+"start": 314,
+"end": 316,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Simple GUI Program",
+"start": 314,
+"end": 315,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the tkinter Module",
+"start": 316,
+"end": 316,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Root Window",
+"start": 316,
+"end": 316,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying a Root Window",
+"start": 316,
+"end": 316,
+"children": []
+},
+{
+"level": 3,
+"title": "Entering a Root Window's Event Loop",
+"start": 317,
+"end": 317,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Labels",
+"start": 317,
+"end": 318,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Labeler Program",
+"start": 317,
+"end": 317,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 317,
+"end": 317,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Frame",
+"start": 318,
+"end": 318,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Label",
+"start": 318,
+"end": 318,
+"children": []
+},
+{
+"level": 3,
+"title": "Entering the Root Window's Event Loop",
+"start": 319,
+"end": 319,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Buttons",
+"start": 319,
+"end": 320,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Lazy Buttons Program",
+"start": 319,
+"end": 319,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 319,
+"end": 319,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Buttons",
+"start": 320,
+"end": 320,
+"children": []
+},
+{
+"level": 3,
+"title": "Entering the Root Window's Event Loop",
+"start": 321,
+"end": 321,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Creating a GUI Using a Class",
+"start": 321,
+"end": 322,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Lazy Buttons Program",
+"start": 321,
+"end": 321,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the tkinter Module",
+"start": 321,
+"end": 321,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining the Application Class",
+"start": 322,
+"end": 322,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining a Constructor Method",
+"start": 322,
+"end": 322,
+"children": []
+},
+{
+"level": 3,
+"title": "Defining a Method to Create the Widgets",
+"start": 322,
+"end": 322,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Application Object",
+"start": 323,
+"end": 323,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Binding Widgets and Event Handlers",
+"start": 323,
+"end": 325,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Click Counter Program",
+"start": 324,
+"end": 324,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 324,
+"end": 324,
+"children": []
+},
+{
+"level": 3,
+"title": "Binding the Event Handler",
+"start": 324,
+"end": 324,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating the Event Handler",
+"start": 325,
+"end": 325,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 325,
+"end": 325,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Text and Entry Widgets and the Grid Layout Manager",
+"start": 326,
+"end": 330,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Longevity Program",
+"start": 326,
+"end": 326,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 327,
+"end": 327,
+"children": []
+},
+{
+"level": 3,
+"title": "Placing a Widget with the Grid Layout Manager",
+"start": 327,
+"end": 327,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating an Entry Widget",
+"start": 328,
+"end": 328,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Text Widget",
+"start": 329,
+"end": 330,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting and Inserting Text with Text-Based Widgets",
+"start": 329,
+"end": 330,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 331,
+"end": 331,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Check Buttons",
+"start": 331,
+"end": 335,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Movie Chooser Program",
+"start": 331,
+"end": 331,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 332,
+"end": 332,
+"children": []
+},
+{
+"level": 3,
+"title": "Allowing a Widget's Master to Be Its Only Reference",
+"start": 332,
+"end": 332,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Check Buttons",
+"start": 333,
+"end": 334,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting the Status of a Check Button",
+"start": 335,
+"end": 335,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 335,
+"end": 335,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Using Radio Buttons",
+"start": 336,
+"end": 338,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Movie Chooser 2 Program",
+"start": 336,
+"end": 336,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 336,
+"end": 336,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Radio Buttons",
+"start": 337,
+"end": 337,
+"children": []
+},
+{
+"level": 3,
+"title": "Getting a Value from a Group of Radio Buttons",
+"start": 338,
+"end": 338,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 339,
+"end": 339,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Mad Lib Program",
+"start": 339,
+"end": 343,
+"children": [
+{
+"level": 3,
+"title": "Importing the tkinter Module",
+"start": 339,
+"end": 339,
+"children": []
+},
+{
+"level": 3,
+"title": "The Application Class's Constructor Method",
+"start": 340,
+"end": 341,
+"children": []
+},
+{
+"level": 3,
+"title": "The Application Class's create_widgets() Method",
+"start": 340,
+"end": 341,
+"children": []
+},
+{
+"level": 3,
+"title": "The Application Class's tell_story() Method",
+"start": 342,
+"end": 342,
+"children": []
+},
+{
+"level": 3,
+"title": "The Main Part of the Program",
+"start": 343,
+"end": 343,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 344,
+"end": 345,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 11 GRAPHICS: THE PIZZA PANIC GAME",
+"start": 346,
+"end": 385,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Pizza Panic Game",
+"start": 346,
+"end": 347,
+"children": []
+},
+{
+"level": 2,
+"title": "Introducing the pygame and livewires Packages",
+"start": 348,
+"end": 350,
+"children": []
+},
+{
+"level": 2,
+"title": "Creating a Graphics Window",
+"start": 348,
+"end": 350,
+"children": [
+{
+"level": 3,
+"title": "Introducing the New Graphics Window Program",
+"start": 349,
+"end": 349,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the games Module",
+"start": 349,
+"end": 349,
+"children": []
+},
+{
+"level": 3,
+"title": "Initializing the Graphics Screen",
+"start": 350,
+"end": 350,
+"children": []
+},
+{
+"level": 3,
+"title": "Starting the Main Loop",
+"start": 351,
+"end": 351,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Setting a Background Image",
+"start": 351,
+"end": 352,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Background Image Program",
+"start": 352,
+"end": 352,
+"children": []
+},
+{
+"level": 3,
+"title": "Loading an Image",
+"start": 353,
+"end": 353,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting the Background",
+"start": 353,
+"end": 353,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Understanding the Graphics Coordinate System",
+"start": 353,
+"end": 353,
+"children": []
+},
+{
+"level": 2,
+"title": "Displaying a Sprite",
+"start": 354,
+"end": 359,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Pizza Sprite Program",
+"start": 355,
+"end": 355,
+"children": []
+},
+{
+"level": 3,
+"title": "Loading an Image for a Sprite",
+"start": 356,
+"end": 357,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Sprite",
+"start": 358,
+"end": 359,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Sprite to the Screen",
+"start": 358,
+"end": 359,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Displaying Text",
+"start": 360,
+"end": 361,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Big Score Program",
+"start": 360,
+"end": 360,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the color Module",
+"start": 361,
+"end": 361,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Text Object",
+"start": 361,
+"end": 361,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Text Object to the Screen",
+"start": 362,
+"end": 362,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Displaying a Message",
+"start": 362,
+"end": 364,
+"children": [
+{
+"level": 3,
+"title": "Introducing the You Won Program",
+"start": 362,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the color Module",
+"start": 364,
+"end": 364,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a Message Object",
+"start": 364,
+"end": 364,
+"children": []
+},
+{
+"level": 3,
+"title": "Using the Screen's Width and Height",
+"start": 365,
+"end": 365,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Message Object to the Screen",
+"start": 365,
+"end": 365,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Moving Sprites",
+"start": 365,
+"end": 366,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Moving Pizza Program",
+"start": 366,
+"end": 366,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting a Sprite's Velocity Values",
+"start": 367,
+"end": 367,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Dealing with Screen Boundaries",
+"start": 367,
+"end": 369,
+"children": [
+{
+"level": 3,
+"title": "The Bouncing Pizza Program",
+"start": 368,
+"end": 368,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 368,
+"end": 368,
+"children": []
+},
+{
+"level": 3,
+"title": "Deriving a New Class from Sprite",
+"start": 369,
+"end": 369,
+"children": []
+},
+{
+"level": 3,
+"title": "Overriding the update() Method",
+"start": 369,
+"end": 369,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 370,
+"end": 370,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Handling Mouse Input",
+"start": 370,
+"end": 373,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Moving Pan Program",
+"start": 371,
+"end": 371,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 371,
+"end": 371,
+"children": []
+},
+{
+"level": 3,
+"title": "Reading Mouse x- and y-coordinates",
+"start": 372,
+"end": 372,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Mouse Pointer Visibility",
+"start": 372,
+"end": 372,
+"children": []
+},
+{
+"level": 3,
+"title": "Grabbing Input to the Graphics Window",
+"start": 373,
+"end": 373,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 373,
+"end": 373,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Detecting Collisions",
+"start": 374,
+"end": 376,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Slippery Pizza Program",
+"start": 374,
+"end": 374,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 375,
+"end": 375,
+"children": []
+},
+{
+"level": 3,
+"title": "Detecting Collisions",
+"start": 375,
+"end": 375,
+"children": []
+},
+{
+"level": 3,
+"title": "Handling Collisions",
+"start": 376,
+"end": 376,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 376,
+"end": 376,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Back to the Pizza Panic Game",
+"start": 377,
+"end": 383,
+"children": [
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 377,
+"end": 377,
+"children": []
+},
+{
+"level": 3,
+"title": "The Pan Class",
+"start": 378,
+"end": 378,
+"children": []
+},
+{
+"level": 3,
+"title": "The update() Method",
+"start": 379,
+"end": 379,
+"children": []
+},
+{
+"level": 3,
+"title": "The Pizza Class",
+"start": 380,
+"end": 380,
+"children": []
+},
+{
+"level": 3,
+"title": "The Chef Class",
+"start": 381,
+"end": 383,
+"children": []
+},
+{
+"level": 3,
+"title": "The main() Function",
+"start": 384,
+"end": 384,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 384,
+"end": 385,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 12 SOUND, ANIMATION, AND PROGRAM DEVELOPMENT: THE ASTROCRASH GAME",
+"start": 386,
+"end": 433,
+"children": [
+{
+"level": 2,
+"title": "Introducing the Astrocrash Game",
+"start": 386,
+"end": 387,
+"children": []
+},
+{
+"level": 2,
+"title": "Reading the Keyboard",
+"start": 388,
+"end": 390,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Read Key Program",
+"start": 388,
+"end": 388,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 389,
+"end": 389,
+"children": []
+},
+{
+"level": 3,
+"title": "Testing for Keystrokes",
+"start": 389,
+"end": 389,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 390,
+"end": 390,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Rotating a Sprite",
+"start": 391,
+"end": 392,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Rotate Sprite Program",
+"start": 391,
+"end": 392,
+"children": []
+},
+{
+"level": 3,
+"title": "Using a Sprite's angle Property",
+"start": 393,
+"end": 393,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Creating an Animation",
+"start": 393,
+"end": 396,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Explosion Program",
+"start": 393,
+"end": 393,
+"children": []
+},
+{
+"level": 3,
+"title": "Examining the Explosion Images",
+"start": 394,
+"end": 394,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 395,
+"end": 395,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating a List of Image Files",
+"start": 395,
+"end": 395,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating an Animation Object",
+"start": 396,
+"end": 396,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Working with Sound and Music",
+"start": 397,
+"end": 401,
+"children": [
+{
+"level": 3,
+"title": "Introducing the Sound and Music Program",
+"start": 397,
+"end": 397,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Sounds",
+"start": 398,
+"end": 399,
+"children": []
+},
+{
+"level": 3,
+"title": "Working with Music",
+"start": 400,
+"end": 401,
+"children": []
+},
+{
+"level": 3,
+"title": "Wrapping Up the Program",
+"start": 402,
+"end": 402,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Planning the Astrocrash Game",
+"start": 402,
+"end": 402,
+"children": [
+{
+"level": 3,
+"title": "Game Features",
+"start": 402,
+"end": 402,
+"children": []
+},
+{
+"level": 3,
+"title": "Game Classes",
+"start": 403,
+"end": 403,
+"children": []
+},
+{
+"level": 3,
+"title": "Game Assets",
+"start": 403,
+"end": 403,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Creating Asteroids",
+"start": 403,
+"end": 406,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash01 Program",
+"start": 403,
+"end": 403,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting Up the Program",
+"start": 404,
+"end": 404,
+"children": []
+},
+{
+"level": 3,
+"title": "The Asteroid Class",
+"start": 405,
+"end": 405,
+"children": []
+},
+{
+"level": 3,
+"title": "The main() Function",
+"start": 406,
+"end": 406,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Rotating the Ship",
+"start": 407,
+"end": 407,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash02 Program",
+"start": 407,
+"end": 407,
+"children": []
+},
+{
+"level": 3,
+"title": "The Ship Class",
+"start": 407,
+"end": 407,
+"children": []
+},
+{
+"level": 3,
+"title": "Instantiating a Ship Object",
+"start": 408,
+"end": 408,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Moving the Ship",
+"start": 408,
+"end": 410,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash03 Program",
+"start": 408,
+"end": 408,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the math Module",
+"start": 409,
+"end": 409,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Ship Class Variable and Constant",
+"start": 409,
+"end": 409,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Ship's update() Method",
+"start": 410,
+"end": 410,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Firing Missiles",
+"start": 411,
+"end": 414,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash04 Program",
+"start": 411,
+"end": 411,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Ship's update() Method",
+"start": 412,
+"end": 414,
+"children": []
+},
+{
+"level": 3,
+"title": "The Missile Class",
+"start": 412,
+"end": 414,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Controlling the Missile Fire Rate",
+"start": 415,
+"end": 416,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash05 Program",
+"start": 415,
+"end": 415,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Ship Class Constant",
+"start": 416,
+"end": 416,
+"children": []
+},
+{
+"level": 3,
+"title": "Creating Ship's Constructor Method",
+"start": 416,
+"end": 416,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Ship's update() Method",
+"start": 416,
+"end": 416,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Handling Collisions",
+"start": 417,
+"end": 419,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash06 Program",
+"start": 417,
+"end": 417,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Missile's update() Method",
+"start": 418,
+"end": 418,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Missile's die() Method",
+"start": 418,
+"end": 418,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Ship's update() Method",
+"start": 419,
+"end": 419,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Ship's die() Method",
+"start": 419,
+"end": 419,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding an Asteroid Class Constant",
+"start": 419,
+"end": 419,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Asteroid's die() Method",
+"start": 419,
+"end": 419,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Adding Explosions",
+"start": 420,
+"end": 424,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash07 Program",
+"start": 420,
+"end": 420,
+"children": []
+},
+{
+"level": 3,
+"title": "The Wrapper Class",
+"start": 421,
+"end": 421,
+"children": []
+},
+{
+"level": 3,
+"title": "The Collider Class",
+"start": 421,
+"end": 421,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying the Asteroid Class",
+"start": 422,
+"end": 422,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying the Ship Class",
+"start": 423,
+"end": 423,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying the Missile Class",
+"start": 423,
+"end": 423,
+"children": []
+},
+{
+"level": 3,
+"title": "The Explosion Class",
+"start": 424,
+"end": 424,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Adding Levels, Scorekeeping, and Theme Music",
+"start": 425,
+"end": 432,
+"children": [
+{
+"level": 3,
+"title": "The Astrocrash08 Program",
+"start": 425,
+"end": 425,
+"children": []
+},
+{
+"level": 3,
+"title": "Importing the color Module",
+"start": 426,
+"end": 429,
+"children": []
+},
+{
+"level": 3,
+"title": "The Game Class",
+"start": 426,
+"end": 429,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding an Asteroid Class Variable and Constant",
+"start": 430,
+"end": 430,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Asteroid's Constructor Method",
+"start": 431,
+"end": 431,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Asteroid's die() Method",
+"start": 431,
+"end": 431,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding a Ship Class Constant",
+"start": 432,
+"end": 432,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Ship's Constructor Method",
+"start": 432,
+"end": 432,
+"children": []
+},
+{
+"level": 3,
+"title": "Modifying Ship's update() Method",
+"start": 432,
+"end": 432,
+"children": []
+},
+{
+"level": 3,
+"title": "Adding Ship's die() Method",
+"start": 432,
+"end": 432,
+"children": []
+},
+{
+"level": 3,
+"title": "The main() Function",
+"start": 433,
+"end": 433,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Summary",
+"start": 433,
+"end": 433,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix A: THE COMPANION WEBSITE",
+"start": 434,
+"end": 435,
+"children": [
+{
+"level": 2,
+"title": "The Archive Files",
+"start": 434,
+"end": 435,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix B: LIVEWIRES REFERENCE",
+"start": 436,
+"end": 449,
+"children": [
+{
+"level": 2,
+"title": "The livewires Package",
+"start": 436,
+"end": 436,
+"children": []
+},
+{
+"level": 2,
+"title": "Games Classes",
+"start": 437,
+"end": 444,
+"children": [
+{
+"level": 3,
+"title": "The Screen Class",
+"start": 437,
+"end": 437,
+"children": []
+},
+{
+"level": 3,
+"title": "The Sprite Class",
+"start": 438,
+"end": 440,
+"children": []
+},
+{
+"level": 3,
+"title": "The Text Class",
+"start": 441,
+"end": 441,
+"children": []
+},
+{
+"level": 3,
+"title": "The Message Class",
+"start": 442,
+"end": 442,
+"children": []
+},
+{
+"level": 3,
+"title": "The Animation Class",
+"start": 442,
+"end": 442,
+"children": []
+},
+{
+"level": 3,
+"title": "The Mouse Class",
+"start": 443,
+"end": 443,
+"children": []
+},
+{
+"level": 3,
+"title": "The Keyboard Class",
+"start": 444,
+"end": 444,
+"children": []
+},
+{
+"level": 3,
+"title": "The Music Class",
+"start": 444,
+"end": 444,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Games Functions",
+"start": 445,
+"end": 445,
+"children": []
+},
+{
+"level": 2,
+"title": "Games Constants",
+"start": 446,
+"end": 447,
+"children": []
+},
+{
+"level": 2,
+"title": "Color Module Constants",
+"start": 448,
+"end": 449,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "INDEX",
+"start": 450,
+"end": 480,
+"children": [
+{
+"level": 2,
+"title": "A",
+"start": 450,
+"end": 452,
+"children": []
+},
+{
+"level": 2,
+"title": "B",
+"start": 453,
+"end": 453,
+"children": []
+},
+{
+"level": 2,
+"title": "C",
+"start": 454,
+"end": 455,
+"children": []
+},
+{
+"level": 2,
+"title": "D",
+"start": 456,
+"end": 456,
+"children": []
+},
+{
+"level": 2,
+"title": "E",
+"start": 457,
+"end": 457,
+"children": []
+},
+{
+"level": 2,
+"title": "F",
+"start": 458,
+"end": 461,
+"children": []
+},
+{
+"level": 2,
+"title": "G",
+"start": 458,
+"end": 461,
+"children": []
+},
+{
+"level": 2,
+"title": "H",
+"start": 462,
+"end": 462,
+"children": []
+},
+{
+"level": 2,
+"title": "I",
+"start": 463,
+"end": 463,
+"children": []
+},
+{
+"level": 2,
+"title": "J",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 2,
+"title": "K",
+"start": 464,
+"end": 464,
+"children": []
+},
+{
+"level": 2,
+"title": "L",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 2,
+"title": "M",
+"start": 466,
+"end": 467,
+"children": []
+},
+{
+"level": 2,
+"title": "N",
+"start": 468,
+"end": 468,
+"children": []
+},
+{
+"level": 2,
+"title": "O",
+"start": 468,
+"end": 468,
+"children": []
+},
+{
+"level": 2,
+"title": "P",
+"start": 469,
+"end": 471,
+"children": []
+},
+{
+"level": 2,
+"title": "Q",
+"start": 472,
+"end": 472,
+"children": []
+},
+{
+"level": 2,
+"title": "R",
+"start": 472,
+"end": 472,
+"children": []
+},
+{
+"level": 2,
+"title": "S",
+"start": 473,
+"end": 476,
+"children": []
+},
+{
+"level": 2,
+"title": "T",
+"start": 477,
+"end": 477,
+"children": []
+},
+{
+"level": 2,
+"title": "U",
+"start": 478,
+"end": 478,
+"children": []
+},
+{
+"level": 2,
+"title": "V",
+"start": 478,
+"end": 478,
+"children": []
+},
+{
+"level": 2,
+"title": "W",
+"start": 479,
+"end": 479,
+"children": []
+},
+{
+"level": 2,
+"title": "X",
+"start": 480,
+"end": 480,
+"children": []
+},
+{
+"level": 2,
+"title": "Y",
+"start": 480,
+"end": 480,
+"children": []
+},
+{
+"level": 2,
+"title": "Z",
+"start": 480,
+"end": 480,
+"children": []
+}
+]
+}
+],
+"tocEntries": 661
+}

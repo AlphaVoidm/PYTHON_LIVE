@@ -1,0 +1,1585 @@
+{
+"book": "B5",
+"title": "The Quick Python Book, 4th ed.",
+"pages": 585,
+"chapterLevel": 2,
+"nodes": [
+{
+"level": 1,
+"title": "The Quick Python Book, Fourth Edition",
+"start": 1,
+"end": 7,
+"children": []
+},
+{
+"level": 1,
+"title": "contents",
+"start": 8,
+"end": 19,
+"children": []
+},
+{
+"level": 1,
+"title": "foreword",
+"start": 20,
+"end": 21,
+"children": []
+},
+{
+"level": 1,
+"title": "preface",
+"start": 22,
+"end": 23,
+"children": []
+},
+{
+"level": 1,
+"title": "acknowledgments",
+"start": 24,
+"end": 25,
+"children": []
+},
+{
+"level": 1,
+"title": "about this book",
+"start": 26,
+"end": 30,
+"children": [
+{
+"level": 2,
+"title": "Who should read this book",
+"start": 26,
+"end": 28,
+"children": []
+},
+{
+"level": 2,
+"title": "How this book is organized: A road map",
+"start": 26,
+"end": 28,
+"children": []
+},
+{
+"level": 2,
+"title": "About the code",
+"start": 29,
+"end": 30,
+"children": []
+},
+{
+"level": 2,
+"title": "liveBook discussion forum",
+"start": 29,
+"end": 30,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "about the author",
+"start": 31,
+"end": 31,
+"children": []
+},
+{
+"level": 1,
+"title": "about the cover illustration",
+"start": 32,
+"end": 32,
+"children": []
+},
+{
+"level": 1,
+"title": "Part 1 Starting Out",
+"start": 33,
+"end": 74,
+"children": [
+{
+"level": 2,
+"title": "1 About Python",
+"start": 35,
+"end": 42,
+"children": [
+{
+"level": 3,
+"title": "1.1\tWhy should I use Python?",
+"start": 36,
+"end": 39,
+"children": []
+},
+{
+"level": 3,
+"title": "1.2\tWhat Python does well",
+"start": 36,
+"end": 39,
+"children": []
+},
+{
+"level": 3,
+"title": "1.3\tWhat Python is improving",
+"start": 40,
+"end": 42,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2 Getting started",
+"start": 43,
+"end": 55,
+"children": [
+{
+"level": 3,
+"title": "2.1\tParadox of choice: Which Python?",
+"start": 44,
+"end": 44,
+"children": []
+},
+{
+"level": 3,
+"title": "2.2\tColaboratory: Jupyter notebooks in the cloud",
+"start": 45,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "2.3\tWriting and running code in Colaboratory",
+"start": 49,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "2.4\tUsing help and dir to explore Python",
+"start": 51,
+"end": 53,
+"children": []
+},
+{
+"level": 3,
+"title": "2.5\tUsing AI tools to write Python code",
+"start": 54,
+"end": 55,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3 The quick Python overview",
+"start": 56,
+"end": 74,
+"children": [
+{
+"level": 3,
+"title": "3.1\tPython synopsis",
+"start": 57,
+"end": 65,
+"children": []
+},
+{
+"level": 3,
+"title": "3.2\tBuilt-in data types",
+"start": 57,
+"end": 65,
+"children": []
+},
+{
+"level": 3,
+"title": "3.3\tType hints in Python",
+"start": 66,
+"end": 69,
+"children": []
+},
+{
+"level": 3,
+"title": "3.4\tControl flow structures",
+"start": 66,
+"end": 69,
+"children": []
+},
+{
+"level": 3,
+"title": "3.5\tModule creation",
+"start": 70,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "3.6\tObject-oriented programming",
+"start": 72,
+"end": 74,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part 2 The essentials",
+"start": 75,
+"end": 338,
+"children": [
+{
+"level": 2,
+"title": "4 The absolute basics",
+"start": 77,
+"end": 92,
+"children": [
+{
+"level": 3,
+"title": "4.1\tIndentation and block structuring",
+"start": 77,
+"end": 78,
+"children": []
+},
+{
+"level": 3,
+"title": "4.2\tDifferentiating comments",
+"start": 79,
+"end": 81,
+"children": []
+},
+{
+"level": 3,
+"title": "4.3\tVariables and assignments",
+"start": 79,
+"end": 81,
+"children": []
+},
+{
+"level": 3,
+"title": "4.4\tOptional type hints in Python",
+"start": 82,
+"end": 83,
+"children": []
+},
+{
+"level": 3,
+"title": "4.5\tExpressions",
+"start": 84,
+"end": 84,
+"children": []
+},
+{
+"level": 3,
+"title": "4.6\tStrings",
+"start": 84,
+"end": 84,
+"children": []
+},
+{
+"level": 3,
+"title": "4.7\tNumbers",
+"start": 85,
+"end": 88,
+"children": []
+},
+{
+"level": 3,
+"title": "4.8\tThe None value",
+"start": 89,
+"end": 89,
+"children": []
+},
+{
+"level": 3,
+"title": "4.9\tGetting input from the user",
+"start": 90,
+"end": 92,
+"children": []
+},
+{
+"level": 3,
+"title": "4.10\tBuilt-in operators",
+"start": 90,
+"end": 92,
+"children": []
+},
+{
+"level": 3,
+"title": "4.11\tBasic Python style",
+"start": 90,
+"end": 92,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5 Lists, tuples, and sets",
+"start": 93,
+"end": 120,
+"children": [
+{
+"level": 3,
+"title": "5.1\tLists are like arrays",
+"start": 94,
+"end": 94,
+"children": []
+},
+{
+"level": 3,
+"title": "5.2\tList indices",
+"start": 95,
+"end": 96,
+"children": []
+},
+{
+"level": 3,
+"title": "5.3\tModifying lists",
+"start": 97,
+"end": 99,
+"children": []
+},
+{
+"level": 3,
+"title": "5.4\tSorting lists",
+"start": 100,
+"end": 102,
+"children": []
+},
+{
+"level": 3,
+"title": "5.5\tOther common list operations",
+"start": 103,
+"end": 106,
+"children": []
+},
+{
+"level": 3,
+"title": "5.6\tNested lists and deep copies",
+"start": 107,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "5.7\tTuples",
+"start": 109,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "5.8\tSets",
+"start": 114,
+"end": 115,
+"children": []
+},
+{
+"level": 3,
+"title": "5.9\tLab: Examining a list",
+"start": 116,
+"end": 120,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6 Strings",
+"start": 121,
+"end": 149,
+"children": [
+{
+"level": 3,
+"title": "6.1\tStrings as sequences of characters",
+"start": 121,
+"end": 121,
+"children": []
+},
+{
+"level": 3,
+"title": "6.2\tBasic string operations",
+"start": 122,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "6.3\tSpecial characters and escape sequences",
+"start": 123,
+"end": 125,
+"children": []
+},
+{
+"level": 3,
+"title": "6.4\tString methods",
+"start": 126,
+"end": 136,
+"children": []
+},
+{
+"level": 3,
+"title": "6.5\tConverting objects to strings",
+"start": 137,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "6.6\tUsing the format method",
+"start": 138,
+"end": 139,
+"children": []
+},
+{
+"level": 3,
+"title": "6.7\tString interpolation with f-strings",
+"start": 140,
+"end": 140,
+"children": []
+},
+{
+"level": 3,
+"title": "6.8\tFormatting strings with %",
+"start": 141,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "6.9\tBytes",
+"start": 144,
+"end": 144,
+"children": []
+},
+{
+"level": 3,
+"title": "6.10\tPreprocessing text",
+"start": 145,
+"end": 149,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7 Dictionaries",
+"start": 150,
+"end": 164,
+"children": [
+{
+"level": 3,
+"title": "7.1\tWhat is a dictionary?",
+"start": 151,
+"end": 152,
+"children": []
+},
+{
+"level": 3,
+"title": "7.2\tOther dictionary operations",
+"start": 153,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "7.3\tWord counting",
+"start": 156,
+"end": 156,
+"children": []
+},
+{
+"level": 3,
+"title": "7.4\tWhat can be used as a key?",
+"start": 157,
+"end": 157,
+"children": []
+},
+{
+"level": 3,
+"title": "7.5\tSparse matrices",
+"start": 158,
+"end": 158,
+"children": []
+},
+{
+"level": 3,
+"title": "7.6\tDictionaries as caches",
+"start": 159,
+"end": 159,
+"children": []
+},
+{
+"level": 3,
+"title": "7.7\tEfficiency of dictionaries",
+"start": 160,
+"end": 164,
+"children": []
+},
+{
+"level": 3,
+"title": "7.8\tWord counting",
+"start": 160,
+"end": 164,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8 Control flow",
+"start": 165,
+"end": 184,
+"children": [
+{
+"level": 3,
+"title": "8.1\tThe if-elif-else statement",
+"start": 165,
+"end": 166,
+"children": []
+},
+{
+"level": 3,
+"title": "8.2\tStructural pattern matching with match",
+"start": 167,
+"end": 168,
+"children": []
+},
+{
+"level": 3,
+"title": "8.3\tThe while loop",
+"start": 167,
+"end": 168,
+"children": []
+},
+{
+"level": 3,
+"title": "8.4\tThe for loop",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 3,
+"title": "8.5\tControlling range with starting and stepping values",
+"start": 170,
+"end": 170,
+"children": []
+},
+{
+"level": 3,
+"title": "8.6\tThe for loop and tuple unpacking",
+"start": 171,
+"end": 171,
+"children": []
+},
+{
+"level": 3,
+"title": "8.7\tThe enumerate function",
+"start": 171,
+"end": 171,
+"children": []
+},
+{
+"level": 3,
+"title": "8.8\tThe zip function",
+"start": 172,
+"end": 173,
+"children": []
+},
+{
+"level": 3,
+"title": "8.9\tList, set, and dictionary comprehensions",
+"start": 172,
+"end": 173,
+"children": []
+},
+{
+"level": 3,
+"title": "8.10\tStatements, blocks, and indentation",
+"start": 174,
+"end": 176,
+"children": []
+},
+{
+"level": 3,
+"title": "8.11\tBoolean values and expressions",
+"start": 177,
+"end": 179,
+"children": []
+},
+{
+"level": 3,
+"title": "8.12\tWriting a simple program to analyze a text file",
+"start": 180,
+"end": 180,
+"children": []
+},
+{
+"level": 3,
+"title": "8.13\tRefactoring word_count",
+"start": 181,
+"end": 184,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9 Functions",
+"start": 185,
+"end": 207,
+"children": [
+{
+"level": 3,
+"title": "9.1\tBasic function definitions",
+"start": 185,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "9.2\tFunction parameter options",
+"start": 187,
+"end": 190,
+"children": []
+},
+{
+"level": 3,
+"title": "9.3\tMutable objects as arguments",
+"start": 191,
+"end": 192,
+"children": []
+},
+{
+"level": 3,
+"title": "9.4\tLocal, nonlocal, and global variables",
+"start": 193,
+"end": 195,
+"children": []
+},
+{
+"level": 3,
+"title": "9.5\tAssigning functions to variables",
+"start": 196,
+"end": 196,
+"children": []
+},
+{
+"level": 3,
+"title": "9.6\tlambda expressions",
+"start": 196,
+"end": 196,
+"children": []
+},
+{
+"level": 3,
+"title": "9.7\tGenerator functions",
+"start": 197,
+"end": 198,
+"children": []
+},
+{
+"level": 3,
+"title": "9.8\tDecorators",
+"start": 199,
+"end": 199,
+"children": []
+},
+{
+"level": 3,
+"title": "9.9\tUseful functions",
+"start": 200,
+"end": 207,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10 Modules and scoping rules",
+"start": 208,
+"end": 234,
+"children": [
+{
+"level": 3,
+"title": "10.1\tWhat is a module?",
+"start": 209,
+"end": 212,
+"children": []
+},
+{
+"level": 3,
+"title": "10.2\tA first module",
+"start": 209,
+"end": 212,
+"children": []
+},
+{
+"level": 3,
+"title": "10.3\tThe import statement",
+"start": 213,
+"end": 213,
+"children": []
+},
+{
+"level": 3,
+"title": "10.4\tThe module search path",
+"start": 214,
+"end": 215,
+"children": []
+},
+{
+"level": 3,
+"title": "10.5\tPrivate names in modules",
+"start": 216,
+"end": 216,
+"children": []
+},
+{
+"level": 3,
+"title": "10.6\tLibrary and third-party modules",
+"start": 217,
+"end": 217,
+"children": []
+},
+{
+"level": 3,
+"title": "10.7\tPython scoping rules and namespaces",
+"start": 218,
+"end": 224,
+"children": []
+},
+{
+"level": 3,
+"title": "10.8\tCreating a module",
+"start": 225,
+"end": 234,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11 Python programs",
+"start": 235,
+"end": 259,
+"children": [
+{
+"level": 3,
+"title": "11.1\tCreating a very basic program",
+"start": 236,
+"end": 242,
+"children": []
+},
+{
+"level": 3,
+"title": "11.2\tRunning scripts in different operating systems",
+"start": 243,
+"end": 244,
+"children": []
+},
+{
+"level": 3,
+"title": "11.3\tPrograms and modules",
+"start": 245,
+"end": 250,
+"children": []
+},
+{
+"level": 3,
+"title": "11.4\tDistributing Python applications",
+"start": 251,
+"end": 251,
+"children": []
+},
+{
+"level": 3,
+"title": "11.5\tCreating a program",
+"start": 252,
+"end": 259,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12 Using the filesystem",
+"start": 260,
+"end": 287,
+"children": [
+{
+"level": 3,
+"title": "12.1\tos and os.path vs. pathlib",
+"start": 261,
+"end": 268,
+"children": []
+},
+{
+"level": 3,
+"title": "12.2\tPaths and pathnames",
+"start": 261,
+"end": 268,
+"children": []
+},
+{
+"level": 3,
+"title": "12.3\tGetting information about files",
+"start": 269,
+"end": 270,
+"children": []
+},
+{
+"level": 3,
+"title": "12.4\tMore filesystem operations",
+"start": 271,
+"end": 275,
+"children": []
+},
+{
+"level": 3,
+"title": "12.5\tProcessing all files in a directory subtree",
+"start": 276,
+"end": 276,
+"children": []
+},
+{
+"level": 3,
+"title": "12.6\tMore file operations",
+"start": 277,
+"end": 287,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13 Reading and writing files",
+"start": 288,
+"end": 312,
+"children": [
+{
+"level": 3,
+"title": "13.1\tOpening files and file objects",
+"start": 289,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "13.2\tClosing files",
+"start": 289,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "13.3\tOpening files in write or other modes",
+"start": 290,
+"end": 292,
+"children": []
+},
+{
+"level": 3,
+"title": "13.4\tFunctions to read and write text or binary data",
+"start": 290,
+"end": 292,
+"children": []
+},
+{
+"level": 3,
+"title": "13.5\tReading and writing with pathlib",
+"start": 293,
+"end": 293,
+"children": []
+},
+{
+"level": 3,
+"title": "13.6\tTerminal input/output and redirection",
+"start": 294,
+"end": 296,
+"children": []
+},
+{
+"level": 3,
+"title": "13.7\tHandling structured binary data with the struct module",
+"start": 297,
+"end": 298,
+"children": []
+},
+{
+"level": 3,
+"title": "13.8\tPickling objects to files",
+"start": 299,
+"end": 302,
+"children": []
+},
+{
+"level": 3,
+"title": "13.9\tShelving objects",
+"start": 303,
+"end": 304,
+"children": []
+},
+{
+"level": 3,
+"title": "13.10\tFinal fixes to wc",
+"start": 305,
+"end": 312,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14 Exceptions",
+"start": 313,
+"end": 338,
+"children": [
+{
+"level": 3,
+"title": "14.1\tIntroduction to exceptions",
+"start": 314,
+"end": 316,
+"children": []
+},
+{
+"level": 3,
+"title": "14.2\tExceptions in Python",
+"start": 317,
+"end": 327,
+"children": []
+},
+{
+"level": 3,
+"title": "14.3\tContext managers using the with keyword",
+"start": 328,
+"end": 329,
+"children": []
+},
+{
+"level": 3,
+"title": "14.4\tAdding exceptions",
+"start": 330,
+"end": 338,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part 3 Advanced language features",
+"start": 339,
+"end": 440,
+"children": [
+{
+"level": 2,
+"title": "15 Classes and object-oriented programming",
+"start": 341,
+"end": 370,
+"children": [
+{
+"level": 3,
+"title": "15.1\tDefining classes",
+"start": 342,
+"end": 342,
+"children": []
+},
+{
+"level": 3,
+"title": "15.2\tInstance variables",
+"start": 343,
+"end": 343,
+"children": []
+},
+{
+"level": 3,
+"title": "15.3\tMethods",
+"start": 344,
+"end": 345,
+"children": []
+},
+{
+"level": 3,
+"title": "15.4\tClass variables",
+"start": 346,
+"end": 347,
+"children": []
+},
+{
+"level": 3,
+"title": "15.5\tStatic methods and class methods",
+"start": 348,
+"end": 350,
+"children": []
+},
+{
+"level": 3,
+"title": "15.6\tInheritance",
+"start": 351,
+"end": 352,
+"children": []
+},
+{
+"level": 3,
+"title": "15.7\tInheritance with class and instance variables",
+"start": 353,
+"end": 353,
+"children": []
+},
+{
+"level": 3,
+"title": "15.8\tRecap: Basics of Python classes",
+"start": 354,
+"end": 356,
+"children": []
+},
+{
+"level": 3,
+"title": "15.9\tPrivate variables and private methods",
+"start": 357,
+"end": 357,
+"children": []
+},
+{
+"level": 3,
+"title": "15.10\tUsing @property for more flexible instance variables",
+"start": 358,
+"end": 359,
+"children": []
+},
+{
+"level": 3,
+"title": "15.11\tScoping rules and namespaces for class instances",
+"start": 360,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "15.12\tDestructors and memory management",
+"start": 364,
+"end": 365,
+"children": []
+},
+{
+"level": 3,
+"title": "15.13\tMultiple inheritance",
+"start": 364,
+"end": 365,
+"children": []
+},
+{
+"level": 3,
+"title": "15.14\tHTML classes",
+"start": 366,
+"end": 370,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "16 Regular expressions",
+"start": 371,
+"end": 386,
+"children": [
+{
+"level": 3,
+"title": "16.1\tWhat is a regular expression?",
+"start": 372,
+"end": 372,
+"children": []
+},
+{
+"level": 3,
+"title": "16.2\tRegular expressions with special characters",
+"start": 372,
+"end": 372,
+"children": []
+},
+{
+"level": 3,
+"title": "16.3\tRegular expressions and raw strings",
+"start": 373,
+"end": 374,
+"children": []
+},
+{
+"level": 3,
+"title": "16.4\tExtracting matched text from strings",
+"start": 375,
+"end": 378,
+"children": []
+},
+{
+"level": 3,
+"title": "16.5\tSubstituting text with regular expressions",
+"start": 379,
+"end": 379,
+"children": []
+},
+{
+"level": 3,
+"title": "16.6\tPhone number normalizer",
+"start": 380,
+"end": 386,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "17 Data types as objects",
+"start": 387,
+"end": 406,
+"children": [
+{
+"level": 3,
+"title": "17.1\tTypes are objects too",
+"start": 388,
+"end": 388,
+"children": []
+},
+{
+"level": 3,
+"title": "17.2\tUsing types",
+"start": 388,
+"end": 388,
+"children": []
+},
+{
+"level": 3,
+"title": "17.3\tTypes and user-defined classes",
+"start": 389,
+"end": 390,
+"children": []
+},
+{
+"level": 3,
+"title": "17.4\tDuck typing",
+"start": 391,
+"end": 391,
+"children": []
+},
+{
+"level": 3,
+"title": "17.5\tWhat is a special method attribute?",
+"start": 392,
+"end": 392,
+"children": []
+},
+{
+"level": 3,
+"title": "17.6\tMaking an object behave like a list",
+"start": 393,
+"end": 393,
+"children": []
+},
+{
+"level": 3,
+"title": "17.7\tThe __getitem__ special method attribute",
+"start": 394,
+"end": 395,
+"children": []
+},
+{
+"level": 3,
+"title": "17.8\tGiving an object full list capability",
+"start": 396,
+"end": 398,
+"children": []
+},
+{
+"level": 3,
+"title": "17.9\tSubclassing from built-in types",
+"start": 399,
+"end": 400,
+"children": []
+},
+{
+"level": 3,
+"title": "17.10\tWhen to use special method attributes",
+"start": 401,
+"end": 401,
+"children": []
+},
+{
+"level": 3,
+"title": "17.11\tCreating a string-only key-value dictionary",
+"start": 402,
+"end": 406,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "18 Packages",
+"start": 407,
+"end": 428,
+"children": [
+{
+"level": 3,
+"title": "18.1\tWhat is a package?",
+"start": 408,
+"end": 408,
+"children": []
+},
+{
+"level": 3,
+"title": "18.2\tA first example: mathproj",
+"start": 408,
+"end": 408,
+"children": []
+},
+{
+"level": 3,
+"title": "18.3\tImplementing the mathproj package",
+"start": 409,
+"end": 413,
+"children": []
+},
+{
+"level": 3,
+"title": "18.4\tThe __all__ attribute",
+"start": 414,
+"end": 414,
+"children": []
+},
+{
+"level": 3,
+"title": "18.5\tProper use of packages",
+"start": 415,
+"end": 415,
+"children": []
+},
+{
+"level": 3,
+"title": "18.6\tCreating a package",
+"start": 416,
+"end": 428,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "19 Using Python libraries",
+"start": 429,
+"end": 440,
+"children": [
+{
+"level": 3,
+"title": "19.1\t“Batteries included”: The standard library",
+"start": 430,
+"end": 434,
+"children": []
+},
+{
+"level": 3,
+"title": "19.2\tMoving beyond the standard library",
+"start": 435,
+"end": 435,
+"children": []
+},
+{
+"level": 3,
+"title": "19.3\tAdding more Python libraries",
+"start": 435,
+"end": 435,
+"children": []
+},
+{
+"level": 3,
+"title": "19.4\t The Python Package Index",
+"start": 435,
+"end": 435,
+"children": []
+},
+{
+"level": 3,
+"title": "19.5\tInstalling Python libraries using pip and venv",
+"start": 436,
+"end": 440,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Part 4 Working with data",
+"start": 441,
+"end": 552,
+"children": [
+{
+"level": 2,
+"title": "20 Basic file wrangling",
+"start": 443,
+"end": 451,
+"children": [
+{
+"level": 3,
+"title": "20.1\tThe problem: The never-ending flow of data files",
+"start": 443,
+"end": 443,
+"children": []
+},
+{
+"level": 3,
+"title": "20.2\tScenario: The product feed from hell",
+"start": 444,
+"end": 445,
+"children": []
+},
+{
+"level": 3,
+"title": "20.3\tMore organization",
+"start": 446,
+"end": 447,
+"children": []
+},
+{
+"level": 3,
+"title": "20.4\tSaving storage space: Compression and grooming",
+"start": 448,
+"end": 451,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "21 Processing data files",
+"start": 452,
+"end": 474,
+"children": [
+{
+"level": 3,
+"title": "21.1\tWelcome to ETL",
+"start": 452,
+"end": 452,
+"children": []
+},
+{
+"level": 3,
+"title": "21.2\tReading text files",
+"start": 453,
+"end": 461,
+"children": []
+},
+{
+"level": 3,
+"title": "21.3\tExcel files",
+"start": 462,
+"end": 463,
+"children": []
+},
+{
+"level": 3,
+"title": "21.4\tData cleaning",
+"start": 464,
+"end": 466,
+"children": []
+},
+{
+"level": 3,
+"title": "21.5\tWriting data files",
+"start": 467,
+"end": 468,
+"children": []
+},
+{
+"level": 3,
+"title": "21.6\tWeather observations",
+"start": 469,
+"end": 474,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "22 Data over the network",
+"start": 475,
+"end": 497,
+"children": [
+{
+"level": 3,
+"title": "22.1\tFetching files",
+"start": 475,
+"end": 478,
+"children": []
+},
+{
+"level": 3,
+"title": "22.2\tFetching data via an API",
+"start": 479,
+"end": 481,
+"children": []
+},
+{
+"level": 3,
+"title": "22.3\tStructured data formats",
+"start": 482,
+"end": 488,
+"children": []
+},
+{
+"level": 3,
+"title": "22.4\tScraping web data",
+"start": 489,
+"end": 492,
+"children": []
+},
+{
+"level": 3,
+"title": "22.5\tTracking the weather",
+"start": 493,
+"end": 497,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "23 Saving data",
+"start": 498,
+"end": 519,
+"children": [
+{
+"level": 3,
+"title": "23.1\tRelational databases",
+"start": 499,
+"end": 501,
+"children": []
+},
+{
+"level": 3,
+"title": "23.2\tSQLite: Using the sqlite3 database",
+"start": 499,
+"end": 501,
+"children": []
+},
+{
+"level": 3,
+"title": "23.3\tUsing MySQL, PostgreSQL, and other relational databases",
+"start": 502,
+"end": 509,
+"children": []
+},
+{
+"level": 3,
+"title": "23.4\tMaking database handling easier with an object relational mapper",
+"start": 502,
+"end": 509,
+"children": []
+},
+{
+"level": 3,
+"title": "23.5\tNoSQL databases",
+"start": 510,
+"end": 513,
+"children": []
+},
+{
+"level": 3,
+"title": "23.6\tKey-value stores with Redis",
+"start": 510,
+"end": 513,
+"children": []
+},
+{
+"level": 3,
+"title": "23.7\tDocuments in MongoDB",
+"start": 514,
+"end": 517,
+"children": []
+},
+{
+"level": 3,
+"title": "23.8\tCreating a database",
+"start": 518,
+"end": 519,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "24 Exploring data",
+"start": 520,
+"end": 535,
+"children": [
+{
+"level": 3,
+"title": "24.1\tPython tools for data exploration",
+"start": 520,
+"end": 520,
+"children": []
+},
+{
+"level": 3,
+"title": "24.2\tPython and pandas",
+"start": 521,
+"end": 523,
+"children": []
+},
+{
+"level": 3,
+"title": "24.3\tData cleaning",
+"start": 524,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "24.4\tData aggregation and manipulation",
+"start": 529,
+"end": 532,
+"children": []
+},
+{
+"level": 3,
+"title": "24.5\tPlotting data",
+"start": 533,
+"end": 533,
+"children": []
+},
+{
+"level": 3,
+"title": "24.6\tWhy you might not want to use pandas",
+"start": 534,
+"end": 535,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Case study",
+"start": 536,
+"end": 552,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "A guide to Python’s documentation",
+"start": 553,
+"end": 570,
+"children": []
+},
+{
+"level": 1,
+"title": "index",
+"start": 571,
+"end": 585,
+"children": []
+}
+],
+"tocEntries": 221
+}

@@ -1,0 +1,1583 @@
+{
+"book": "B10",
+"title": "Introduction to Scientific Computing in Python (Johansson notes)",
+"pages": 177,
+"chapterLevel": 1,
+"nodes": [
+{
+"level": 1,
+"title": "Introduction to scientific computing with Python",
+"start": 7,
+"end": 13,
+"children": [
+{
+"level": 2,
+"title": "The role of computing in science",
+"start": 7,
+"end": 7,
+"children": [
+{
+"level": 3,
+"title": "References",
+"start": 7,
+"end": 7,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Requirements on scientific computing",
+"start": 8,
+"end": 8,
+"children": [
+{
+"level": 3,
+"title": "Tools for managing source code",
+"start": 8,
+"end": 8,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "What is Python?",
+"start": 9,
+"end": 10,
+"children": []
+},
+{
+"level": 2,
+"title": "What makes python suitable for scientific computing?",
+"start": 9,
+"end": 10,
+"children": [
+{
+"level": 3,
+"title": "The scientific python software stack",
+"start": 10,
+"end": 10,
+"children": []
+},
+{
+"level": 3,
+"title": "Python environments",
+"start": 10,
+"end": 10,
+"children": []
+},
+{
+"level": 3,
+"title": "Python interpreter",
+"start": 10,
+"end": 10,
+"children": []
+},
+{
+"level": 3,
+"title": "IPython",
+"start": 10,
+"end": 10,
+"children": []
+},
+{
+"level": 3,
+"title": "IPython notebook",
+"start": 10,
+"end": 10,
+"children": []
+},
+{
+"level": 3,
+"title": "Spyder",
+"start": 11,
+"end": 11,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Versions of Python",
+"start": 11,
+"end": 11,
+"children": []
+},
+{
+"level": 2,
+"title": "Installation",
+"start": 11,
+"end": 11,
+"children": [
+{
+"level": 3,
+"title": "Conda",
+"start": 11,
+"end": 11,
+"children": []
+},
+{
+"level": 3,
+"title": "Linux",
+"start": 11,
+"end": 11,
+"children": []
+},
+{
+"level": 3,
+"title": "MacOS X",
+"start": 12,
+"end": 12,
+"children": []
+},
+{
+"level": 3,
+"title": "Windows",
+"start": 12,
+"end": 12,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 12,
+"end": 13,
+"children": []
+},
+{
+"level": 2,
+"title": "Python and module versions",
+"start": 12,
+"end": 13,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Introduction to Python programming",
+"start": 14,
+"end": 38,
+"children": [
+{
+"level": 2,
+"title": "Python program files",
+"start": 14,
+"end": 14,
+"children": [
+{
+"level": 3,
+"title": "Example:",
+"start": 14,
+"end": 14,
+"children": []
+},
+{
+"level": 3,
+"title": "Character encoding",
+"start": 15,
+"end": 15,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "IPython notebooks",
+"start": 15,
+"end": 16,
+"children": []
+},
+{
+"level": 2,
+"title": "Modules",
+"start": 15,
+"end": 16,
+"children": [
+{
+"level": 3,
+"title": "References",
+"start": 15,
+"end": 15,
+"children": []
+},
+{
+"level": 3,
+"title": "Looking at what a module contains, and its documentation",
+"start": 16,
+"end": 16,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Variables and types",
+"start": 17,
+"end": 19,
+"children": [
+{
+"level": 3,
+"title": "Symbol names",
+"start": 17,
+"end": 17,
+"children": []
+},
+{
+"level": 3,
+"title": "Assignment",
+"start": 17,
+"end": 17,
+"children": []
+},
+{
+"level": 3,
+"title": "Fundamental types",
+"start": 18,
+"end": 18,
+"children": []
+},
+{
+"level": 3,
+"title": "Type utility functions",
+"start": 19,
+"end": 19,
+"children": []
+},
+{
+"level": 3,
+"title": "Type casting",
+"start": 19,
+"end": 19,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Operators and comparisons",
+"start": 20,
+"end": 20,
+"children": []
+},
+{
+"level": 2,
+"title": "Compound types: Strings, List and dictionaries",
+"start": 21,
+"end": 26,
+"children": [
+{
+"level": 3,
+"title": "Strings",
+"start": 21,
+"end": 22,
+"children": []
+},
+{
+"level": 3,
+"title": "List",
+"start": 23,
+"end": 25,
+"children": []
+},
+{
+"level": 3,
+"title": "Tuples",
+"start": 26,
+"end": 26,
+"children": []
+},
+{
+"level": 3,
+"title": "Dictionaries",
+"start": 27,
+"end": 27,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Control Flow",
+"start": 27,
+"end": 28,
+"children": [
+{
+"level": 3,
+"title": "Conditional statements: if, elif, else",
+"start": 27,
+"end": 28,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Loops",
+"start": 29,
+"end": 30,
+"children": [
+{
+"level": 3,
+"title": "for loops:",
+"start": 29,
+"end": 29,
+"children": []
+},
+{
+"level": 3,
+"title": "List comprehensions: Creating lists using for loops:",
+"start": 30,
+"end": 30,
+"children": []
+},
+{
+"level": 3,
+"title": "while loops:",
+"start": 30,
+"end": 30,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Functions",
+"start": 31,
+"end": 32,
+"children": [
+{
+"level": 3,
+"title": "Default argument and keyword arguments",
+"start": 32,
+"end": 32,
+"children": []
+},
+{
+"level": 3,
+"title": "Unnamed functions (lambda function)",
+"start": 33,
+"end": 33,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Classes",
+"start": 33,
+"end": 33,
+"children": []
+},
+{
+"level": 2,
+"title": "Modules",
+"start": 34,
+"end": 35,
+"children": []
+},
+{
+"level": 2,
+"title": "Exceptions",
+"start": 36,
+"end": 37,
+"children": []
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 38,
+"end": 38,
+"children": []
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 38,
+"end": 38,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Numpy - multidimensional data arrays",
+"start": 39,
+"end": 63,
+"children": [
+{
+"level": 2,
+"title": "Introduction",
+"start": 39,
+"end": 42,
+"children": []
+},
+{
+"level": 2,
+"title": "Creating numpy arrays",
+"start": 39,
+"end": 42,
+"children": [
+{
+"level": 3,
+"title": "From lists",
+"start": 39,
+"end": 40,
+"children": []
+},
+{
+"level": 3,
+"title": "Using array-generating functions",
+"start": 41,
+"end": 42,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "File I/O",
+"start": 43,
+"end": 44,
+"children": [
+{
+"level": 3,
+"title": "Comma-separated values (CSV)",
+"start": 43,
+"end": 43,
+"children": []
+},
+{
+"level": 3,
+"title": "Numpy's native file format",
+"start": 44,
+"end": 44,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "More properties of the numpy arrays",
+"start": 45,
+"end": 47,
+"children": []
+},
+{
+"level": 2,
+"title": "Manipulating arrays",
+"start": 45,
+"end": 47,
+"children": [
+{
+"level": 3,
+"title": "Indexing",
+"start": 45,
+"end": 45,
+"children": []
+},
+{
+"level": 3,
+"title": "Index slicing",
+"start": 46,
+"end": 46,
+"children": []
+},
+{
+"level": 3,
+"title": "Fancy indexing",
+"start": 47,
+"end": 47,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Functions for extracting data from arrays and creating arrays",
+"start": 48,
+"end": 48,
+"children": [
+{
+"level": 3,
+"title": "where",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "diag",
+"start": 49,
+"end": 49,
+"children": []
+},
+{
+"level": 3,
+"title": "take",
+"start": 49,
+"end": 49,
+"children": []
+},
+{
+"level": 3,
+"title": "choose",
+"start": 49,
+"end": 49,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Linear algebra",
+"start": 49,
+"end": 56,
+"children": [
+{
+"level": 3,
+"title": "Scalar-array operations",
+"start": 50,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "Element-wise array-array operations",
+"start": 50,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "Matrix algebra",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 3,
+"title": "Array/Matrix transformations",
+"start": 52,
+"end": 52,
+"children": []
+},
+{
+"level": 3,
+"title": "Matrix computations",
+"start": 53,
+"end": 54,
+"children": []
+},
+{
+"level": 3,
+"title": "Data processing",
+"start": 53,
+"end": 54,
+"children": []
+},
+{
+"level": 3,
+"title": "Computations on subsets of arrays",
+"start": 55,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "Calculations with higher-dimensional data",
+"start": 56,
+"end": 56,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Reshaping, resizing and stacking arrays",
+"start": 57,
+"end": 57,
+"children": []
+},
+{
+"level": 2,
+"title": "Adding a new dimension: newaxis",
+"start": 58,
+"end": 58,
+"children": []
+},
+{
+"level": 2,
+"title": "Stacking and repeating arrays",
+"start": 58,
+"end": 58,
+"children": [
+{
+"level": 3,
+"title": "tile and repeat",
+"start": 58,
+"end": 58,
+"children": []
+},
+{
+"level": 3,
+"title": "concatenate",
+"start": 58,
+"end": 58,
+"children": []
+},
+{
+"level": 3,
+"title": "hstack and vstack",
+"start": 59,
+"end": 59,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Copy and ``deep copy''",
+"start": 59,
+"end": 59,
+"children": []
+},
+{
+"level": 2,
+"title": "Iterating over array elements",
+"start": 60,
+"end": 60,
+"children": []
+},
+{
+"level": 2,
+"title": "Vectorizing functions",
+"start": 61,
+"end": 61,
+"children": []
+},
+{
+"level": 2,
+"title": "Using arrays in conditions",
+"start": 62,
+"end": 62,
+"children": []
+},
+{
+"level": 2,
+"title": "Type casting",
+"start": 62,
+"end": 62,
+"children": []
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 63,
+"end": 63,
+"children": []
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 63,
+"end": 63,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "SciPy - Library of scientific algorithms for Python",
+"start": 64,
+"end": 84,
+"children": [
+{
+"level": 2,
+"title": "Introduction",
+"start": 64,
+"end": 64,
+"children": []
+},
+{
+"level": 2,
+"title": "Special functions",
+"start": 65,
+"end": 65,
+"children": []
+},
+{
+"level": 2,
+"title": "Integration",
+"start": 66,
+"end": 67,
+"children": [
+{
+"level": 3,
+"title": "Numerical integration: quadrature",
+"start": 66,
+"end": 67,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Ordinary differential equations (ODEs)",
+"start": 68,
+"end": 72,
+"children": []
+},
+{
+"level": 2,
+"title": "Fourier transform",
+"start": 73,
+"end": 73,
+"children": []
+},
+{
+"level": 2,
+"title": "Linear algebra",
+"start": 74,
+"end": 77,
+"children": [
+{
+"level": 3,
+"title": "Linear equation systems",
+"start": 75,
+"end": 75,
+"children": []
+},
+{
+"level": 3,
+"title": "Eigenvalues and eigenvectors",
+"start": 75,
+"end": 75,
+"children": []
+},
+{
+"level": 3,
+"title": "Matrix operations",
+"start": 76,
+"end": 77,
+"children": []
+},
+{
+"level": 3,
+"title": "Sparse matrices",
+"start": 76,
+"end": 77,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Optimization",
+"start": 78,
+"end": 80,
+"children": [
+{
+"level": 3,
+"title": "Finding a minima",
+"start": 79,
+"end": 79,
+"children": []
+},
+{
+"level": 3,
+"title": "Finding a solution to a function",
+"start": 80,
+"end": 80,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Interpolation",
+"start": 81,
+"end": 81,
+"children": []
+},
+{
+"level": 2,
+"title": "Statistics",
+"start": 82,
+"end": 83,
+"children": [
+{
+"level": 3,
+"title": "Statistical tests",
+"start": 83,
+"end": 83,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 84,
+"end": 84,
+"children": []
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 84,
+"end": 84,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "matplotlib - 2D and 3D plotting in Python",
+"start": 85,
+"end": 125,
+"children": [
+{
+"level": 2,
+"title": "Introduction",
+"start": 85,
+"end": 85,
+"children": []
+},
+{
+"level": 2,
+"title": "MATLAB-like API",
+"start": 86,
+"end": 86,
+"children": [
+{
+"level": 3,
+"title": "Example",
+"start": 86,
+"end": 86,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "The matplotlib object-oriented API",
+"start": 87,
+"end": 116,
+"children": [
+{
+"level": 3,
+"title": "Figure size, aspect ratio and DPI",
+"start": 92,
+"end": 92,
+"children": []
+},
+{
+"level": 3,
+"title": "Saving figures",
+"start": 93,
+"end": 94,
+"children": []
+},
+{
+"level": 3,
+"title": "Legends, labels and titles",
+"start": 93,
+"end": 94,
+"children": []
+},
+{
+"level": 3,
+"title": "Formatting text: LaTeX, fontsize, font family",
+"start": 95,
+"end": 97,
+"children": []
+},
+{
+"level": 3,
+"title": "Setting colors, linewidths, linetypes",
+"start": 98,
+"end": 99,
+"children": []
+},
+{
+"level": 3,
+"title": "Control over axis appearance",
+"start": 100,
+"end": 100,
+"children": []
+},
+{
+"level": 3,
+"title": "Placement of ticks and custom tick labels",
+"start": 101,
+"end": 102,
+"children": []
+},
+{
+"level": 3,
+"title": "Axis number and axis label spacing",
+"start": 103,
+"end": 104,
+"children": []
+},
+{
+"level": 3,
+"title": "Axis grid",
+"start": 105,
+"end": 105,
+"children": []
+},
+{
+"level": 3,
+"title": "Axis spines",
+"start": 106,
+"end": 106,
+"children": []
+},
+{
+"level": 3,
+"title": "Twin axes",
+"start": 106,
+"end": 106,
+"children": []
+},
+{
+"level": 3,
+"title": "Axes where x and y is zero",
+"start": 107,
+"end": 107,
+"children": []
+},
+{
+"level": 3,
+"title": "Other 2D plot styles",
+"start": 108,
+"end": 109,
+"children": []
+},
+{
+"level": 3,
+"title": "Text annotation",
+"start": 110,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "Figures with multiple subplots and insets",
+"start": 110,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "Colormap and contour figures",
+"start": 114,
+"end": 116,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3D figures",
+"start": 117,
+"end": 123,
+"children": [
+{
+"level": 3,
+"title": "Animations",
+"start": 120,
+"end": 121,
+"children": []
+},
+{
+"level": 3,
+"title": "Backends",
+"start": 122,
+"end": 123,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 124,
+"end": 124,
+"children": []
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 125,
+"end": 125,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Sympy - Symbolic algebra in Python",
+"start": 126,
+"end": 134,
+"children": [
+{
+"level": 2,
+"title": "Introduction",
+"start": 126,
+"end": 127,
+"children": []
+},
+{
+"level": 2,
+"title": "Symbolic variables",
+"start": 126,
+"end": 127,
+"children": [
+{
+"level": 3,
+"title": "Complex numbers",
+"start": 127,
+"end": 127,
+"children": []
+},
+{
+"level": 3,
+"title": "Rational numbers",
+"start": 127,
+"end": 127,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Numerical evaluation",
+"start": 128,
+"end": 128,
+"children": []
+},
+{
+"level": 2,
+"title": "Algebraic manipulations",
+"start": 129,
+"end": 129,
+"children": [
+{
+"level": 3,
+"title": "Expand and factor",
+"start": 129,
+"end": 129,
+"children": []
+},
+{
+"level": 3,
+"title": "Simplify",
+"start": 130,
+"end": 130,
+"children": []
+},
+{
+"level": 3,
+"title": "apart and together",
+"start": 130,
+"end": 130,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Calculus",
+"start": 130,
+"end": 130,
+"children": [
+{
+"level": 3,
+"title": "Differentiation",
+"start": 131,
+"end": 131,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Integration",
+"start": 131,
+"end": 131,
+"children": [
+{
+"level": 3,
+"title": "Sums and products",
+"start": 131,
+"end": 131,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Limits",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 2,
+"title": "Series",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 2,
+"title": "Linear algebra",
+"start": 133,
+"end": 133,
+"children": [
+{
+"level": 3,
+"title": "Matrices",
+"start": 133,
+"end": 133,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Solving equations",
+"start": 133,
+"end": 133,
+"children": []
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 134,
+"end": 134,
+"children": []
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 134,
+"end": 134,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Using Fortran and C code with Python",
+"start": 135,
+"end": 149,
+"children": [
+{
+"level": 2,
+"title": "Fortran",
+"start": 135,
+"end": 143,
+"children": [
+{
+"level": 3,
+"title": "F2PY",
+"start": 135,
+"end": 136,
+"children": []
+},
+{
+"level": 3,
+"title": "Example 0: scalar input, no output",
+"start": 135,
+"end": 136,
+"children": []
+},
+{
+"level": 3,
+"title": "Example 1: vector input and scalar output",
+"start": 137,
+"end": 140,
+"children": []
+},
+{
+"level": 3,
+"title": "Example 2: cummulative sum, vector input and vector output",
+"start": 141,
+"end": 143,
+"children": []
+},
+{
+"level": 3,
+"title": "Further reading",
+"start": 144,
+"end": 144,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "C",
+"start": 144,
+"end": 146,
+"children": []
+},
+{
+"level": 2,
+"title": "ctypes",
+"start": 144,
+"end": 146,
+"children": [
+{
+"level": 3,
+"title": "Product function:",
+"start": 146,
+"end": 146,
+"children": []
+},
+{
+"level": 3,
+"title": "Cummulative sum:",
+"start": 146,
+"end": 146,
+"children": []
+},
+{
+"level": 3,
+"title": "Simple benchmark",
+"start": 146,
+"end": 146,
+"children": []
+},
+{
+"level": 3,
+"title": "Further reading",
+"start": 147,
+"end": 147,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Cython",
+"start": 147,
+"end": 148,
+"children": [
+{
+"level": 3,
+"title": "Cython in the IPython notebook",
+"start": 149,
+"end": 149,
+"children": []
+},
+{
+"level": 3,
+"title": "Further reading",
+"start": 149,
+"end": 149,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 149,
+"end": 149,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Lecture 6B - Tools for high-performance computing applications",
+"start": 150,
+"end": 163,
+"children": [
+{
+"level": 2,
+"title": "multiprocessing",
+"start": 150,
+"end": 150,
+"children": []
+},
+{
+"level": 2,
+"title": "IPython parallel",
+"start": 151,
+"end": 153,
+"children": [
+{
+"level": 3,
+"title": "Further reading",
+"start": 154,
+"end": 154,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "MPI",
+"start": 154,
+"end": 156,
+"children": [
+{
+"level": 3,
+"title": "Example 1",
+"start": 154,
+"end": 154,
+"children": []
+},
+{
+"level": 3,
+"title": "Example 2",
+"start": 155,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Example 3: Matrix-vector multiplication",
+"start": 155,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Example 4: Sum of the elements in a vector",
+"start": 156,
+"end": 156,
+"children": []
+},
+{
+"level": 3,
+"title": "Further reading",
+"start": 157,
+"end": 157,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "OpenMP",
+"start": 157,
+"end": 160,
+"children": [
+{
+"level": 3,
+"title": "Example: matrix vector multiplication",
+"start": 158,
+"end": 160,
+"children": []
+},
+{
+"level": 3,
+"title": "Further reading",
+"start": 161,
+"end": 161,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "OpenCL",
+"start": 161,
+"end": 162,
+"children": [
+{
+"level": 3,
+"title": "Further reading",
+"start": 163,
+"end": 163,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Versions",
+"start": 163,
+"end": 163,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Revision control software",
+"start": 164,
+"end": 177,
+"children": [
+{
+"level": 2,
+"title": "There are two main purposes of RCS systems:",
+"start": 164,
+"end": 164,
+"children": []
+},
+{
+"level": 2,
+"title": "Basic principles and terminology for RCS systems",
+"start": 164,
+"end": 164,
+"children": [
+{
+"level": 3,
+"title": "Some good RCS software",
+"start": 165,
+"end": 165,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Installing git",
+"start": 165,
+"end": 165,
+"children": []
+},
+{
+"level": 2,
+"title": "Creating and cloning a repository",
+"start": 165,
+"end": 165,
+"children": []
+},
+{
+"level": 2,
+"title": "Status",
+"start": 166,
+"end": 166,
+"children": []
+},
+{
+"level": 2,
+"title": "Adding files and committing changes",
+"start": 166,
+"end": 166,
+"children": []
+},
+{
+"level": 2,
+"title": "Commiting changes",
+"start": 167,
+"end": 167,
+"children": []
+},
+{
+"level": 2,
+"title": "Removing files",
+"start": 168,
+"end": 168,
+"children": []
+},
+{
+"level": 2,
+"title": "Commit logs",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 2,
+"title": "Diffs",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 2,
+"title": "Discard changes in the working directory",
+"start": 170,
+"end": 171,
+"children": []
+},
+{
+"level": 2,
+"title": "Checking out old revisions",
+"start": 170,
+"end": 171,
+"children": []
+},
+{
+"level": 2,
+"title": "Tagging and branching",
+"start": 172,
+"end": 172,
+"children": [
+{
+"level": 3,
+"title": "Tags",
+"start": 172,
+"end": 172,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Branches",
+"start": 173,
+"end": 174,
+"children": []
+},
+{
+"level": 2,
+"title": "pulling and pushing changesets between repositories",
+"start": 175,
+"end": 175,
+"children": [
+{
+"level": 3,
+"title": "pull",
+"start": 176,
+"end": 176,
+"children": []
+},
+{
+"level": 3,
+"title": "push",
+"start": 176,
+"end": 176,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "Hosted repositories",
+"start": 176,
+"end": 176,
+"children": []
+},
+{
+"level": 2,
+"title": "Graphical user interfaces",
+"start": 177,
+"end": 177,
+"children": []
+},
+{
+"level": 2,
+"title": "Further reading",
+"start": 177,
+"end": 177,
+"children": []
+}
+]
+}
+],
+"tocEntries": 218
+}

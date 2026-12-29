@@ -69,6 +69,12 @@ export function TopBar() {
           >
             Learning path
           </Link>
+          <Link
+            href="/atlas"
+            className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
+          >
+            Book atlas
+          </Link>
         </nav>
         {lesson && mod ? (
           <nav

@@ -1,0 +1,7805 @@
+{
+"book": "B4",
+"title": "Python Cookbook, 3rd ed.",
+"pages": 706,
+"chapterLevel": 1,
+"nodes": [
+{
+"level": 1,
+"title": "Copyright",
+"start": 4,
+"end": 4,
+"children": []
+},
+{
+"level": 1,
+"title": "Table of Contents",
+"start": 5,
+"end": 12,
+"children": []
+},
+{
+"level": 1,
+"title": "Preface",
+"start": 13,
+"end": 18,
+"children": [
+{
+"level": 2,
+"title": "Who This Book Is For",
+"start": 14,
+"end": 14,
+"children": []
+},
+{
+"level": 2,
+"title": "Who This Book Is Not For",
+"start": 14,
+"end": 14,
+"children": []
+},
+{
+"level": 2,
+"title": "Conventions Used in This Book",
+"start": 15,
+"end": 15,
+"children": []
+},
+{
+"level": 2,
+"title": "Online Code Examples",
+"start": 15,
+"end": 15,
+"children": []
+},
+{
+"level": 2,
+"title": "Using Code Examples",
+"start": 15,
+"end": 15,
+"children": []
+},
+{
+"level": 2,
+"title": "Safari® Books Online",
+"start": 16,
+"end": 16,
+"children": []
+},
+{
+"level": 2,
+"title": "How to Contact Us",
+"start": 16,
+"end": 16,
+"children": []
+},
+{
+"level": 2,
+"title": "Acknowledgments",
+"start": 17,
+"end": 18,
+"children": [
+{
+"level": 3,
+"title": "David Beazley’s Acknowledgments",
+"start": 17,
+"end": 17,
+"children": []
+},
+{
+"level": 3,
+"title": "Brian Jones’ Acknowledgments",
+"start": 18,
+"end": 18,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 1. Data Structures and Algorithms",
+"start": 19,
+"end": 54,
+"children": [
+{
+"level": 2,
+"title": "1.1. Unpacking a Sequence into Separate Variables",
+"start": 19,
+"end": 20,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 19,
+"end": 19,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 19,
+"end": 19,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 20,
+"end": 20,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.2. Unpacking Elements from Iterables of Arbitrary Length",
+"start": 21,
+"end": 22,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 21,
+"end": 21,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 21,
+"end": 21,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 22,
+"end": 22,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.3. Keeping the Last N Items",
+"start": 23,
+"end": 24,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 23,
+"end": 23,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 23,
+"end": 23,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 24,
+"end": 24,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.4. Finding the Largest or Smallest N Items",
+"start": 25,
+"end": 25,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 25,
+"end": 25,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 25,
+"end": 25,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 25,
+"end": 25,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.5. Implementing a Priority Queue",
+"start": 26,
+"end": 28,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 26,
+"end": 26,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 27,
+"end": 28,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 27,
+"end": 28,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.6. Mapping Keys to Multiple Values in a Dictionary",
+"start": 29,
+"end": 29,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 29,
+"end": 29,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 29,
+"end": 29,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 30,
+"end": 30,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.7. Keeping Dictionaries in Order",
+"start": 30,
+"end": 30,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 30,
+"end": 30,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 31,
+"end": 31,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 31,
+"end": 31,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.8. Calculating with Dictionaries",
+"start": 31,
+"end": 32,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 31,
+"end": 31,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 32,
+"end": 32,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 32,
+"end": 32,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.9. Finding Commonalities in Two Dictionaries",
+"start": 33,
+"end": 34,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 33,
+"end": 33,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 33,
+"end": 33,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 34,
+"end": 34,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.10. Removing Duplicates from a Sequence while Maintaining Order",
+"start": 35,
+"end": 35,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 35,
+"end": 35,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 35,
+"end": 35,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 36,
+"end": 36,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.11. Naming a Slice",
+"start": 36,
+"end": 37,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 36,
+"end": 36,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 36,
+"end": 36,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 37,
+"end": 37,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.12. Determining the Most Frequently Occurring Items in a Sequence",
+"start": 38,
+"end": 38,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 38,
+"end": 38,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 38,
+"end": 38,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 38,
+"end": 38,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.13. Sorting a List of Dictionaries by a Common Key",
+"start": 39,
+"end": 40,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 39,
+"end": 39,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 40,
+"end": 40,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 40,
+"end": 40,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.14. Sorting Objects Without Native Comparison Support",
+"start": 41,
+"end": 41,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 41,
+"end": 41,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 41,
+"end": 41,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 42,
+"end": 42,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.15. Grouping Records Together Based on a Field",
+"start": 42,
+"end": 43,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 42,
+"end": 42,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 42,
+"end": 42,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 43,
+"end": 43,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.16. Filtering Sequence Elements",
+"start": 44,
+"end": 45,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 44,
+"end": 44,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 44,
+"end": 44,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 45,
+"end": 45,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.17. Extracting a Subset of a Dictionary",
+"start": 46,
+"end": 46,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 46,
+"end": 46,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 47,
+"end": 47,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 47,
+"end": 47,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.18. Mapping Names to Sequence Elements",
+"start": 47,
+"end": 49,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 47,
+"end": 47,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 48,
+"end": 48,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 49,
+"end": 49,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.19. Transforming and Reducing Data at the Same Time",
+"start": 50,
+"end": 50,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 50,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 50,
+"end": 50,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 51,
+"end": 51,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "1.20. Combining Multiple Mappings into a Single Mapping",
+"start": 51,
+"end": 54,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 51,
+"end": 51,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 52,
+"end": 54,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 2. Strings and Text",
+"start": 55,
+"end": 100,
+"children": [
+{
+"level": 2,
+"title": "2.1. Splitting Strings on Any of Multiple Delimiters",
+"start": 55,
+"end": 55,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 55,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 55,
+"end": 55,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 55,
+"end": 55,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.2. Matching Text at the Start or End of a String",
+"start": 56,
+"end": 57,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 56,
+"end": 57,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 56,
+"end": 57,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 58,
+"end": 58,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.3. Matching Strings Using Shell Wildcard Patterns",
+"start": 58,
+"end": 59,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 58,
+"end": 58,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 58,
+"end": 58,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 59,
+"end": 59,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.4. Matching and Searching for Text Patterns",
+"start": 60,
+"end": 62,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 60,
+"end": 61,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 60,
+"end": 61,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 62,
+"end": 62,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.5. Searching and Replacing Text",
+"start": 63,
+"end": 63,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 63,
+"end": 63,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 63,
+"end": 63,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 64,
+"end": 64,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.6. Searching and Replacing Case-Insensitive Text",
+"start": 64,
+"end": 64,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 64,
+"end": 64,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 65,
+"end": 65,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 65,
+"end": 65,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.7. Specifying a Regular Expression for the Shortest Match",
+"start": 65,
+"end": 65,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 65,
+"end": 65,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 66,
+"end": 66,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 66,
+"end": 66,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.8. Writing a Regular Expression for Multiline Patterns",
+"start": 66,
+"end": 67,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 66,
+"end": 66,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 67,
+"end": 67,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 67,
+"end": 67,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.9. Normalizing Unicode Text to a Standard Representation",
+"start": 68,
+"end": 69,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 68,
+"end": 68,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 68,
+"end": 68,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 69,
+"end": 69,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.10. Working with Unicode Characters in Regular Expressions",
+"start": 70,
+"end": 70,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 70,
+"end": 70,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 70,
+"end": 70,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 71,
+"end": 71,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.11. Stripping Unwanted Characters from Strings",
+"start": 71,
+"end": 71,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 71,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 71,
+"end": 71,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 71,
+"end": 71,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.12. Sanitizing and Cleaning Up Text",
+"start": 72,
+"end": 74,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 72,
+"end": 73,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 72,
+"end": 73,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 74,
+"end": 74,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.13. Aligning Text Strings",
+"start": 75,
+"end": 75,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 75,
+"end": 75,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 75,
+"end": 75,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 76,
+"end": 76,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.14. Combining and Concatenating Strings",
+"start": 76,
+"end": 78,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 76,
+"end": 76,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 76,
+"end": 76,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 77,
+"end": 78,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.15. Interpolating Variables in Strings",
+"start": 79,
+"end": 81,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 79,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 79,
+"end": 80,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 81,
+"end": 81,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.16. Reformatting Text to a Fixed Number of Columns",
+"start": 82,
+"end": 82,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 82,
+"end": 82,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 82,
+"end": 82,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 83,
+"end": 83,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.17. Handling HTML and XML Entities in Text",
+"start": 83,
+"end": 83,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 83,
+"end": 83,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 83,
+"end": 83,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 84,
+"end": 84,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.18. Tokenizing Text",
+"start": 84,
+"end": 86,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 84,
+"end": 85,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 84,
+"end": 85,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 86,
+"end": 86,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.19. Writing a Simple Recursive Descent Parser",
+"start": 87,
+"end": 95,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 87,
+"end": 91,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 87,
+"end": 91,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 92,
+"end": 95,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "2.20. Performing Text Operations on Byte Strings",
+"start": 96,
+"end": 100,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 96,
+"end": 96,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 96,
+"end": 96,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 97,
+"end": 100,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 3. Numbers, Dates, and Times",
+"start": 101,
+"end": 130,
+"children": [
+{
+"level": 2,
+"title": "3.1. Rounding Numerical Values",
+"start": 101,
+"end": 101,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 101,
+"end": 101,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 101,
+"end": 101,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 102,
+"end": 102,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.2. Performing Accurate Decimal Calculations",
+"start": 102,
+"end": 104,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 102,
+"end": 102,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 103,
+"end": 103,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 104,
+"end": 104,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.3. Formatting Numbers for Output",
+"start": 105,
+"end": 106,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 105,
+"end": 105,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 105,
+"end": 105,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 106,
+"end": 106,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.4. Working with Binary, Octal, and Hexadecimal Integers",
+"start": 107,
+"end": 107,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 107,
+"end": 107,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 107,
+"end": 107,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 108,
+"end": 108,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.5. Packing and Unpacking Large Integers from Bytes",
+"start": 108,
+"end": 109,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 108,
+"end": 108,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 109,
+"end": 109,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.6. Performing Complex-Valued Math",
+"start": 110,
+"end": 111,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 110,
+"end": 110,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 110,
+"end": 110,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 111,
+"end": 111,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.7. Working with Infinity and NaNs",
+"start": 112,
+"end": 113,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 112,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 112,
+"end": 113,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 112,
+"end": 113,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.8. Calculating with Fractions",
+"start": 114,
+"end": 114,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 114,
+"end": 114,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 114,
+"end": 114,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 114,
+"end": 114,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.9. Calculating with Large Numerical Arrays",
+"start": 115,
+"end": 117,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 115,
+"end": 117,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 115,
+"end": 117,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 118,
+"end": 118,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.10. Performing Matrix and Linear Algebra Calculations",
+"start": 118,
+"end": 119,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 118,
+"end": 118,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 118,
+"end": 118,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 119,
+"end": 119,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.11. Picking Things at Random",
+"start": 120,
+"end": 121,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 120,
+"end": 120,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 120,
+"end": 120,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 121,
+"end": 121,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.12. Converting Days to Seconds, and Other Basic Time Conversions",
+"start": 122,
+"end": 123,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 122,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 122,
+"end": 122,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 123,
+"end": 123,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.13. Determining Last Friday’s Date",
+"start": 124,
+"end": 124,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 124,
+"end": 124,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 124,
+"end": 124,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 125,
+"end": 125,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.14. Finding the Date Range for the Current Month",
+"start": 125,
+"end": 126,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 125,
+"end": 125,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 125,
+"end": 125,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 126,
+"end": 126,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.15. Converting Strings into Datetimes",
+"start": 127,
+"end": 127,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 127,
+"end": 127,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 127,
+"end": 127,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 127,
+"end": 127,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "3.16. Manipulating Dates Involving Time Zones",
+"start": 128,
+"end": 130,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 128,
+"end": 128,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 128,
+"end": 128,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 129,
+"end": 130,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 4. Iterators and Generators",
+"start": 131,
+"end": 158,
+"children": [
+{
+"level": 2,
+"title": "4.1. Manually Consuming an Iterator",
+"start": 131,
+"end": 131,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 131,
+"end": 131,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 131,
+"end": 131,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 132,
+"end": 132,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.2. Delegating Iteration",
+"start": 132,
+"end": 132,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 132,
+"end": 132,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 133,
+"end": 133,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.3. Creating New Iteration Patterns with Generators",
+"start": 133,
+"end": 134,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 133,
+"end": 133,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 134,
+"end": 134,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 134,
+"end": 134,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.4. Implementing the Iterator Protocol",
+"start": 135,
+"end": 136,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 135,
+"end": 135,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 135,
+"end": 135,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 136,
+"end": 136,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.5. Iterating in Reverse",
+"start": 137,
+"end": 137,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 137,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 137,
+"end": 137,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 138,
+"end": 138,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.6. Defining Generator Functions with Extra State",
+"start": 138,
+"end": 139,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 138,
+"end": 138,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 139,
+"end": 139,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 139,
+"end": 139,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.7. Taking a Slice of an Iterator",
+"start": 140,
+"end": 140,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 140,
+"end": 140,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 140,
+"end": 140,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 141,
+"end": 141,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.8. Skipping the First Part of an Iterable",
+"start": 141,
+"end": 142,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 141,
+"end": 141,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 141,
+"end": 141,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 142,
+"end": 142,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.9. Iterating Over All Possible Combinations or Permutations",
+"start": 143,
+"end": 144,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 143,
+"end": 144,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 143,
+"end": 144,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 145,
+"end": 145,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.10. Iterating Over the Index-Value Pairs of a Sequence",
+"start": 145,
+"end": 146,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 145,
+"end": 145,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 145,
+"end": 145,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 146,
+"end": 146,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.11. Iterating Over Multiple Sequences Simultaneously",
+"start": 147,
+"end": 148,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 147,
+"end": 147,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 147,
+"end": 147,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 148,
+"end": 148,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.12. Iterating on Items in Separate Containers",
+"start": 149,
+"end": 149,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 149,
+"end": 149,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 149,
+"end": 149,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 150,
+"end": 150,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.13. Creating Data Processing Pipelines",
+"start": 150,
+"end": 152,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 150,
+"end": 151,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 150,
+"end": 151,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 152,
+"end": 152,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.14. Flattening a Nested Sequence",
+"start": 153,
+"end": 153,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 153,
+"end": 153,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 153,
+"end": 153,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 154,
+"end": 154,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.15. Iterating in Sorted Order Over Merged Sorted Iterables",
+"start": 154,
+"end": 155,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 154,
+"end": 154,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 155,
+"end": 155,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 155,
+"end": 155,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "4.16. Replacing Infinite while Loops with an Iterator",
+"start": 156,
+"end": 158,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 156,
+"end": 158,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 156,
+"end": 158,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 156,
+"end": 158,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 5. Files and I/O",
+"start": 159,
+"end": 192,
+"children": [
+{
+"level": 2,
+"title": "5.1. Reading and Writing Text Data",
+"start": 159,
+"end": 161,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 159,
+"end": 159,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 159,
+"end": 159,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 160,
+"end": 161,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.2. Printing to a File",
+"start": 162,
+"end": 162,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 162,
+"end": 162,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.3. Printing with a Different Separator or Line Ending",
+"start": 162,
+"end": 162,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 162,
+"end": 162,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 163,
+"end": 163,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.4. Reading and Writing Binary Data",
+"start": 163,
+"end": 164,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 163,
+"end": 163,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 164,
+"end": 164,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 164,
+"end": 164,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.5. Writing to a File That Doesn’t Already Exist",
+"start": 165,
+"end": 165,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 165,
+"end": 165,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 166,
+"end": 166,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 166,
+"end": 166,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.6. Performing I/O Operations on a String",
+"start": 166,
+"end": 166,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 166,
+"end": 166,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 167,
+"end": 167,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 167,
+"end": 167,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.7. Reading and Writing Compressed Datafiles",
+"start": 167,
+"end": 168,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 167,
+"end": 167,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 168,
+"end": 168,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 168,
+"end": 168,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.8. Iterating Over Fixed-Sized Records",
+"start": 169,
+"end": 169,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 169,
+"end": 169,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 169,
+"end": 169,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.9. Reading Binary Data into a Mutable Buffer",
+"start": 170,
+"end": 170,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 170,
+"end": 170,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 170,
+"end": 170,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 170,
+"end": 170,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.10. Memory Mapping Binary Files",
+"start": 171,
+"end": 173,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 171,
+"end": 172,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 171,
+"end": 172,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 173,
+"end": 173,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.11. Manipulating Pathnames",
+"start": 174,
+"end": 174,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 174,
+"end": 174,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 174,
+"end": 174,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 174,
+"end": 174,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.12. Testing for the Existence of a File",
+"start": 175,
+"end": 175,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 175,
+"end": 175,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 175,
+"end": 175,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 176,
+"end": 176,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.13. Getting a Directory Listing",
+"start": 176,
+"end": 177,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 176,
+"end": 176,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 176,
+"end": 176,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 177,
+"end": 177,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.14. Bypassing Filename Encoding",
+"start": 178,
+"end": 178,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 178,
+"end": 178,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 178,
+"end": 178,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 178,
+"end": 178,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.15. Printing Bad Filenames",
+"start": 179,
+"end": 180,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 179,
+"end": 180,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 179,
+"end": 180,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 179,
+"end": 180,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.16. Adding or Changing the Encoding of an Already Open File",
+"start": 181,
+"end": 182,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 181,
+"end": 182,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 181,
+"end": 182,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 181,
+"end": 182,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.17. Writing Bytes to a Text File",
+"start": 183,
+"end": 183,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 183,
+"end": 183,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 183,
+"end": 183,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 183,
+"end": 183,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.18. Wrapping an Existing File Descriptor As a File Object",
+"start": 184,
+"end": 184,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 184,
+"end": 184,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 184,
+"end": 184,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 184,
+"end": 184,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.19. Making Temporary Files and Directories",
+"start": 185,
+"end": 187,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 185,
+"end": 185,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 186,
+"end": 186,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 187,
+"end": 187,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.20. Communicating with Serial Ports",
+"start": 188,
+"end": 188,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 188,
+"end": 188,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 188,
+"end": 188,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 188,
+"end": 188,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "5.21. Serializing Python Objects",
+"start": 189,
+"end": 192,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 189,
+"end": 192,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 189,
+"end": 192,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 189,
+"end": 192,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 6. Data Encoding and Processing",
+"start": 193,
+"end": 234,
+"children": [
+{
+"level": 2,
+"title": "6.1. Reading and Writing CSV Data",
+"start": 193,
+"end": 196,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 193,
+"end": 194,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 193,
+"end": 194,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 195,
+"end": 196,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.2. Reading and Writing JSON Data",
+"start": 197,
+"end": 200,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 197,
+"end": 200,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 197,
+"end": 200,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 197,
+"end": 200,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.3. Parsing Simple XML Data",
+"start": 201,
+"end": 203,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 201,
+"end": 201,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 201,
+"end": 201,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 202,
+"end": 203,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.4. Parsing Huge XML Files Incrementally",
+"start": 204,
+"end": 206,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 204,
+"end": 205,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 204,
+"end": 205,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 206,
+"end": 206,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.5. Turning a Dictionary into XML",
+"start": 207,
+"end": 208,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 207,
+"end": 207,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 207,
+"end": 207,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 208,
+"end": 208,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.6. Parsing, Modifying, and Rewriting XML",
+"start": 209,
+"end": 210,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 209,
+"end": 210,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 209,
+"end": 210,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 211,
+"end": 211,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.7. Parsing XML Documents with Namespaces",
+"start": 211,
+"end": 212,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 211,
+"end": 211,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 211,
+"end": 211,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 212,
+"end": 212,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.8. Interacting with a Relational Database",
+"start": 213,
+"end": 214,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 213,
+"end": 214,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 213,
+"end": 214,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 215,
+"end": 215,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.9. Decoding and Encoding Hexadecimal Digits",
+"start": 215,
+"end": 216,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 215,
+"end": 215,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 215,
+"end": 215,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 216,
+"end": 216,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.10. Decoding and Encoding Base64",
+"start": 217,
+"end": 220,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 217,
+"end": 217,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 217,
+"end": 217,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 217,
+"end": 217,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.11. Reading and Writing Binary Arrays of Structures",
+"start": 217,
+"end": 220,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 217,
+"end": 217,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 218,
+"end": 218,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 219,
+"end": 220,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.12. Reading Nested and Variable-Sized Binary Structures",
+"start": 221,
+"end": 231,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 221,
+"end": 221,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 222,
+"end": 229,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 230,
+"end": 231,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "6.13. Summarizing Data and Performing Statistics",
+"start": 232,
+"end": 234,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 232,
+"end": 233,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 232,
+"end": 233,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 234,
+"end": 234,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 7. Functions",
+"start": 235,
+"end": 260,
+"children": [
+{
+"level": 2,
+"title": "7.1. Writing Functions That Accept Any Number of Arguments",
+"start": 235,
+"end": 236,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 235,
+"end": 235,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 235,
+"end": 235,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 236,
+"end": 236,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.2. Writing Functions That Only Accept Keyword Arguments",
+"start": 237,
+"end": 237,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 237,
+"end": 237,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 237,
+"end": 237,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 237,
+"end": 237,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.3. Attaching Informational Metadata to Function Arguments",
+"start": 238,
+"end": 238,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 238,
+"end": 238,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 238,
+"end": 238,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 238,
+"end": 238,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.4. Returning Multiple Values from a Function",
+"start": 239,
+"end": 239,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 239,
+"end": 239,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 239,
+"end": 239,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 239,
+"end": 239,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.5. Defining Functions with Default Arguments",
+"start": 240,
+"end": 241,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 240,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 240,
+"end": 240,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 241,
+"end": 241,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.6. Defining Anonymous or Inline Functions",
+"start": 242,
+"end": 242,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 242,
+"end": 242,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 243,
+"end": 243,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 243,
+"end": 243,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.7. Capturing Variables in Anonymous Functions",
+"start": 243,
+"end": 244,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 243,
+"end": 243,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 244,
+"end": 244,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 244,
+"end": 244,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.8. Making an N-Argument Callable Work As a Callable with Fewer Arguments",
+"start": 245,
+"end": 248,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 245,
+"end": 245,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 245,
+"end": 245,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 246,
+"end": 248,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.9. Replacing Single Method Classes with Functions",
+"start": 249,
+"end": 249,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 249,
+"end": 249,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 249,
+"end": 249,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 249,
+"end": 249,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.10. Carrying Extra State with Callback Functions",
+"start": 250,
+"end": 252,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 250,
+"end": 251,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 250,
+"end": 251,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 252,
+"end": 252,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.11. Inlining Callback Functions",
+"start": 253,
+"end": 255,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 253,
+"end": 254,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 253,
+"end": 254,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 255,
+"end": 255,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "7.12. Accessing Variables Defined Inside a Closure",
+"start": 256,
+"end": 260,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 256,
+"end": 256,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 256,
+"end": 256,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 257,
+"end": 260,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 8. Classes and Objects",
+"start": 261,
+"end": 346,
+"children": [
+{
+"level": 2,
+"title": "8.1. Changing the String Representation of Instances",
+"start": 261,
+"end": 262,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 261,
+"end": 261,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 261,
+"end": 261,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 262,
+"end": 262,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.2. Customizing String Formatting",
+"start": 263,
+"end": 263,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 263,
+"end": 263,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 263,
+"end": 263,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 263,
+"end": 263,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.3. Making Objects Support the Context-Management Protocol",
+"start": 264,
+"end": 265,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 264,
+"end": 264,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 264,
+"end": 264,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 265,
+"end": 265,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.4. Saving Memory When Creating a Large Number of Instances",
+"start": 266,
+"end": 267,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 266,
+"end": 266,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 267,
+"end": 267,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 267,
+"end": 267,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.5. Encapsulating Names in a Class",
+"start": 268,
+"end": 268,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 268,
+"end": 268,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 268,
+"end": 268,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 269,
+"end": 269,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.6. Creating Managed Attributes",
+"start": 269,
+"end": 273,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 269,
+"end": 269,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 270,
+"end": 270,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 271,
+"end": 273,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.7. Calling a Method on a Parent Class",
+"start": 274,
+"end": 277,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 274,
+"end": 274,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 274,
+"end": 274,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 275,
+"end": 277,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.8. Extending a Property in a Subclass",
+"start": 278,
+"end": 281,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 278,
+"end": 279,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 278,
+"end": 279,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 280,
+"end": 281,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.9. Creating a New Kind of Class or Instance Attribute",
+"start": 282,
+"end": 284,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 282,
+"end": 282,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 282,
+"end": 282,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 283,
+"end": 284,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.10. Using Lazily Computed Properties",
+"start": 285,
+"end": 287,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 285,
+"end": 285,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 285,
+"end": 285,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 286,
+"end": 287,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.11. Simplifying the Initialization of Data Structures",
+"start": 288,
+"end": 291,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 288,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 288,
+"end": 289,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 290,
+"end": 291,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.12. Defining an Interface or Abstract Base Class",
+"start": 292,
+"end": 294,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 292,
+"end": 293,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 292,
+"end": 293,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 294,
+"end": 294,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.13. Implementing a Data Model or Type System",
+"start": 295,
+"end": 300,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 295,
+"end": 297,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 295,
+"end": 297,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 298,
+"end": 300,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.14. Implementing Custom Containers",
+"start": 301,
+"end": 304,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 301,
+"end": 302,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 301,
+"end": 302,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 303,
+"end": 304,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.15. Delegating Attribute Access",
+"start": 305,
+"end": 308,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 305,
+"end": 306,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 305,
+"end": 306,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 307,
+"end": 308,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.16. Defining More Than One Constructor in a Class",
+"start": 309,
+"end": 310,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 309,
+"end": 309,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 309,
+"end": 309,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 310,
+"end": 310,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.17. Creating an Instance Without Invoking init",
+"start": 311,
+"end": 311,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 311,
+"end": 311,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 311,
+"end": 311,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 311,
+"end": 311,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.18. Extending Classes with Mixins",
+"start": 312,
+"end": 316,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 312,
+"end": 314,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 312,
+"end": 314,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 315,
+"end": 316,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.19. Implementing Stateful Objects or State Machines",
+"start": 317,
+"end": 322,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 317,
+"end": 319,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 317,
+"end": 319,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 320,
+"end": 322,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.20. Calling a Method on an Object Given the Name As a String",
+"start": 323,
+"end": 323,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 323,
+"end": 323,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 323,
+"end": 323,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 324,
+"end": 324,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.21. Implementing the Visitor Pattern",
+"start": 324,
+"end": 328,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 324,
+"end": 324,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 325,
+"end": 326,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 327,
+"end": 328,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.22. Implementing the Visitor Pattern Without Recursion",
+"start": 329,
+"end": 334,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 329,
+"end": 331,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 329,
+"end": 331,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 332,
+"end": 334,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.23. Managing Memory in Cyclic Data Structures",
+"start": 335,
+"end": 338,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 335,
+"end": 335,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 335,
+"end": 335,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 336,
+"end": 338,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.24. Making Classes Support Comparison Operations",
+"start": 339,
+"end": 340,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 339,
+"end": 339,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 339,
+"end": 339,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 340,
+"end": 340,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "8.25. Creating Cached Instances",
+"start": 341,
+"end": 346,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 341,
+"end": 341,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 341,
+"end": 341,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 342,
+"end": 346,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 9. Metaprogramming",
+"start": 347,
+"end": 414,
+"children": [
+{
+"level": 2,
+"title": "9.1. Putting a Wrapper Around a Function",
+"start": 347,
+"end": 348,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 347,
+"end": 347,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 347,
+"end": 347,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 348,
+"end": 348,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.2. Preserving Function Metadata When Writing Decorators",
+"start": 349,
+"end": 350,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 349,
+"end": 349,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 349,
+"end": 349,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 350,
+"end": 350,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.3. Unwrapping a Decorator",
+"start": 351,
+"end": 351,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 351,
+"end": 351,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 351,
+"end": 351,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 351,
+"end": 351,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.4. Defining a Decorator That Takes Arguments",
+"start": 352,
+"end": 353,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 352,
+"end": 352,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 353,
+"end": 353,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 353,
+"end": 353,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.5. Defining a Decorator with User Adjustable Attributes",
+"start": 354,
+"end": 356,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 354,
+"end": 355,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 354,
+"end": 355,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 356,
+"end": 356,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.6. Defining a Decorator That Takes an Optional Argument",
+"start": 357,
+"end": 358,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 357,
+"end": 357,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 357,
+"end": 357,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 358,
+"end": 358,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.7. Enforcing Type Checking on a Function Using a Decorator",
+"start": 359,
+"end": 362,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 359,
+"end": 360,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 359,
+"end": 360,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 361,
+"end": 362,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.8. Defining Decorators As Part of a Class",
+"start": 363,
+"end": 364,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 363,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 363,
+"end": 363,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 364,
+"end": 364,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.9. Defining Decorators As Classes",
+"start": 365,
+"end": 367,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 365,
+"end": 365,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 365,
+"end": 365,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 366,
+"end": 367,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.10. Applying Decorators to Class and Static Methods",
+"start": 368,
+"end": 369,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 368,
+"end": 368,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 368,
+"end": 368,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 369,
+"end": 369,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.11. Writing Decorators That Add Arguments to Wrapped Functions",
+"start": 370,
+"end": 372,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 370,
+"end": 372,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 370,
+"end": 372,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 370,
+"end": 372,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.12. Using Decorators to Patch Class Definitions",
+"start": 373,
+"end": 373,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 373,
+"end": 373,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 373,
+"end": 373,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 373,
+"end": 373,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.13. Using a Metaclass to Control Instance Creation",
+"start": 374,
+"end": 376,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 374,
+"end": 375,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 374,
+"end": 375,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 376,
+"end": 376,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.14. Capturing Class Attribute Definition Order",
+"start": 377,
+"end": 379,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 377,
+"end": 378,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 377,
+"end": 378,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 379,
+"end": 379,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.15. Defining a Metaclass That Takes Optional Arguments",
+"start": 380,
+"end": 381,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 380,
+"end": 380,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 380,
+"end": 380,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 381,
+"end": 381,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.16. Enforcing an Argument Signature on *args and **kwargs",
+"start": 382,
+"end": 384,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 382,
+"end": 383,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 382,
+"end": 383,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 384,
+"end": 384,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.17. Enforcing Coding Conventions in Classes",
+"start": 385,
+"end": 387,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 385,
+"end": 386,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 385,
+"end": 386,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 387,
+"end": 387,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.18. Defining Classes Programmatically",
+"start": 388,
+"end": 391,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 388,
+"end": 389,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 388,
+"end": 389,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 390,
+"end": 391,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.19. Initializing Class Members at Definition Time",
+"start": 392,
+"end": 393,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 392,
+"end": 392,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 392,
+"end": 392,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 393,
+"end": 393,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.20. Implementing Multiple Dispatch with Function Annotations",
+"start": 394,
+"end": 399,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 394,
+"end": 396,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 394,
+"end": 396,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 397,
+"end": 399,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.21. Avoiding Repetitive Property Methods",
+"start": 400,
+"end": 401,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 400,
+"end": 400,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 400,
+"end": 400,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 401,
+"end": 401,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.22. Defining Context Managers the Easy Way",
+"start": 402,
+"end": 403,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 402,
+"end": 402,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 402,
+"end": 402,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 403,
+"end": 403,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.23. Executing Code with Local Side Effects",
+"start": 404,
+"end": 405,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 404,
+"end": 404,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 404,
+"end": 404,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 405,
+"end": 405,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.24. Parsing and Analyzing Python Source",
+"start": 406,
+"end": 409,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 406,
+"end": 407,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 406,
+"end": 407,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 408,
+"end": 409,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "9.25. Disassembling Python Byte Code",
+"start": 410,
+"end": 414,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 410,
+"end": 410,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 410,
+"end": 410,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 411,
+"end": 414,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 10. Modules and Packages",
+"start": 415,
+"end": 454,
+"children": [
+{
+"level": 2,
+"title": "10.1. Making a Hierarchical Package of Modules",
+"start": 415,
+"end": 415,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 415,
+"end": 415,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 415,
+"end": 415,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 416,
+"end": 416,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.2. Controlling the Import of Everything",
+"start": 416,
+"end": 416,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 416,
+"end": 416,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 417,
+"end": 417,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 417,
+"end": 417,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.3. Importing Package Submodules Using Relative Names",
+"start": 417,
+"end": 418,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 417,
+"end": 417,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 417,
+"end": 417,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 418,
+"end": 418,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.4. Splitting a Module into Multiple Files",
+"start": 419,
+"end": 421,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 419,
+"end": 419,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 419,
+"end": 419,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 420,
+"end": 421,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.5. Making Separate Directories of Code Import Under a Common Namespace",
+"start": 422,
+"end": 423,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 422,
+"end": 422,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 422,
+"end": 422,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 423,
+"end": 423,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.6. Reloading Modules",
+"start": 424,
+"end": 424,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 424,
+"end": 424,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 424,
+"end": 424,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 424,
+"end": 424,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.7. Making a Directory or Zip File Runnable As a Main Script",
+"start": 425,
+"end": 425,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 425,
+"end": 425,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 425,
+"end": 425,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 426,
+"end": 426,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.8. Reading Datafiles Within a Package",
+"start": 426,
+"end": 426,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 426,
+"end": 426,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 426,
+"end": 426,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 427,
+"end": 427,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.9. Adding Directories to sys.path",
+"start": 427,
+"end": 428,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 427,
+"end": 427,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 427,
+"end": 427,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 428,
+"end": 428,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.10. Importing Modules Using a Name Given in a String",
+"start": 429,
+"end": 429,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 429,
+"end": 429,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 429,
+"end": 429,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 429,
+"end": 429,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.11. Loading Modules from a Remote Machine Using Import Hooks",
+"start": 430,
+"end": 445,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 430,
+"end": 437,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 430,
+"end": 437,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 438,
+"end": 445,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.12. Patching Modules on Import",
+"start": 446,
+"end": 448,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 446,
+"end": 447,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 446,
+"end": 447,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 448,
+"end": 448,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.13. Installing Packages Just for Yourself",
+"start": 449,
+"end": 449,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 449,
+"end": 449,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 449,
+"end": 449,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 450,
+"end": 450,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.14. Creating a New Python Environment",
+"start": 450,
+"end": 450,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 450,
+"end": 450,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 450,
+"end": 450,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 451,
+"end": 451,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "10.15. Distributing Packages",
+"start": 451,
+"end": 454,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 451,
+"end": 451,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 452,
+"end": 452,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 453,
+"end": 454,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 11. Network and Web Programming",
+"start": 455,
+"end": 502,
+"children": [
+{
+"level": 2,
+"title": "11.1. Interacting with HTTP Services As a Client",
+"start": 455,
+"end": 458,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 455,
+"end": 457,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 455,
+"end": 457,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 458,
+"end": 458,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.2. Creating a TCP Server",
+"start": 459,
+"end": 462,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 459,
+"end": 459,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 459,
+"end": 459,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 460,
+"end": 462,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.3. Creating a UDP Server",
+"start": 463,
+"end": 464,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 463,
+"end": 464,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 463,
+"end": 464,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 463,
+"end": 464,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.4. Generating a Range of IP Addresses from a CIDR Address",
+"start": 465,
+"end": 466,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 465,
+"end": 465,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 466,
+"end": 466,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.5. Creating a Simple REST-Based Interface",
+"start": 467,
+"end": 471,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 467,
+"end": 468,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 467,
+"end": 468,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 469,
+"end": 471,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.6. Implementing a Simple Remote Procedure Call with XML-RPC",
+"start": 472,
+"end": 473,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 472,
+"end": 472,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 472,
+"end": 472,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 473,
+"end": 473,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.7. Communicating Simply Between Interpreters",
+"start": 474,
+"end": 475,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 474,
+"end": 474,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 474,
+"end": 474,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 475,
+"end": 475,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.8. Implementing Remote Procedure Calls",
+"start": 476,
+"end": 478,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 476,
+"end": 477,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 476,
+"end": 477,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 478,
+"end": 478,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.9. Authenticating Clients Simply",
+"start": 479,
+"end": 481,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 479,
+"end": 479,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 480,
+"end": 480,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 481,
+"end": 481,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.10. Adding SSL to Network Services",
+"start": 482,
+"end": 487,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 482,
+"end": 485,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 482,
+"end": 485,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 486,
+"end": 487,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.11. Passing a Socket File Descriptor Between Processes",
+"start": 488,
+"end": 492,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 488,
+"end": 489,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 488,
+"end": 489,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 490,
+"end": 492,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.12. Understanding Event-Driven I/O",
+"start": 493,
+"end": 498,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 493,
+"end": 496,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 493,
+"end": 496,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 497,
+"end": 498,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "11.13. Sending and Receiving Large Arrays",
+"start": 499,
+"end": 502,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 499,
+"end": 499,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 499,
+"end": 499,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 500,
+"end": 502,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 12. Concurrency",
+"start": 503,
+"end": 556,
+"children": [
+{
+"level": 2,
+"title": "12.1. Starting and Stopping Threads",
+"start": 503,
+"end": 505,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 503,
+"end": 504,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 503,
+"end": 504,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 505,
+"end": 505,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.2. Determining If a Thread Has Started",
+"start": 506,
+"end": 508,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 506,
+"end": 506,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 506,
+"end": 506,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 507,
+"end": 508,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.3. Communicating Between Threads",
+"start": 509,
+"end": 514,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 509,
+"end": 511,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 509,
+"end": 511,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 512,
+"end": 514,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.4. Locking Critical Sections",
+"start": 515,
+"end": 517,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 515,
+"end": 517,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 515,
+"end": 517,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 515,
+"end": 517,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.5. Locking with Deadlock Avoidance",
+"start": 518,
+"end": 521,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 518,
+"end": 519,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 518,
+"end": 519,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 520,
+"end": 521,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.6. Storing Thread-Specific State",
+"start": 522,
+"end": 522,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 522,
+"end": 522,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 522,
+"end": 522,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 523,
+"end": 523,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.7. Creating a Thread Pool",
+"start": 523,
+"end": 526,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 523,
+"end": 523,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 524,
+"end": 524,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 525,
+"end": 526,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.8. Performing Simple Parallel Programming",
+"start": 527,
+"end": 530,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 527,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 527,
+"end": 528,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 529,
+"end": 530,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.9. Dealing with the GIL (and How to Stop Worrying About It)",
+"start": 531,
+"end": 533,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 531,
+"end": 532,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 531,
+"end": 532,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 533,
+"end": 533,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.10. Defining an Actor Task",
+"start": 534,
+"end": 537,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 534,
+"end": 534,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 535,
+"end": 536,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 537,
+"end": 537,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.11. Implementing Publish/Subscribe Messaging",
+"start": 538,
+"end": 541,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 538,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 538,
+"end": 539,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 540,
+"end": 541,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.12. Using Generators As an Alternative to Threads",
+"start": 542,
+"end": 548,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 542,
+"end": 547,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 542,
+"end": 547,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 548,
+"end": 548,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.13. Polling Multiple Thread Queues",
+"start": 549,
+"end": 551,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 549,
+"end": 549,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 550,
+"end": 550,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 551,
+"end": 551,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "12.14. Launching a Daemon Process on Unix",
+"start": 552,
+"end": 556,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 552,
+"end": 554,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 552,
+"end": 554,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 555,
+"end": 556,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 13. Utility Scripting and System Administration",
+"start": 557,
+"end": 582,
+"children": [
+{
+"level": 2,
+"title": "13.1. Accepting Script Input via Redirection, Pipes, or Input Files",
+"start": 557,
+"end": 557,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 557,
+"end": 557,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 557,
+"end": 557,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 558,
+"end": 558,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.2. Terminating a Program with an Error Message",
+"start": 558,
+"end": 558,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 558,
+"end": 558,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 558,
+"end": 558,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 559,
+"end": 559,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.3. Parsing Command-Line Options",
+"start": 559,
+"end": 561,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 559,
+"end": 560,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 559,
+"end": 560,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 561,
+"end": 561,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.4. Prompting for a Password at Runtime",
+"start": 562,
+"end": 562,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 562,
+"end": 562,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 562,
+"end": 562,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 562,
+"end": 562,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.5. Getting the Terminal Size",
+"start": 563,
+"end": 564,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 563,
+"end": 563,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 563,
+"end": 563,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 563,
+"end": 563,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.6. Executing an External Command and Getting Its Output",
+"start": 563,
+"end": 564,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 563,
+"end": 563,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 564,
+"end": 564,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 564,
+"end": 564,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.7. Copying or Moving Files and Directories",
+"start": 565,
+"end": 566,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 565,
+"end": 565,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 565,
+"end": 565,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 566,
+"end": 566,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.8. Creating and Unpacking Archives",
+"start": 567,
+"end": 567,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 567,
+"end": 567,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 567,
+"end": 567,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 568,
+"end": 568,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.9. Finding Files by Name",
+"start": 568,
+"end": 569,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 568,
+"end": 568,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 568,
+"end": 568,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 569,
+"end": 569,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.10. Reading Configuration Files",
+"start": 570,
+"end": 572,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 570,
+"end": 570,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 570,
+"end": 570,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 571,
+"end": 572,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.11. Adding Logging to Simple Scripts",
+"start": 573,
+"end": 575,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 573,
+"end": 574,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 573,
+"end": 574,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 575,
+"end": 575,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.12. Adding Logging to Libraries",
+"start": 576,
+"end": 576,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 576,
+"end": 576,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 576,
+"end": 576,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 576,
+"end": 576,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.13. Making a Stopwatch Timer",
+"start": 577,
+"end": 578,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 577,
+"end": 578,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 577,
+"end": 578,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 579,
+"end": 579,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.14. Putting Limits on Memory and CPU Usage",
+"start": 579,
+"end": 580,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 579,
+"end": 579,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 579,
+"end": 579,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 580,
+"end": 580,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "13.15. Launching a Web Browser",
+"start": 581,
+"end": 582,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 581,
+"end": 581,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 581,
+"end": 581,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 582,
+"end": 582,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 14. Testing, Debugging, and Exceptions",
+"start": 583,
+"end": 614,
+"children": [
+{
+"level": 2,
+"title": "14.1. Testing Output Sent to stdout",
+"start": 583,
+"end": 584,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 583,
+"end": 583,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 583,
+"end": 583,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 584,
+"end": 584,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.2. Patching Objects in Unit Tests",
+"start": 585,
+"end": 587,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 585,
+"end": 585,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 585,
+"end": 585,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 586,
+"end": 587,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.3. Testing for Exceptional Conditions in Unit Tests",
+"start": 588,
+"end": 589,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 588,
+"end": 588,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 588,
+"end": 588,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 589,
+"end": 589,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.4. Logging Test Output to a File",
+"start": 590,
+"end": 590,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 590,
+"end": 590,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 590,
+"end": 590,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 590,
+"end": 590,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.5. Skipping or Anticipating Test Failures",
+"start": 591,
+"end": 591,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 591,
+"end": 591,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 591,
+"end": 591,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 592,
+"end": 592,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.6. Handling Multiple Exceptions",
+"start": 592,
+"end": 593,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 592,
+"end": 592,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 593,
+"end": 593,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 593,
+"end": 593,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.7. Catching All Exceptions",
+"start": 594,
+"end": 595,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 594,
+"end": 594,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 594,
+"end": 594,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 595,
+"end": 595,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.8. Creating Custom Exceptions",
+"start": 596,
+"end": 597,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 596,
+"end": 597,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 596,
+"end": 597,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 596,
+"end": 597,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.9. Raising an Exception in Response to Another Exception",
+"start": 598,
+"end": 599,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 598,
+"end": 599,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 598,
+"end": 599,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 600,
+"end": 600,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.10. Reraising the Last Exception",
+"start": 600,
+"end": 600,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 600,
+"end": 600,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 600,
+"end": 600,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 601,
+"end": 601,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.11. Issuing Warning Messages",
+"start": 601,
+"end": 602,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 601,
+"end": 601,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 601,
+"end": 601,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 602,
+"end": 602,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.12. Debugging Basic Program Crashes",
+"start": 603,
+"end": 604,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 603,
+"end": 604,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 603,
+"end": 604,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 605,
+"end": 605,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.13. Profiling and Timing Your Program",
+"start": 605,
+"end": 607,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 605,
+"end": 606,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 605,
+"end": 606,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 607,
+"end": 607,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "14.14. Making Your Programs Run Faster",
+"start": 608,
+"end": 614,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 608,
+"end": 611,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 608,
+"end": 611,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 612,
+"end": 614,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Chapter 15. C Extensions",
+"start": 615,
+"end": 682,
+"children": [
+{
+"level": 2,
+"title": "15.1. Accessing C Code Using ctypes",
+"start": 617,
+"end": 622,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 617,
+"end": 618,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 617,
+"end": 618,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 619,
+"end": 622,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.2. Writing a Simple C Extension Module",
+"start": 623,
+"end": 626,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 623,
+"end": 625,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 623,
+"end": 625,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 626,
+"end": 626,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.3. Writing an Extension Function That Operates on Arrays",
+"start": 627,
+"end": 629,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 627,
+"end": 628,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 627,
+"end": 628,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 629,
+"end": 629,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.4. Managing Opaque Pointers in C Extension Modules",
+"start": 630,
+"end": 631,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 630,
+"end": 630,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 630,
+"end": 630,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 631,
+"end": 631,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.5. Defining and Exporting C APIs from Extension Modules",
+"start": 632,
+"end": 636,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 632,
+"end": 635,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 632,
+"end": 635,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 636,
+"end": 636,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.6. Calling Python from C",
+"start": 637,
+"end": 642,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 637,
+"end": 639,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 637,
+"end": 639,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 640,
+"end": 642,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.7. Releasing the GIL in C Extensions",
+"start": 643,
+"end": 644,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 643,
+"end": 643,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 643,
+"end": 643,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 643,
+"end": 643,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.8. Mixing Threads from C and Python",
+"start": 643,
+"end": 644,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 643,
+"end": 643,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 644,
+"end": 644,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 644,
+"end": 644,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.9. Wrapping C Code with Swig",
+"start": 645,
+"end": 649,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 645,
+"end": 646,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 645,
+"end": 646,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 647,
+"end": 649,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.10. Wrapping Existing C Code with Cython",
+"start": 650,
+"end": 655,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 650,
+"end": 652,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 650,
+"end": 652,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 653,
+"end": 655,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.11. Using Cython to Write High-Performance Array Operations",
+"start": 656,
+"end": 660,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 656,
+"end": 656,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 657,
+"end": 657,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 658,
+"end": 660,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.12. Turning a Function Pointer into a Callable",
+"start": 661,
+"end": 661,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 661,
+"end": 661,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 661,
+"end": 661,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 661,
+"end": 661,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.13. Passing NULL-Terminated Strings to C Libraries",
+"start": 662,
+"end": 665,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 662,
+"end": 664,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 662,
+"end": 664,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 665,
+"end": 665,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.14. Passing Unicode Strings to C Libraries",
+"start": 666,
+"end": 670,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 666,
+"end": 667,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 666,
+"end": 667,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 668,
+"end": 670,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.15. Converting C Strings to Python",
+"start": 671,
+"end": 671,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 671,
+"end": 671,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 671,
+"end": 671,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 672,
+"end": 672,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.16. Working with C Strings of Dubious Encoding",
+"start": 672,
+"end": 674,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 672,
+"end": 672,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 672,
+"end": 672,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 673,
+"end": 674,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.17. Passing Filenames to C Extensions",
+"start": 675,
+"end": 675,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 675,
+"end": 675,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 675,
+"end": 675,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 676,
+"end": 676,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.18. Passing Open Files to C Extensions",
+"start": 676,
+"end": 676,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 676,
+"end": 676,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 676,
+"end": 676,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 677,
+"end": 677,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.19. Reading File-Like Objects from C",
+"start": 677,
+"end": 679,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 677,
+"end": 678,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 677,
+"end": 678,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 679,
+"end": 679,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.20. Consuming an Iterable from C",
+"start": 680,
+"end": 680,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 680,
+"end": 680,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 680,
+"end": 680,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 681,
+"end": 681,
+"children": []
+}
+]
+},
+{
+"level": 2,
+"title": "15.21. Diagnosing Segmentation Faults",
+"start": 681,
+"end": 682,
+"children": [
+{
+"level": 3,
+"title": "Problem",
+"start": 681,
+"end": 681,
+"children": []
+},
+{
+"level": 3,
+"title": "Solution",
+"start": 681,
+"end": 681,
+"children": []
+},
+{
+"level": 3,
+"title": "Discussion",
+"start": 682,
+"end": 682,
+"children": []
+}
+]
+}
+]
+},
+{
+"level": 1,
+"title": "Appendix A. Further Reading",
+"start": 683,
+"end": 684,
+"children": [
+{
+"level": 2,
+"title": "Online Resources",
+"start": 683,
+"end": 683,
+"children": []
+},
+{
+"level": 2,
+"title": "Books for Learning Python",
+"start": 684,
+"end": 684,
+"children": []
+},
+{
+"level": 2,
+"title": "Advanced Books",
+"start": 684,
+"end": 684,
+"children": []
+}
+]
+},
+{
+"level": 1,
+"title": "Index",
+"start": 685,
+"end": 705,
+"children": []
+},
+{
+"level": 1,
+"title": "About the Authors",
+"start": 706,
+"end": 706,
+"children": []
+}
+],
+"tocEntries": 1074
+}

@@ -1,0 +1,9719 @@
+{
+"book": "B6",
+"title": "Learning Scientific Programming with Python, 2nd ed.",
+"pages": 571,
+"toc": [
+[
+1,
+"Copyright",
+5
+],
+[
+1,
+"Contents",
+6
+],
+[
+1,
+"Acknowledgments",
+9
+],
+[
+1,
+"Code Listings",
+10
+],
+[
+1,
+"1 Introduction",
+14
+],
+[
+2,
+"1.1 About This Book",
+14
+],
+[
+2,
+"1.2 About Python",
+15
+],
+[
+2,
+"1.3 Installing Python",
+18
+],
+[
+2,
+"1.4 The Command Line",
+19
+],
+[
+1,
+"2 The Core Python Language I",
+21
+],
+[
+2,
+"2.1 The Python Shell",
+21
+],
+[
+2,
+"2.2 Numbers, Variables, Comparisons and Logic",
+22
+],
+[
+2,
+"2.3 Python Objects I: Strings",
+40
+],
+[
+2,
+"2.4 Python Objects II: Lists, Tuples and Loops",
+56
+],
+[
+2,
+"2.5 Control Flow",
+71
+],
+[
+2,
+"2.6 File Input/Output",
+81
+],
+[
+2,
+"2.7 Functions",
+84
+],
+[
+1,
+"3 Interlude: Simple Plots and Charts",
+99
+],
+[
+2,
+"3.1 Basic Plotting",
+99
+],
+[
+2,
+"3.2 Labels, Legends and Customization",
+104
+],
+[
+2,
+"3.3 More Advanced Plotting",
+113
+],
+[
+1,
+"4 The Core Python Language II",
+118
+],
+[
+2,
+"4.1 Errors and Exceptions",
+118
+],
+[
+2,
+"4.2 Python Objects III: Dictionaries and Sets",
+126
+],
+[
+2,
+"4.3 Pythonic Idioms: “Syntactic Sugar”",
+138
+],
+[
+2,
+"4.4 Operating-System Services",
+150
+],
+[
+2,
+"4.5 Modules and Packages",
+156
+],
+[
+2,
+"4.6 An Introduction to Object-Oriented Programming",
+165
+],
+[
+1,
+"5 IPython and Jupyter Notebook",
+185
+],
+[
+2,
+"5.1 IPython",
+185
+],
+[
+2,
+"5.2 Jupyter Notebook",
+199
+],
+[
+1,
+"6 NumPy",
+209
+],
+[
+2,
+"6.1 Basic Array Methods",
+209
+],
+[
+2,
+"6.2 Reading and Writing an Array to a File",
+241
+],
+[
+2,
+"6.3 Statistical Methods",
+252
+],
+[
+2,
+"6.4 Polynomials",
+259
+],
+[
+2,
+"6.5 Linear Algebra",
+274
+],
+[
+2,
+"6.6 Random Sampling",
+289
+],
+[
+2,
+"6.7 Discrete Fourier Transforms",
+300
+],
+[
+1,
+"7 Matplotlib",
+307
+],
+[
+2,
+"7.1 Line Plots and Scatter Plots",
+307
+],
+[
+2,
+"7.2 Plot Customization and Refinement",
+312
+],
+[
+2,
+"7.3 Bar Charts, Pie Charts and Polar Plots",
+327
+],
+[
+2,
+"7.4 Annotating Plots",
+336
+],
+[
+2,
+"7.5 Contour Plots and Heatmaps",
+349
+],
+[
+2,
+"7.6 Three-Dimensional Plots",
+361
+],
+[
+2,
+"7.7 Animation",
+365
+],
+[
+1,
+"8 SciPy",
+371
+],
+[
+2,
+"8.1 Physical Constants and Special Functions",
+371
+],
+[
+2,
+"8.2 Integration and Ordinary Differential Equations",
+394
+],
+[
+2,
+"8.3 Interpolation",
+421
+],
+[
+2,
+"8.4 Optimization, Data-Fitting and Root-Finding",
+427
+],
+[
+1,
+"9 Data Analysis with pandas",
+451
+],
+[
+2,
+"9.1 Introduction to pandas",
+451
+],
+[
+2,
+"9.2 Reading and Writing Series and DataFrames",
+465
+],
+[
+2,
+"9.3 More Advanced Indexing",
+475
+],
+[
+2,
+"9.4 Data Cleaning and Exploration",
+481
+],
+[
+2,
+"9.5 Data Grouping and Aggregation",
+492
+],
+[
+2,
+"9.6 Examples",
+496
+],
+[
+1,
+"10 General Scientific Programming",
+503
+],
+[
+2,
+"10.1 Floating-Point Arithmetic",
+503
+],
+[
+2,
+"10.2 Stability and Conditioning",
+511
+],
+[
+2,
+"10.3 Programming Techniques and Software Development",
+516
+],
+[
+1,
+"Appendix A Solutions",
+527
+],
+[
+1,
+"Appendix B Differences Between Python Versions 2 and 3",
+549
+],
+[
+1,
+"Appendix C SciPy’s odeint Ordinary Differential Equation Solver",
+553
+],
+[
+1,
+"Glossary",
+556
+],
+[
+1,
+"Index",
+562
+]
+],
+"index": [
+{
+"p": 1,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 1,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 2,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 2,
+"pr": null,
+"chars": 1525,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Learning Scientiﬁc Programming with Python"
+}
+],
+"blank": false
+},
+{
+"p": 3,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 3,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 4,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 4,
+"pr": null,
+"chars": 69,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 5,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 5,
+"pr": null,
+"chars": 2173,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 6,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 6,
+"pr": "152",
+"chars": 737,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Contents"
+}
+],
+"blank": false
+},
+{
+"p": 7,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 7,
+"pr": "vi",
+"chars": 1044,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 8,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 8,
+"pr": "vii",
+"chars": 176,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 9,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 9,
+"pr": "viii",
+"chars": 708,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Acknowledgments"
+}
+],
+"blank": false
+},
+{
+"p": 10,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 10,
+"pr": "267",
+"chars": 1465,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Code Listings"
+}
+],
+"blank": false
+},
+{
+"p": 11,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 11,
+"pr": "x",
+"chars": 2146,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 12,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 12,
+"pr": "xi",
+"chars": 2101,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 13,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 13,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 14,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 14,
+"pr": "1",
+"chars": 2437,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "1"
+},
+{
+"c": "h1",
+"t": "Introduction"
+},
+{
+"c": "h3",
+"t": "1.1"
+},
+{
+"c": "h3",
+"t": "About This Book"
+}
+],
+"blank": false
+},
+{
+"p": 15,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 15,
+"pr": "2",
+"chars": 1627,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.2"
+},
+{
+"c": "h3",
+"t": "About Python"
+}
+],
+"blank": false
+},
+{
+"p": 16,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 16,
+"pr": "3",
+"chars": 2025,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 17,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 17,
+"pr": "4",
+"chars": 2700,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 18,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 18,
+"pr": "5",
+"chars": 2439,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.3"
+},
+{
+"c": "h3",
+"t": "Installing Python"
+}
+],
+"blank": false
+},
+{
+"p": 19,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 19,
+"pr": "6",
+"chars": 2370,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.4"
+},
+{
+"c": "h3",
+"t": "The Command Line"
+}
+],
+"blank": false
+},
+{
+"p": 20,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 20,
+"pr": "7",
+"chars": 422,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 21,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 21,
+"pr": "2",
+"chars": 1826,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "2"
+},
+{
+"c": "h1",
+"t": "The Core Python Language I"
+},
+{
+"c": "h3",
+"t": "2.1"
+},
+{
+"c": "h3",
+"t": "The Python Shell"
+}
+],
+"blank": false
+},
+{
+"p": 22,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 22,
+"pr": "9",
+"chars": 2363,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.2"
+},
+{
+"c": "h3",
+"t": "Numbers, Variables, Comparisons and Logic"
+}
+],
+"blank": false
+},
+{
+"p": 23,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 23,
+"pr": "10",
+"chars": 1478,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 24,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 24,
+"pr": "11",
+"chars": 1498,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 25,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 25,
+"pr": "12",
+"chars": 1855,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 26,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 26,
+"pr": "13",
+"chars": 1711,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 27,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 27,
+"pr": "14",
+"chars": 1319,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 28,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 28,
+"pr": "15",
+"chars": 2017,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 29,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 29,
+"pr": "16",
+"chars": 2341,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 30,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 30,
+"pr": "17",
+"chars": 1759,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 31,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 31,
+"pr": "18",
+"chars": 1587,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 32,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 32,
+"pr": "19",
+"chars": 1586,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 33,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 33,
+"pr": "20",
+"chars": 1254,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 34,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 34,
+"pr": "21",
+"chars": 1989,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 35,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 35,
+"pr": "22",
+"chars": 1442,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 36,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 36,
+"pr": "23",
+"chars": 1342,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "a"
+},
+{
+"c": "h3",
+"t": "a"
+},
+{
+"c": "h3",
+"t": "3.14"
+},
+{
+"c": "h3",
+"t": "(b)"
+},
+{
+"c": "h3",
+"t": "(a)"
+},
+{
+"c": "h3",
+"t": "b"
+}
+],
+"blank": false
+},
+{
+"p": 37,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 37,
+"pr": "24",
+"chars": 984,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "♦"
+}
+],
+"blank": false
+},
+{
+"p": 38,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 38,
+"pr": "25",
+"chars": 1357,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 39,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 39,
+"pr": "26",
+"chars": 1339,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 40,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 40,
+"pr": "27",
+"chars": 1839,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.3"
+},
+{
+"c": "h3",
+"t": "Python Objects I: Strings"
+}
+],
+"blank": false
+},
+{
+"p": 41,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 41,
+"pr": "28",
+"chars": 1708,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 42,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 42,
+"pr": "29",
+"chars": 1578,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 43,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 43,
+"pr": "30",
+"chars": 1896,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 44,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 44,
+"pr": "31",
+"chars": 1802,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 45,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 45,
+"pr": "32",
+"chars": 1038,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 46,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 46,
+"pr": "33",
+"chars": 1655,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 47,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 47,
+"pr": "34",
+"chars": 1929,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 48,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 48,
+"pr": "35",
+"chars": 1613,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 49,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 49,
+"pr": "36",
+"chars": 2064,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 50,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 50,
+"pr": "37",
+"chars": 1641,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 51,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 51,
+"pr": "38",
+"chars": 1872,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 52,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 52,
+"pr": "39",
+"chars": 1674,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 53,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 53,
+"pr": "40",
+"chars": 1315,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "40"
+},
+{
+"c": "h3",
+"t": "The Core Python Language I"
+},
+{
+"c": "h3",
+"t": "Here is another table, produced using several different string methods:"
+},
+{
+"c": "h2",
+"t": "2.3.8"
+},
+{
+"c": "h2",
+"t": "Exercises"
+},
+{
+"c": "h3",
+"t": "Questions"
+}
+],
+"blank": false
+},
+{
+"p": 54,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 54,
+"pr": "41",
+"chars": 1593,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 55,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 55,
+"pr": "42",
+"chars": 1699,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 56,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 56,
+"pr": "43",
+"chars": 1757,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.4"
+},
+{
+"c": "h3",
+"t": "Python Objects II: Lists, Tuples and Loops"
+}
+],
+"blank": false
+},
+{
+"p": 57,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 57,
+"pr": "44",
+"chars": 1699,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 58,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 58,
+"pr": "45",
+"chars": 953,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "q1"
+},
+{
+"c": "h3",
+"t": "q2"
+},
+{
+"c": "h3",
+"t": "(a)"
+},
+{
+"c": "h3",
+"t": "[0]"
+},
+{
+"c": "h3",
+"t": "1"
+},
+{
+"c": "h3",
+"t": "[1]"
+}
+],
+"blank": false
+},
+{
+"p": 59,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 59,
+"pr": "46",
+"chars": 337,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "q"
+},
+{
+"c": "h2",
+"t": "(a)"
+},
+{
+"c": "h2",
+"t": "[0]"
+},
+{
+"c": "h2",
+"t": "1"
+},
+{
+"c": "h2",
+"t": "[1]"
+},
+{
+"c": "h2",
+"t": "[2]"
+}
+],
+"blank": false
+},
+{
+"p": 60,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 60,
+"pr": "47",
+"chars": 1409,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 61,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 61,
+"pr": "48",
+"chars": 1307,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 62,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 62,
+"pr": "49",
+"chars": 1971,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 63,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 63,
+"pr": "50",
+"chars": 1595,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 64,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 64,
+"pr": "51",
+"chars": 2062,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 65,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 65,
+"pr": "52",
+"chars": 2029,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 66,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 66,
+"pr": "53",
+"chars": 1358,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 67,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 67,
+"pr": "54",
+"chars": 1574,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 68,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 68,
+"pr": "55",
+"chars": 1302,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 69,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 69,
+"pr": "56",
+"chars": 1774,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 70,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 70,
+"pr": "57",
+"chars": 1779,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 71,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 71,
+"pr": "58",
+"chars": 1890,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.5"
+},
+{
+"c": "h3",
+"t": "Control Flow"
+}
+],
+"blank": false
+},
+{
+"p": 72,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 72,
+"pr": "59",
+"chars": 1623,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 73,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 73,
+"pr": "60",
+"chars": 1532,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 74,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 74,
+"pr": "61",
+"chars": 1552,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 75,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 75,
+"pr": "62",
+"chars": 1710,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 76,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 76,
+"pr": "63",
+"chars": 1385,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.5Control Flow"
+},
+{
+"c": "h3",
+"t": "63"
+},
+{
+"c": "h3",
+"t": "The following Python program takes a list of such commands as a string and tracks"
+},
+{
+"c": "h3",
+"t": "theturtle”slocation.Theturtlestartsat(0, 0),facinginthedirection(1, 0)(“east”)."
+},
+{
+"c": "h3",
+"t": "Theprogramignores(butwarnsabout)invalidcommandsandreportswhentheturtle"
+},
+{
+"c": "h3",
+"t": "crosses its own path."
+}
+],
+"blank": false
+},
+{
+"p": 77,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 77,
+"pr": "64",
+"chars": 1601,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 78,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 78,
+"pr": "65",
+"chars": 2413,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 79,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 79,
+"pr": "66",
+"chars": 2327,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 80,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 80,
+"pr": "67",
+"chars": 2647,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 81,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 81,
+"pr": "68",
+"chars": 1630,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.6"
+},
+{
+"c": "h3",
+"t": "File Input/Output"
+}
+],
+"blank": false
+},
+{
+"p": 82,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 82,
+"pr": "69",
+"chars": 1624,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 83,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 83,
+"pr": "70",
+"chars": 1861,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 84,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 84,
+"pr": "71",
+"chars": 1844,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.7"
+},
+{
+"c": "h3",
+"t": "Functions"
+}
+],
+"blank": false
+},
+{
+"p": 85,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 85,
+"pr": "72",
+"chars": 1845,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 86,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 86,
+"pr": "73",
+"chars": 1849,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 87,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 87,
+"pr": "74",
+"chars": 1602,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 88,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 88,
+"pr": "75",
+"chars": 1972,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 89,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 89,
+"pr": "76",
+"chars": 1757,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 90,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 90,
+"pr": "77",
+"chars": 1971,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 91,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 91,
+"pr": "78",
+"chars": 2345,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 92,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 92,
+"pr": "79",
+"chars": 1482,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "global"
+},
+{
+"c": "h3",
+"t": "(a)"
+},
+{
+"c": "h3",
+"t": "global"
+},
+{
+"c": "h3",
+"t": "local"
+},
+{
+"c": "h3",
+"t": "local"
+},
+{
+"c": "h3",
+"t": "a"
+}
+],
+"blank": false
+},
+{
+"p": 93,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 93,
+"pr": "80",
+"chars": 1202,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "(a)"
+},
+{
+"c": "h3",
+"t": "globalc"
+},
+{
+"c": "h3",
+"t": "[1,2,3]"
+},
+{
+"c": "h3",
+"t": "localb"
+},
+{
+"c": "h3",
+"t": "(b)"
+},
+{
+"c": "h3",
+"t": "globalc"
+}
+],
+"blank": false
+},
+{
+"p": 94,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 94,
+"pr": "81",
+"chars": 2034,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 95,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 95,
+"pr": "82",
+"chars": 955,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "82"
+},
+{
+"c": "h3",
+"t": "The Core Python Language I"
+},
+{
+"c": "h3",
+"t": "Notethatthehanoifunctionjustmovesastackofdiscsfromonepoletoanother:"
+},
+{
+"c": "h3",
+"t": "lists(representingthepoles)arepassedintoitinsomeorder,anditmovesthediscs"
+},
+{
+"c": "h3",
+"t": "fromthepolerepresentedbytheﬁrstlist,knownlocallyasP1,tothatrepresentedby"
+},
+{
+"c": "h3",
+"t": "the third (P3). It does not need to know which list is A, B or C."
+}
+],
+"blank": false
+},
+{
+"p": 96,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 96,
+"pr": "83",
+"chars": 1110,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.7Functions"
+},
+{
+"c": "h3",
+"t": "83"
+},
+{
+"c": "h3",
+"t": "(e)"
+},
+{
+"c": "h3",
+"t": "(f)"
+},
+{
+"c": "h3",
+"t": "Q2.7.2"
+},
+{
+"c": "h3",
+"t": "Thefollowingcodesnippetattemptstocalculatethebalanceofasavings"
+}
+],
+"blank": false
+},
+{
+"p": 97,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 97,
+"pr": "84",
+"chars": 1650,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 98,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 98,
+"pr": "85",
+"chars": 1373,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 99,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 99,
+"pr": "3",
+"chars": 1685,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "3"
+},
+{
+"c": "h1",
+"t": "Interlude: Simple Plots and Charts"
+},
+{
+"c": "h3",
+"t": "3.1"
+},
+{
+"c": "h3",
+"t": "Basic Plotting"
+}
+],
+"blank": false
+},
+{
+"p": 100,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 100,
+"pr": "87",
+"chars": 429,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.1Basic Plotting"
+},
+{
+"c": "h3",
+"t": "87"
+},
+{
+"c": "h3",
+"t": "Figure 3.1A basic (x, y) line plot."
+},
+{
+"c": "h3",
+"t": "Figure 3.2A basic scatter plot."
+},
+{
+"c": "h3",
+"t": "Toplot(x, y)pointsasascatterplotratherthanasalineplot,callplt.scatter"
+},
+{
+"c": "h3",
+"t": "instead:"
+}
+],
+"blank": false
+},
+{
+"p": 101,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 101,
+"pr": "88",
+"chars": 1493,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 102,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 102,
+"pr": "89",
+"chars": 1212,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 103,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 103,
+"pr": "90",
+"chars": 1094,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 104,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 104,
+"pr": "91",
+"chars": 1412,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.2"
+},
+{
+"c": "h3",
+"t": "Labels, Legends and Customization"
+}
+],
+"blank": false
+},
+{
+"p": 105,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 105,
+"pr": "92",
+"chars": 1577,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 106,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 106,
+"pr": "93",
+"chars": 953,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 107,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 107,
+"pr": "94",
+"chars": 1175,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 108,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 108,
+"pr": "95",
+"chars": 1066,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 109,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 109,
+"pr": "96",
+"chars": 1324,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 110,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 110,
+"pr": "97",
+"chars": 1225,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.2Labels, Legends and Customization"
+},
+{
+"c": "h3",
+"t": "97"
+},
+{
+"c": "h3",
+"t": "Figure 3.8A plot produced with explicitly deﬁned data limits."
+},
+{
+"c": "h3",
+"t": "values of nispan many orders of magnitude, and it is convenient to apply Moore’s law"
+},
+{
+"c": "h3",
+"t": "to its logarithm, which shows a linear dependence on y:"
+},
+{
+"c": "h3",
+"t": "log10 ni= log10 n0 +yi −y0"
+}
+],
+"blank": false
+},
+{
+"p": 111,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 111,
+"pr": "98",
+"chars": 1016,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 112,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 112,
+"pr": "99",
+"chars": 1383,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 113,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 113,
+"pr": "100",
+"chars": 1184,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.3"
+},
+{
+"c": "h3",
+"t": "More Advanced Plotting"
+}
+],
+"blank": false
+},
+{
+"p": 114,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 114,
+"pr": "101",
+"chars": 1274,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 115,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 115,
+"pr": "102",
+"chars": 1423,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "102"
+},
+{
+"c": "h3",
+"t": "Interlude:Simple Plots and Charts"
+},
+{
+"c": "h3",
+"t": "Figure 3.12The correlation between the divorce rate in Maine and the per capita margarine"
+},
+{
+"c": "h3",
+"t": "consumption in the United States."
+},
+{
+"c": "h3",
+"t": "Listing 3.3The correlation between margarine consumption in the United States and the"
+},
+{
+"c": "h3",
+"t": "divorce rate in Maine"
+}
+],
+"blank": false
+},
+{
+"p": 116,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 116,
+"pr": "103",
+"chars": 2286,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 117,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 117,
+"pr": "104",
+"chars": 530,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 118,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 118,
+"pr": "4",
+"chars": 1575,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "4"
+},
+{
+"c": "h1",
+"t": "The Core Python Language II"
+},
+{
+"c": "h3",
+"t": "4.1"
+},
+{
+"c": "h3",
+"t": "Errors and Exceptions"
+}
+],
+"blank": false
+},
+{
+"p": 119,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 119,
+"pr": "106",
+"chars": 2276,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 120,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 120,
+"pr": "107",
+"chars": 1504,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 121,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 121,
+"pr": "108",
+"chars": 1861,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Example E4.2"
+}
+],
+"blank": false
+},
+{
+"p": 122,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 122,
+"pr": "109",
+"chars": 2107,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 123,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 123,
+"pr": "110",
+"chars": 1910,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 124,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 124,
+"pr": "111",
+"chars": 1690,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.1Errors and Exceptions"
+},
+{
+"c": "h3",
+"t": "111"
+},
+{
+"c": "h3",
+"t": "Thesyntaxassertexpr1,expr2passesexpr2(typicallyanerrormessage)tothe"
+},
+{
+"c": "h3",
+"t": "AssertionError:"
+},
+{
+"c": "h3",
+"t": "Pythonisadynamicallytypedlanguageandargumentsofanytypecanbelegally"
+},
+{
+"c": "h3",
+"t": "passed to a function, even if that function is expecting a particular type. It is sometimes"
+}
+],
+"blank": false
+},
+{
+"p": 125,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 125,
+"pr": "112",
+"chars": 1234,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "112"
+},
+{
+"c": "h3",
+"t": "The Core Python Language II"
+},
+{
+"c": "h3",
+"t": "Example E4.5"
+},
+{
+"c": "h3",
+"t": "The following code gives an example of the use of a try...except"
+},
+{
+"c": "h3",
+"t": "...else...finally clause:"
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 126,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 126,
+"pr": "113",
+"chars": 2177,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.2"
+},
+{
+"c": "h3",
+"t": "Python Objects III: Dictionaries and Sets"
+}
+],
+"blank": false
+},
+{
+"p": 127,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 127,
+"pr": "114",
+"chars": 1920,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 128,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 128,
+"pr": "115",
+"chars": 1531,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 129,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 129,
+"pr": "116",
+"chars": 1732,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 130,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 130,
+"pr": "117",
+"chars": 1453,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.2Python Objects III: Dictionaries and Sets"
+},
+{
+"c": "h3",
+"t": "117"
+},
+{
+"c": "h3",
+"t": "Listing 4.1Astronomical data"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "sorted(rho.items()) returns a list of the rho dictionary’s key-value pairs, sorted"
+}
+],
+"blank": false
+},
+{
+"p": 131,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 131,
+"pr": "118",
+"chars": 1922,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 132,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 132,
+"pr": "119",
+"chars": 1570,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 133,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 133,
+"pr": "120",
+"chars": 1796,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 134,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 134,
+"pr": "121",
+"chars": 1105,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 135,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 135,
+"pr": "122",
+"chars": 1502,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 136,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 136,
+"pr": "123",
+"chars": 1507,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 137,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 137,
+"pr": "124",
+"chars": 1761,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 138,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 138,
+"pr": "125",
+"chars": 2683,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.3"
+},
+{
+"c": "h3",
+"t": "Pythonic Idioms: “Syntactic Sugar”"
+}
+],
+"blank": false
+},
+{
+"p": 139,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 139,
+"pr": "126",
+"chars": 1711,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 140,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 140,
+"pr": "127",
+"chars": 1776,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 141,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 141,
+"pr": "128",
+"chars": 1685,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 142,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 142,
+"pr": "129",
+"chars": 1735,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 143,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 143,
+"pr": "130",
+"chars": 2303,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 144,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 144,
+"pr": "131",
+"chars": 1326,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 145,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 145,
+"pr": "132",
+"chars": 2053,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 146,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 146,
+"pr": "133",
+"chars": 1745,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 147,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 147,
+"pr": "134",
+"chars": 1754,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 148,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 148,
+"pr": "135",
+"chars": 2542,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 149,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 149,
+"pr": "136",
+"chars": 1574,
+"code": 1,
+"heads": [],
+"blank": false
+},
+{
+"p": 150,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 150,
+"pr": "137",
+"chars": 2160,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.4"
+},
+{
+"c": "h3",
+"t": "Operating-System Services"
+}
+],
+"blank": false
+},
+{
+"p": 151,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 151,
+"pr": "138",
+"chars": 1783,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 152,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 152,
+"pr": "139",
+"chars": 2408,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 153,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 153,
+"pr": "140",
+"chars": 1981,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 154,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 154,
+"pr": "141",
+"chars": 1816,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.4Operating-System Services"
+},
+{
+"c": "h3",
+"t": "141"
+},
+{
+"c": "h3",
+"t": "Tryingtocallsomeofthesefunctionsonapaththatdoesnotexistwillcausea"
+},
+{
+"c": "h3",
+"t": "FileNotFoundErrorexceptiontoberaised(whichcouldbecaughtwithinatry..."
+},
+{
+"c": "h3",
+"t": "except clause, of course)."
+},
+{
+"c": "h3",
+"t": "Example E4.16"
+}
+],
+"blank": false
+},
+{
+"p": 155,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 155,
+"pr": "142",
+"chars": 2135,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 156,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 156,
+"pr": "143",
+"chars": 2345,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.5"
+},
+{
+"c": "h3",
+"t": "Modules and Packages"
+}
+],
+"blank": false
+},
+{
+"p": 157,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 157,
+"pr": "144",
+"chars": 1593,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 158,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 158,
+"pr": "145",
+"chars": 2427,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.5.1"
+},
+{
+"c": "h3",
+"t": "The random Module"
+}
+],
+"blank": false
+},
+{
+"p": 159,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 159,
+"pr": "146",
+"chars": 1858,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 160,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 160,
+"pr": "147",
+"chars": 1680,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 161,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 161,
+"pr": "148",
+"chars": 1748,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "148"
+},
+{
+"c": "h3",
+"t": "The Core Python Language II"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "Without loss of generality, we can place the car behind door number 1, leaving the"
+},
+{
+"c": "h3",
+"t": "contestant initially to choose any door at random."
+},
+{
+"c": "h3",
+"t": "To make the code a little more interesting, we have allowed for a variable number of"
+}
+],
+"blank": false
+},
+{
+"p": 162,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 162,
+"pr": "149",
+"chars": 2017,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 163,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 163,
+"pr": "150",
+"chars": 1955,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 164,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 164,
+"pr": "151",
+"chars": 1408,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.5Modules and Packages"
+},
+{
+"c": "h3",
+"t": "151"
+},
+{
+"c": "h3",
+"t": "Dates between 1/1/1 and 31/12/9999 are accepted. Parsing dates to and from strings is"
+},
+{
+"c": "h3",
+"t": "also supported (see strptime and strftime)."
+},
+{
+"c": "h3",
+"t": "Some more useful date object methods are used as follows:"
+},
+{
+"c": "h3",
+"t": "date objects can also can be compared (chronologically):"
+}
+],
+"blank": false
+},
+{
+"p": 165,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 165,
+"pr": "152",
+"chars": 1843,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "♦"
+},
+{
+"c": "h3",
+"t": "4.6"
+},
+{
+"c": "h3",
+"t": "An Introduction to Object-Oriented Programming"
+}
+],
+"blank": false
+},
+{
+"p": 166,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 166,
+"pr": "153",
+"chars": 2209,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 167,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 167,
+"pr": "154",
+"chars": 2606,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "BankAccount"
+},
+{
+"c": "h3",
+"t": "Customer"
+}
+],
+"blank": false
+},
+{
+"p": 168,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 168,
+"pr": "155",
+"chars": 1541,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "BankAccount"
+},
+{
+"c": "h3",
+"t": "SavingsAccount"
+},
+{
+"c": "h3",
+"t": "CurrentAccount"
+}
+],
+"blank": false
+},
+{
+"p": 169,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 169,
+"pr": "156",
+"chars": 1951,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 170,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 170,
+"pr": "157",
+"chars": 1851,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.6An Introduction to Object-Oriented Programming"
+},
+{
+"c": "h3",
+"t": "157"
+},
+{
+"c": "h3",
+"t": "Both attributes and methods are accessed using the object.attr notation. For exam-"
+},
+{
+"c": "h3",
+"t": "ple,"
+},
+{
+"c": "h3",
+"t": "Let’s add a third method, for printing the balance of the account. This must be deﬁned"
+},
+{
+"c": "h3",
+"t": "inside the class block:"
+}
+],
+"blank": false
+},
+{
+"p": 171,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 171,
+"pr": "158",
+"chars": 1954,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "158"
+},
+{
+"c": "h3",
+"t": "The Core Python Language II"
+},
+{
+"c": "h2",
+"t": "4.6.3"
+},
+{
+"c": "h2",
+"t": "Class Inheritance in Python"
+},
+{
+"c": "h3",
+"t": "A subclass may be derived from one or more other base classes with the syntax:"
+},
+{
+"c": "h3",
+"t": "Wewillnowdeﬁnethetwoderivedclasses(orsubclasses)illustratedinFigure4.3"
+}
+],
+"blank": false
+},
+{
+"p": 172,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 172,
+"pr": "159",
+"chars": 1677,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.6An Introduction to Object-Oriented Programming"
+},
+{
+"c": "h3",
+"t": "159"
+},
+{
+"c": "h3",
+"t": "Note what happens if we call withdraw on a CurrentAccount object:"
+},
+{
+"c": "h3",
+"t": "Thewithdraw method called is that of theCurrentAccount class, as this method over-"
+},
+{
+"c": "h3",
+"t": "rides that of the same name in the base class, BankAccount."
+},
+{
+"c": "h3",
+"t": "Example E4.19"
+}
+],
+"blank": false
+},
+{
+"p": 173,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 173,
+"pr": "160",
+"chars": 1325,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "160"
+},
+{
+"c": "h3",
+"t": "The Core Python Language II"
+},
+{
+"c": "h3",
+"t": "initializationmethodcallsamake_polymermethodtopopulatethesegmentpositions"
+},
+{
+"c": "h3",
+"t": "list."
+},
+{
+"c": "h3",
+"t": "The Polymer object will also calculate the end-to-end distance, R, and will implement"
+},
+{
+"c": "h3",
+"t": "a method calc_Rg to calculate and return the polymer’s radius of gyration, deﬁned as"
+}
+],
+"blank": false
+},
+{
+"p": 174,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 174,
+"pr": "161",
+"chars": 1630,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 175,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 175,
+"pr": "162",
+"chars": 1650,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "162"
+},
+{
+"c": "h3",
+"t": "The Core Python Language II"
+},
+{
+"c": "h3",
+"t": "Listing 4.8The distribution of random ﬂight polymers"
+},
+{
+"c": "h3",
+"t": "This program produces a plot that typically looks like Figure 4.4, suggesting agree-"
+},
+{
+"c": "h3",
+"t": "ment with theory."
+},
+{
+"c": "h2",
+"t": "4.6.4"
+}
+],
+"blank": false
+},
+{
+"p": 176,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 176,
+"pr": "163",
+"chars": 1361,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 177,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 177,
+"pr": "164",
+"chars": 1936,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 178,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 178,
+"pr": "165",
+"chars": 1350,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.6An Introduction to Object-Oriented Programming"
+},
+{
+"c": "h3",
+"t": "165"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 179,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 179,
+"pr": "166",
+"chars": 1801,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 180,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 180,
+"pr": "167",
+"chars": 941,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.6An Introduction to Object-Oriented Programming"
+},
+{
+"c": "h3",
+"t": "167"
+},
+{
+"c": "h3",
+"t": "0.00"
+},
+{
+"c": "h3",
+"t": "0.02"
+},
+{
+"c": "h3",
+"t": "0.04"
+},
+{
+"c": "h3",
+"t": "0.06"
+}
+],
+"blank": false
+},
+{
+"p": 181,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 181,
+"pr": "168",
+"chars": 1362,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "168"
+},
+{
+"c": "h3",
+"t": "The Core Python Language II"
+}
+],
+"blank": false
+},
+{
+"p": 182,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 182,
+"pr": "169",
+"chars": 1375,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 183,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 183,
+"pr": "170",
+"chars": 2235,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 184,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 184,
+"pr": "171",
+"chars": 810,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 185,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 185,
+"pr": "5",
+"chars": 1459,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "5"
+},
+{
+"c": "h1",
+"t": "IPython and Jupyter Notebook"
+},
+{
+"c": "h3",
+"t": "5.1"
+},
+{
+"c": "h3",
+"t": "IPython"
+}
+],
+"blank": false
+},
+{
+"p": 186,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 186,
+"pr": "173",
+"chars": 1532,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 187,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 187,
+"pr": "174",
+"chars": 1582,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "174"
+},
+{
+"c": "h3",
+"t": "IPython and Jupyter Notebook"
+},
+{
+"c": "h3",
+"t": "Here, the command a? gives details about the object a: its string representation (which"
+},
+{
+"c": "h3",
+"t": "wouldbeproducedby,forexample,print(a)),itslength(equivalenttolen(a))and"
+},
+{
+"c": "h3",
+"t": "the docstring associated with the class of which it is an instance: since a is a list, this"
+},
+{
+"c": "h3",
+"t": "provides brief details of how to instantiate a list object.2"
+}
+],
+"blank": false
+},
+{
+"p": 188,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 188,
+"pr": "175",
+"chars": 1688,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 189,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 189,
+"pr": "176",
+"chars": 1254,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 190,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 190,
+"pr": "177",
+"chars": 1839,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 191,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 191,
+"pr": "178",
+"chars": 1876,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 192,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 192,
+"pr": "179",
+"chars": 2294,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Aliases and Bookmarks"
+}
+],
+"blank": false
+},
+{
+"p": 193,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 193,
+"pr": "180",
+"chars": 1808,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 194,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 194,
+"pr": "181",
+"chars": 1276,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.1IPython"
+},
+{
+"c": "h3",
+"t": "181"
+},
+{
+"c": "h3",
+"t": "Thesimilarmagicfunction%recallplacestherequestedlinesatthecommand"
+},
+{
+"c": "h3",
+"t": "prompt but does not execute them until you press Enter, allowing you to modify them"
+},
+{
+"c": "h3",
+"t": "ﬁrst if you need to."
+},
+{
+"c": "h3",
+"t": "Ifyouﬁndyourselfreexecutingaseriesofstatementsfrequently,youcandeﬁnea"
+}
+],
+"blank": false
+},
+{
+"p": 195,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 195,
+"pr": "182",
+"chars": 1763,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 196,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 196,
+"pr": "183",
+"chars": 1964,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.1IPython"
+},
+{
+"c": "h3",
+"t": "183"
+},
+{
+"c": "h2",
+"t": "Capturing the Output of a Shell Command"
+},
+{
+"c": "h3",
+"t": "The IPython magic %sxcommand, equivalent to !!commandexecutes the shell command"
+},
+{
+"c": "h3",
+"t": "commandandreturnstheresultingoutputasalist(splitintosemanticallyusefulparts"
+},
+{
+"c": "h3",
+"t": "onthenewlinecharactersothereisoneitemperline).Thislistcanbeassignedtoa"
+}
+],
+"blank": false
+},
+{
+"p": 197,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 197,
+"pr": "184",
+"chars": 2112,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "184"
+},
+{
+"c": "h3",
+"t": "IPython and Jupyter Notebook"
+},
+{
+"c": "h3",
+"t": "ThesortmethodprovidedbySListobjectscansortbyagivenﬁeld,optionally"
+},
+{
+"c": "h3",
+"t": "convertingtheﬁeldfromastringtoanumber,ifrequired(sothat,forexample,10>"
+},
+{
+"c": "h3",
+"t": "9). Note that this method returns a new SList object."
+},
+{
+"c": "h3",
+"t": "Thegrep method returns items from theSList containing a given string;6to search"
+}
+],
+"blank": false
+},
+{
+"p": 198,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 198,
+"pr": "185",
+"chars": 1608,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.1IPython"
+},
+{
+"c": "h3",
+"t": "185"
+},
+{
+"c": "h3",
+"t": "terminationofRNAtranslation,areidentiﬁedwiththesingleasteriskcharacter,*."
+},
+{
+"c": "h3",
+"t": "ThecodonAUGsignalsthestartoftranslationwithinanucleotidesequenceaswellas"
+},
+{
+"c": "h3",
+"t": "coding for the amino acid methionine."
+},
+{
+"c": "h3",
+"t": "ThisscriptcanbeexecutedwithinIPythonwith%runcodon_lookup.py(orloaded"
+}
+],
+"blank": false
+},
+{
+"p": 199,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 199,
+"pr": "186",
+"chars": 2022,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.2"
+},
+{
+"c": "h3",
+"t": "Jupyter Notebook"
+}
+],
+"blank": false
+},
+{
+"p": 200,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 200,
+"pr": "187",
+"chars": 2227,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 201,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 201,
+"pr": "188",
+"chars": 1938,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 202,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 202,
+"pr": "189",
+"chars": 1523,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 203,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 203,
+"pr": "190",
+"chars": 1714,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 204,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 204,
+"pr": "191",
+"chars": 976,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "HTML within Markdown"
+}
+],
+"blank": false
+},
+{
+"p": 205,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 205,
+"pr": "192",
+"chars": 807,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Male"
+},
+{
+"c": "h3",
+"t": "A"
+},
+{
+"c": "h3",
+"t": "a"
+},
+{
+"c": "h3",
+"t": "Female"
+},
+{
+"c": "h3",
+"t": "a"
+},
+{
+"c": "h3",
+"t": "a"
+}
+],
+"blank": false
+},
+{
+"p": 206,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 206,
+"pr": "193",
+"chars": 1680,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 207,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 207,
+"pr": "194",
+"chars": 1771,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 208,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 208,
+"pr": "195",
+"chars": 2009,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 209,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 209,
+"pr": "6",
+"chars": 1713,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "6"
+},
+{
+"c": "h1",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "6.1"
+},
+{
+"c": "h3",
+"t": "Basic Array Methods"
+}
+],
+"blank": false
+},
+{
+"p": 210,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 210,
+"pr": "197",
+"chars": 1857,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 211,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 211,
+"pr": "198",
+"chars": 1831,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 212,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 212,
+"pr": "199",
+"chars": 2005,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 213,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 213,
+"pr": "200",
+"chars": 1678,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 214,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 214,
+"pr": "201",
+"chars": 2881,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 215,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 215,
+"pr": "202",
+"chars": 1729,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 216,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 216,
+"pr": "203",
+"chars": 2042,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 217,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 217,
+"pr": "204",
+"chars": 1575,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "204"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Arraymultiplicationoccurselementwise:matrixmultiplicationisimplementedby"
+},
+{
+"c": "h3",
+"t": "the @ operator7or NumPy’s dot function:"
+},
+{
+"c": "h3",
+"t": "#elementwisemultiplication"
+},
+{
+"c": "h3",
+"t": "#matrixmultiplication;alsoa.dot(b)ornp.dot(a,b)"
+}
+],
+"blank": false
+},
+{
+"p": 218,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 218,
+"pr": "205",
+"chars": 1431,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 219,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 219,
+"pr": "206",
+"chars": 1901,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 220,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 220,
+"pr": "207",
+"chars": 1223,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 221,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 221,
+"pr": "208",
+"chars": 1505,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 222,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 222,
+"pr": "209",
+"chars": 1557,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 223,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 223,
+"pr": "210",
+"chars": 1630,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 224,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 224,
+"pr": "211",
+"chars": 1006,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 225,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 225,
+"pr": "212",
+"chars": 1604,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "212"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Here we build a 2×2 array (the shape of the index arrays) whose elements are a[1,0],"
+},
+{
+"c": "h3",
+"t": "a[0,1] on the top row and a[2,1],a[1,2] on the bottom row."
+},
+{
+"c": "h3",
+"t": "Instead of indexing an array with a sequence of integers, it is also possible to use an"
+},
+{
+"c": "h3",
+"t": "array of boolean values. TheTrue elements of this indexing array identify elements in"
+}
+],
+"blank": false
+},
+{
+"p": 226,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 226,
+"pr": "213",
+"chars": 1489,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 227,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 227,
+"pr": "214",
+"chars": 1668,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 228,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 228,
+"pr": "215",
+"chars": 1373,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 229,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 229,
+"pr": "216",
+"chars": 1433,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 230,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 230,
+"pr": "217",
+"chars": 1164,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 231,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 231,
+"pr": "218",
+"chars": 1010,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "218"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Figure 6.3Maxima and minima of the functionsfn(x) described in Example E6.5. Note that"
+},
+{
+"c": "h3",
+"t": "only the “global” maximum and minimum are returned for each function, and that where more"
+},
+{
+"c": "h3",
+"t": "than one point has the same maximum or minimum value, only the ﬁrst is returned."
+},
+{
+"c": "h2",
+"t": "6.1.9"
+}
+],
+"blank": false
+},
+{
+"p": 232,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 232,
+"pr": "219",
+"chars": 1676,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 233,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 233,
+"pr": "220",
+"chars": 2075,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 234,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 234,
+"pr": "221",
+"chars": 1852,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.1Basic Array Methods"
+},
+{
+"c": "h3",
+"t": "221"
+},
+{
+"c": "h3",
+"t": "Likewise, to obtain a view on a column, refer to it by name:"
+},
+{
+"c": "h2",
+"t": "More Ways to Create a Structured Array"
+},
+{
+"c": "h3",
+"t": "There are several (arguably, too many) ways to deﬁne the dtype describing a structured"
+},
+{
+"c": "h3",
+"t": "array. So far we have used a string of comma-separated identiﬁers and a list of tuples. A"
+}
+],
+"blank": false
+},
+{
+"p": 235,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 235,
+"pr": "222",
+"chars": 1713,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 236,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 236,
+"pr": "223",
+"chars": 1796,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 237,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 237,
+"pr": "224",
+"chars": 1773,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 238,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 238,
+"pr": "225",
+"chars": 1088,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 239,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 239,
+"pr": "226",
+"chars": 1315,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "♦"
+}
+],
+"blank": false
+},
+{
+"p": 240,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 240,
+"pr": "227",
+"chars": 1432,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 241,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 241,
+"pr": "228",
+"chars": 1780,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.2"
+},
+{
+"c": "h3",
+"t": "Reading and Writing an Array to a File"
+}
+],
+"blank": false
+},
+{
+"p": 242,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 242,
+"pr": "229",
+"chars": 2341,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 243,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 243,
+"pr": "230",
+"chars": 2201,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "230"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Let’s ﬁnd the average heights of the male and female students. The columns we need"
+},
+{
+"c": "h3",
+"t": "arethesecondandfourth,andtherearenomissingdatainthesecolumnssowecan"
+},
+{
+"c": "h3",
+"t": "use np.loadtxt. First, construct a record dtype for the two ﬁelds, then read the relevant"
+},
+{
+"c": "h3",
+"t": "columns after skipping the ﬁrst nine header lines:"
+}
+],
+"blank": false
+},
+{
+"p": 244,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 244,
+"pr": "231",
+"chars": 1830,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.2Reading and Writing an Array to a File"
+},
+{
+"c": "h3",
+"t": "231"
+},
+{
+"c": "h3",
+"t": "This is the function we want to pass as a converter for column 4:"
+},
+{
+"c": "h3",
+"t": "Now mask off the invalid data and index the array with a boolean array as before:"
+},
+{
+"c": "h3",
+"t": "Finally,let’sreadinthebloodpressuredata.Herewehaveaproblem,becausethe"
+},
+{
+"c": "h3",
+"t": "systolic and diastolic pressures are not separated by whitespace but by a forward slash"
+}
+],
+"blank": false
+},
+{
+"p": 245,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 245,
+"pr": "232",
+"chars": 1863,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 246,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 246,
+"pr": "233",
+"chars": 2091,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 247,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 247,
+"pr": "234",
+"chars": 1392,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "234"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Example E6.7"
+},
+{
+"c": "h3",
+"t": "In an experiment to investigate the Stroop effect, a group of students"
+},
+{
+"c": "h3",
+"t": "weretimedreadingout25randomlyorderedcolornames,ﬁrstinblackinkand"
+},
+{
+"c": "h3",
+"t": "theninacolorotherthantheonetheyname(e.g.theword“red”inblueink).The"
+}
+],
+"blank": false
+},
+{
+"p": 248,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 248,
+"pr": "235",
+"chars": 1959,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.2Reading and Writing an Array to a File"
+},
+{
+"c": "h3",
+"t": "235"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "Intheabsenceofanyprovidedfilling_values,np.genfromtxtwillreplacethe"
+},
+{
+"c": "h3",
+"t": "invalid ﬁelds with np.nan."
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 249,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 249,
+"pr": "236",
+"chars": 2010,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 250,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 250,
+"pr": "237",
+"chars": 1451,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.2Reading and Writing an Array to a File"
+},
+{
+"c": "h3",
+"t": "237"
+},
+{
+"c": "h3",
+"t": "The contents of the output ﬁle, 14C-sim.csv, will resemble:"
+},
+{
+"c": "h3",
+"t": "This ﬁle can be read in to a NumPy array with:"
+},
+{
+"c": "h3",
+"t": "See also Exercise P6.5.7."
+},
+{
+"c": "h2",
+"t": "6.2.5"
+}
+],
+"blank": false
+},
+{
+"p": 251,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 251,
+"pr": "238",
+"chars": 2429,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "238"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Use NumPy’sgenfromtxt method to read these data into a suitable structured array"
+},
+{
+"c": "h3",
+"t": "to determine the following:"
+},
+{
+"c": "h3",
+"t": "(a)"
+},
+{
+"c": "h3",
+"t": "the lowest 8000 m peak;"
+}
+],
+"blank": false
+},
+{
+"p": 252,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 252,
+"pr": "239",
+"chars": 1899,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.3"
+},
+{
+"c": "h3",
+"t": "Statistical Methods"
+}
+],
+"blank": false
+},
+{
+"p": 253,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 253,
+"pr": "240",
+"chars": 1438,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 254,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 254,
+"pr": "241",
+"chars": 2063,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 255,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 255,
+"pr": "242",
+"chars": 1812,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 256,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 256,
+"pr": "243",
+"chars": 1899,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 257,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 257,
+"pr": "244",
+"chars": 1420,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 258,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 258,
+"pr": "245",
+"chars": 1294,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 259,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 259,
+"pr": "246",
+"chars": 2315,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.4"
+},
+{
+"c": "h3",
+"t": "Polynomials"
+}
+],
+"blank": false
+},
+{
+"p": 260,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 260,
+"pr": "247",
+"chars": 1563,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 261,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 261,
+"pr": "248",
+"chars": 1463,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 262,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 262,
+"pr": "249",
+"chars": 1413,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 263,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 263,
+"pr": "250",
+"chars": 1525,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 264,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 264,
+"pr": "251",
+"chars": 1077,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 265,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 265,
+"pr": "252",
+"chars": 1871,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 266,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 266,
+"pr": "253",
+"chars": 1275,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 267,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 267,
+"pr": "254",
+"chars": 2436,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 268,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 268,
+"pr": "255",
+"chars": 1772,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 269,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 269,
+"pr": "256",
+"chars": 1818,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 270,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 270,
+"pr": "257",
+"chars": 1641,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 271,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 271,
+"pr": "258",
+"chars": 1065,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "258"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "0"
+},
+{
+"c": "h3",
+"t": "500"
+},
+{
+"c": "h3",
+"t": "1000"
+},
+{
+"c": "h3",
+"t": "1500"
+}
+],
+"blank": false
+},
+{
+"p": 272,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 272,
+"pr": "259",
+"chars": 1850,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 273,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 273,
+"pr": "260",
+"chars": 1838,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 274,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 274,
+"pr": "261",
+"chars": 1458,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.5"
+},
+{
+"c": "h3",
+"t": "Linear Algebra"
+}
+],
+"blank": false
+},
+{
+"p": 275,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 275,
+"pr": "262",
+"chars": 945,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "262"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Note that the transpose returns a view on the original matrix."
+},
+{
+"c": "h3",
+"t": "Theidentitymatrixisreturnedbypassingthetwodimensionsofthematrixtothe"
+},
+{
+"c": "h3",
+"t": "method np.eye:"
+},
+{
+"c": "h2",
+"t": "Matrix Products"
+}
+],
+"blank": false
+},
+{
+"p": 276,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 276,
+"pr": "263",
+"chars": 1271,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 277,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 277,
+"pr": "264",
+"chars": 921,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 278,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 278,
+"pr": "265",
+"chars": 1304,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 279,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 279,
+"pr": "266",
+"chars": 1823,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 280,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 280,
+"pr": "267",
+"chars": 1533,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.5Linear Algebra"
+},
+{
+"c": "h3",
+"t": "267"
+},
+{
+"c": "h3",
+"t": "Example E6.16"
+},
+{
+"c": "h3",
+"t": "A linear transformation in two dimensions can be visualized through"
+},
+{
+"c": "h3",
+"t": "itseffectontheunitsquaredeﬁnedbythetwoorthonormalbasisvectors,ˆıandˆ.In"
+},
+{
+"c": "h3",
+"t": "general,itcanberepresentedbya2 × 2matrix,T,whichactsonavectorvtomap"
+}
+],
+"blank": false
+},
+{
+"p": 281,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 281,
+"pr": "268",
+"chars": 1048,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "268"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "We need to reshape the meshgrid of N×Npoints into an array of 2×N2"
+},
+{
+"c": "h3",
+"t": "coordinates..."
+},
+{
+"c": "h3",
+"t": "... which can be transformed in a single line of code by the vectorized operation,"
+}
+],
+"blank": false
+},
+{
+"p": 282,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 282,
+"pr": "269",
+"chars": 755,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 283,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 283,
+"pr": "270",
+"chars": 2088,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 284,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 284,
+"pr": "271",
+"chars": 1221,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 285,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 285,
+"pr": "272",
+"chars": 1026,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 286,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 286,
+"pr": "273",
+"chars": 1599,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 287,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 287,
+"pr": "274",
+"chars": 2293,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "♦"
+}
+],
+"blank": false
+},
+{
+"p": 288,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 288,
+"pr": "275",
+"chars": 1405,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 289,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 289,
+"pr": "276",
+"chars": 1802,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.6"
+},
+{
+"c": "h3",
+"t": "Random Sampling"
+}
+],
+"blank": false
+},
+{
+"p": 290,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 290,
+"pr": "277",
+"chars": 1981,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 291,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 291,
+"pr": "278",
+"chars": 1462,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 292,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 292,
+"pr": "279",
+"chars": 1524,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 293,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 293,
+"pr": "280",
+"chars": 1312,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 294,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 294,
+"pr": "281",
+"chars": 2123,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 295,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 295,
+"pr": "282",
+"chars": 1612,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 296,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 296,
+"pr": "283",
+"chars": 1897,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 297,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 297,
+"pr": "284",
+"chars": 1921,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 298,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 298,
+"pr": "285",
+"chars": 1719,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 299,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 299,
+"pr": "286",
+"chars": 2688,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 300,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 300,
+"pr": "287",
+"chars": 1929,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.7"
+},
+{
+"c": "h3",
+"t": "Discrete Fourier Transforms"
+}
+],
+"blank": false
+},
+{
+"p": 301,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 301,
+"pr": "288",
+"chars": 573,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "288"
+},
+{
+"c": "h3",
+"t": "NumPy"
+},
+{
+"c": "h3",
+"t": "Figure 6.13The noisy waveform referred to in the text."
+},
+{
+"c": "h3",
+"t": "real"
+},
+{
+"c": "h3",
+"t": "imag"
+},
+{
+"c": "h3",
+"t": "Figure 6.14The Fourier transform of a noisy waveform with two frequency components, as"
+}
+],
+"blank": false
+},
+{
+"p": 302,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 302,
+"pr": "289",
+"chars": 1392,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 303,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 303,
+"pr": "290",
+"chars": 799,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 304,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 304,
+"pr": "291",
+"chars": 1761,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.7Discrete Fourier Transforms"
+},
+{
+"c": "h3",
+"t": "291"
+},
+{
+"c": "h3",
+"t": "Example E6.23"
+},
+{
+"c": "h3",
+"t": "The two-dimensional DFT is widely used in image processing.34For"
+},
+{
+"c": "h3",
+"t": "example, multiplying the DFT of an image by a two-dimensional Gaussian function is"
+},
+{
+"c": "h3",
+"t": "acommonwaytobluranimagebydecreasingthemagnitudeofitshigh-frequency"
+}
+],
+"blank": false
+},
+{
+"p": 305,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 305,
+"pr": "292",
+"chars": 956,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 306,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 306,
+"pr": "293",
+"chars": 1634,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 307,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 307,
+"pr": "7",
+"chars": 1694,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "7"
+},
+{
+"c": "h1",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "7.1"
+},
+{
+"c": "h3",
+"t": "Line Plots and Scatter Plots"
+}
+],
+"blank": false
+},
+{
+"p": 308,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 308,
+"pr": "295",
+"chars": 2018,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 309,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 309,
+"pr": "296",
+"chars": 1897,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 310,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 310,
+"pr": "297",
+"chars": 1031,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 311,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 311,
+"pr": "298",
+"chars": 1559,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 312,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 312,
+"pr": "299",
+"chars": 1747,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.2"
+},
+{
+"c": "h3",
+"t": "Plot Customization and Reﬁnement"
+}
+],
+"blank": false
+},
+{
+"p": 313,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 313,
+"pr": "300",
+"chars": 1575,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 314,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 314,
+"pr": "301",
+"chars": 1707,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 315,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 315,
+"pr": "302",
+"chars": 999,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "302"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "Median age at first marriage in the USA, 1890–2010"
+},
+{
+"c": "h3",
+"t": "Figure 7.3Median age at ﬁrst marriage in the USA, 1890–2010."
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "Note how the city name is used to deduce the corresponding ﬁlename."
+}
+],
+"blank": false
+},
+{
+"p": 316,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 316,
+"pr": "303",
+"chars": 1234,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 317,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 317,
+"pr": "304",
+"chars": 2024,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 318,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 318,
+"pr": "305",
+"chars": 1238,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 319,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 319,
+"pr": "306",
+"chars": 1437,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Example E7.5"
+}
+],
+"blank": false
+},
+{
+"p": 320,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 320,
+"pr": "307",
+"chars": 1480,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 321,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 321,
+"pr": "308",
+"chars": 1898,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Example E7.6"
+}
+],
+"blank": false
+},
+{
+"p": 322,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 322,
+"pr": "309",
+"chars": 1372,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.2Plot Customization and Reﬁnement"
+},
+{
+"c": "h3",
+"t": "309"
+},
+{
+"c": "h3",
+"t": "Figure 7.7Fitted time series for wing-loading values in two cohorts of swift nestlings."
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "The data points are weighted in the ﬁt by 1/σ2where σ is the estimated one-standard"
+},
+{
+"c": "h3",
+"t": "deviation error of the measurement."
+}
+],
+"blank": false
+},
+{
+"p": 323,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 323,
+"pr": "310",
+"chars": 2295,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 324,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 324,
+"pr": "311",
+"chars": 1699,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.2Plot Customization and Reﬁnement"
+},
+{
+"c": "h3",
+"t": "311"
+},
+{
+"c": "h3",
+"t": "Listing 7.7The one-dimensional diffusion equation applied to the temperature of two"
+},
+{
+"c": "h3",
+"t": "different metal bars"
+},
+{
+"c": "h3",
+"t": "Because copper is a better conductor, the temperature increase is seen to spread more"
+},
+{
+"c": "h3",
+"t": "rapidly for this metal (see Figure 7.8)."
+}
+],
+"blank": false
+},
+{
+"p": 325,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 325,
+"pr": "312",
+"chars": 1292,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 326,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 326,
+"pr": "313",
+"chars": 1088,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.2Plot Customization and Reﬁnement"
+},
+{
+"c": "h3",
+"t": "313"
+},
+{
+"c": "h3",
+"t": "them."
+},
+{
+"c": "h2",
+"t": "7.2.8"
+},
+{
+"c": "h2",
+"t": "Saving Figures"
+},
+{
+"c": "h2",
+"t": "Saving Figures for Printing"
+}
+],
+"blank": false
+},
+{
+"p": 327,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 327,
+"pr": "314",
+"chars": 1939,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.3"
+},
+{
+"c": "h3",
+"t": "Bar Charts, Pie Charts and Polar Plots"
+}
+],
+"blank": false
+},
+{
+"p": 328,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 328,
+"pr": "315",
+"chars": 1987,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Example E7.9"
+}
+],
+"blank": false
+},
+{
+"p": 329,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 329,
+"pr": "316",
+"chars": 1069,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "316"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "Figure 7.10Letter frequencies in the novel Moby-Dick."
+},
+{
+"c": "h3",
+"t": "Formonochromeplots,itissometimespreferabletodistinguishbarsbypatterns."
+},
+{
+"c": "h3",
+"t": "Thehatchargumentcanbeusedtodothis,usinganyofseveralpredeﬁnedpatterns"
+},
+{
+"c": "h3",
+"t": "(see Table 7.9) as illustrated in the example below."
+}
+],
+"blank": false
+},
+{
+"p": 330,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 330,
+"pr": "317",
+"chars": 1531,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.3Bar Charts, Pie Charts and Polar Plots"
+},
+{
+"c": "h3",
+"t": "317"
+},
+{
+"c": "h3",
+"t": "The program below plots these data as a stacked bar chart, using Matplotlib’s hatch"
+},
+{
+"c": "h3",
+"t": "patterns to distinguish between the different sources (Figure 7.11)."
+},
+{
+"c": "h3",
+"t": "Listing 7.10Visualizing renewable electricity generation in Germany"
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 331,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 331,
+"pr": "318",
+"chars": 1251,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "RenewableElectricityGenerationinGermany,1990-2018"
+}
+],
+"blank": false
+},
+{
+"p": 332,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 332,
+"pr": "319",
+"chars": 1826,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 333,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 333,
+"pr": "320",
+"chars": 1227,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 334,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 334,
+"pr": "321",
+"chars": 1733,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 335,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 335,
+"pr": "322",
+"chars": 1005,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "322"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "0°"
+},
+{
+"c": "h3",
+"t": "45°"
+},
+{
+"c": "h3",
+"t": "90°"
+},
+{
+"c": "h3",
+"t": "135°"
+}
+],
+"blank": false
+},
+{
+"p": 336,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 336,
+"pr": "323",
+"chars": 1256,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.4"
+},
+{
+"c": "h3",
+"t": "Annotating Plots"
+}
+],
+"blank": false
+},
+{
+"p": 337,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 337,
+"pr": "324",
+"chars": 2161,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 338,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 338,
+"pr": "325",
+"chars": 1805,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.4Annotating Plots"
+},
+{
+"c": "h3",
+"t": "325"
+},
+{
+"c": "h3",
+"t": "Example E7.13"
+},
+{
+"c": "h3",
+"t": "Thefollowingprogramproducesaplotwitheightarrowswithdif-"
+},
+{
+"c": "h3",
+"t": "ferent styles (Figure 7.15)."
+},
+{
+"c": "h3",
+"t": "Listing 7.14Annotations with arrows in Matplotlib"
+}
+],
+"blank": false
+},
+{
+"p": 339,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 339,
+"pr": "326",
+"chars": 1363,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "326"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "Figure 7.15An example of different arrow styles."
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 340,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 340,
+"pr": "327",
+"chars": 1689,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 341,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 341,
+"pr": "328",
+"chars": 844,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "328"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "Figure 7.17A ﬁgure generated from vertical and horizontal lines."
+},
+{
+"c": "h3",
+"t": "Example E7.15"
+},
+{
+"c": "h3",
+"t": "Thecodebelowillustratessomedifferentusesofax.vlinesand"
+},
+{
+"c": "h3",
+"t": "ax.hlines (see Figure 7.17)."
+}
+],
+"blank": false
+},
+{
+"p": 342,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 342,
+"pr": "329",
+"chars": 2205,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 343,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 343,
+"pr": "330",
+"chars": 1194,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "330"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "UV"
+},
+{
+"c": "h3",
+"t": "Visible"
+},
+{
+"c": "h3",
+"t": "IR"
+},
+{
+"c": "h3",
+"t": "Figure 7.18A representation of the electromagnetic spectrum."
+}
+],
+"blank": false
+},
+{
+"p": 344,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 344,
+"pr": "331",
+"chars": 2403,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 345,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 345,
+"pr": "332",
+"chars": 1547,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "332"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "Thefunctionnp.arctan2returnsthe“two-argumentarctangent”:np.arctan2"
+},
+{
+"c": "h3",
+"t": "(y,x) is the angle in radians between the positive x-axis and the point (x, y)."
+}
+],
+"blank": false
+},
+{
+"p": 346,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 346,
+"pr": "333",
+"chars": 1261,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 347,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 347,
+"pr": "334",
+"chars": 1273,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 348,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 348,
+"pr": "335",
+"chars": 1982,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 349,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 349,
+"pr": "336",
+"chars": 1435,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.5"
+},
+{
+"c": "h3",
+"t": "Contour Plots and Heatmaps"
+}
+],
+"blank": false
+},
+{
+"p": 350,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 350,
+"pr": "337",
+"chars": 1889,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 351,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 351,
+"pr": "338",
+"chars": 1121,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "338"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "Figure 7.22A contour plot of the electrostatic potential of a point dipole."
+},
+{
+"c": "h3",
+"t": "as contour, draws ﬁlled contours. contour and ax.contourf can be used together, as in"
+},
+{
+"c": "h3",
+"t": "the following example."
+},
+{
+"c": "h3",
+"t": "Example E7.20"
+}
+],
+"blank": false
+},
+{
+"p": 352,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 352,
+"pr": "339",
+"chars": 1634,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 353,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 353,
+"pr": "340",
+"chars": 1271,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 354,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 354,
+"pr": "341",
+"chars": 1306,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.5Contour Plots and Heatmaps"
+},
+{
+"c": "h3",
+"t": "341"
+},
+{
+"c": "h3",
+"t": "Example E7.22"
+},
+{
+"c": "h3",
+"t": "TheBarnsleyfernisafractalthatresemblestheblackspleenwort"
+},
+{
+"c": "h3",
+"t": "speciesoffern.Itisconstructedbyplottingasequenceofpointsinthe(x, y)plane,"
+},
+{
+"c": "h3",
+"t": "startingat(0, 0),generatedbythefollowingafﬁnetransformations,f1,f2,f3andf4,"
+}
+],
+"blank": false
+},
+{
+"p": 355,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 355,
+"pr": "342",
+"chars": 1598,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 356,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 356,
+"pr": "343",
+"chars": 1580,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.5Contour Plots and Heatmaps"
+},
+{
+"c": "h3",
+"t": "343"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "The “mappable” object passed to fig.colorbar is the AxesImage object returned by"
+},
+{
+"c": "h3",
+"t": "ax.imshow."
+},
+{
+"c": "h3",
+"t": "Example E7.24"
+}
+],
+"blank": false
+},
+{
+"p": 357,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 357,
+"pr": "344",
+"chars": 1483,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 358,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 358,
+"pr": "345",
+"chars": 1326,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.5Contour Plots and Heatmaps"
+},
+{
+"c": "h3",
+"t": "345"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "To set a commoncolorbar for the four plots we deﬁne its ownAxes,cbar_ax and"
+},
+{
+"c": "h3",
+"t": "makeroomforitwithfig.subplots_adjust.Theplotsallusethesamecolorrange,"
+},
+{
+"c": "h3",
+"t": "deﬁned byvmin andvmax, so it doesn’t matter which one we pass in the ﬁrst argument"
+}
+],
+"blank": false
+},
+{
+"p": 359,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 359,
+"pr": "346",
+"chars": 1441,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 360,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 360,
+"pr": "347",
+"chars": 2111,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 361,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 361,
+"pr": "348",
+"chars": 1920,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.6"
+},
+{
+"c": "h3",
+"t": "Three-Dimensional Plots"
+}
+],
+"blank": false
+},
+{
+"p": 362,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 362,
+"pr": "349",
+"chars": 1180,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 363,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 363,
+"pr": "350",
+"chars": 1115,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "350"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": "Figure 7.29Two views of the same torus: (a) θ = 36◦, φ = 26◦, (b) θ = 0◦, φ = 0◦."
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 364,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 364,
+"pr": "351",
+"chars": 1150,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.6Three-Dimensional Plots"
+},
+{
+"c": "h3",
+"t": "351"
+},
+{
+"c": "h3",
+"t": "Figure 7.30A depiction of circularly polarized light as a helix on a three-dimensional plot."
+},
+{
+"c": "h3",
+"t": "ax.scatter(x,y,z), where x, y and z are equal-length, one-dimensional arrays. Only"
+},
+{
+"c": "h3",
+"t": "limited annotation of such plots is possible without using advanced methods, however."
+},
+{
+"c": "h3",
+"t": "Example E7.27"
+}
+],
+"blank": false
+},
+{
+"p": 365,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 365,
+"pr": "352",
+"chars": 1590,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.7"
+},
+{
+"c": "h3",
+"t": "Animation"
+}
+],
+"blank": false
+},
+{
+"p": 366,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 366,
+"pr": "353",
+"chars": 1328,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 367,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 367,
+"pr": "354",
+"chars": 1807,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Example E7.29"
+}
+],
+"blank": false
+},
+{
+"p": 368,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 368,
+"pr": "355",
+"chars": 1708,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 369,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 369,
+"pr": "356",
+"chars": 1305,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "356"
+},
+{
+"c": "h3",
+"t": "Matplotlib"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "Thegeneratorfunctionwillkeeponproducingtheball’spositionvector,(x,y)"
+},
+{
+"c": "h3",
+"t": "untiltheball’sx-coordinatereachesXMAX;thenwhenthegeneratorisexhaustedand"
+}
+],
+"blank": false
+},
+{
+"p": 370,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 370,
+"pr": "357",
+"chars": 1107,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 371,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 371,
+"pr": "8",
+"chars": 1434,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "8"
+},
+{
+"c": "h1",
+"t": "SciPy"
+},
+{
+"c": "h3",
+"t": "8.1"
+},
+{
+"c": "h3",
+"t": "Physical Constants and Special Functions"
+}
+],
+"blank": false
+},
+{
+"p": 372,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 372,
+"pr": "359",
+"chars": 2221,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 373,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 373,
+"pr": "360",
+"chars": 1475,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Example E8.1"
+}
+],
+"blank": false
+},
+{
+"p": 374,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 374,
+"pr": "361",
+"chars": 2003,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.1Physical Constants and Special Functions"
+},
+{
+"c": "h3",
+"t": "361"
+},
+{
+"c": "h3",
+"t": "The output is shown here:"
+},
+{
+"c": "h2",
+"t": "8.1.2"
+},
+{
+"c": "h2",
+"t": "Airy and Bessel Functions"
+},
+{
+"c": "h3",
+"t": "TheAiryfunctionsAi(x)andBi(x)arethelinearlyindependentsolutionstotheAiry"
+}
+],
+"blank": false
+},
+{
+"p": 375,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 375,
+"pr": "362",
+"chars": 1531,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "♦"
+}
+],
+"blank": false
+},
+{
+"p": 376,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 376,
+"pr": "363",
+"chars": 1008,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.1Physical Constants and Special Functions"
+},
+{
+"c": "h3",
+"t": "363"
+},
+{
+"c": "h3",
+"t": "n = 1"
+},
+{
+"c": "h3",
+"t": "Classical"
+},
+{
+"c": "h3",
+"t": "Quantum"
+},
+{
+"c": "h3",
+"t": "n = 16"
+}
+],
+"blank": false
+},
+{
+"p": 377,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 377,
+"pr": "364",
+"chars": 2207,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 378,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 378,
+"pr": "365",
+"chars": 937,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.1Physical Constants and Special Functions"
+},
+{
+"c": "h3",
+"t": "365"
+},
+{
+"c": "h3",
+"t": "Figure 8.2The n = 3, m = 2 normal mode of a vibrating circular drum."
+},
+{
+"c": "h3",
+"t": "Listing 8.3Normal modes of a vibrating circular drum"
+}
+],
+"blank": false
+},
+{
+"p": 379,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 379,
+"pr": "366",
+"chars": 1084,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 380,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 380,
+"pr": "367",
+"chars": 1629,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.1Physical Constants and Special Functions"
+},
+{
+"c": "h3",
+"t": "367"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 381,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 381,
+"pr": "368",
+"chars": 1761,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 382,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 382,
+"pr": "369",
+"chars": 1021,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 383,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 383,
+"pr": "370",
+"chars": 1293,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 384,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 384,
+"pr": "371",
+"chars": 1496,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 385,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 385,
+"pr": "372",
+"chars": 1634,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 386,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 386,
+"pr": "373",
+"chars": 1192,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 387,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 387,
+"pr": "374",
+"chars": 1662,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 388,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 388,
+"pr": "375",
+"chars": 792,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 389,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 389,
+"pr": "376",
+"chars": 1335,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 390,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 390,
+"pr": "377",
+"chars": 2085,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 391,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 391,
+"pr": "378",
+"chars": 1101,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "378"
+},
+{
+"c": "h3",
+"t": "SciPy"
+},
+{
+"c": "h3",
+"t": "Figure 8.7A depiction of the spherical harmonic deﬁned by l = 3, m = 2."
+},
+{
+"c": "h2",
+"t": "8.1.8"
+},
+{
+"c": "h2",
+"t": "Exercises"
+},
+{
+"c": "h3",
+"t": "Questions"
+}
+],
+"blank": false
+},
+{
+"p": 392,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 392,
+"pr": "379",
+"chars": 1640,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 393,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 393,
+"pr": "380",
+"chars": 2076,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 394,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 394,
+"pr": "381",
+"chars": 2124,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.2"
+},
+{
+"c": "h3",
+"t": "Integration and Ordinary Differential Equations"
+}
+],
+"blank": false
+},
+{
+"p": 395,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 395,
+"pr": "382",
+"chars": 2027,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 396,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 396,
+"pr": "383",
+"chars": 1933,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 397,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 397,
+"pr": "384",
+"chars": 1286,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 398,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 398,
+"pr": "385",
+"chars": 1549,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 399,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 399,
+"pr": "386",
+"chars": 1677,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 400,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 400,
+"pr": "387",
+"chars": 1816,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 401,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 401,
+"pr": "388",
+"chars": 1238,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "388"
+},
+{
+"c": "h3",
+"t": "SciPy"
+},
+{
+"c": "h3",
+"t": "0.0"
+},
+{
+"c": "h3",
+"t": "2.5"
+},
+{
+"c": "h3",
+"t": "5.0"
+},
+{
+"c": "h3",
+"t": "7.5"
+}
+],
+"blank": false
+},
+{
+"p": 402,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 402,
+"pr": "389",
+"chars": 1387,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 403,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 403,
+"pr": "390",
+"chars": 1409,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 404,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 404,
+"pr": "391",
+"chars": 807,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.2Integration and Ordinary Differential Equations"
+},
+{
+"c": "h3",
+"t": "391"
+},
+{
+"c": "h3",
+"t": "[A]"
+},
+{
+"c": "h3",
+"t": "[B]"
+},
+{
+"c": "h3",
+"t": "[P]"
+},
+{
+"c": "h3",
+"t": "Figure 8.11Two coupled ﬁrst-order reactions: numerical and exact solutions."
+}
+],
+"blank": false
+},
+{
+"p": 405,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 405,
+"pr": "392",
+"chars": 1536,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 406,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 406,
+"pr": "393",
+"chars": 843,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.2Integration and Ordinary Differential Equations"
+},
+{
+"c": "h3",
+"t": "393"
+},
+{
+"c": "h3",
+"t": "0"
+},
+{
+"c": "h3",
+"t": "5"
+},
+{
+"c": "h3",
+"t": "10"
+},
+{
+"c": "h3",
+"t": "15"
+}
+],
+"blank": false
+},
+{
+"p": 407,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 407,
+"pr": "394",
+"chars": 1542,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 408,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 408,
+"pr": "395",
+"chars": 1979,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 409,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 409,
+"pr": "396",
+"chars": 871,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 410,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 410,
+"pr": "397",
+"chars": 1488,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.2Integration and Ordinary Differential Equations"
+},
+{
+"c": "h3",
+"t": "397"
+},
+{
+"c": "h3",
+"t": "We get there eventually:"
+},
+{
+"c": "h3",
+"t": "butatthecostofmorethan6millionfunctionevaluations(soln.nfev).The'Radau'"
+},
+{
+"c": "h3",
+"t": "method fares much better:"
+},
+{
+"c": "h3",
+"t": "Listing 8.13Solution of the Robertson system of chemical reactions."
+}
+],
+"blank": false
+},
+{
+"p": 411,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 411,
+"pr": "398",
+"chars": 1205,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 412,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 412,
+"pr": "399",
+"chars": 1961,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 413,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 413,
+"pr": "400",
+"chars": 1459,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 414,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 414,
+"pr": "401",
+"chars": 1287,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.2Integration and Ordinary Differential Equations"
+},
+{
+"c": "h3",
+"t": "401"
+},
+{
+"c": "h3",
+"t": "The output is:"
+},
+{
+"c": "h3",
+"t": "and the plot created is shown in Figure 8.15."
+}
+],
+"blank": false
+},
+{
+"p": 415,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 415,
+"pr": "402",
+"chars": 604,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 416,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 416,
+"pr": "403",
+"chars": 1431,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 417,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 417,
+"pr": "404",
+"chars": 1236,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 418,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 418,
+"pr": "405",
+"chars": 1920,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 419,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 419,
+"pr": "406",
+"chars": 1056,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 420,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 420,
+"pr": "407",
+"chars": 1689,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 421,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 421,
+"pr": "408",
+"chars": 1679,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3"
+},
+{
+"c": "h3",
+"t": "Interpolation"
+}
+],
+"blank": false
+},
+{
+"p": 422,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 422,
+"pr": "409",
+"chars": 1037,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3Interpolation"
+},
+{
+"c": "h3",
+"t": "409"
+},
+{
+"c": "h3",
+"t": "Figure 8.16An illustration of different one-dimensional interpolation methods with"
+},
+{
+"c": "h3",
+"t": "scipy.interpolation.interp1d."
+},
+{
+"c": "h2",
+"t": "8.3.2"
+},
+{
+"c": "h2",
+"t": "Multivariate Interpolation"
+}
+],
+"blank": false
+},
+{
+"p": 423,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 423,
+"pr": "410",
+"chars": 1361,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 424,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 424,
+"pr": "411",
+"chars": 992,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3Interpolation"
+},
+{
+"c": "h3",
+"t": "411"
+},
+{
+"c": "h3",
+"t": "Figure 8.17Two-dimensional interpolation with scipy.interpolate.interp2d."
+},
+{
+"c": "h3",
+"t": "Listing 8.17Interpolation onto a regular two-dimensional grid with"
+},
+{
+"c": "h3",
+"t": "scipy.interpolate.RectBivariateSpline"
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 425,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 425,
+"pr": "412",
+"chars": 1578,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 426,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 426,
+"pr": "413",
+"chars": 1041,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3Interpolation"
+},
+{
+"c": "h3",
+"t": "413"
+},
+{
+"c": "h3",
+"t": "Samplepointson f(X,Y)"
+},
+{
+"c": "h3",
+"t": "1.0method=’nearest’"
+},
+{
+"c": "h3",
+"t": "1.0method=’linear’"
+},
+{
+"c": "h3",
+"t": "method=’cubic’"
+}
+],
+"blank": false
+},
+{
+"p": 427,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 427,
+"pr": "414",
+"chars": 2264,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.4"
+},
+{
+"c": "h3",
+"t": "Optimization, Data-Fitting and Root-Finding"
+}
+],
+"blank": false
+},
+{
+"p": 428,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 428,
+"pr": "415",
+"chars": 1765,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 429,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 429,
+"pr": "416",
+"chars": 1442,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 430,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 430,
+"pr": "417",
+"chars": 1978,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 431,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 431,
+"pr": "418",
+"chars": 1425,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 432,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 432,
+"pr": "419",
+"chars": 1743,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 433,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 433,
+"pr": "420",
+"chars": 1878,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 434,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 434,
+"pr": "421",
+"chars": 1422,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 435,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 435,
+"pr": "422",
+"chars": 1676,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 436,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 436,
+"pr": "423",
+"chars": 1749,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.4Optimization, Data-Fitting and Root-Finding"
+},
+{
+"c": "h3",
+"t": "423"
+},
+{
+"c": "h3",
+"t": "Suppose we want to minimize the drag with respect to the parameters a and b but ﬁx"
+},
+{
+"c": "h3",
+"t": "the total volume of the airship envelope, V=2"
+},
+{
+"c": "h3",
+"t": "3πab2(1+α). The following program does"
+},
+{
+"c": "h3",
+"t": "this using the slsqp algorithm, for a volume of 200 000 m3, that of the Hindenburg."
+}
+],
+"blank": false
+},
+{
+"p": 437,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 437,
+"pr": "424",
+"chars": 1813,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 438,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 438,
+"pr": "425",
+"chars": 1300,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 439,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 439,
+"pr": "426",
+"chars": 1090,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 440,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 440,
+"pr": "427",
+"chars": 935,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.4Optimization, Data-Fitting and Root-Finding"
+},
+{
+"c": "h3",
+"t": "427"
+},
+{
+"c": "h3",
+"t": "Figure 8.24Nonlinear least-squares ﬁtting of data to the equation of an ellipse in polar"
+},
+{
+"c": "h3",
+"t": "coordinates."
+}
+],
+"blank": false
+},
+{
+"p": 441,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 441,
+"pr": "428",
+"chars": 1696,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 442,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 442,
+"pr": "429",
+"chars": 862,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.4Optimization, Data-Fitting and Root-Finding"
+},
+{
+"c": "h3",
+"t": "429"
+},
+{
+"c": "h3",
+"t": "5"
+},
+{
+"c": "h3",
+"t": "10"
+},
+{
+"c": "h3",
+"t": "15"
+},
+{
+"c": "h3",
+"t": "20"
+}
+],
+"blank": false
+},
+{
+"p": 443,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 443,
+"pr": "430",
+"chars": 1922,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 444,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 444,
+"pr": "431",
+"chars": 1719,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 445,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 445,
+"pr": "432",
+"chars": 1487,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "432"
+},
+{
+"c": "h3",
+"t": "SciPy"
+},
+{
+"c": "h3",
+"t": "Table 8.7Population data for voles"
+},
+{
+"c": "h3",
+"t": "measured by Leslie and Ranson"
+},
+{
+"c": "h3",
+"t": "x /weeks"
+},
+{
+"c": "h3",
+"t": "m(x)"
+}
+],
+"blank": false
+},
+{
+"p": 446,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 446,
+"pr": "433",
+"chars": 1661,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 447,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 447,
+"pr": "434",
+"chars": 1026,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "434"
+},
+{
+"c": "h3",
+"t": "SciPy"
+}
+],
+"blank": false
+},
+{
+"p": 448,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 448,
+"pr": "435",
+"chars": 651,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 449,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 449,
+"pr": "436",
+"chars": 1532,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "♦"
+}
+],
+"blank": false
+},
+{
+"p": 450,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 450,
+"pr": "437",
+"chars": 698,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 451,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 451,
+"pr": "9",
+"chars": 1534,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "9"
+},
+{
+"c": "h1",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "9.1"
+},
+{
+"c": "h3",
+"t": "Introduction to pandas"
+}
+],
+"blank": false
+},
+{
+"p": 452,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 452,
+"pr": "439",
+"chars": 1609,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 453,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 453,
+"pr": "440",
+"chars": 1303,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "440"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "It is even possible to use a slice-like notation for the index labels, but note that in this"
+},
+{
+"c": "h3",
+"t": "case the endpoint is inclusive:"
+},
+{
+"c": "h3",
+"t": "ProvidingtheindexlabelisavalidPythonidentiﬁer,onecanrefertoarowasan"
+},
+{
+"c": "h3",
+"t": "attribute of the Series:"
+}
+],
+"blank": false
+},
+{
+"p": 454,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 454,
+"pr": "441",
+"chars": 1580,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.1Introduction to pandas"
+},
+{
+"c": "h3",
+"t": "441"
+},
+{
+"c": "h3",
+"t": "Tests for membership of a Series examine the index, not the values:"
+},
+{
+"c": "h3",
+"t": "Series can be sorted, either by their index or their values, using Series.sort_index"
+},
+{
+"c": "h3",
+"t": "and Series.sort_values, respectively. By default these methods return a new Series,"
+},
+{
+"c": "h3",
+"t": "but they can also be used to update the original Series with the argument inplace=True."
+}
+],
+"blank": false
+},
+{
+"p": 455,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 455,
+"pr": "442",
+"chars": 1061,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "442"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "To return a list without any missing values, either ﬁlter with surface_g[surface_g.notnull()]"
+},
+{
+"c": "h3",
+"t": "or use the dropna method:"
+},
+{
+"c": "h3",
+"t": "Finally,toconvertaSeriesintoaNumPyndarray(droppingtheindexandother"
+},
+{
+"c": "h3",
+"t": "metadata), use the values property:"
+}
+],
+"blank": false
+},
+{
+"p": 456,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 456,
+"pr": "443",
+"chars": 1251,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.1Introduction to pandas"
+},
+{
+"c": "h3",
+"t": "443"
+},
+{
+"c": "h3",
+"t": "(Assuming NumPy has been imported with importnumpyasnp.)"
+},
+{
+"c": "h2",
+"t": "9.1.3"
+},
+{
+"c": "h2",
+"t": "DataFrame"
+},
+{
+"c": "h2",
+"t": "Creating a DataFrame"
+}
+],
+"blank": false
+},
+{
+"p": 457,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 457,
+"pr": "444",
+"chars": 1776,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 458,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 458,
+"pr": "445",
+"chars": 1553,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.1Introduction to pandas"
+},
+{
+"c": "h3",
+"t": "445"
+},
+{
+"c": "h3",
+"t": "in memory, it is possible for the indexing expression to yield a copy of the data rather"
+},
+{
+"c": "h3",
+"t": "than a view. Assigning to the copy rather than modifying the data in-place is what the"
+},
+{
+"c": "h3",
+"t": "SettingWithCopyWarningiswarningcouldhappen.Chainedindexingforassignment"
+},
+{
+"c": "h3",
+"t": "operations should be avoided."
+}
+],
+"blank": false
+},
+{
+"p": 459,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 459,
+"pr": "446",
+"chars": 1304,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "446"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "The value of a single cell can therefore be retrieved from the row and column labels:"
+},
+{
+"c": "h3",
+"t": "This is the safe way to modify data in a DataFrame:"
+},
+{
+"c": "h3",
+"t": "It is common to use loc in combination with boolean indexing to ﬁlter rows by column"
+},
+{
+"c": "h3",
+"t": "values. For example, the masses of Jupiter’s moons:"
+}
+],
+"blank": false
+},
+{
+"p": 460,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 460,
+"pr": "447",
+"chars": 1037,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.1Introduction to pandas"
+},
+{
+"c": "h3",
+"t": "447"
+},
+{
+"c": "h3",
+"t": "For single scalar values, there are also at and iat:"
+},
+{
+"c": "h3",
+"t": "Example E9.2"
+},
+{
+"c": "h3",
+"t": "There is a potential source of confusion when using loc for a Series"
+},
+{
+"c": "h3",
+"t": "orDataFrame with an integer index: it is important to remember thatloc always refers"
+}
+],
+"blank": false
+},
+{
+"p": 461,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 461,
+"pr": "448",
+"chars": 1676,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "448"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h2",
+"t": "Combining Series and DataFrames"
+},
+{
+"c": "h3",
+"t": "Another way to create aDataFrame is from a nested dictionary or from a dictionary of"
+},
+{
+"c": "h3",
+"t": "Series. In each case, the outer dictionary keys contain the column names;Series and"
+},
+{
+"c": "h3",
+"t": "inner dictionaries end up as rows:"
+}
+],
+"blank": false
+},
+{
+"p": 462,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 462,
+"pr": "449",
+"chars": 1529,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.1Introduction to pandas"
+},
+{
+"c": "h3",
+"t": "449"
+},
+{
+"c": "h3",
+"t": "(df_airbus.append(df_boeing) would give the same result.)"
+},
+{
+"c": "h3",
+"t": "ToaddasinglecolumntoaDataFrame,assignasequenceofvaluesoraSeries"
+},
+{
+"c": "h3",
+"t": "object:"
+},
+{
+"c": "h3",
+"t": "ConcatenatingDataFrameswithdifferentcolumnsﬁllstheunknownvalueswith"
+}
+],
+"blank": false
+},
+{
+"p": 463,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 463,
+"pr": "450",
+"chars": 1421,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "450"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h2",
+"t": "9.1.4"
+},
+{
+"c": "h2",
+"t": "Sorting, Arithmetic and Statistics"
+},
+{
+"c": "h3",
+"t": "As might be expected, many of the most useful functions for data analysis are available"
+},
+{
+"c": "h3",
+"t": "from within pandas."
+}
+],
+"blank": false
+},
+{
+"p": 464,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 464,
+"pr": "451",
+"chars": 1872,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.1Introduction to pandas"
+},
+{
+"c": "h3",
+"t": "451"
+},
+{
+"c": "h3",
+"t": "pandas makes it straightforward to compute new columns for our DataFrame:"
+},
+{
+"c": "h3",
+"t": "MaximumandminimumvaluesareobtainedinthesamewayasinNumPy,for"
+},
+{
+"c": "h3",
+"t": "example:"
+},
+{
+"c": "h3",
+"t": "Perhaps more usefully, idxmin and idxmax return the index label(s) of the minimum and"
+}
+],
+"blank": false
+},
+{
+"p": 465,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 465,
+"pr": "452",
+"chars": 1272,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.2"
+},
+{
+"c": "h3",
+"t": "Reading and Writing Series and DataFrames"
+}
+],
+"blank": false
+},
+{
+"p": 466,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 466,
+"pr": "453",
+"chars": 2471,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 467,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 467,
+"pr": "454",
+"chars": 1809,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 468,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 468,
+"pr": "455",
+"chars": 1692,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 469,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 469,
+"pr": "456",
+"chars": 1488,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 470,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 470,
+"pr": "457",
+"chars": 1401,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 471,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 471,
+"pr": "458",
+"chars": 1493,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "458"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "Should you be in the unfortunate position of needing to write to an Excel spreadsheet"
+},
+{
+"c": "h3",
+"t": "ﬁle,useto_excel,asinthefollowingexample.Again,theremaybeadependencyto"
+},
+{
+"c": "h3",
+"t": "resolve: if the openpyxl module8is not available, you can install through your package"
+},
+{
+"c": "h3",
+"t": "manager or using pip:"
+}
+],
+"blank": false
+},
+{
+"p": 472,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 472,
+"pr": "459",
+"chars": 1156,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.2Reading and Writing Series and DataFrames"
+},
+{
+"c": "h3",
+"t": "459"
+},
+{
+"c": "h3",
+"t": "0"
+},
+{
+"c": "h3",
+"t": "10"
+},
+{
+"c": "h3",
+"t": "20"
+},
+{
+"c": "h3",
+"t": "30"
+}
+],
+"blank": false
+},
+{
+"p": 473,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 473,
+"pr": "460",
+"chars": 1977,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 474,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 474,
+"pr": "461",
+"chars": 2109,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 475,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 475,
+"pr": "462",
+"chars": 2642,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.3"
+},
+{
+"c": "h3",
+"t": "More Advanced Indexing"
+}
+],
+"blank": false
+},
+{
+"p": 476,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 476,
+"pr": "463",
+"chars": 1337,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.3More Advanced Indexing"
+},
+{
+"c": "h3",
+"t": "463"
+},
+{
+"c": "h3",
+"t": "MultiIndexesofthisform(theCartesianproductoftwoormoresequences)areso"
+},
+{
+"c": "h3",
+"t": "common that there is a convenience function, from_product, for their creation:"
+},
+{
+"c": "h3",
+"t": "We can create a DataFrame with this index by assigning an array of data in the shape"
+},
+{
+"c": "h3",
+"t": "(20,2):"
+}
+],
+"blank": false
+},
+{
+"p": 477,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 477,
+"pr": "464",
+"chars": 1335,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "464"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "The loc method can be used to index into the DataFrame’s MultiIndex:"
+},
+{
+"c": "h3",
+"t": "To slice a MultiIndex, however, it must ﬁrst be sorted:"
+},
+{
+"c": "h3",
+"t": "This somewhat cryptic error message is a result of the way pandas is optimized to slice"
+},
+{
+"c": "h3",
+"t": "onlyindexeswhichareinlexicographicalorder.Thereareseveralmethodstosorta"
+}
+],
+"blank": false
+},
+{
+"p": 478,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 478,
+"pr": "465",
+"chars": 1607,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 479,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 479,
+"pr": "466",
+"chars": 1763,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 480,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 480,
+"pr": "467",
+"chars": 1923,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 481,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 481,
+"pr": "468",
+"chars": 1341,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.4"
+},
+{
+"c": "h3",
+"t": "Data Cleaning and Exploration"
+}
+],
+"blank": false
+},
+{
+"p": 482,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 482,
+"pr": "469",
+"chars": 1325,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 483,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 483,
+"pr": "470",
+"chars": 1221,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "470"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "ReplaceNaNvalueswiththelastencounteredvalidvaluedownthecolumns(“ﬁll"
+},
+{
+"c": "h3",
+"t": "forward”):"
+},
+{
+"c": "h3",
+"t": "Replace NaN values with the last encountered valid value along the rows:"
+},
+{
+"c": "h3",
+"t": "Passingadictionaryofcolumnorindexnamesenablesclosecontrolovertheﬁlling"
+}
+],
+"blank": false
+},
+{
+"p": 484,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 484,
+"pr": "471",
+"chars": 1311,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.4Data Cleaning and Exploration"
+},
+{
+"c": "h3",
+"t": "471"
+},
+{
+"c": "h3",
+"t": "replace can also take a dictionary mapping values to their replacements:"
+},
+{
+"c": "h2",
+"t": "9.4.2"
+},
+{
+"c": "h2",
+"t": "Duplicate Values"
+},
+{
+"c": "h3",
+"t": "TheDataFramemethodduplicated()returnsaSeriesofbooleanvaluesindicating"
+}
+],
+"blank": false
+},
+{
+"p": 485,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 485,
+"pr": "472",
+"chars": 1480,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "472"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h2",
+"t": "9.4.3"
+},
+{
+"c": "h2",
+"t": "Binning Data"
+},
+{
+"c": "h3",
+"t": "It is often necessary to bin together large amounts of continuous data, either to reduce"
+},
+{
+"c": "h3",
+"t": "it to a manageable size or to categorize it based on value. The pandas function cut can"
+}
+],
+"blank": false
+},
+{
+"p": 486,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 486,
+"pr": "473",
+"chars": 1474,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 487,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 487,
+"pr": "474",
+"chars": 1694,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 488,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 488,
+"pr": "475",
+"chars": 2070,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 489,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 489,
+"pr": "476",
+"chars": 1782,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "476"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "First, deﬁne the necessary parameters:"
+},
+{
+"c": "h3",
+"t": "Next, read in the data, assigning the ﬁrst two columns to a MultiIndex:"
+},
+{
+"c": "h3",
+"t": "Notethatpandashasaddedacountingintegertothecolumnnamestomakethem"
+},
+{
+"c": "h3",
+"t": "distinct."
+}
+],
+"blank": false
+},
+{
+"p": 490,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 490,
+"pr": "477",
+"chars": 1369,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.4Data Cleaning and Exploration"
+},
+{
+"c": "h3",
+"t": "477"
+},
+{
+"c": "h3",
+"t": "We would prefer to label each row as simply 'tg' or 'te':"
+},
+{
+"c": "h3",
+"t": "We require the average of all of the values of tg(in the absence of the electric ﬁeld the"
+},
+{
+"c": "h3",
+"t": "droplet takes the same time to fall the distance d) and the average value of tefor each"
+},
+{
+"c": "h3",
+"t": "column (each experiment may have a different droplet charge, but the fall–rise times are"
+}
+],
+"blank": false
+},
+{
+"p": 491,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 491,
+"pr": "478",
+"chars": 1176,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "478"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "0"
+},
+{
+"c": "h3",
+"t": "10"
+},
+{
+"c": "h3",
+"t": "20"
+},
+{
+"c": "h3",
+"t": "30"
+}
+],
+"blank": false
+},
+{
+"p": 492,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 492,
+"pr": "479",
+"chars": 2234,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.5"
+},
+{
+"c": "h3",
+"t": "Data Grouping and Aggregation"
+}
+],
+"blank": false
+},
+{
+"p": 493,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 493,
+"pr": "480",
+"chars": 1434,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 494,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 494,
+"pr": "481",
+"chars": 1117,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 495,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 495,
+"pr": "482",
+"chars": 1757,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 496,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 496,
+"pr": "483",
+"chars": 1884,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.6Examples"
+},
+{
+"c": "h3",
+"t": "483"
+},
+{
+"c": "h2",
+"t": "9.6"
+},
+{
+"c": "h2",
+"t": "Examples"
+},
+{
+"c": "h3",
+"t": "Thefollowingexamplesdemonstratethepracticaluseofpandasintwocasestudies"
+},
+{
+"c": "h3",
+"t": "involving the analysis and visualization of real data."
+}
+],
+"blank": false
+},
+{
+"p": 497,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 497,
+"pr": "484",
+"chars": 1174,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 498,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 498,
+"pr": "485",
+"chars": 1698,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.6Examples"
+},
+{
+"c": "h3",
+"t": "485"
+},
+{
+"c": "h3",
+"t": "A stacked bar chart can break down the annual count of explosions by country. First,"
+},
+{
+"c": "h3",
+"t": "groupbybothyearandcountryandgettheexplosioncountsforthisgroupingwith"
+},
+{
+"c": "h3",
+"t": "size():"
+},
+{
+"c": "h3",
+"t": "Next, unstack the second index into columns, ﬁlling the empty entries with zeros:"
+}
+],
+"blank": false
+},
+{
+"p": 499,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 499,
+"pr": "486",
+"chars": 1456,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 500,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 500,
+"pr": "487",
+"chars": 883,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.6Examples"
+},
+{
+"c": "h3",
+"t": "487"
+},
+{
+"c": "h3",
+"t": "Figure 9.9A map of nuclear explosions, showing the blast yield, between 1945 and 1998."
+},
+{
+"c": "h3",
+"t": "The data are readily parsed into a DataFrame with:"
+},
+{
+"c": "h3",
+"t": "The most deadly volcanic eruption in the database is that of Ilopango, around the middle"
+},
+{
+"c": "h3",
+"t": "of the ﬁfth century CE:"
+}
+],
+"blank": false
+},
+{
+"p": 501,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 501,
+"pr": "488",
+"chars": 2267,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "488"
+},
+{
+"c": "h3",
+"t": "Data Analysis with pandas"
+},
+{
+"c": "h3",
+"t": "Simple ﬁltering can give us a list of eruptions with a VEI of at least 6 since the start"
+},
+{
+"c": "h3",
+"t": "of the nineteenth century:"
+},
+{
+"c": "h3",
+"t": "To ﬁnd the 10 most explosive eruptions, we could ﬁlter out those with unknown VEI"
+},
+{
+"c": "h3",
+"t": "values before sorting:"
+}
+],
+"blank": false
+},
+{
+"p": 502,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 502,
+"pr": "489",
+"chars": 764,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 503,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 503,
+"pr": "10",
+"chars": 1926,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "10"
+},
+{
+"c": "h1",
+"t": "General Scientiﬁc Programming"
+},
+{
+"c": "h3",
+"t": "10.1"
+},
+{
+"c": "h3",
+"t": "Floating-Point Arithmetic"
+}
+],
+"blank": false
+},
+{
+"p": 504,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 504,
+"pr": "491",
+"chars": 2154,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 505,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 505,
+"pr": "492",
+"chars": 1984,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 506,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 506,
+"pr": "493",
+"chars": 1953,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 507,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 507,
+"pr": "494",
+"chars": 1528,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 508,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 508,
+"pr": "495",
+"chars": 1940,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 509,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 509,
+"pr": "496",
+"chars": 2105,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 510,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 510,
+"pr": "497",
+"chars": 1689,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 511,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 511,
+"pr": "498",
+"chars": 1864,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "10.2"
+},
+{
+"c": "h3",
+"t": "Stability and Conditioning"
+}
+],
+"blank": false
+},
+{
+"p": 512,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 512,
+"pr": "499",
+"chars": 1161,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "10.2Stability and Conditioning"
+},
+{
+"c": "h3",
+"t": "499"
+},
+{
+"c": "h3",
+"t": "h = 0.01"
+},
+{
+"c": "h3",
+"t": "h = 0.2"
+},
+{
+"c": "h3",
+"t": "h = 1"
+},
+{
+"c": "h3",
+"t": "Figure 10.1Instability of the forward Euler solution to dy/dx = −αy for large step size, h."
+}
+],
+"blank": false
+},
+{
+"p": 513,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 513,
+"pr": "500",
+"chars": 1290,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 514,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 514,
+"pr": "501",
+"chars": 1241,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 515,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 515,
+"pr": "502",
+"chars": 1728,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 516,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 516,
+"pr": "503",
+"chars": 1916,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "10.3"
+},
+{
+"c": "h3",
+"t": "Programming Techniques and Software Development"
+}
+],
+"blank": false
+},
+{
+"p": 517,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 517,
+"pr": "504",
+"chars": 1866,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 518,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 518,
+"pr": "505",
+"chars": 2005,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "10.3Programming Techniques and Software Development"
+},
+{
+"c": "h3",
+"t": "505"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "Usingnp.asarraytoconvertvertexesintoaNumPyarrayifitisn’tonealready"
+},
+{
+"c": "h3",
+"t": "enables the function to work with any compatible object (such as a list of lists)."
+}
+],
+"blank": false
+},
+{
+"p": 519,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 519,
+"pr": "506",
+"chars": 1958,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 520,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 520,
+"pr": "507",
+"chars": 1884,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 521,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 521,
+"pr": "508",
+"chars": 2241,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 522,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 522,
+"pr": "509",
+"chars": 2536,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 523,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 523,
+"pr": "510",
+"chars": 2491,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 524,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 524,
+"pr": "511",
+"chars": 1784,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "10.3Programming Techniques and Software Development"
+},
+{
+"c": "h3",
+"t": "511"
+},
+{
+"c": "h3",
+"t": "Listing 10.6A function for converting between different temperature units"
+},
+{
+"c": "h3",
+"t": "Tousetheunittestmoduletoconductunittestsontheconvert_temperature,"
+},
+{
+"c": "h3",
+"t": "wewriteanewPythonscriptdeﬁningaclass,TestTemperatureConversion,derived"
+},
+{
+"c": "h3",
+"t": "fromthebaseunittest.TestCaseclass.Thisclassdeﬁnesmethodsthatactastests"
+}
+],
+"blank": false
+},
+{
+"p": 525,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 525,
+"pr": "512",
+"chars": 1705,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "512"
+},
+{
+"c": "h3",
+"t": "General Scientiﬁc Programming"
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": ""
+}
+],
+"blank": false
+},
+{
+"p": 526,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 526,
+"pr": "513",
+"chars": 543,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 527,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 527,
+"pr": "514",
+"chars": 1100,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Appendix ASolutions"
+}
+],
+"blank": false
+},
+{
+"p": 528,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 528,
+"pr": "515",
+"chars": 1666,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 529,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 529,
+"pr": "516",
+"chars": 1419,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "516"
+},
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "Q2.4.4"
+},
+{
+"c": "h3",
+"t": "The following calculates π to 10 decimal places."
+},
+{
+"c": "h3",
+"t": ""
+},
+{
+"c": "h3",
+"t": "The built-in pow(x,j) is equivalent to (x)**j."
+}
+],
+"blank": false
+},
+{
+"p": 530,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 530,
+"pr": "517",
+"chars": 1110,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "517"
+},
+{
+"c": "h3",
+"t": "Q2.5.1"
+},
+{
+"c": "h3",
+"t": "To normalize a list:"
+},
+{
+"c": "h3",
+"t": "Q2.5.2"
+},
+{
+"c": "h3",
+"t": "The following code calculates Gauss’s constant to 14 decimal places."
+}
+],
+"blank": false
+},
+{
+"p": 531,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 531,
+"pr": "518",
+"chars": 1353,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 532,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 532,
+"pr": "519",
+"chars": 1528,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 533,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 533,
+"pr": "520",
+"chars": 1673,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 534,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 534,
+"pr": "521",
+"chars": 1710,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 535,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 535,
+"pr": "522",
+"chars": 1785,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 536,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 536,
+"pr": "523",
+"chars": 1490,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 537,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 537,
+"pr": "524",
+"chars": 1881,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 538,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 538,
+"pr": "525",
+"chars": 1554,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 539,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 539,
+"pr": "526",
+"chars": 1521,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "526"
+},
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "However,anndarray,becauseithasaﬁxedbytesize,cannotbeupcastinthesame"
+},
+{
+"c": "h3",
+"t": "way:itsowndtypetakesprecedenceoverthatofthescalarmultiplyingit,andsothe"
+},
+{
+"c": "h3",
+"t": "multiplication is carried out modulo 256."
+},
+{
+"c": "h3",
+"t": "Compare this with the result of multiplying two scalars with the same dtype:"
+}
+],
+"blank": false
+},
+{
+"p": 540,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 540,
+"pr": "527",
+"chars": 1495,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "527"
+},
+{
+"c": "h3",
+"t": "Q6.5.2"
+},
+{
+"c": "h3",
+"t": "The following code ﬁts the coefﬁcients to the required quadratic equation."
+},
+{
+"c": "h3",
+"t": "Note that this is a linearleast-squares ﬁt even though the function is nonlinear in time"
+},
+{
+"c": "h3",
+"t": "because it is linear with respect to the coefﬁcients."
+}
+],
+"blank": false
+},
+{
+"p": 541,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 541,
+"pr": "528",
+"chars": 1184,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 542,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 542,
+"pr": "529",
+"chars": 1507,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "529"
+},
+{
+"c": "h3",
+"t": "A sample output is"
+},
+{
+"c": "h3",
+"t": "Q6.7.1"
+},
+{
+"c": "h3",
+"t": "ThetwomethodsforcalculatingtheDFTcanbetimedusingtheIPython"
+},
+{
+"c": "h3",
+"t": "%timeit magic function"
+}
+],
+"blank": false
+},
+{
+"p": 543,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 543,
+"pr": "530",
+"chars": 1551,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "530"
+},
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "to:"
+},
+{
+"c": "h3",
+"t": "and the format speciﬁer in the output line to':g' (since the uncertainties are less than"
+},
+{
+"c": "h3",
+"t": "1 ppm). The most accurately known constant is the electron g-factor."
+},
+{
+"c": "h3",
+"t": "Q8.1.2"
+}
+],
+"blank": false
+},
+{
+"p": 544,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 544,
+"pr": "531",
+"chars": 1516,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Solutions"
+},
+{
+"c": "h3",
+"t": "531"
+},
+{
+"c": "h3",
+"t": "(c)"
+},
+{
+"c": "h3",
+"t": "(d)"
+},
+{
+"c": "h3",
+"t": "(e)"
+},
+{
+"c": "h3",
+"t": "Q8.2.3"
+}
+],
+"blank": false
+},
+{
+"p": 545,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 545,
+"pr": "532",
+"chars": 1639,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 546,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 546,
+"pr": "533",
+"chars": 1708,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 547,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 547,
+"pr": "534",
+"chars": 1721,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 548,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 548,
+"pr": "535",
+"chars": 201,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 549,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 549,
+"pr": "536",
+"chars": 1197,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Appendix BDifferences Between"
+},
+{
+"c": "h1",
+"t": "Python Versions 2 and 3"
+}
+],
+"blank": false
+},
+{
+"p": 550,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 550,
+"pr": "537",
+"chars": 1264,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 551,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 551,
+"pr": "538",
+"chars": 1600,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 552,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 552,
+"pr": "539",
+"chars": 1422,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 553,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 553,
+"pr": "540",
+"chars": 1586,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Appendix CSciPy’s odeint Ordinary"
+},
+{
+"c": "h1",
+"t": "Differential Equation Solver"
+}
+],
+"blank": false
+},
+{
+"p": 554,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 554,
+"pr": "541",
+"chars": 1038,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 555,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 555,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 556,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 556,
+"pr": "543",
+"chars": 2117,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Glossary"
+}
+],
+"blank": false
+},
+{
+"p": 557,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 557,
+"pr": "544",
+"chars": 2761,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 558,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 558,
+"pr": "545",
+"chars": 2615,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 559,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 559,
+"pr": "546",
+"chars": 2732,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 560,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 560,
+"pr": "547",
+"chars": 2937,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 561,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 561,
+"pr": "548",
+"chars": 2188,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 562,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 562,
+"pr": "549",
+"chars": 1799,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 563,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 563,
+"pr": "550",
+"chars": 2520,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 564,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 564,
+"pr": "551",
+"chars": 2641,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 565,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 565,
+"pr": "552",
+"chars": 2422,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 566,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 566,
+"pr": "553",
+"chars": 2124,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 567,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 567,
+"pr": "554",
+"chars": 2329,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 568,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 568,
+"pr": "555",
+"chars": 2635,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 569,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 569,
+"pr": "556",
+"chars": 2671,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 570,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 570,
+"pr": "557",
+"chars": 336,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Index"
+}
+],
+"blank": false
+},
+{
+"p": 571,
+"f": "Learning Scientific Programming With Python - Christian Hill (2)/Learning Scientific Programming With Python - Christian Hill (2).pdf",
+"fp": 571,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+}
+],
+"tocSource": "merged-per-file-with-offset"
+}

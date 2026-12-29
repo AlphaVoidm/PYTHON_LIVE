@@ -1,0 +1,10984 @@
+{
+"book": "B5",
+"title": "The Quick Python Book, 4th ed.",
+"pages": 585,
+"toc": [
+[
+1,
+"The Quick Python Book, Fourth Edition",
+1
+],
+[
+1,
+"contents",
+8
+],
+[
+1,
+"foreword",
+20
+],
+[
+1,
+"preface",
+22
+],
+[
+1,
+"acknowledgments",
+24
+],
+[
+1,
+"about this book",
+26
+],
+[
+2,
+"Who should read this book",
+26
+],
+[
+2,
+"How this book is organized: A road map",
+26
+],
+[
+2,
+"About the code",
+29
+],
+[
+2,
+"liveBook discussion forum",
+29
+],
+[
+1,
+"about the author",
+31
+],
+[
+1,
+"about the cover illustration",
+32
+],
+[
+1,
+"Part 1 Starting Out",
+33
+],
+[
+2,
+"1 About Python",
+35
+],
+[
+3,
+"1.1\tWhy should I use Python?",
+36
+],
+[
+3,
+"1.2\tWhat Python does well",
+36
+],
+[
+3,
+"1.3\tWhat Python is improving",
+40
+],
+[
+2,
+"2 Getting started",
+43
+],
+[
+3,
+"2.1\tParadox of choice: Which Python?",
+44
+],
+[
+3,
+"2.2\tColaboratory: Jupyter notebooks in the cloud",
+45
+],
+[
+3,
+"2.3\tWriting and running code in Colaboratory",
+49
+],
+[
+3,
+"2.4\tUsing help and dir to explore Python",
+51
+],
+[
+3,
+"2.5\tUsing AI tools to write Python code",
+54
+],
+[
+2,
+"3 The quick Python overview",
+56
+],
+[
+3,
+"3.1\tPython synopsis",
+57
+],
+[
+3,
+"3.2\tBuilt-in data types",
+57
+],
+[
+3,
+"3.3\tType hints in Python",
+66
+],
+[
+3,
+"3.4\tControl flow structures",
+66
+],
+[
+3,
+"3.5\tModule creation",
+70
+],
+[
+3,
+"3.6\tObject-oriented programming",
+72
+],
+[
+1,
+"Part 2 The essentials",
+75
+],
+[
+2,
+"4 The absolute basics",
+77
+],
+[
+3,
+"4.1\tIndentation and block structuring ",
+77
+],
+[
+3,
+"4.2\tDifferentiating comments",
+79
+],
+[
+3,
+"4.3\tVariables and assignments",
+79
+],
+[
+3,
+"4.4\tOptional type hints in Python",
+82
+],
+[
+3,
+"4.5\tExpressions",
+84
+],
+[
+3,
+"4.6\tStrings",
+84
+],
+[
+3,
+"4.7\tNumbers",
+85
+],
+[
+3,
+"4.8\tThe None value",
+89
+],
+[
+3,
+"4.9\tGetting input from the user",
+90
+],
+[
+3,
+"4.10\tBuilt-in operators",
+90
+],
+[
+3,
+"4.11\tBasic Python style",
+90
+],
+[
+2,
+"5 Lists, tuples, and sets",
+93
+],
+[
+3,
+"5.1\tLists are like arrays",
+94
+],
+[
+3,
+"5.2\tList indices",
+95
+],
+[
+3,
+"5.3\tModifying lists",
+97
+],
+[
+3,
+"5.4\tSorting lists",
+100
+],
+[
+3,
+"5.5\tOther common list operations",
+103
+],
+[
+3,
+"5.6\tNested lists and deep copies",
+107
+],
+[
+3,
+"5.7\tTuples",
+109
+],
+[
+3,
+"5.8\tSets",
+114
+],
+[
+3,
+"5.9\tLab: Examining a list",
+116
+],
+[
+2,
+"6 Strings",
+121
+],
+[
+3,
+"6.1\tStrings as sequences of characters",
+121
+],
+[
+3,
+"6.2\tBasic string operations",
+122
+],
+[
+3,
+"6.3\tSpecial characters and escape sequences",
+123
+],
+[
+3,
+"6.4\tString methods",
+126
+],
+[
+3,
+"6.5\tConverting objects to strings",
+137
+],
+[
+3,
+"6.6\tUsing the format method",
+138
+],
+[
+3,
+"6.7\tString interpolation with f-strings",
+140
+],
+[
+3,
+"6.8\tFormatting strings with %",
+141
+],
+[
+3,
+"6.9\tBytes",
+144
+],
+[
+3,
+"6.10\tPreprocessing text",
+145
+],
+[
+2,
+"7 Dictionaries",
+150
+],
+[
+3,
+"7.1\tWhat is a dictionary?",
+151
+],
+[
+3,
+"7.2\tOther dictionary operations",
+153
+],
+[
+3,
+"7.3\tWord counting",
+156
+],
+[
+3,
+"7.4\tWhat can be used as a key?",
+157
+],
+[
+3,
+"7.5\tSparse matrices",
+158
+],
+[
+3,
+"7.6\tDictionaries as caches",
+159
+],
+[
+3,
+"7.7\tEfficiency of dictionaries",
+160
+],
+[
+3,
+"7.8\tWord counting",
+160
+],
+[
+2,
+"8 Control flow",
+165
+],
+[
+3,
+"8.1\tThe if-elif-else statement",
+165
+],
+[
+3,
+"8.2\tStructural pattern matching with match",
+167
+],
+[
+3,
+"8.3\tThe while loop",
+167
+],
+[
+3,
+"8.4\tThe for loop",
+169
+],
+[
+3,
+"8.5\tControlling range with starting and stepping values",
+170
+],
+[
+3,
+"8.6\tThe for loop and tuple unpacking",
+171
+],
+[
+3,
+"8.7\tThe enumerate function",
+171
+],
+[
+3,
+"8.8\tThe zip function",
+172
+],
+[
+3,
+"8.9\tList, set, and dictionary comprehensions",
+172
+],
+[
+3,
+"8.10\tStatements, blocks, and indentation ",
+174
+],
+[
+3,
+"8.11\tBoolean values and expressions",
+177
+],
+[
+3,
+"8.12\tWriting a simple program to analyze a text file",
+180
+],
+[
+3,
+"8.13\tRefactoring word_count",
+181
+],
+[
+2,
+"9 Functions",
+185
+],
+[
+3,
+"9.1\tBasic function definitions",
+185
+],
+[
+3,
+"9.2\tFunction parameter options",
+187
+],
+[
+3,
+"9.3\tMutable objects as arguments",
+191
+],
+[
+3,
+"9.4\tLocal, nonlocal, and global variables",
+193
+],
+[
+3,
+"9.5\tAssigning functions to variables",
+196
+],
+[
+3,
+"9.6\tlambda expressions",
+196
+],
+[
+3,
+"9.7\tGenerator functions",
+197
+],
+[
+3,
+"9.8\tDecorators",
+199
+],
+[
+3,
+"9.9\tUseful functions",
+200
+],
+[
+2,
+"10 Modules and scoping rules",
+208
+],
+[
+3,
+"10.1\tWhat is a module?",
+209
+],
+[
+3,
+"10.2\tA first module",
+209
+],
+[
+3,
+"10.3\tThe import statement",
+213
+],
+[
+3,
+"10.4\tThe module search path",
+214
+],
+[
+3,
+"10.5\tPrivate names in modules",
+216
+],
+[
+3,
+"10.6\tLibrary and third-party modules",
+217
+],
+[
+3,
+"10.7\tPython scoping rules and namespaces",
+218
+],
+[
+3,
+"10.8\tCreating a module",
+225
+],
+[
+2,
+"11 Python programs",
+235
+],
+[
+3,
+"11.1\tCreating a very basic program",
+236
+],
+[
+3,
+"11.2\tRunning scripts in different operating systems",
+243
+],
+[
+3,
+"11.3\tPrograms and modules",
+245
+],
+[
+3,
+"11.4\tDistributing Python applications",
+251
+],
+[
+3,
+"11.5\tCreating a program",
+252
+],
+[
+2,
+"12 Using the filesystem",
+260
+],
+[
+3,
+"12.1\tos and os.path vs. pathlib",
+261
+],
+[
+3,
+"12.2\tPaths and pathnames",
+261
+],
+[
+3,
+"12.3\tGetting information about files",
+269
+],
+[
+3,
+"12.4\tMore filesystem operations",
+271
+],
+[
+3,
+"12.5\tProcessing all files in a directory subtree",
+276
+],
+[
+3,
+"12.6\tMore file operations",
+277
+],
+[
+2,
+"13 Reading and writing files",
+288
+],
+[
+3,
+"13.1\tOpening files and file objects",
+289
+],
+[
+3,
+"13.2\tClosing files",
+289
+],
+[
+3,
+"13.3\tOpening files in write or other modes",
+290
+],
+[
+3,
+"13.4\tFunctions to read and write text or binary data",
+290
+],
+[
+3,
+"13.5\tReading and writing with pathlib",
+293
+],
+[
+3,
+"13.6\tTerminal input/output and redirection",
+294
+],
+[
+3,
+"13.7\tHandling structured binary data with the struct module",
+297
+],
+[
+3,
+"13.8\tPickling objects to files",
+299
+],
+[
+3,
+"13.9\tShelving objects",
+303
+],
+[
+3,
+"13.10\tFinal fixes to wc",
+305
+],
+[
+2,
+"14 Exceptions",
+313
+],
+[
+3,
+"14.1\tIntroduction to exceptions",
+314
+],
+[
+3,
+"14.2\tExceptions in Python",
+317
+],
+[
+3,
+"14.3\tContext managers using the with keyword",
+328
+],
+[
+3,
+"14.4\tAdding exceptions",
+330
+],
+[
+1,
+"Part 3 Advanced language features",
+339
+],
+[
+2,
+"15 Classes and object-oriented programming",
+341
+],
+[
+3,
+"15.1\tDefining classes",
+342
+],
+[
+3,
+"15.2\tInstance variables",
+343
+],
+[
+3,
+"15.3\tMethods",
+344
+],
+[
+3,
+"15.4\tClass variables",
+346
+],
+[
+3,
+"15.5\tStatic methods and class methods",
+348
+],
+[
+3,
+"15.6\tInheritance",
+351
+],
+[
+3,
+"15.7\tInheritance with class and instance variables",
+353
+],
+[
+3,
+"15.8\tRecap: Basics of Python classes",
+354
+],
+[
+3,
+"15.9\tPrivate variables and private methods",
+357
+],
+[
+3,
+"15.10\tUsing @property for more flexible instance variables",
+358
+],
+[
+3,
+"15.11\tScoping rules and namespaces for class instances",
+360
+],
+[
+3,
+"15.12\tDestructors and memory management",
+364
+],
+[
+3,
+"15.13\tMultiple inheritance",
+364
+],
+[
+3,
+"15.14\tHTML classes",
+366
+],
+[
+2,
+"16 Regular expressions",
+371
+],
+[
+3,
+"16.1\tWhat is a regular expression?",
+372
+],
+[
+3,
+"16.2\tRegular expressions with special characters",
+372
+],
+[
+3,
+"16.3\tRegular expressions and raw strings",
+373
+],
+[
+3,
+"16.4\tExtracting matched text from strings",
+375
+],
+[
+3,
+"16.5\tSubstituting text with regular expressions",
+379
+],
+[
+3,
+"16.6\tPhone number normalizer",
+380
+],
+[
+2,
+"17 Data types as objects",
+387
+],
+[
+3,
+"17.1\tTypes are objects too",
+388
+],
+[
+3,
+"17.2\tUsing types",
+388
+],
+[
+3,
+"17.3\tTypes and user-defined classes",
+389
+],
+[
+3,
+"17.4\tDuck typing",
+391
+],
+[
+3,
+"17.5\tWhat is a special method attribute?",
+392
+],
+[
+3,
+"17.6\tMaking an object behave like a list",
+393
+],
+[
+3,
+"17.7\tThe __getitem__ special method attribute",
+394
+],
+[
+3,
+"17.8\tGiving an object full list capability",
+396
+],
+[
+3,
+"17.9\tSubclassing from built-in types",
+399
+],
+[
+3,
+"17.10\tWhen to use special method attributes",
+401
+],
+[
+3,
+"17.11\tCreating a string-only key-value dictionary",
+402
+],
+[
+2,
+"18 Packages",
+407
+],
+[
+3,
+"18.1\tWhat is a package?",
+408
+],
+[
+3,
+"18.2\tA first example: mathproj",
+408
+],
+[
+3,
+"18.3\tImplementing the mathproj package",
+409
+],
+[
+3,
+"18.4\tThe __all__ attribute",
+414
+],
+[
+3,
+"18.5\tProper use of packages",
+415
+],
+[
+3,
+"18.6\tCreating a package",
+416
+],
+[
+2,
+"19 Using Python libraries",
+429
+],
+[
+3,
+"19.1\t“Batteries included”: The standard library ",
+430
+],
+[
+3,
+"19.2\tMoving beyond the standard library",
+435
+],
+[
+3,
+"19.3\tAdding more Python libraries",
+435
+],
+[
+3,
+"19.4\t The Python Package Index ",
+435
+],
+[
+3,
+"19.5\tInstalling Python libraries using pip and venv",
+436
+],
+[
+1,
+"Part 4 Working with data",
+441
+],
+[
+2,
+"20 Basic file wrangling",
+443
+],
+[
+3,
+"20.1\tThe problem: The never-ending flow of data files",
+443
+],
+[
+3,
+"20.2\tScenario: The product feed from hell",
+444
+],
+[
+3,
+"20.3\tMore organization",
+446
+],
+[
+3,
+"20.4\tSaving storage space: Compression and grooming",
+448
+],
+[
+2,
+"21 Processing data files",
+452
+],
+[
+3,
+"21.1\tWelcome to ETL",
+452
+],
+[
+3,
+"21.2\tReading text files",
+453
+],
+[
+3,
+"21.3\tExcel files",
+462
+],
+[
+3,
+"21.4\tData cleaning",
+464
+],
+[
+3,
+"21.5\tWriting data files",
+467
+],
+[
+3,
+"21.6\tWeather observations",
+469
+],
+[
+2,
+"22 Data over the network",
+475
+],
+[
+3,
+"22.1\tFetching files",
+475
+],
+[
+3,
+"22.2\tFetching data via an API",
+479
+],
+[
+3,
+"22.3\tStructured data formats",
+482
+],
+[
+3,
+"22.4\tScraping web data",
+489
+],
+[
+3,
+"22.5\tTracking the weather",
+493
+],
+[
+2,
+"23 Saving data",
+498
+],
+[
+3,
+"23.1\tRelational databases ",
+499
+],
+[
+3,
+"23.2\tSQLite: Using the sqlite3 database",
+499
+],
+[
+3,
+"23.3\tUsing MySQL, PostgreSQL, and other relational databases ",
+502
+],
+[
+3,
+"23.4\tMaking database handling easier with an object relational mapper",
+502
+],
+[
+3,
+"23.5\tNoSQL databases",
+510
+],
+[
+3,
+"23.6\tKey-value stores with Redis",
+510
+],
+[
+3,
+"23.7\tDocuments in MongoDB",
+514
+],
+[
+3,
+"23.8\tCreating a database",
+518
+],
+[
+2,
+"24 Exploring data",
+520
+],
+[
+3,
+"24.1\tPython tools for data exploration",
+520
+],
+[
+3,
+"24.2\tPython and pandas",
+521
+],
+[
+3,
+"24.3\tData cleaning",
+524
+],
+[
+3,
+"24.4\tData aggregation and manipulation",
+529
+],
+[
+3,
+"24.5\tPlotting data",
+533
+],
+[
+3,
+"24.6\tWhy you might not want to use pandas",
+534
+],
+[
+2,
+"Case study",
+536
+],
+[
+1,
+"A guide to Python’s documentation",
+553
+],
+[
+1,
+"index",
+571
+]
+],
+"index": [
+{
+"p": 1,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 1,
+"pr": null,
+"chars": 50,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Naomi Ceder"
+}
+],
+"blank": true
+},
+{
+"p": 2,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 2,
+"pr": null,
+"chars": 843,
+"code": 19,
+"heads": [
+{
+"c": "h3",
+"t": "The Zen of Python (PEP 20)"
+}
+],
+"blank": false
+},
+{
+"p": 3,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 3,
+"pr": null,
+"chars": 1018,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 4,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 4,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 5,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 5,
+"pr": null,
+"chars": 101,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 6,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 6,
+"pr": null,
+"chars": 2036,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 7,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 7,
+"pr": null,
+"chars": 124,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 8,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 8,
+"pr": "vi",
+"chars": 709,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "contents"
+},
+{
+"c": "h1",
+"t": "Part 1\tStarting out..................................................1"
+},
+{
+"c": "h1",
+"t": "1"
+},
+{
+"c": "h2",
+"t": "About Python 3"
+}
+],
+"blank": false
+},
+{
+"p": 9,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 9,
+"pr": "vii",
+"chars": 1348,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "2"
+},
+{
+"c": "h2",
+"t": "Getting started 11"
+},
+{
+"c": "h1",
+"t": "3"
+},
+{
+"c": "h2",
+"t": "The quick Python overview 24"
+},
+{
+"c": "h1",
+"t": "Part 2\tThe essentials.............................................43"
+},
+{
+"c": "h1",
+"t": "4"
+}
+],
+"blank": false
+},
+{
+"p": 10,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 10,
+"pr": "viii",
+"chars": 1280,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "5"
+},
+{
+"c": "h2",
+"t": "Lists, tuples, and sets 61"
+}
+],
+"blank": false
+},
+{
+"p": 11,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 11,
+"pr": "ix",
+"chars": 1344,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "6"
+},
+{
+"c": "h2",
+"t": "Strings 89"
+},
+{
+"c": "h1",
+"t": "7"
+},
+{
+"c": "h2",
+"t": "Dictionaries 118"
+}
+],
+"blank": false
+},
+{
+"p": 12,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 12,
+"pr": "x",
+"chars": 1161,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "8"
+},
+{
+"c": "h2",
+"t": "Control flow 133"
+},
+{
+"c": "h1",
+"t": "9"
+},
+{
+"c": "h2",
+"t": "Functions 153"
+}
+],
+"blank": false
+},
+{
+"p": 13,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 13,
+"pr": "xi",
+"chars": 1304,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "10"
+},
+{
+"c": "h2",
+"t": "Modules and scoping rules 176"
+},
+{
+"c": "h1",
+"t": "11"
+},
+{
+"c": "h2",
+"t": "Python programs 203"
+}
+],
+"blank": false
+},
+{
+"p": 14,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 14,
+"pr": "xii",
+"chars": 1200,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "12"
+},
+{
+"c": "h2",
+"t": "Using the filesystem 228"
+},
+{
+"c": "h1",
+"t": "13"
+},
+{
+"c": "h2",
+"t": "Reading and writing files 256"
+}
+],
+"blank": false
+},
+{
+"p": 15,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 15,
+"pr": "xiii",
+"chars": 1403,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "14"
+},
+{
+"c": "h2",
+"t": "Exceptions 281"
+},
+{
+"c": "h1",
+"t": "Part 3\tAdvanced language features..................307"
+},
+{
+"c": "h1",
+"t": "15"
+},
+{
+"c": "h2",
+"t": "Classes and object-oriented programming 309"
+}
+],
+"blank": false
+},
+{
+"p": 16,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 16,
+"pr": "xiv",
+"chars": 1254,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "16"
+},
+{
+"c": "h2",
+"t": "Regular expressions 339"
+},
+{
+"c": "h1",
+"t": "17"
+},
+{
+"c": "h2",
+"t": "Data types as objects 355"
+}
+],
+"blank": false
+},
+{
+"p": 17,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 17,
+"pr": "xv",
+"chars": 1309,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "18"
+},
+{
+"c": "h2",
+"t": "Packages 375"
+},
+{
+"c": "h1",
+"t": "19"
+},
+{
+"c": "h2",
+"t": "Using Python libraries 397"
+},
+{
+"c": "h1",
+"t": "Part 4\tWorking with data....................................409"
+},
+{
+"c": "h1",
+"t": "20"
+}
+],
+"blank": false
+},
+{
+"p": 18,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 18,
+"pr": "xvi",
+"chars": 1182,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "21"
+},
+{
+"c": "h2",
+"t": "Processing data files 420"
+},
+{
+"c": "h1",
+"t": "22"
+},
+{
+"c": "h2",
+"t": "Data over the network 443"
+},
+{
+"c": "h1",
+"t": "23"
+},
+{
+"c": "h2",
+"t": "Saving data 466"
+}
+],
+"blank": false
+},
+{
+"p": 19,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 19,
+"pr": "xvii",
+"chars": 879,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "24"
+},
+{
+"c": "h2",
+"t": "Exploring data 488"
+}
+],
+"blank": false
+},
+{
+"p": 20,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 20,
+"pr": "xviii",
+"chars": 1778,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "foreword"
+}
+],
+"blank": false
+},
+{
+"p": 21,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 21,
+"pr": "xix",
+"chars": 262,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 22,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 22,
+"pr": "xx",
+"chars": 1915,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "preface"
+}
+],
+"blank": false
+},
+{
+"p": 23,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 23,
+"pr": "xxi",
+"chars": 684,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 24,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 24,
+"pr": "xxii",
+"chars": 2040,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "acknowledgments"
+}
+],
+"blank": false
+},
+{
+"p": 25,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 25,
+"pr": "xxiii",
+"chars": 1204,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 26,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 26,
+"pr": "xxiv",
+"chars": 1557,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "about this book"
+},
+{
+"c": "h3",
+"t": "Who should read this book"
+},
+{
+"c": "h3",
+"t": "How this book is organized: A road map"
+}
+],
+"blank": false
+},
+{
+"p": 27,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 27,
+"pr": "xxv",
+"chars": 2722,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 28,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 28,
+"pr": "xxvi",
+"chars": 2682,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 29,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 29,
+"pr": "xxvii",
+"chars": 3042,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "About the code"
+},
+{
+"c": "h3",
+"t": "liveBook discussion forum"
+}
+],
+"blank": false
+},
+{
+"p": 30,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 30,
+"pr": "xxviii",
+"chars": 662,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 31,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 31,
+"pr": "xxix",
+"chars": 587,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "about the author"
+}
+],
+"blank": false
+},
+{
+"p": 32,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 32,
+"pr": "xxx",
+"chars": 669,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "about the cover illustration"
+}
+],
+"blank": false
+},
+{
+"p": 33,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 33,
+"pr": null,
+"chars": 474,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Part 1"
+},
+{
+"c": "h1",
+"t": "Starting out"
+},
+{
+"c": "h1",
+"t": "These first three chapters tell you a little bit about Python, its strengths and"
+}
+],
+"blank": false
+},
+{
+"p": 34,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 34,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 35,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 35,
+"pr": "3",
+"chars": 1074,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "1"
+},
+{
+"c": "h1",
+"t": "About Python"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 36,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 36,
+"pr": "4",
+"chars": 2916,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.1"
+},
+{
+"c": "h3",
+"t": "Why should I use Python?"
+},
+{
+"c": "h3",
+"t": "1.2"
+},
+{
+"c": "h3",
+"t": "What Python does well"
+}
+],
+"blank": false
+},
+{
+"p": 37,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 37,
+"pr": "5",
+"chars": 2384,
+"code": 4,
+"heads": [],
+"blank": false
+},
+{
+"p": 38,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 38,
+"pr": "6",
+"chars": 2178,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 39,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 39,
+"pr": "7",
+"chars": 2834,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 40,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 40,
+"pr": "8",
+"chars": 2875,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.3"
+},
+{
+"c": "h3",
+"t": "What Python is improving"
+}
+],
+"blank": false
+},
+{
+"p": 41,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 41,
+"pr": "9",
+"chars": 2351,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 42,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 42,
+"pr": "10",
+"chars": 659,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 43,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 43,
+"pr": "11",
+"chars": 764,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "2"
+},
+{
+"c": "h1",
+"t": "Getting started"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 44,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 44,
+"pr": "12",
+"chars": 2761,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.1"
+},
+{
+"c": "h3",
+"t": "Paradox of choice: Which Python?"
+}
+],
+"blank": false
+},
+{
+"p": 45,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 45,
+"pr": "13",
+"chars": 3039,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.2"
+},
+{
+"c": "h3",
+"t": "Colaboratory: Jupyter notebooks in the cloud"
+}
+],
+"blank": false
+},
+{
+"p": 46,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 46,
+"pr": "14",
+"chars": 1401,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 47,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 47,
+"pr": "15",
+"chars": 520,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 48,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 48,
+"pr": "16",
+"chars": 1553,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 49,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 49,
+"pr": "17",
+"chars": 1543,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.3"
+},
+{
+"c": "h3",
+"t": "Writing and running code in Colaboratory"
+}
+],
+"blank": false
+},
+{
+"p": 50,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 50,
+"pr": "18",
+"chars": 1338,
+"code": 2,
+"heads": [],
+"blank": false
+},
+{
+"p": 51,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 51,
+"pr": "19",
+"chars": 1590,
+"code": 6,
+"heads": [
+{
+"c": "h3",
+"t": "2.4"
+},
+{
+"c": "h3",
+"t": "Using help and dir to explore Python"
+}
+],
+"blank": false
+},
+{
+"p": 52,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 52,
+"pr": "20",
+"chars": 948,
+"code": 8,
+"heads": [],
+"blank": false
+},
+{
+"p": 53,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 53,
+"pr": "21",
+"chars": 1281,
+"code": 37,
+"heads": [],
+"blank": false
+},
+{
+"p": 54,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 54,
+"pr": "22",
+"chars": 2306,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "2.5"
+},
+{
+"c": "h3",
+"t": "Using AI tools to write Python code"
+}
+],
+"blank": false
+},
+{
+"p": 55,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 55,
+"pr": "23",
+"chars": 2614,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 56,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 56,
+"pr": "24",
+"chars": 921,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "3"
+},
+{
+"c": "h1",
+"t": "The quick"
+},
+{
+"c": "h1",
+"t": "Python overview"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 57,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 57,
+"pr": "25",
+"chars": 2166,
+"code": 3,
+"heads": [
+{
+"c": "h3",
+"t": "3.1"
+},
+{
+"c": "h3",
+"t": "Python synopsis"
+},
+{
+"c": "h3",
+"t": "3.2"
+},
+{
+"c": "h3",
+"t": "Built-in data types"
+}
+],
+"blank": false
+},
+{
+"p": 58,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 58,
+"pr": "26",
+"chars": 773,
+"code": 25,
+"heads": [],
+"blank": false
+},
+{
+"p": 59,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 59,
+"pr": "27",
+"chars": 1286,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 60,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 60,
+"pr": "28",
+"chars": 1307,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 61,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 61,
+"pr": "29",
+"chars": 1263,
+"code": 35,
+"heads": [],
+"blank": false
+},
+{
+"p": 62,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 62,
+"pr": "30",
+"chars": 2070,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 63,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 63,
+"pr": "31",
+"chars": 1781,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 64,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 64,
+"pr": "32",
+"chars": 1594,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 65,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 65,
+"pr": "33",
+"chars": 1840,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 66,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 66,
+"pr": "34",
+"chars": 2095,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "3.3"
+},
+{
+"c": "h3",
+"t": "Type hints in Python"
+},
+{
+"c": "h3",
+"t": "3.4"
+},
+{
+"c": "h3",
+"t": "Control flow structures"
+}
+],
+"blank": false
+},
+{
+"p": 67,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 67,
+"pr": "35",
+"chars": 1740,
+"code": 27,
+"heads": [],
+"blank": false
+},
+{
+"p": 68,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 68,
+"pr": "36",
+"chars": 1732,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 69,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 69,
+"pr": "37",
+"chars": 1915,
+"code": 26,
+"heads": [],
+"blank": false
+},
+{
+"p": 70,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 70,
+"pr": "38",
+"chars": 2068,
+"code": 17,
+"heads": [
+{
+"c": "h3",
+"t": "3.5"
+},
+{
+"c": "h3",
+"t": "Module creation"
+}
+],
+"blank": false
+},
+{
+"p": 71,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 71,
+"pr": "39",
+"chars": 2160,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 72,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 72,
+"pr": "40",
+"chars": 1904,
+"code": 28,
+"heads": [
+{
+"c": "h3",
+"t": "40"
+},
+{
+"c": "h3",
+"t": "Chapter 3 The quick Python overview"
+},
+{
+"c": "h3",
+"t": "For larger projects, there is a generalization of the module concept called packages,"
+},
+{
+"c": "h3",
+"t": "which allows you to easily group modules in a directory or directory subtree and then"
+},
+{
+"c": "h3",
+"t": "import and hierarchically refer to them by using a package.subpackage.module syn\u0000"
+},
+{
+"c": "h3",
+"t": "tax. This entails little more than creating a possibly empty initialization file for each"
+}
+],
+"blank": false
+},
+{
+"p": 73,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 73,
+"pr": "41",
+"chars": 2137,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 74,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 74,
+"pr": "42",
+"chars": 289,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 75,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 75,
+"pr": null,
+"chars": 408,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Part 2"
+},
+{
+"c": "h1",
+"t": "The essentials"
+},
+{
+"c": "h1",
+"t": "In the chapters that follow, I show you the essentials of Python. I start from"
+}
+],
+"blank": false
+},
+{
+"p": 76,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 76,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 77,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 77,
+"pr": "45",
+"chars": 726,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "4"
+},
+{
+"c": "h1",
+"t": "The absolute basics"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "4.1"
+},
+{
+"c": "h3",
+"t": "Indentation and block structuring"
+}
+],
+"blank": false
+},
+{
+"p": 78,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 78,
+"pr": "46",
+"chars": 1674,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 79,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 79,
+"pr": "47",
+"chars": 2224,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "4.2"
+},
+{
+"c": "h3",
+"t": "Differentiating comments"
+},
+{
+"c": "h3",
+"t": "4.3"
+},
+{
+"c": "h3",
+"t": "Variables and assignments"
+}
+],
+"blank": false
+},
+{
+"p": 80,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 80,
+"pr": "48",
+"chars": 1771,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 81,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 81,
+"pr": "49",
+"chars": 1899,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 82,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 82,
+"pr": "50",
+"chars": 2463,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "4.4"
+},
+{
+"c": "h3",
+"t": "Optional type hints in Python"
+}
+],
+"blank": false
+},
+{
+"p": 83,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 83,
+"pr": "51",
+"chars": 2565,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 84,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 84,
+"pr": "52",
+"chars": 2036,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "4.5"
+},
+{
+"c": "h3",
+"t": "Expressions"
+},
+{
+"c": "h3",
+"t": "4.6"
+},
+{
+"c": "h3",
+"t": "Strings"
+}
+],
+"blank": false
+},
+{
+"p": 85,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 85,
+"pr": "53",
+"chars": 2028,
+"code": 17,
+"heads": [
+{
+"c": "h3",
+"t": "4.7"
+},
+{
+"c": "h3",
+"t": "Numbers"
+}
+],
+"blank": false
+},
+{
+"p": 86,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 86,
+"pr": "54",
+"chars": 1018,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 87,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 87,
+"pr": "55",
+"chars": 2003,
+"code": 7,
+"heads": [],
+"blank": false
+},
+{
+"p": 88,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 88,
+"pr": "56",
+"chars": 1252,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 89,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 89,
+"pr": "57",
+"chars": 2245,
+"code": 5,
+"heads": [
+{
+"c": "h2",
+"t": "4.8"
+},
+{
+"c": "h2",
+"t": "The None value"
+}
+],
+"blank": false
+},
+{
+"p": 90,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 90,
+"pr": "58",
+"chars": 1763,
+"code": 9,
+"heads": [
+{
+"c": "h3",
+"t": "4.9"
+},
+{
+"c": "h3",
+"t": "Getting input from the user"
+},
+{
+"c": "h3",
+"t": "4.10\tBuilt-in operators"
+},
+{
+"c": "h3",
+"t": "4.11\tBasic Python style"
+}
+],
+"blank": false
+},
+{
+"p": 91,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 91,
+"pr": "59",
+"chars": 1649,
+"code": 10,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 92,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 92,
+"pr": "60",
+"chars": 264,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 93,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 93,
+"pr": "61",
+"chars": 815,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "5"
+},
+{
+"c": "h1",
+"t": "Lists, tuples, and sets"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 94,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 94,
+"pr": "62",
+"chars": 1745,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "5.1"
+},
+{
+"c": "h3",
+"t": "Lists are like arrays"
+}
+],
+"blank": false
+},
+{
+"p": 95,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 95,
+"pr": "63",
+"chars": 1529,
+"code": 17,
+"heads": [
+{
+"c": "h3",
+"t": "5.2"
+},
+{
+"c": "h3",
+"t": "List indices"
+}
+],
+"blank": false
+},
+{
+"p": 96,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 96,
+"pr": "64",
+"chars": 1111,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 97,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 97,
+"pr": "65",
+"chars": 1229,
+"code": 18,
+"heads": [
+{
+"c": "h3",
+"t": "5.3"
+},
+{
+"c": "h3",
+"t": "Modifying lists"
+}
+],
+"blank": false
+},
+{
+"p": 98,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 98,
+"pr": "66",
+"chars": 1370,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 99,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 99,
+"pr": "67",
+"chars": 1386,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 100,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 100,
+"pr": "68",
+"chars": 1226,
+"code": 17,
+"heads": [
+{
+"c": "h3",
+"t": "5.4"
+},
+{
+"c": "h3",
+"t": "Sorting lists"
+}
+],
+"blank": false
+},
+{
+"p": 101,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 101,
+"pr": "69",
+"chars": 2181,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 102,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 102,
+"pr": "70",
+"chars": 2446,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 103,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 103,
+"pr": "71",
+"chars": 991,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "5.5"
+},
+{
+"c": "h3",
+"t": "Other common list operations"
+}
+],
+"blank": false
+},
+{
+"p": 104,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 104,
+"pr": "72",
+"chars": 1663,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 105,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 105,
+"pr": "73",
+"chars": 1453,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 106,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 106,
+"pr": "74",
+"chars": 1557,
+"code": 35,
+"heads": [
+{
+"c": "h3",
+"t": "74"
+},
+{
+"c": "h3",
+"t": "Chapter 5 Lists, tuples, and sets"
+},
+{
+"c": "h3",
+"t": "5.5.7"
+},
+{
+"c": "h3",
+"t": "Summary of list operations"
+},
+{
+"c": "h3",
+"t": "You can see that lists are very powerful data structures, with possibilities that go far"
+},
+{
+"c": "h3",
+"t": "beyond those of plain old arrays. List operations are so important in Python program\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 107,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 107,
+"pr": "75",
+"chars": 1302,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "5.6"
+},
+{
+"c": "h3",
+"t": "Nested lists and deep copies"
+}
+],
+"blank": false
+},
+{
+"p": 108,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 108,
+"pr": "76",
+"chars": 1264,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 109,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 109,
+"pr": "77",
+"chars": 1344,
+"code": 10,
+"heads": [
+{
+"c": "h3",
+"t": "5.7"
+},
+{
+"c": "h3",
+"t": "Tuples"
+}
+],
+"blank": false
+},
+{
+"p": 110,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 110,
+"pr": "78",
+"chars": 878,
+"code": 24,
+"heads": [
+{
+"c": "h3",
+"t": "78"
+},
+{
+"c": "h3",
+"t": "Chapter 5 Lists, tuples, and sets"
+},
+{
+"c": "h3",
+"t": "The main difference between tuples and lists is that tuples are immutable. An attempt"
+},
+{
+"c": "h3",
+"t": "to modify a tuple results in a confusing error message, which is Python’s way of saying"
+},
+{
+"c": "h3",
+"t": "that it doesn’t know how to set an item in a tuple:"
+},
+{
+"c": "h3",
+"t": "You can create tuples from existing ones by using the + and * operators:"
+}
+],
+"blank": false
+},
+{
+"p": 111,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 111,
+"pr": "79",
+"chars": 2027,
+"code": 9,
+"heads": [],
+"blank": false
+},
+{
+"p": 112,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 112,
+"pr": "80",
+"chars": 1066,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 113,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 113,
+"pr": "81",
+"chars": 761,
+"code": 27,
+"heads": [],
+"blank": false
+},
+{
+"p": 114,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 114,
+"pr": "82",
+"chars": 1559,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "5.8"
+},
+{
+"c": "h3",
+"t": "Sets"
+}
+],
+"blank": false
+},
+{
+"p": 115,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 115,
+"pr": "83",
+"chars": 1473,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 116,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 116,
+"pr": "84",
+"chars": 1627,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "5.9"
+},
+{
+"c": "h3",
+"t": "Lab: Examining a list"
+}
+],
+"blank": false
+},
+{
+"p": 117,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 117,
+"pr": "85",
+"chars": 2201,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 118,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 118,
+"pr": "86",
+"chars": 1720,
+"code": 19,
+"heads": [
+{
+"c": "h3",
+"t": "86"
+},
+{
+"c": "h3",
+"t": "Chapter 5 Lists, tuples, and sets"
+},
+{
+"c": "h3",
+"t": "to read the file into a list as a series of floats, our prompt should focus only on what"
+},
+{
+"c": "h3",
+"t": "we need the code to do."
+},
+{
+"c": "h3",
+"t": "With this guidance, you can go ahead and try creating a prompt and generating some"
+},
+{
+"c": "h3",
+"t": "code. Try to evaluate the generated code and, if necessary, refine your prompt."
+}
+],
+"blank": false
+},
+{
+"p": 119,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 119,
+"pr": "87",
+"chars": 2125,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 120,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 120,
+"pr": "88",
+"chars": 1539,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 121,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 121,
+"pr": "89",
+"chars": 697,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "6"
+},
+{
+"c": "h1",
+"t": "Strings"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "6.1"
+},
+{
+"c": "h3",
+"t": "Strings as sequences of characters"
+}
+],
+"blank": false
+},
+{
+"p": 122,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 122,
+"pr": "90",
+"chars": 1522,
+"code": 14,
+"heads": [
+{
+"c": "h3",
+"t": "6.2"
+},
+{
+"c": "h3",
+"t": "Basic string operations"
+}
+],
+"blank": false
+},
+{
+"p": 123,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 123,
+"pr": "91",
+"chars": 1379,
+"code": 16,
+"heads": [
+{
+"c": "h3",
+"t": "6.3"
+},
+{
+"c": "h3",
+"t": "Special characters and escape sequences"
+}
+],
+"blank": false
+},
+{
+"p": 124,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 124,
+"pr": "92",
+"chars": 1607,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 125,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 125,
+"pr": "93",
+"chars": 1665,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 126,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 126,
+"pr": "94",
+"chars": 2197,
+"code": 7,
+"heads": [
+{
+"c": "h3",
+"t": "6.4"
+},
+{
+"c": "h3",
+"t": "String methods"
+}
+],
+"blank": false
+},
+{
+"p": 127,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 127,
+"pr": "95",
+"chars": 1615,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 128,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 128,
+"pr": "96",
+"chars": 1392,
+"code": 22,
+"heads": [
+{
+"c": "h3",
+"t": "96"
+},
+{
+"c": "h3",
+"t": "Chapter 6 Strings"
+},
+{
+"c": "h3",
+"t": "Quick check: split and join"
+},
+{
+"c": "h3",
+"t": "How could you use split and join to change all the whitespace in string x to dashes,"
+},
+{
+"c": "h3",
+"t": "such as changing \"thisisatest\" to \"this-is-a-test\"?"
+},
+{
+"c": "h3",
+"t": "6.4.2"
+}
+],
+"blank": false
+},
+{
+"p": 129,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 129,
+"pr": "97",
+"chars": 1520,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 130,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 130,
+"pr": "98",
+"chars": 1710,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 131,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 131,
+"pr": "99",
+"chars": 1901,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 132,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 132,
+"pr": "100",
+"chars": 1335,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 133,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 133,
+"pr": "101",
+"chars": 1719,
+"code": 9,
+"heads": [],
+"blank": false
+},
+{
+"p": 134,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 134,
+"pr": "102",
+"chars": 2578,
+"code": 9,
+"heads": [],
+"blank": false
+},
+{
+"p": 135,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 135,
+"pr": "103",
+"chars": 1327,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 136,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 136,
+"pr": "104",
+"chars": 2176,
+"code": 33,
+"heads": [],
+"blank": false
+},
+{
+"p": 137,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 137,
+"pr": "105",
+"chars": 1976,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "6.5"
+},
+{
+"c": "h3",
+"t": "Converting objects to strings"
+}
+],
+"blank": false
+},
+{
+"p": 138,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 138,
+"pr": "106",
+"chars": 2939,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.6"
+},
+{
+"c": "h3",
+"t": "Using the format method"
+}
+],
+"blank": false
+},
+{
+"p": 139,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 139,
+"pr": "107",
+"chars": 1962,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 140,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 140,
+"pr": "108",
+"chars": 2075,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "6.7"
+},
+{
+"c": "h3",
+"t": "String interpolation with f-strings"
+}
+],
+"blank": false
+},
+{
+"p": 141,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 141,
+"pr": "109",
+"chars": 1797,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "6.8"
+},
+{
+"c": "h3",
+"t": "Formatting strings with %"
+}
+],
+"blank": false
+},
+{
+"p": 142,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 142,
+"pr": "110",
+"chars": 2155,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 143,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 143,
+"pr": "111",
+"chars": 2369,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 144,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 144,
+"pr": "112",
+"chars": 1478,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "6.9"
+},
+{
+"c": "h3",
+"t": "Bytes"
+}
+],
+"blank": false
+},
+{
+"p": 145,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 145,
+"pr": "113",
+"chars": 2012,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "6.10\tPreprocessing text"
+}
+],
+"blank": false
+},
+{
+"p": 146,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 146,
+"pr": "114",
+"chars": 2405,
+"code": 8,
+"heads": [],
+"blank": false
+},
+{
+"p": 147,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 147,
+"pr": "115",
+"chars": 2080,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 148,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 148,
+"pr": "116",
+"chars": 2537,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 149,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 149,
+"pr": "117",
+"chars": 966,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 150,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 150,
+"pr": "118",
+"chars": 767,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "7"
+},
+{
+"c": "h1",
+"t": "Dictionaries"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 151,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 151,
+"pr": "119",
+"chars": 2532,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "7.1"
+},
+{
+"c": "h3",
+"t": "What is a dictionary?"
+}
+],
+"blank": false
+},
+{
+"p": 152,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 152,
+"pr": "120",
+"chars": 2019,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 153,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 153,
+"pr": "121",
+"chars": 1772,
+"code": 14,
+"heads": [
+{
+"c": "h3",
+"t": "7.2"
+},
+{
+"c": "h3",
+"t": "Other dictionary operations"
+}
+],
+"blank": false
+},
+{
+"p": 154,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 154,
+"pr": "122",
+"chars": 1799,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 155,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 155,
+"pr": "123",
+"chars": 1873,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 156,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 156,
+"pr": "124",
+"chars": 1658,
+"code": 29,
+"heads": [
+{
+"c": "h3",
+"t": "124"
+},
+{
+"c": "h3",
+"t": "Chapter 7 Dictionaries"
+},
+{
+"c": "h3",
+"t": "This table isn’t a complete list of all dictionary operations. For a complete list, refer to"
+},
+{
+"c": "h3",
+"t": "the Python standard library documentation."
+},
+{
+"c": "h3",
+"t": "Quick check: Dictionary operations"
+},
+{
+"c": "h3",
+"t": "Assume that you have a dictionary x={'a':1,'b':2,'c':3,'d':4} and a dictio\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 157,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 157,
+"pr": "125",
+"chars": 2717,
+"code": 6,
+"heads": [
+{
+"c": "h3",
+"t": "7.4"
+},
+{
+"c": "h3",
+"t": "What can be used as a key?"
+}
+],
+"blank": false
+},
+{
+"p": 158,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 158,
+"pr": "126",
+"chars": 1019,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "7.5"
+},
+{
+"c": "h3",
+"t": "Sparse matrices"
+}
+],
+"blank": false
+},
+{
+"p": 159,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 159,
+"pr": "127",
+"chars": 2198,
+"code": 10,
+"heads": [
+{
+"c": "h3",
+"t": "7.6"
+},
+{
+"c": "h3",
+"t": "Dictionaries as caches"
+}
+],
+"blank": false
+},
+{
+"p": 160,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 160,
+"pr": "128",
+"chars": 2374,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "7.7"
+},
+{
+"c": "h3",
+"t": "Efficiency of dictionaries"
+},
+{
+"c": "h3",
+"t": "7.8"
+},
+{
+"c": "h3",
+"t": "Word counting"
+}
+],
+"blank": false
+},
+{
+"p": 161,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 161,
+"pr": "129",
+"chars": 2219,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 162,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 162,
+"pr": "130",
+"chars": 2066,
+"code": 27,
+"heads": [
+{
+"c": "h3",
+"t": "130"
+},
+{
+"c": "h3",
+"t": "Chapter 7 Dictionaries"
+},
+{
+"c": "h3",
+"t": "The key to this solution is using the dictionary’s setdefault() method to set the word’s"
+},
+{
+"c": "h3",
+"t": "entry in the dictionary to zero if it doesn’t already exist in the dictionary. Then we add"
+},
+{
+"c": "h3",
+"t": "1 to the word’s value in the dictionary."
+},
+{
+"c": "h3",
+"t": "Once all of the words have been counted, we use the dictionary’s items() method to"
+}
+],
+"blank": false
+},
+{
+"p": 163,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 163,
+"pr": "131",
+"chars": 2329,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 164,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 164,
+"pr": "132",
+"chars": 884,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 165,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 165,
+"pr": "133",
+"chars": 722,
+"code": 1,
+"heads": [
+{
+"c": "h1",
+"t": "8"
+},
+{
+"c": "h1",
+"t": "Control flow"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "8.1"
+},
+{
+"c": "h3",
+"t": "The if-elif-else statement"
+}
+],
+"blank": false
+},
+{
+"p": 166,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 166,
+"pr": "134",
+"chars": 1596,
+"code": 27,
+"heads": [],
+"blank": false
+},
+{
+"p": 167,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 167,
+"pr": "135",
+"chars": 2100,
+"code": 21,
+"heads": [
+{
+"c": "h3",
+"t": "8.2"
+},
+{
+"c": "h3",
+"t": "Structural pattern matching with match"
+},
+{
+"c": "h3",
+"t": "8.3"
+},
+{
+"c": "h3",
+"t": "The while loop"
+}
+],
+"blank": false
+},
+{
+"p": 168,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 168,
+"pr": "136",
+"chars": 1867,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 169,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 169,
+"pr": "137",
+"chars": 2180,
+"code": 22,
+"heads": [
+{
+"c": "h3",
+"t": "8.4"
+},
+{
+"c": "h3",
+"t": "The for loop"
+}
+],
+"blank": false
+},
+{
+"p": 170,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 170,
+"pr": "138",
+"chars": 1973,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "8.5"
+},
+{
+"c": "h3",
+"t": "Controlling range with starting and stepping values"
+}
+],
+"blank": false
+},
+{
+"p": 171,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 171,
+"pr": "139",
+"chars": 1751,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "8.6"
+},
+{
+"c": "h3",
+"t": "The for loop and tuple unpacking"
+},
+{
+"c": "h3",
+"t": "8.7"
+},
+{
+"c": "h3",
+"t": "The enumerate function"
+}
+],
+"blank": false
+},
+{
+"p": 172,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 172,
+"pr": "140",
+"chars": 1701,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "8.8"
+},
+{
+"c": "h3",
+"t": "The zip function"
+},
+{
+"c": "h3",
+"t": "8.9"
+},
+{
+"c": "h3",
+"t": "List, set, and dictionary comprehensions"
+}
+],
+"blank": false
+},
+{
+"p": 173,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 173,
+"pr": "141",
+"chars": 1851,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 174,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 174,
+"pr": "142",
+"chars": 2034,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "8.10\tStatements, blocks, and indentation"
+}
+],
+"blank": false
+},
+{
+"p": 175,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 175,
+"pr": "143",
+"chars": 1851,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 176,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 176,
+"pr": "144",
+"chars": 1728,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 177,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 177,
+"pr": "145",
+"chars": 1421,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "8.11\tBoolean values and expressions"
+}
+],
+"blank": false
+},
+{
+"p": 178,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 178,
+"pr": "146",
+"chars": 2374,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 179,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 179,
+"pr": "147",
+"chars": 1578,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 180,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 180,
+"pr": "148",
+"chars": 1514,
+"code": 20,
+"heads": [
+{
+"c": "h3",
+"t": "148"
+},
+{
+"c": "h3",
+"t": "Chapter 8 Control flow"
+},
+{
+"c": "h3",
+"t": "Quick check: Booleans and truthiness"
+},
+{
+"c": "h3",
+"t": "Decide whether the following statements are true or false: 1,0,-1,[0],1and 0,"
+},
+{
+"c": "h2",
+"t": "8.12\tWriting a simple program to analyze a text file"
+},
+{
+"c": "h3",
+"t": "To give you a better sense of how a Python program works, this section looks at a small"
+}
+],
+"blank": false
+},
+{
+"p": 181,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 181,
+"pr": "149",
+"chars": 2112,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "8.13\tRefactoring word_count"
+}
+],
+"blank": false
+},
+{
+"p": 182,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 182,
+"pr": "150",
+"chars": 1995,
+"code": 27,
+"heads": [
+{
+"c": "h3",
+"t": "150"
+},
+{
+"c": "h3",
+"t": "Chapter 8 Control flow"
+},
+{
+"c": "h3",
+"t": "That means that the count variables all need to be initialized to zero. The other conse\u0000"
+},
+{
+"c": "h3",
+"t": "quence of going line by line is that all of the counts need to be incremented with the"
+},
+{
+"c": "h3",
+"t": "values for each line. This approach would be able to handle files of almost any size, but,"
+},
+{
+"c": "h3",
+"t": "as we’ll see, it does result in code that’s a tiny bit longer than AI versions. Put it down"
+}
+],
+"blank": false
+},
+{
+"p": 183,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 183,
+"pr": "151",
+"chars": 2477,
+"code": 7,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 184,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 184,
+"pr": "152",
+"chars": 406,
+"code": 1,
+"heads": [],
+"blank": false
+},
+{
+"p": 185,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 185,
+"pr": "153",
+"chars": 589,
+"code": 2,
+"heads": [
+{
+"c": "h1",
+"t": "9"
+},
+{
+"c": "h1",
+"t": "Functions"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "9.1"
+},
+{
+"c": "h3",
+"t": "Basic function definitions"
+}
+],
+"blank": false
+},
+{
+"p": 186,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 186,
+"pr": "154",
+"chars": 2257,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 187,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 187,
+"pr": "155",
+"chars": 1776,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "9.2"
+},
+{
+"c": "h3",
+"t": "Function parameter options"
+}
+],
+"blank": false
+},
+{
+"p": 188,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 188,
+"pr": "156",
+"chars": 1647,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 189,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 189,
+"pr": "157",
+"chars": 2198,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 190,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 190,
+"pr": "158",
+"chars": 1809,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 191,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 191,
+"pr": "159",
+"chars": 2011,
+"code": 10,
+"heads": [
+{
+"c": "h3",
+"t": "9.3"
+},
+{
+"c": "h3",
+"t": "Mutable objects as arguments"
+}
+],
+"blank": false
+},
+{
+"p": 192,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 192,
+"pr": "160",
+"chars": 1417,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 193,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 193,
+"pr": "161",
+"chars": 1588,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "9.4"
+},
+{
+"c": "h3",
+"t": "Local, nonlocal, and global variables"
+}
+],
+"blank": false
+},
+{
+"p": 194,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 194,
+"pr": "162",
+"chars": 1771,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 195,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 195,
+"pr": "163",
+"chars": 1926,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 196,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 196,
+"pr": "164",
+"chars": 1860,
+"code": 16,
+"heads": [
+{
+"c": "h3",
+"t": "9.5"
+},
+{
+"c": "h3",
+"t": "Assigning functions to variables"
+},
+{
+"c": "h3",
+"t": "9.6"
+},
+{
+"c": "h3",
+"t": "lambda expressions"
+}
+],
+"blank": false
+},
+{
+"p": 197,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 197,
+"pr": "165",
+"chars": 2226,
+"code": 21,
+"heads": [
+{
+"c": "h3",
+"t": "9.7"
+},
+{
+"c": "h3",
+"t": "Generator functions"
+}
+],
+"blank": false
+},
+{
+"p": 198,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 198,
+"pr": "166",
+"chars": 1029,
+"code": 25,
+"heads": [],
+"blank": false
+},
+{
+"p": 199,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 199,
+"pr": "167",
+"chars": 1792,
+"code": 24,
+"heads": [
+{
+"c": "h3",
+"t": "9.8"
+},
+{
+"c": "h3",
+"t": "Decorators"
+}
+],
+"blank": false
+},
+{
+"p": 200,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 200,
+"pr": "168",
+"chars": 2279,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "9.9"
+},
+{
+"c": "h3",
+"t": "Useful functions"
+}
+],
+"blank": false
+},
+{
+"p": 201,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 201,
+"pr": "169",
+"chars": 1765,
+"code": 30,
+"heads": [
+{
+"c": "h3",
+"t": "169"
+},
+{
+"c": "h3",
+"t": "Useful functions"
+},
+{
+"c": "h3",
+"t": "Thehumansolution"
+},
+{
+"c": "h3",
+"t": "The human version works and breaks things down acceptably, if not brilliantly. This"
+},
+{
+"c": "h3",
+"t": "was a simple exercise in taking the human solution from the last chapter and moving"
+},
+{
+"c": "h3",
+"t": "the individual parts into functions. The trick with making the functions was to create"
+}
+],
+"blank": false
+},
+{
+"p": 202,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 202,
+"pr": "170",
+"chars": 1370,
+"code": 37,
+"heads": [
+{
+"c": "h3",
+"t": "170"
+},
+{
+"c": "h3",
+"t": "Chapter 9 Functions"
+},
+{
+"c": "h3",
+"t": "The AI solutions"
+},
+{
+"c": "h3",
+"t": "For Colaboratory, I put the old code into two cells right above the active cell, and the"
+},
+{
+"c": "h3",
+"t": "prompt instructed the chatbot to refactor that code:"
+},
+{
+"c": "h3",
+"t": "The following was generated in Colaboratory:"
+}
+],
+"blank": false
+},
+{
+"p": 203,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 203,
+"pr": "171",
+"chars": 1695,
+"code": 43,
+"heads": [
+{
+"c": "h3",
+"t": "171"
+},
+{
+"c": "h3",
+"t": "Useful functions"
+},
+{
+"c": "h3",
+"t": "When we run the Colaboratory version, we get a pair of surprises:"
+}
+],
+"blank": false
+},
+{
+"p": 204,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 204,
+"pr": "172",
+"chars": 2234,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 205,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 205,
+"pr": "173",
+"chars": 1535,
+"code": 39,
+"heads": [
+{
+"c": "h3",
+"t": "173"
+},
+{
+"c": "h3",
+"t": "Useful functions"
+},
+{
+"c": "h3",
+"t": "Copilot then produced a split screen diff-style listing of the old code and its proposed"
+},
+{
+"c": "h3",
+"t": "refactor, which was accepted without changes."
+},
+{
+"c": "h3",
+"t": "The following solution was offered by Copilot:"
+}
+],
+"blank": false
+},
+{
+"p": 206,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 206,
+"pr": "174",
+"chars": 1612,
+"code": 34,
+"heads": [
+{
+"c": "h3",
+"t": "174"
+},
+{
+"c": "h3",
+"t": "Chapter 9 Functions"
+},
+{
+"c": "h3",
+"t": "The Copilot refactored version doesn’t have any errors and in general is nicely done,"
+},
+{
+"c": "h3",
+"t": "but it still reads in the entire file at once rather than line by line, just as it did in the"
+},
+{
+"c": "h3",
+"t": "original code."
+},
+{
+"c": "h3",
+"t": "One problem with both of the refactors is that the functions created are docu\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 207,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 207,
+"pr": "175",
+"chars": 1835,
+"code": 7,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 208,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 208,
+"pr": "176",
+"chars": 603,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "10"
+},
+{
+"c": "h1",
+"t": "Modules and"
+},
+{
+"c": "h1",
+"t": "scoping rules"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 209,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 209,
+"pr": "177",
+"chars": 2699,
+"code": 2,
+"heads": [
+{
+"c": "h3",
+"t": "10.1\tWhat is a module?"
+},
+{
+"c": "h3",
+"t": "10.2\tA first module"
+}
+],
+"blank": false
+},
+{
+"p": 210,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 210,
+"pr": "178",
+"chars": 1849,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 211,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 211,
+"pr": "179",
+"chars": 1851,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 212,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 212,
+"pr": "180",
+"chars": 2254,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 213,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 213,
+"pr": "181",
+"chars": 2254,
+"code": 7,
+"heads": [
+{
+"c": "h3",
+"t": "10.3\tThe import statement"
+}
+],
+"blank": false
+},
+{
+"p": 214,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 214,
+"pr": "182",
+"chars": 2129,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "10.4\tThe module search path"
+}
+],
+"blank": false
+},
+{
+"p": 215,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 215,
+"pr": "183",
+"chars": 3016,
+"code": 2,
+"heads": [],
+"blank": false
+},
+{
+"p": 216,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 216,
+"pr": "184",
+"chars": 2059,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "10.5\tPrivate names in modules"
+}
+],
+"blank": false
+},
+{
+"p": 217,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 217,
+"pr": "185",
+"chars": 1576,
+"code": 20,
+"heads": [
+{
+"c": "h3",
+"t": "10.6\tLibrary and third-party modules"
+}
+],
+"blank": false
+},
+{
+"p": 218,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 218,
+"pr": "186",
+"chars": 2312,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "10.7\tPython scoping rules and namespaces"
+}
+],
+"blank": false
+},
+{
+"p": 219,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 219,
+"pr": "187",
+"chars": 2307,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 220,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 220,
+"pr": "188",
+"chars": 1368,
+"code": 27,
+"heads": [],
+"blank": false
+},
+{
+"p": 221,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 221,
+"pr": "189",
+"chars": 1815,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 222,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 222,
+"pr": "190",
+"chars": 2840,
+"code": 39,
+"heads": [
+{
+"c": "h3",
+"t": "190"
+},
+{
+"c": "h3",
+"t": "Chapter 10 Modules and scoping rules"
+},
+{
+"c": "h3",
+"t": "Now the global namespace is that of the scopetest module and includes the function"
+},
+{
+"c": "h3",
+"t": "f and integer v (but not z from your interactive session). Thus, when creating a mod\u0000"
+},
+{
+"c": "h3",
+"t": "ule, you have complete control over the namespaces of its functions."
+},
+{
+"c": "h3",
+"t": "10.7.1\tThe built-in namespace"
+}
+],
+"blank": false
+},
+{
+"p": 223,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 223,
+"pr": "191",
+"chars": 2047,
+"code": 26,
+"heads": [
+{
+"c": "h3",
+"t": "191"
+},
+{
+"c": "h3",
+"t": "Python scoping rules and namespaces"
+},
+{
+"c": "h3",
+"t": "There are a lot of entries here. Those entries ending in Error and Exit are the names"
+},
+{
+"c": "h3",
+"t": "of the exceptions built into Python, which I discuss in chapter 14."
+},
+{
+"c": "h3",
+"t": "The last group (from abs to zip) is built-in functions of Python. You’ve already seen"
+},
+{
+"c": "h3",
+"t": "many of these functions in this book and will see more, but I don’t cover all of them"
+}
+],
+"blank": false
+},
+{
+"p": 224,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 224,
+"pr": "192",
+"chars": 1492,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 225,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 225,
+"pr": "193",
+"chars": 1316,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "10.8\tCreating a module"
+}
+],
+"blank": false
+},
+{
+"p": 226,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 226,
+"pr": "194",
+"chars": 1820,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 227,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 227,
+"pr": "195",
+"chars": 1406,
+"code": 33,
+"heads": [
+{
+"c": "h3",
+"t": "195"
+},
+{
+"c": "h3",
+"t": "Creating a module"
+},
+{
+"c": "h3",
+"t": "The AI solutions"
+},
+{
+"c": "h3",
+"t": "For Colaboratory, the process is straightforward. Since the code we developed in the"
+},
+{
+"c": "h3",
+"t": "lab for the previous chapter is our starting point, we need to add that code (the code"
+},
+{
+"c": "h3",
+"t": "that created functions for the text cleaning/processing functionality) to a cell in our"
+}
+],
+"blank": false
+},
+{
+"p": 228,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 228,
+"pr": "196",
+"chars": 1776,
+"code": 38,
+"heads": [
+{
+"c": "h3",
+"t": "196"
+},
+{
+"c": "h3",
+"t": "Chapter 10 Modules and scoping rules"
+},
+{
+"c": "h3",
+"t": "The results from Colaboratory look promising, and we can see that the bot’s sugges\u0000"
+},
+{
+"c": "h3",
+"t": "tion is even clever enough to write the module to a file, enclosing the actual module"
+},
+{
+"c": "h3",
+"t": "code in a long triple-quoted string, just as we did in the human version. As we’ll see"
+},
+{
+"c": "h3",
+"t": "in a moment, however, the bot wasn’t quite clever enough. In any case, Colaboratory"
+}
+],
+"blank": false
+},
+{
+"p": 229,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 229,
+"pr": "197",
+"chars": 1607,
+"code": 40,
+"heads": [
+{
+"c": "h3",
+"t": "197"
+},
+{
+"c": "h3",
+"t": "Creating a module"
+},
+{
+"c": "h3",
+"t": "The problem comes with the way that Python writes the big string containing the mod\u0000"
+},
+{
+"c": "h3",
+"t": "ule code to a file. When we try to execute this cell, we get a puzzling error:"
+}
+],
+"blank": false
+},
+{
+"p": 230,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 230,
+"pr": "198",
+"chars": 1734,
+"code": 28,
+"heads": [
+{
+"c": "h3",
+"t": "198"
+},
+{
+"c": "h3",
+"t": "Chapter 10 Modules and scoping rules"
+},
+{
+"c": "h3",
+"t": "If we download the generated text_processing.py module, we see that at line 14 we"
+},
+{
+"c": "h3",
+"t": "have"
+},
+{
+"c": "h3",
+"t": "instead of the"
+},
+{
+"c": "h3",
+"t": "that the AI bot intended. In other words, in writing the module file to disk, the '\\n'"
+}
+],
+"blank": false
+},
+{
+"p": 231,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 231,
+"pr": "199",
+"chars": 2162,
+"code": 25,
+"heads": [],
+"blank": false
+},
+{
+"p": 232,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 232,
+"pr": "200",
+"chars": 1603,
+"code": 38,
+"heads": [
+{
+"c": "h3",
+"t": "200"
+},
+{
+"c": "h3",
+"t": "Chapter 10 Modules and scoping rules"
+},
+{
+"c": "h3",
+"t": "Copilot handles the task of creating the module file nicely, producing a working file"
+},
+{
+"c": "h3",
+"t": "with the correct import of the string library. The only complaint that I have about this"
+},
+{
+"c": "h3",
+"t": "module is that it removed the comments that documented each function. I noted in"
+},
+{
+"c": "h3",
+"t": "the last chapter that using comments to document functions wasn’t ideal Python style,"
+}
+],
+"blank": false
+},
+{
+"p": 233,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 233,
+"pr": "201",
+"chars": 1542,
+"code": 35,
+"heads": [],
+"blank": false
+},
+{
+"p": 234,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 234,
+"pr": "202",
+"chars": 735,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 235,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 235,
+"pr": "203",
+"chars": 892,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "11"
+},
+{
+"c": "h1",
+"t": "Python programs"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 236,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 236,
+"pr": "204",
+"chars": 2487,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "11.1\tCreating a very basic program"
+}
+],
+"blank": false
+},
+{
+"p": 237,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 237,
+"pr": "205",
+"chars": 1918,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 238,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 238,
+"pr": "206",
+"chars": 2684,
+"code": 7,
+"heads": [],
+"blank": false
+},
+{
+"p": 239,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 239,
+"pr": "207",
+"chars": 2169,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 240,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 240,
+"pr": "208",
+"chars": 2256,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 241,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 241,
+"pr": "209",
+"chars": 2071,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 242,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 242,
+"pr": "210",
+"chars": 1451,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 243,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 243,
+"pr": "211",
+"chars": 1639,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "11.2\tRunning scripts in different operating systems"
+}
+],
+"blank": false
+},
+{
+"p": 244,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 244,
+"pr": "212",
+"chars": 2727,
+"code": 2,
+"heads": [],
+"blank": false
+},
+{
+"p": 245,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 245,
+"pr": "213",
+"chars": 2107,
+"code": 2,
+"heads": [
+{
+"c": "h3",
+"t": "11.3\tPrograms and modules"
+}
+],
+"blank": false
+},
+{
+"p": 246,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 246,
+"pr": "214",
+"chars": 1952,
+"code": 31,
+"heads": [
+{
+"c": "h3",
+"t": "214"
+},
+{
+"c": "h3",
+"t": "Chapter 11 Python programs"
+},
+{
+"c": "h3",
+"t": "If you call it with"
+},
+{
+"c": "h3",
+"t": "you get the following result:"
+},
+{
+"c": "h3",
+"t": "The controlling function here calls the function num2words with the appropriate argu\u0000"
+},
+{
+"c": "h3",
+"t": "ment and prints the result. It’s standard to have the call at the bottom, but sometimes"
+}
+],
+"blank": false
+},
+{
+"p": 247,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 247,
+"pr": "215",
+"chars": 2446,
+"code": 32,
+"heads": [
+{
+"c": "h3",
+"t": "215"
+},
+{
+"c": "h3",
+"t": "Programs and modules"
+},
+{
+"c": "h3",
+"t": "As mentioned earlier, combining a script and a module is a simple matter of putting"
+},
+{
+"c": "h3",
+"t": "the following conditional test around the call to the controlling function:"
+},
+{
+"c": "h3",
+"t": "Again, I recommend using this structure from the start when creating a script. This"
+},
+{
+"c": "h3",
+"t": "practice allows me to import it into a session and interactively test and debug my func\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 248,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 248,
+"pr": "216",
+"chars": 1747,
+"code": 52,
+"heads": [
+{
+"c": "h3",
+"t": "216"
+},
+{
+"c": "h3",
+"t": "Chapter 11 Python programs"
+},
+{
+"c": "h3",
+"t": "Pads number on left"
+},
+{
+"c": "h3",
+"t": "Initiates string for number"
+},
+{
+"c": "h3",
+"t": "Creates string"
+},
+{
+"c": "h3",
+"t": "containing number"
+}
+],
+"blank": false
+},
+{
+"p": 249,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 249,
+"pr": "217",
+"chars": 2304,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 250,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 250,
+"pr": "218",
+"chars": 1883,
+"code": 36,
+"heads": [],
+"blank": false
+},
+{
+"p": 251,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 251,
+"pr": "219",
+"chars": 2500,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "11.4\tDistributing Python applications"
+}
+],
+"blank": false
+},
+{
+"p": 252,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 252,
+"pr": "220",
+"chars": 2897,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "11.5\tCreating a program"
+}
+],
+"blank": false
+},
+{
+"p": 253,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 253,
+"pr": "221",
+"chars": 2287,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 254,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 254,
+"pr": "222",
+"chars": 1901,
+"code": 43,
+"heads": [
+{
+"c": "h3",
+"t": "222"
+},
+{
+"c": "h3",
+"t": "Chapter 11 Python programs"
+},
+{
+"c": "h3",
+"t": "The first thing to touch upon is the setup of the ArgumentParser, parser. Note that"
+},
+{
+"c": "h3",
+"t": "all of the option arguments default to False, meaning that if nothing is specified for"
+},
+{
+"c": "h3",
+"t": "an option, nothing will be stored in the parser. This is important as we try to decide"
+},
+{
+"c": "h3",
+"t": "what gets printed. If there is an option specified, its value is printed, so that if one, two,"
+}
+],
+"blank": false
+},
+{
+"p": 255,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 255,
+"pr": "223",
+"chars": 2557,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 256,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 256,
+"pr": "224",
+"chars": 2432,
+"code": 29,
+"heads": [],
+"blank": false
+},
+{
+"p": 257,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 257,
+"pr": "225",
+"chars": 1837,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "225"
+},
+{
+"c": "h3",
+"t": "Creating a program"
+},
+{
+"c": "h3",
+"t": "To create a standalone file, rather than just rewrite some code in an existing file, we"
+},
+{
+"c": "h3",
+"t": "needed to use full chat interface in VS Code, as we did in the last chapter."
+},
+{
+"c": "h3",
+"t": "Before it started generating code, Copilot created the following plan and then gen\u0000"
+},
+{
+"c": "h3",
+"t": "erated the following code:"
+}
+],
+"blank": false
+},
+{
+"p": 258,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 258,
+"pr": "226",
+"chars": 2412,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 259,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 259,
+"pr": "227",
+"chars": 2037,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 260,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 260,
+"pr": "228",
+"chars": 994,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "12"
+},
+{
+"c": "h1",
+"t": "Using the filesystem"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 261,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 261,
+"pr": "229",
+"chars": 3200,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "12.1\tos and os.path vs. pathlib"
+},
+{
+"c": "h3",
+"t": "12.2\tPaths and pathnames"
+}
+],
+"blank": false
+},
+{
+"p": 262,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 262,
+"pr": "230",
+"chars": 1988,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 263,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 263,
+"pr": "231",
+"chars": 2654,
+"code": 5,
+"heads": [],
+"blank": false
+},
+{
+"p": 264,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 264,
+"pr": "232",
+"chars": 2178,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 265,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 265,
+"pr": "233",
+"chars": 2611,
+"code": 9,
+"heads": [],
+"blank": false
+},
+{
+"p": 266,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 266,
+"pr": "234",
+"chars": 2118,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 267,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 267,
+"pr": "235",
+"chars": 1637,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 268,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 268,
+"pr": "236",
+"chars": 1755,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 269,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 269,
+"pr": "237",
+"chars": 2283,
+"code": 9,
+"heads": [
+{
+"c": "h3",
+"t": "12.3\tGetting information about files"
+}
+],
+"blank": false
+},
+{
+"p": 270,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 270,
+"pr": "238",
+"chars": 2121,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 271,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 271,
+"pr": "239",
+"chars": 2263,
+"code": 18,
+"heads": [
+{
+"c": "h3",
+"t": "12.4\tMore filesystem operations"
+}
+],
+"blank": false
+},
+{
+"p": 272,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 272,
+"pr": "240",
+"chars": 1212,
+"code": 33,
+"heads": [],
+"blank": false
+},
+{
+"p": 273,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 273,
+"pr": "241",
+"chars": 1570,
+"code": 28,
+"heads": [],
+"blank": false
+},
+{
+"p": 274,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 274,
+"pr": "242",
+"chars": 1685,
+"code": 34,
+"heads": [
+{
+"c": "h3",
+"t": "242"
+},
+{
+"c": "h3",
+"t": "Chapter 12 Using the filesystem"
+},
+{
+"c": "h3",
+"t": "Note that in a Windows environment, the paths returned are WindowsPath objects,"
+},
+{
+"c": "h3",
+"t": "whereas on macOS or Linux, they’re PosixPath objects."
+},
+{
+"c": "h3",
+"t": "pathlib path objects also have a glob method built in, which again returns not a list"
+},
+{
+"c": "h3",
+"t": "of strings but an iterator of path objects. Otherwise, this function behaves very much"
+}
+],
+"blank": false
+},
+{
+"p": 275,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 275,
+"pr": "243",
+"chars": 1654,
+"code": 31,
+"heads": [
+{
+"c": "h3",
+"t": "243"
+},
+{
+"c": "h3",
+"t": "More filesystem operations"
+},
+{
+"c": "h3",
+"t": "You can use this command to move files across directories as well as within directories."
+},
+{
+"c": "h3",
+"t": "To remove or delete a data file, you can use unlink:"
+},
+{
+"c": "h3",
+"t": "Note that, as with os.remove, you can’t use the unlink method to delete directories."
+},
+{
+"c": "h3",
+"t": "This restriction is a safety feature, to ensure that you don’t accidentally delete an entire"
+}
+],
+"blank": false
+},
+{
+"p": 276,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 276,
+"pr": "244",
+"chars": 2729,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "12.5\tProcessing all files in a directory subtree"
+}
+],
+"blank": false
+},
+{
+"p": 277,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 277,
+"pr": "245",
+"chars": 2310,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "12.6\tMore file operations"
+}
+],
+"blank": false
+},
+{
+"p": 278,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 278,
+"pr": "246",
+"chars": 2044,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 279,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 279,
+"pr": "247",
+"chars": 2385,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 280,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 280,
+"pr": "248",
+"chars": 1933,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 281,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 281,
+"pr": "249",
+"chars": 2054,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 282,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 282,
+"pr": "250",
+"chars": 1775,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 283,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 283,
+"pr": "251",
+"chars": 1760,
+"code": 29,
+"heads": [
+{
+"c": "h3",
+"t": "251"
+},
+{
+"c": "h3",
+"t": "More file operations"
+},
+{
+"c": "h3",
+"t": "And Colaboratory’s solution was"
+},
+{
+"c": "h3",
+"t": "This code is perfectly fine, with only a couple of things worth noting. First, the use of"
+},
+{
+"c": "h3",
+"t": "“_” in the first for loop is a Python idiom. “_” is a legal character for a variable name"
+},
+{
+"c": "h3",
+"t": "and is often used by itself to indicate a temporary loop variable whose contents are"
+}
+],
+"blank": false
+},
+{
+"p": 284,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 284,
+"pr": "252",
+"chars": 2179,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 285,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 285,
+"pr": "253",
+"chars": 1830,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 286,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 286,
+"pr": "254",
+"chars": 1660,
+"code": 28,
+"heads": [
+{
+"c": "h3",
+"t": "254"
+},
+{
+"c": "h3",
+"t": "Chapter 12 Using the filesystem"
+}
+],
+"blank": false
+},
+{
+"p": 287,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 287,
+"pr": "255",
+"chars": 716,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "255"
+},
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 288,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 288,
+"pr": "256",
+"chars": 791,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "13"
+},
+{
+"c": "h1",
+"t": "Reading and"
+},
+{
+"c": "h1",
+"t": "writing files"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 289,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 289,
+"pr": "257",
+"chars": 2748,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "13.1\tOpening files and file objects"
+},
+{
+"c": "h3",
+"t": "13.2\tClosing files"
+}
+],
+"blank": false
+},
+{
+"p": 290,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 290,
+"pr": "258",
+"chars": 2478,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "13.3\tOpening files in write or other modes"
+},
+{
+"c": "h3",
+"t": "13.4\tFunctions to read and write text or binary data"
+}
+],
+"blank": false
+},
+{
+"p": 291,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 291,
+"pr": "259",
+"chars": 2336,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 292,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 292,
+"pr": "260",
+"chars": 2629,
+"code": 9,
+"heads": [],
+"blank": false
+},
+{
+"p": 293,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 293,
+"pr": "261",
+"chars": 1976,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "13.5\tReading and writing with pathlib"
+}
+],
+"blank": false
+},
+{
+"p": 294,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 294,
+"pr": "262",
+"chars": 1793,
+"code": 14,
+"heads": [
+{
+"c": "h3",
+"t": "13.6\tTerminal input/output and redirection"
+}
+],
+"blank": false
+},
+{
+"p": 295,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 295,
+"pr": "263",
+"chars": 1777,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 296,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 296,
+"pr": "264",
+"chars": 1849,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 297,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 297,
+"pr": "265",
+"chars": 2085,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "265"
+},
+{
+"c": "h3",
+"t": "Handling structured binary data with the struct module"
+},
+{
+"c": "h3",
+"t": "Here, capture_output()redirects standard output to a file that defaults to “capture-_"
+},
+{
+"c": "h3",
+"t": "file.txt.” The function restore_output() restores standard output to the default."
+},
+{
+"c": "h3",
+"t": "Assuming capture_output hasn’t been executed, print_file() prints this file to the"
+},
+{
+"c": "h3",
+"t": "standard output, and clear_file() clears its current contents."
+}
+],
+"blank": false
+},
+{
+"p": 298,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 298,
+"pr": "266",
+"chars": 3051,
+"code": 7,
+"heads": [],
+"blank": false
+},
+{
+"p": 299,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 299,
+"pr": "267",
+"chars": 2223,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "13.8\tPickling objects to files"
+}
+],
+"blank": false
+},
+{
+"p": 300,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 300,
+"pr": "268",
+"chars": 2319,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 301,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 301,
+"pr": "269",
+"chars": 2156,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 302,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 302,
+"pr": "270",
+"chars": 1753,
+"code": 32,
+"heads": [
+{
+"c": "h3",
+"t": "270"
+},
+{
+"c": "h3",
+"t": "Chapter 13 Reading and writing files"
+},
+{
+"c": "h3",
+"t": "Experimenting with this code might go something like this:"
+},
+{
+"c": "h3",
+"t": "You also, of course, would need to replace the comment #...dosometime-consuming"
+},
+{
+"c": "h3",
+"t": "calculations with an actual calculation rather than just converting the variables into"
+},
+{
+"c": "h3",
+"t": "a string. Note that for production code, this situation is one in which you’d probably"
+}
+],
+"blank": false
+},
+{
+"p": 303,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 303,
+"pr": "271",
+"chars": 2411,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "13.9\tShelving objects"
+}
+],
+"blank": false
+},
+{
+"p": 304,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 304,
+"pr": "272",
+"chars": 2283,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 305,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 305,
+"pr": "273",
+"chars": 2357,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "13.10\tFinal fixes to wc"
+}
+],
+"blank": false
+},
+{
+"p": 306,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 306,
+"pr": "274",
+"chars": 2620,
+"code": 8,
+"heads": [],
+"blank": false
+},
+{
+"p": 307,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 307,
+"pr": "275",
+"chars": 1590,
+"code": 49,
+"heads": [
+{
+"c": "h3",
+"t": "275"
+},
+{
+"c": "h3",
+"t": "Final fixes to wc"
+},
+{
+"c": "h3",
+"t": "argparse.FileType('r')"
+},
+{
+"c": "h3",
+"t": "will open the file"
+},
+{
+"c": "h3",
+"t": "named for reading."
+},
+{
+"c": "h3",
+"t": "If no file given, uses"
+}
+],
+"blank": false
+},
+{
+"p": 308,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 308,
+"pr": "276",
+"chars": 2215,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 309,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 309,
+"pr": "277",
+"chars": 1996,
+"code": 34,
+"heads": [
+{
+"c": "h3",
+"t": "277"
+},
+{
+"c": "h3",
+"t": "Final fixes to wc"
+},
+{
+"c": "h3",
+"t": "As mentioned earlier, this solution is similar to the human solution, except that it reads"
+},
+{
+"c": "h3",
+"t": "in the entire file, and it doesn’t quite match the requested behavior. That is, it doesn’t"
+},
+{
+"c": "h3",
+"t": "print the filename if reading a file, and when no options are specified, it prints noth\u0000"
+},
+{
+"c": "h3",
+"t": "ing, unlike the wc utility, which assumes -l-w-c if no options are specified."
+}
+],
+"blank": false
+},
+{
+"p": 310,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 310,
+"pr": "278",
+"chars": 1764,
+"code": 43,
+"heads": [
+{
+"c": "h3",
+"t": "278"
+},
+{
+"c": "h3",
+"t": "Chapter 13 Reading and writing files"
+},
+{
+"c": "h3",
+"t": "The first interesting variation is that this version allows for multiple filename argu\u0000"
+},
+{
+"c": "h3",
+"t": "ments, by using the \"*\" option for the argument. This means that the filenames"
+},
+{
+"c": "h3",
+"t": "will be returned as a list, so processing the files will need to loop through the list of"
+},
+{
+"c": "h3",
+"t": "Allows for any number"
+}
+],
+"blank": false
+},
+{
+"p": 311,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 311,
+"pr": "279",
+"chars": 2030,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 312,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 312,
+"pr": "280",
+"chars": 1405,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 313,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 313,
+"pr": "281",
+"chars": 956,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "14"
+},
+{
+"c": "h1",
+"t": "Exceptions"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 314,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 314,
+"pr": "282",
+"chars": 3057,
+"code": 2,
+"heads": [
+{
+"c": "h3",
+"t": "14.1\tIntroduction to exceptions"
+}
+],
+"blank": false
+},
+{
+"p": 315,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 315,
+"pr": "283",
+"chars": 1574,
+"code": 35,
+"heads": [],
+"blank": false
+},
+{
+"p": 316,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 316,
+"pr": "284",
+"chars": 2442,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 317,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 317,
+"pr": "285",
+"chars": 3071,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "14.2\tExceptions in Python"
+}
+],
+"blank": false
+},
+{
+"p": 318,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 318,
+"pr": "286",
+"chars": 1068,
+"code": 40,
+"heads": [
+{
+"c": "h3",
+"t": "286"
+},
+{
+"c": "h3",
+"t": "Chapter 14 Exceptions"
+},
+{
+"c": "h3",
+"t": "the code is less cumbersome and easier to read, and errors are dealt with only as"
+},
+{
+"c": "h3",
+"t": "they occur. This Pythonic approach to handling errors is often described by the phrase"
+},
+{
+"c": "h3",
+"t": "“easier to ask forgiveness than permission” (EAFP)."
+},
+{
+"c": "h3",
+"t": "14.2.1\tTypes of Python exceptions"
+}
+],
+"blank": false
+},
+{
+"p": 319,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 319,
+"pr": "287",
+"chars": 1445,
+"code": 37,
+"heads": [],
+"blank": false
+},
+{
+"p": 320,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 320,
+"pr": "288",
+"chars": 2067,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 321,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 321,
+"pr": "289",
+"chars": 2364,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 322,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 322,
+"pr": "290",
+"chars": 2505,
+"code": 4,
+"heads": [],
+"blank": false
+},
+{
+"p": 323,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 323,
+"pr": "291",
+"chars": 1891,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 324,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 324,
+"pr": "292",
+"chars": 1954,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 325,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 325,
+"pr": "293",
+"chars": 1884,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 326,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 326,
+"pr": "294",
+"chars": 2255,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 327,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 327,
+"pr": "295",
+"chars": 2641,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 328,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 328,
+"pr": "296",
+"chars": 1924,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "14.3\tContext managers using the with keyword"
+}
+],
+"blank": false
+},
+{
+"p": 329,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 329,
+"pr": "297",
+"chars": 2064,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 330,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 330,
+"pr": "298",
+"chars": 1622,
+"code": 18,
+"heads": [
+{
+"c": "h3",
+"t": "14.4\tAdding exceptions"
+}
+],
+"blank": false
+},
+{
+"p": 331,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 331,
+"pr": "299",
+"chars": 1339,
+"code": 46,
+"heads": [
+{
+"c": "h3",
+"t": "299"
+},
+{
+"c": "h3",
+"t": "Adding exceptions"
+},
+{
+"c": "h3",
+"t": "Catches TypeError"
+},
+{
+"c": "h3",
+"t": "Catches file I/O errors"
+}
+],
+"blank": false
+},
+{
+"p": 332,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 332,
+"pr": "300",
+"chars": 2055,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 333,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 333,
+"pr": "301",
+"chars": 1578,
+"code": 43,
+"heads": [
+{
+"c": "h3",
+"t": "301"
+},
+{
+"c": "h3",
+"t": "Adding exceptions"
+},
+{
+"c": "h3",
+"t": "Handles file I/O error"
+},
+{
+"c": "h3",
+"t": "Raises TypeError if"
+},
+{
+"c": "h3",
+"t": "word list is not iterable"
+},
+{
+"c": "h3",
+"t": "Raises exeption if a"
+}
+],
+"blank": false
+},
+{
+"p": 334,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 334,
+"pr": "302",
+"chars": 1835,
+"code": 29,
+"heads": [
+{
+"c": "h3",
+"t": "302"
+},
+{
+"c": "h3",
+"t": "Chapter 14 Exceptions"
+},
+{
+"c": "h3",
+"t": "This looks convincing but is not quite right. Handling potential file I/O errors makes"
+},
+{
+"c": "h3",
+"t": "perfect sense and is correctly implemented. It also makes some sense to ensure that"
+},
+{
+"c": "h3",
+"t": "the word list is iterable, although I would argue that it’s unnecessarily paranoid. It’s"
+},
+{
+"c": "h3",
+"t": "true that if the words parameter is not iterable, the code will fail, but lists, tuples, files,"
+}
+],
+"blank": false
+},
+{
+"p": 335,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 335,
+"pr": "303",
+"chars": 1989,
+"code": 36,
+"heads": [
+{
+"c": "h3",
+"t": "303"
+},
+{
+"c": "h3",
+"t": "Adding exceptions"
+},
+{
+"c": "h3",
+"t": "places is requested, no values will be returned, although no error will occur. The second"
+},
+{
+"c": "h3",
+"t": "case, where an IndexError is caught, is actually completely pointless. Given the way"
+},
+{
+"c": "h3",
+"t": "that the code is written, no error will be raised even if the value of n is greater than the"
+},
+{
+"c": "h3",
+"t": "number of items in the list sorted_word_counts. Even if sorted_word_counts is empty,"
+}
+],
+"blank": false
+},
+{
+"p": 336,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 336,
+"pr": "304",
+"chars": 1590,
+"code": 48,
+"heads": [
+{
+"c": "h3",
+"t": "304"
+},
+{
+"c": "h3",
+"t": "Chapter 14 Exceptions"
+},
+{
+"c": "h3",
+"t": "➥{}\".format(e))"
+}
+],
+"blank": false
+},
+{
+"p": 337,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 337,
+"pr": "305",
+"chars": 2398,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 338,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 338,
+"pr": "306",
+"chars": 303,
+"code": 1,
+"heads": [],
+"blank": false
+},
+{
+"p": 339,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 339,
+"pr": null,
+"chars": 442,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Part 3"
+},
+{
+"c": "h1",
+"t": "Advanced language features"
+},
+{
+"c": "h1",
+"t": "The previous chapters have been a survey of the basic features of Python: the"
+}
+],
+"blank": false
+},
+{
+"p": 340,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 340,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 341,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 341,
+"pr": "309",
+"chars": 697,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "15"
+},
+{
+"c": "h1",
+"t": "Classes and object-"
+},
+{
+"c": "h1",
+"t": "oriented programming"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 342,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 342,
+"pr": "310",
+"chars": 2069,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "15.1\tDefining classes"
+}
+],
+"blank": false
+},
+{
+"p": 343,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 343,
+"pr": "311",
+"chars": 2283,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "15.2\tInstance variables"
+}
+],
+"blank": false
+},
+{
+"p": 344,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 344,
+"pr": "312",
+"chars": 1923,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "15.3\tMethods"
+}
+],
+"blank": false
+},
+{
+"p": 345,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 345,
+"pr": "313",
+"chars": 2169,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 346,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 346,
+"pr": "314",
+"chars": 1757,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "15.4\tClass variables"
+}
+],
+"blank": false
+},
+{
+"p": 347,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 347,
+"pr": "315",
+"chars": 2079,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 348,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 348,
+"pr": "316",
+"chars": 1690,
+"code": 16,
+"heads": [
+{
+"c": "h3",
+"t": "15.5\tStatic methods and class methods"
+}
+],
+"blank": false
+},
+{
+"p": 349,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 349,
+"pr": "317",
+"chars": 1255,
+"code": 33,
+"heads": [
+{
+"c": "h3",
+"t": "317"
+},
+{
+"c": "h3",
+"t": "Static methods and class methods"
+},
+{
+"c": "h3",
+"t": "Now interactively type the following:"
+},
+{
+"c": "h3",
+"t": "Also notice that documentation strings are used. In a real module, you’d probably put"
+},
+{
+"c": "h3",
+"t": "in more informative strings, indicating in the class docstring what methods are avail\u0000"
+},
+{
+"c": "h3",
+"t": "able and including usage information in the method docstrings:"
+}
+],
+"blank": false
+},
+{
+"p": 350,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 350,
+"pr": "318",
+"chars": 1679,
+"code": 28,
+"heads": [],
+"blank": false
+},
+{
+"p": 351,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 351,
+"pr": "319",
+"chars": 1933,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "15.6\tInheritance"
+}
+],
+"blank": false
+},
+{
+"p": 352,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 352,
+"pr": "320",
+"chars": 2587,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 353,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 353,
+"pr": "321",
+"chars": 1251,
+"code": 23,
+"heads": [
+{
+"c": "h3",
+"t": "15.7\tInheritance with class and instance variables"
+}
+],
+"blank": false
+},
+{
+"p": 354,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 354,
+"pr": "322",
+"chars": 2270,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "15.8\tRecap: Basics of Python classes"
+}
+],
+"blank": false
+},
+{
+"p": 355,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 355,
+"pr": "323",
+"chars": 1685,
+"code": 26,
+"heads": [],
+"blank": false
+},
+{
+"p": 356,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 356,
+"pr": "324",
+"chars": 1227,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 357,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 357,
+"pr": "325",
+"chars": 2054,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "15.9\tPrivate variables and private methods"
+}
+],
+"blank": false
+},
+{
+"p": 358,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 358,
+"pr": "326",
+"chars": 1852,
+"code": 9,
+"heads": [
+{
+"c": "h3",
+"t": "15.10\tUsing @property for more flexible instance variables"
+}
+],
+"blank": false
+},
+{
+"p": 359,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 359,
+"pr": "327",
+"chars": 1324,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 360,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 360,
+"pr": "328",
+"chars": 1522,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "15.11\tScoping rules and namespaces for class instances"
+}
+],
+"blank": false
+},
+{
+"p": 361,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 361,
+"pr": "329",
+"chars": 1982,
+"code": 38,
+"heads": [
+{
+"c": "h3",
+"t": "329"
+},
+{
+"c": "h3",
+"t": "Scoping rules and namespaces for class instances"
+},
+{
+"c": "h3",
+"t": "Private superclass instance variables, private superclass methods, and private super\u0000"
+},
+{
+"c": "h3",
+"t": "class class variables can’t be accessed by using self. A class is able to hide these names"
+},
+{
+"c": "h3",
+"t": "from its children."
+},
+{
+"c": "h3",
+"t": "The module in the following listing puts these two examples together to concretely"
+}
+],
+"blank": false
+},
+{
+"p": 362,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 362,
+"pr": "330",
+"chars": 1885,
+"code": 25,
+"heads": [],
+"blank": false
+},
+{
+"p": 363,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 363,
+"pr": "331",
+"chars": 2904,
+"code": 31,
+"heads": [
+{
+"c": "h3",
+"t": "331"
+},
+{
+"c": "h3",
+"t": "Scoping rules and namespaces for class instances"
+},
+{
+"c": "h3",
+"t": "instance variable __priv_instance_var (which you can access through self) and the"
+},
+{
+"c": "h3",
+"t": "mangled name of the superclass’s private instance variable __psiv (which you can’t"
+},
+{
+"c": "h3",
+"t": "access):"
+},
+{
+"c": "h3",
+"t": "Class Class_’s namespace contains the class variable class_var and the mangled name"
+}
+],
+"blank": false
+},
+{
+"p": 364,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 364,
+"pr": "332",
+"chars": 2792,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "15.12\tDestructors and memory management"
+},
+{
+"c": "h3",
+"t": "15.13\tMultiple inheritance"
+}
+],
+"blank": false
+},
+{
+"p": 365,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 365,
+"pr": "333",
+"chars": 2328,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 366,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 366,
+"pr": "334",
+"chars": 2027,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "15.14\tHTML classes"
+}
+],
+"blank": false
+},
+{
+"p": 367,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 367,
+"pr": "335",
+"chars": 1888,
+"code": 32,
+"heads": [
+{
+"c": "h3",
+"t": "335"
+},
+{
+"c": "h3",
+"t": "HTML classes"
+},
+{
+"c": "h3",
+"t": "As mentioned earlier, this solution puts all of the code into the base class element,"
+},
+{
+"c": "h3",
+"t": "which has the advantage of making future changes quite simple. It also uses the class"
+},
+{
+"c": "h3",
+"t": "names as the text of the corresponding HTML tags, which means that adding classes"
+},
+{
+"c": "h3",
+"t": "to handle more HTML elements would be trivial. Since I have the habit of using lower­"
+}
+],
+"blank": false
+},
+{
+"p": 368,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 368,
+"pr": "336",
+"chars": 1445,
+"code": 29,
+"heads": [],
+"blank": false
+},
+{
+"p": 369,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 369,
+"pr": "337",
+"chars": 1967,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 370,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 370,
+"pr": "338",
+"chars": 1117,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 371,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 371,
+"pr": "339",
+"chars": 776,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "16"
+},
+{
+"c": "h1",
+"t": "Regular expressions"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 372,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 372,
+"pr": "340",
+"chars": 2442,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "16.1\tWhat is a regular expression?"
+},
+{
+"c": "h3",
+"t": "16.2\tRegular expressions with special characters"
+}
+],
+"blank": false
+},
+{
+"p": 373,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 373,
+"pr": "341",
+"chars": 2519,
+"code": 3,
+"heads": [
+{
+"c": "h3",
+"t": "16.3\tRegular expressions and raw strings"
+}
+],
+"blank": false
+},
+{
+"p": 374,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 374,
+"pr": "342",
+"chars": 2417,
+"code": 7,
+"heads": [],
+"blank": false
+},
+{
+"p": 375,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 375,
+"pr": "343",
+"chars": 1636,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "16.4\tExtracting matched text from strings"
+}
+],
+"blank": false
+},
+{
+"p": 376,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 376,
+"pr": "344",
+"chars": 2475,
+"code": 4,
+"heads": [],
+"blank": false
+},
+{
+"p": 377,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 377,
+"pr": "345",
+"chars": 2352,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 378,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 378,
+"pr": "346",
+"chars": 2326,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 379,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 379,
+"pr": "347",
+"chars": 2210,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "16.5\tSubstituting text with regular expressions"
+}
+],
+"blank": false
+},
+{
+"p": 380,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 380,
+"pr": "348",
+"chars": 2487,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "16.6\tPhone number normalizer"
+}
+],
+"blank": false
+},
+{
+"p": 381,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 381,
+"pr": "349",
+"chars": 2071,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 382,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 382,
+"pr": "350",
+"chars": 1985,
+"code": 29,
+"heads": [],
+"blank": false
+},
+{
+"p": 383,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 383,
+"pr": "351",
+"chars": 1810,
+"code": 36,
+"heads": [
+{
+"c": "h3",
+"t": "351"
+},
+{
+"c": "h3",
+"t": "Phone number normalizer"
+},
+{
+"c": "h3",
+"t": "The first thing this code does is replace all nondigit characters (\\D) in the string, leav\u0000"
+},
+{
+"c": "h3",
+"t": "ing only digits. If the length is not 10 or 11 digits, there must be an error, which is"
+},
+{
+"c": "h3",
+"t": "raised. The next regular expression looks at the last 10 digits and checks to make sure"
+},
+{
+"c": "h3",
+"t": "that the first four digits are correct, with 1 not allowed in the first or fourth position"
+}
+],
+"blank": false
+},
+{
+"p": 384,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 384,
+"pr": "352",
+"chars": 2227,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 385,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 385,
+"pr": "353",
+"chars": 2102,
+"code": 35,
+"heads": [
+{
+"c": "h3",
+"t": "353"
+},
+{
+"c": "h3",
+"t": "Phone number normalizer"
+},
+{
+"c": "h3",
+"t": "The two main problems here are that this solution doesn’t actually add a 1 as a pre\u0000"
+},
+{
+"c": "h3",
+"t": "fix if it’s missing, which fails the main part of the problem. The failure to add a 1 if"
+},
+{
+"c": "h3",
+"t": "needed then causes the elements to be off in those cases, returning the odd grouping"
+},
+{
+"c": "h3",
+"t": "of N-NNN-NNN-NNN. Yes, the number would still “work,” I suppose, but it’s not nor\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 386,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 386,
+"pr": "354",
+"chars": 1379,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 387,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 387,
+"pr": "355",
+"chars": 669,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "17"
+},
+{
+"c": "h1",
+"t": "Data types as objects"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 388,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 388,
+"pr": "356",
+"chars": 1817,
+"code": 13,
+"heads": [
+{
+"c": "h3",
+"t": "17.1\tTypes are objects too"
+},
+{
+"c": "h3",
+"t": "17.2\tUsing types"
+}
+],
+"blank": false
+},
+{
+"p": 389,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 389,
+"pr": "357",
+"chars": 1403,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "17.3\tTypes and user-defined classes"
+}
+],
+"blank": false
+},
+{
+"p": 390,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 390,
+"pr": "358",
+"chars": 965,
+"code": 28,
+"heads": [],
+"blank": false
+},
+{
+"p": 391,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 391,
+"pr": "359",
+"chars": 2003,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "17.4\tDuck typing"
+}
+],
+"blank": false
+},
+{
+"p": 392,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 392,
+"pr": "360",
+"chars": 2342,
+"code": 9,
+"heads": [
+{
+"c": "h3",
+"t": "17.5\tWhat is a special method attribute?"
+}
+],
+"blank": false
+},
+{
+"p": 393,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 393,
+"pr": "361",
+"chars": 2165,
+"code": 14,
+"heads": [
+{
+"c": "h3",
+"t": "17.6\tMaking an object behave like a list"
+}
+],
+"blank": false
+},
+{
+"p": 394,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 394,
+"pr": "362",
+"chars": 2076,
+"code": 19,
+"heads": [
+{
+"c": "h3",
+"t": "17.7\tThe __getitem__ special method attribute"
+}
+],
+"blank": false
+},
+{
+"p": 395,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 395,
+"pr": "363",
+"chars": 2741,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 396,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 396,
+"pr": "364",
+"chars": 2827,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "17.8\tGiving an object full list capability"
+}
+],
+"blank": false
+},
+{
+"p": 397,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 397,
+"pr": "365",
+"chars": 2883,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 398,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 398,
+"pr": "366",
+"chars": 1959,
+"code": 29,
+"heads": [],
+"blank": false
+},
+{
+"p": 399,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 399,
+"pr": "367",
+"chars": 2014,
+"code": 21,
+"heads": [
+{
+"c": "h3",
+"t": "17.9\tSubclassing from built-in types"
+}
+],
+"blank": false
+},
+{
+"p": 400,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 400,
+"pr": "368",
+"chars": 1493,
+"code": 26,
+"heads": [],
+"blank": false
+},
+{
+"p": 401,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 401,
+"pr": "369",
+"chars": 1462,
+"code": 23,
+"heads": [
+{
+"c": "h3",
+"t": "17.10\tWhen to use special method attributes"
+}
+],
+"blank": false
+},
+{
+"p": 402,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 402,
+"pr": "370",
+"chars": 2696,
+"code": 3,
+"heads": [
+{
+"c": "h3",
+"t": "17.11\tCreating a string-only key-value dictionary"
+}
+],
+"blank": false
+},
+{
+"p": 403,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 403,
+"pr": "371",
+"chars": 2329,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 404,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 404,
+"pr": "372",
+"chars": 1963,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 405,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 405,
+"pr": "373",
+"chars": 2435,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 406,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 406,
+"pr": "374",
+"chars": 745,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 407,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 407,
+"pr": "375",
+"chars": 648,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "18"
+},
+{
+"c": "h1",
+"t": "Packages"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 408,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 408,
+"pr": "376",
+"chars": 2379,
+"code": 7,
+"heads": [
+{
+"c": "h3",
+"t": "18.1\tWhat is a package?"
+},
+{
+"c": "h3",
+"t": "18.2\tA first example: mathproj"
+}
+],
+"blank": false
+},
+{
+"p": 409,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 409,
+"pr": "377",
+"chars": 2465,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "18.3\tImplementing the mathproj package"
+}
+],
+"blank": false
+},
+{
+"p": 410,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 410,
+"pr": "378",
+"chars": 1088,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 411,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 411,
+"pr": "379",
+"chars": 2254,
+"code": 7,
+"heads": [],
+"blank": false
+},
+{
+"p": 412,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 412,
+"pr": "380",
+"chars": 1990,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 413,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 413,
+"pr": "381",
+"chars": 2198,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 414,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 414,
+"pr": "382",
+"chars": 2326,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "18.4\tThe __all__ attribute"
+}
+],
+"blank": false
+},
+{
+"p": 415,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 415,
+"pr": "383",
+"chars": 2034,
+"code": 9,
+"heads": [
+{
+"c": "h3",
+"t": "18.5\tProper use of packages"
+}
+],
+"blank": false
+},
+{
+"p": 416,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 416,
+"pr": "384",
+"chars": 2209,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "18.6\tCreating a package"
+}
+],
+"blank": false
+},
+{
+"p": 417,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 417,
+"pr": "385",
+"chars": 1288,
+"code": 23,
+"heads": [
+{
+"c": "h3",
+"t": "385"
+},
+{
+"c": "h3",
+"t": "Creating a package"
+},
+{
+"c": "h3",
+"t": "The second file is exceptions.py, which contains the custom exception. While not"
+},
+{
+"c": "h3",
+"t": "always necessary, it’s often a good idea to have custom exceptions in a separate file,"
+},
+{
+"c": "h3",
+"t": "where they can be imported as needed."
+},
+{
+"c": "h3",
+"t": "The third file is cleaning.py, which holds the code concerned with cleaning the data."
+}
+],
+"blank": false
+},
+{
+"p": 418,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 418,
+"pr": "386",
+"chars": 1570,
+"code": 37,
+"heads": [
+{
+"c": "h3",
+"t": "386"
+},
+{
+"c": "h3",
+"t": "Chapter 18 Packages"
+},
+{
+"c": "h3",
+"t": "These functions are the same as those used in the solution to the lab for chapter 10 but"
+},
+{
+"c": "h3",
+"t": "now split into three modules, with an __init__.py file to load various functions on import."
+},
+{
+"c": "h3",
+"t": "The test code is also very similar to that of the solution for the lab in chapter 10 but"
+},
+{
+"c": "h3",
+"t": "with the imports changed to use the package. The main difference is now it imports the"
+}
+],
+"blank": false
+},
+{
+"p": 419,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 419,
+"pr": "387",
+"chars": 1751,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 420,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 420,
+"pr": "388",
+"chars": 1872,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 421,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 421,
+"pr": "389",
+"chars": 2232,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 422,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 422,
+"pr": "390",
+"chars": 1660,
+"code": 33,
+"heads": [
+{
+"c": "h3",
+"t": "390"
+},
+{
+"c": "h3",
+"t": "Chapter 18 Packages"
+},
+{
+"c": "h3",
+"t": "Following the instruction in the second additional prompt, it copied the correct code"
+},
+{
+"c": "h3",
+"t": "to the function but neglected to import the re module. While you could tinker with"
+},
+{
+"c": "h3",
+"t": "the prompt more, it’s probably easier and faster to just manually add the missing line"
+},
+{
+"c": "h3",
+"t": "at the top of the file:"
+}
+],
+"blank": false
+},
+{
+"p": 423,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 423,
+"pr": "391",
+"chars": 1350,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "391"
+},
+{
+"c": "h3",
+"t": "Creating a package"
+},
+{
+"c": "h3",
+"t": "more time tweaking the prompt, but it will save time to just manually add it to the top"
+},
+{
+"c": "h3",
+"t": "of the file:"
+},
+{
+"c": "h3",
+"t": "Copilot next creates a file for exceptions, as requested, but since creating custom"
+},
+{
+"c": "h3",
+"t": "exceptions was optional, it quite reasonably doesn’t create any."
+}
+],
+"blank": false
+},
+{
+"p": 424,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 424,
+"pr": "392",
+"chars": 2619,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 425,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 425,
+"pr": "393",
+"chars": 1643,
+"code": 36,
+"heads": [
+{
+"c": "h3",
+"t": "393"
+},
+{
+"c": "h3",
+"t": "Creating a package"
+},
+{
+"c": "h3",
+"t": "If this code is in its own cell, it works since the %%writefile magic command would be"
+},
+{
+"c": "h3",
+"t": "first. As part of all the code suggested, where everything was in one cell, it causes an"
+},
+{
+"c": "h3",
+"t": "error. Also missing from the bot’s solution was the import of the string library, needed"
+},
+{
+"c": "h3",
+"t": "to access the punctuation characters."
+}
+],
+"blank": false
+},
+{
+"p": 426,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 426,
+"pr": "394",
+"chars": 1733,
+"code": 33,
+"heads": [
+{
+"c": "h3",
+"t": "394"
+},
+{
+"c": "h3",
+"t": "Chapter 18 Packages"
+},
+{
+"c": "h3",
+"t": "This writes the other code file in the package, text_processor/processing.py, and"
+},
+{
+"c": "h3",
+"t": "if this section would have been in its own cell, it would have worked. But again, a nec\u0000"
+},
+{
+"c": "h3",
+"t": "essary import was omitted—the import of the clean_line function from the cleaning"
+},
+{
+"c": "h3",
+"t": "library. Once that import is added, the package will work."
+}
+],
+"blank": false
+},
+{
+"p": 427,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 427,
+"pr": "395",
+"chars": 2447,
+"code": 9,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 428,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 428,
+"pr": "396",
+"chars": 415,
+"code": 1,
+"heads": [],
+"blank": false
+},
+{
+"p": 429,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 429,
+"pr": "397",
+"chars": 766,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "19"
+},
+{
+"c": "h1",
+"t": "Using Python libraries"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 430,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 430,
+"pr": "398",
+"chars": 2289,
+"code": 5,
+"heads": [
+{
+"c": "h3",
+"t": "19.1\t“Batteries included”: The standard library"
+}
+],
+"blank": false
+},
+{
+"p": 431,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 431,
+"pr": "399",
+"chars": 1375,
+"code": 18,
+"heads": [
+{
+"c": "h3",
+"t": "399"
+},
+{
+"c": "h3",
+"t": "“Batteries included”: The standard library"
+},
+{
+"c": "h3",
+"t": "As the name indicates, the numeric and mathematical modules deal with numbers and"
+},
+{
+"c": "h3",
+"t": "mathematical operations, and the most common of these modules are listed in table"
+},
+{
+"c": "h3",
+"t": "19.3. These modules have everything you need to create your own numeric types and"
+},
+{
+"c": "h3",
+"t": "handle a wide range of math operations."
+}
+],
+"blank": false
+},
+{
+"p": 432,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 432,
+"pr": "400",
+"chars": 1643,
+"code": 17,
+"heads": [
+{
+"c": "h3",
+"t": "400"
+},
+{
+"c": "h3",
+"t": "Chapter 19 Using Python libraries"
+},
+{
+"c": "h3",
+"t": "19.1.2\tManipulating files and storage"
+},
+{
+"c": "h3",
+"t": "Another broad category in the standard library covers files, storage, and data persistence"
+},
+{
+"c": "h3",
+"t": "and is summarized in table 19.4. This category ranges from modules for file access to"
+},
+{
+"c": "h3",
+"t": "modules for data persistence and compression and handling special file formats."
+}
+],
+"blank": false
+},
+{
+"p": 433,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 433,
+"pr": "401",
+"chars": 1501,
+"code": 21,
+"heads": [
+{
+"c": "h3",
+"t": "401"
+},
+{
+"c": "h3",
+"t": "“Batteries included”: The standard library"
+},
+{
+"c": "h3",
+"t": "19.1.4\tUsing internet protocols and formats"
+},
+{
+"c": "h3",
+"t": "The internet protocols and formats category is concerned with encoding and decoding"
+},
+{
+"c": "h3",
+"t": "the many standard formats used for data exchange on the internet, from MIME and"
+},
+{
+"c": "h3",
+"t": "other encodings to JSON and XML. This category also has modules for writing servers"
+}
+],
+"blank": false
+},
+{
+"p": 434,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 434,
+"pr": "402",
+"chars": 1443,
+"code": 21,
+"heads": [
+{
+"c": "h3",
+"t": "402"
+},
+{
+"c": "h3",
+"t": "Chapter 19 Using Python libraries"
+},
+{
+"c": "h3",
+"t": "19.1.5\tDevelopment and debugging tools and runtime services"
+},
+{
+"c": "h3",
+"t": "Python has several modules to help you debug, test, modify, and otherwise interact"
+},
+{
+"c": "h3",
+"t": "with your Python code at runtime. As shown in table 19.7, this category includes two"
+},
+{
+"c": "h3",
+"t": "testing tools, profilers, modules to interact with error tracebacks, the interpreter’s gar\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 435,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 435,
+"pr": "403",
+"chars": 2324,
+"code": 3,
+"heads": [
+{
+"c": "h3",
+"t": "19.2\tMoving beyond the standard library"
+},
+{
+"c": "h3",
+"t": "19.3\tAdding more Python libraries"
+},
+{
+"c": "h3",
+"t": "19.4\t The Python Package Index"
+}
+],
+"blank": false
+},
+{
+"p": 436,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 436,
+"pr": "404",
+"chars": 2306,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "19.5\tInstalling Python libraries using pip and venv"
+}
+],
+"blank": false
+},
+{
+"p": 437,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 437,
+"pr": "405",
+"chars": 2415,
+"code": 3,
+"heads": [],
+"blank": false
+},
+{
+"p": 438,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 438,
+"pr": "406",
+"chars": 2383,
+"code": 3,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 439,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 439,
+"pr": "407",
+"chars": 649,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 440,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 440,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 441,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 441,
+"pr": null,
+"chars": 637,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Part 4"
+},
+{
+"c": "h1",
+"t": "Working with data"
+},
+{
+"c": "h1",
+"t": "In this part, you get some practice in using Python, and in particular, using it"
+}
+],
+"blank": false
+},
+{
+"p": 442,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 442,
+"pr": null,
+"chars": 0,
+"code": 0,
+"heads": [],
+"blank": true
+},
+{
+"p": 443,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 443,
+"pr": "411",
+"chars": 985,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "20"
+},
+{
+"c": "h1",
+"t": "Basic file wrangling"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "20.1\tThe problem: The never-ending flow of data files"
+}
+],
+"blank": false
+},
+{
+"p": 444,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 444,
+"pr": "412",
+"chars": 2666,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "20.2\tScenario: The product feed from hell"
+}
+],
+"blank": false
+},
+{
+"p": 445,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 445,
+"pr": "413",
+"chars": 1830,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 446,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 446,
+"pr": "414",
+"chars": 2474,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "20.3\tMore organization"
+}
+],
+"blank": false
+},
+{
+"p": 447,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 447,
+"pr": "415",
+"chars": 1495,
+"code": 25,
+"heads": [],
+"blank": false
+},
+{
+"p": 448,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 448,
+"pr": "416",
+"chars": 2249,
+"code": 10,
+"heads": [
+{
+"c": "h3",
+"t": "20.4\tSaving storage space: Compression and grooming"
+}
+],
+"blank": false
+},
+{
+"p": 449,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 449,
+"pr": "417",
+"chars": 1753,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 450,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 450,
+"pr": "418",
+"chars": 2468,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 451,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 451,
+"pr": "419",
+"chars": 2071,
+"code": 11,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 452,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 452,
+"pr": "420",
+"chars": 1000,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "21"
+},
+{
+"c": "h1",
+"t": "Processing data files"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "21.1\tWelcome to ETL"
+}
+],
+"blank": false
+},
+{
+"p": 453,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 453,
+"pr": "421",
+"chars": 2998,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "21.2\tReading text files"
+}
+],
+"blank": false
+},
+{
+"p": 454,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 454,
+"pr": "422",
+"chars": 2572,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 455,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 455,
+"pr": "423",
+"chars": 2285,
+"code": 8,
+"heads": [],
+"blank": false
+},
+{
+"p": 456,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 456,
+"pr": "424",
+"chars": 2822,
+"code": 34,
+"heads": [
+{
+"c": "h3",
+"t": "424"
+},
+{
+"c": "h3",
+"t": "Chapter 21 Processing data files"
+},
+{
+"c": "h3",
+"t": "Now look at a couple of examples:"
+},
+{
+"c": "h3",
+"t": "In the sample, which is indeed the beginning of Moby Dick, the lines are broken more"
+},
+{
+"c": "h3",
+"t": "or less as they might be on the page, and paragraphs are indicated by a single blank"
+},
+{
+"c": "h3",
+"t": "line. If you want to deal with each paragraph as a unit, you need to break the text on"
+}
+],
+"blank": false
+},
+{
+"p": 457,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 457,
+"pr": "425",
+"chars": 2600,
+"code": 16,
+"heads": [],
+"blank": false
+},
+{
+"p": 458,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 458,
+"pr": "426",
+"chars": 2274,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 459,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 459,
+"pr": "427",
+"chars": 2274,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 460,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 460,
+"pr": "428",
+"chars": 2612,
+"code": 35,
+"heads": [
+{
+"c": "h3",
+"t": "428"
+},
+{
+"c": "h3",
+"t": "Chapter 21 Processing data files"
+},
+{
+"c": "h3",
+"t": "To do the same thing with the csv module, the code might be something like"
+},
+{
+"c": "h3",
+"t": "In this simple case, the gain over rolling your own code doesn’t seem so great. Still, the"
+},
+{
+"c": "h3",
+"t": "code is two lines shorter and a bit clearer, and there’s no need to worry about stripping"
+},
+{
+"c": "h3",
+"t": "off newline characters. The real advantages come when you want to deal with more"
+}
+],
+"blank": false
+},
+{
+"p": 461,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 461,
+"pr": "429",
+"chars": 3002,
+"code": 26,
+"heads": [
+{
+"c": "h3",
+"t": "429"
+},
+{
+"c": "h3",
+"t": "Reading text files"
+},
+{
+"c": "h3",
+"t": "Notice that some fields include commas. The convention in that case is to put quotes"
+},
+{
+"c": "h3",
+"t": "around a field to indicate that it’s not supposed to be parsed for delimiters. It’s quite"
+},
+{
+"c": "h3",
+"t": "common, as here, to quote only some fields, especially those in which a value might"
+},
+{
+"c": "h3",
+"t": "contain the delimiter character. It also happens, as here, that some fields are quoted"
+}
+],
+"blank": false
+},
+{
+"p": 462,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 462,
+"pr": "430",
+"chars": 2365,
+"code": 20,
+"heads": [
+{
+"c": "h3",
+"t": "21.3\tExcel files"
+}
+],
+"blank": false
+},
+{
+"p": 463,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 463,
+"pr": "431",
+"chars": 1817,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 464,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 464,
+"pr": "432",
+"chars": 3306,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "21.4\tData cleaning"
+}
+],
+"blank": false
+},
+{
+"p": 465,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 465,
+"pr": "433",
+"chars": 2884,
+"code": 3,
+"heads": [],
+"blank": false
+},
+{
+"p": 466,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 466,
+"pr": "434",
+"chars": 1785,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 467,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 467,
+"pr": "435",
+"chars": 2790,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "21.5\tWriting data files"
+}
+],
+"blank": false
+},
+{
+"p": 468,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 468,
+"pr": "436",
+"chars": 2241,
+"code": 30,
+"heads": [
+{
+"c": "h3",
+"t": "436"
+},
+{
+"c": "h3",
+"t": "Chapter 21 Processing data files"
+},
+{
+"c": "h3",
+"t": "Writing delimited files with the csv module is pretty much the reverse of the read"
+},
+{
+"c": "h3",
+"t": "process. Again, you need to specify the delimiter that you want to use, and again, the"
+},
+{
+"c": "h3",
+"t": "csv module takes care of any situations in which your delimiting character is included"
+},
+{
+"c": "h3",
+"t": "in a field:"
+}
+],
+"blank": false
+},
+{
+"p": 469,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 469,
+"pr": "437",
+"chars": 2125,
+"code": 14,
+"heads": [
+{
+"c": "h3",
+"t": "21.6\tWeather observations"
+}
+],
+"blank": false
+},
+{
+"p": 470,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 470,
+"pr": "438",
+"chars": 2287,
+"code": 30,
+"heads": [
+{
+"c": "h3",
+"t": "438"
+},
+{
+"c": "h3",
+"t": "Chapter 21 Processing data files"
+},
+{
+"c": "h3",
+"t": "For reference, it’s always a good idea to look at a few lines (at least) of the raw file:"
+},
+{
+"c": "h3",
+"t": "21.6.1\tSolving the problem with AI-generated code"
+},
+{
+"c": "h3",
+"t": "This problem is mostly procedural, with little higher-level design, so it’s fairly suitable"
+},
+{
+"c": "h3",
+"t": "for an AI solution. As usual, we also need to be sure to include all of the necessary"
+}
+],
+"blank": false
+},
+{
+"p": 471,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 471,
+"pr": "439",
+"chars": 2385,
+"code": 14,
+"heads": [],
+"blank": false
+},
+{
+"p": 472,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 472,
+"pr": "440",
+"chars": 2225,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 473,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 473,
+"pr": "441",
+"chars": 1812,
+"code": 28,
+"heads": [],
+"blank": false
+},
+{
+"p": 474,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 474,
+"pr": "442",
+"chars": 1608,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 475,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 475,
+"pr": "443",
+"chars": 891,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "22"
+},
+{
+"c": "h1",
+"t": "Data over the network"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "22.1\tFetching files"
+}
+],
+"blank": false
+},
+{
+"p": 476,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 476,
+"pr": "444",
+"chars": 2458,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 477,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 477,
+"pr": "445",
+"chars": 2075,
+"code": 24,
+"heads": [
+{
+"c": "h3",
+"t": "445"
+},
+{
+"c": "h3",
+"t": "Fetching files"
+},
+{
+"c": "h3",
+"t": "Then you can fetch, for example, the latest METAR report for Chicago O’Hare Inter\u0000"
+},
+{
+"c": "h3",
+"t": "national Airport:"
+},
+{
+"c": "h3",
+"t": "The ftp.retrbinary method takes two parameters—the path to the file on the remote"
+},
+{
+"c": "h3",
+"t": "server and a method to handle that file’s data when you receive it on your end; in this"
+}
+],
+"blank": false
+},
+{
+"p": 478,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 478,
+"pr": "446",
+"chars": 2782,
+"code": 8,
+"heads": [],
+"blank": false
+},
+{
+"p": 479,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 479,
+"pr": "447",
+"chars": 2505,
+"code": 15,
+"heads": [
+{
+"c": "h3",
+"t": "22.2\tFetching data via an API"
+}
+],
+"blank": false
+},
+{
+"p": 480,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 480,
+"pr": "448",
+"chars": 2511,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 481,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 481,
+"pr": "449",
+"chars": 1396,
+"code": 50,
+"heads": [
+{
+"c": "h3",
+"t": "449"
+},
+{
+"c": "h3",
+"t": "Fetching data via an API"
+},
+{
+"c": "h3",
+"t": "In the example, some characters aren’t welcome in URLs, such as the space charac\u0000"
+},
+{
+"c": "h3",
+"t": "ters. This is another situation in which the requests library makes good on its aim of"
+},
+{
+"c": "h3",
+"t": "Several records omitted"
+}
+],
+"blank": false
+},
+{
+"p": 482,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 482,
+"pr": "450",
+"chars": 2735,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "22.3\tStructured data formats"
+}
+],
+"blank": false
+},
+{
+"p": 483,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 483,
+"pr": "451",
+"chars": 1548,
+"code": 38,
+"heads": [
+{
+"c": "h3",
+"t": "451"
+},
+{
+"c": "h3",
+"t": "Structured data formats"
+},
+{
+"c": "h3",
+"t": "➥=41.882&longitude=-87.623&current=temperature_2m,wind_speed_10m\")"
+},
+{
+"c": "h3",
+"t": "Note that the call to json.loads()is what takes the string representation of the JSON"
+},
+{
+"c": "h3",
+"t": "object and transforms, or loads, it into a Python dictionary. Also, a json.load() func\u0000"
+},
+{
+"c": "h3",
+"t": "tion will read from any file-like object that supports a read method."
+}
+],
+"blank": false
+},
+{
+"p": 484,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 484,
+"pr": "452",
+"chars": 1518,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 485,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 485,
+"pr": "453",
+"chars": 2144,
+"code": 28,
+"heads": [],
+"blank": false
+},
+{
+"p": 486,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 486,
+"pr": "454",
+"chars": 1973,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 487,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 487,
+"pr": "455",
+"chars": 2299,
+"code": 29,
+"heads": [],
+"blank": false
+},
+{
+"p": 488,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 488,
+"pr": "456",
+"chars": 1858,
+"code": 33,
+"heads": [],
+"blank": false
+},
+{
+"p": 489,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 489,
+"pr": "457",
+"chars": 2856,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "22.4\tScraping web data"
+}
+],
+"blank": false
+},
+{
+"p": 490,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 490,
+"pr": "458",
+"chars": 1955,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 491,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 491,
+"pr": "459",
+"chars": 1435,
+"code": 20,
+"heads": [
+{
+"c": "h3",
+"t": "459"
+},
+{
+"c": "h3",
+"t": "Scraping web data"
+},
+{
+"c": "h3",
+"t": "Now you have a list of all (one in this case) of the HTML link tags. If that list is all"
+},
+{
+"c": "h3",
+"t": "you get, that’s not so bad, but in fact, the elements returned in the list are also parser"
+},
+{
+"c": "h3",
+"t": "objects and can do the rest of the work of getting the link and text for you:"
+},
+{
+"c": "h3",
+"t": "The other feature you’re looking for is anything with a class of \"special\", which you"
+}
+],
+"blank": false
+},
+{
+"p": 492,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 492,
+"pr": "460",
+"chars": 2143,
+"code": 55,
+"heads": [
+{
+"c": "h3",
+"t": "460"
+},
+{
+"c": "h3",
+"t": "Chapter 22 Data over the network"
+}
+],
+"blank": false
+},
+{
+"p": 493,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 493,
+"pr": "461",
+"chars": 1901,
+"code": 23,
+"heads": [
+{
+"c": "h3",
+"t": "22.5\tTracking the weather"
+}
+],
+"blank": false
+},
+{
+"p": 494,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 494,
+"pr": "462",
+"chars": 2231,
+"code": 28,
+"heads": [
+{
+"c": "h3",
+"t": "462"
+},
+{
+"c": "h3",
+"t": "Chapter 22 Data over the network"
+},
+{
+"c": "h3",
+"t": "➥&start_date=2024-07-01&end_date=2024-07-31&daily=temperature_2m_mean\")"
+},
+{
+"c": "h3",
+"t": "This solution takes advantage of the fact that requests can return the data as JSON,"
+},
+{
+"c": "h3",
+"t": "avoiding the need to parse the text into JSON. The two lists are zipped together, and"
+},
+{
+"c": "h3",
+"t": "the resulting data is written as a CSV file. One quirk in using zip() is that it returns an"
+}
+],
+"blank": false
+},
+{
+"p": 495,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 495,
+"pr": "463",
+"chars": 2361,
+"code": 28,
+"heads": [
+{
+"c": "h3",
+"t": "463"
+},
+{
+"c": "h3",
+"t": "Tracking the weather"
+},
+{
+"c": "h3",
+"t": "This code is fine and works as specified with no changes. It even iterates over the data"
+},
+{
+"c": "h3",
+"t": "to write the CSV file, while the human version processes the whole batch of data into"
+},
+{
+"c": "h3",
+"t": "a list that is written in one operation. Since the number of elements is known in this"
+},
+{
+"c": "h3",
+"t": "case, the memory-saving precaution isn’t really needed, but it’s interesting to see it."
+}
+],
+"blank": false
+},
+{
+"p": 496,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 496,
+"pr": "464",
+"chars": 2297,
+"code": 14,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 497,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 497,
+"pr": "465",
+"chars": 308,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 498,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 498,
+"pr": "466",
+"chars": 1044,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "23"
+},
+{
+"c": "h1",
+"t": "Saving data"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+}
+],
+"blank": false
+},
+{
+"p": 499,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 499,
+"pr": "467",
+"chars": 2545,
+"code": 3,
+"heads": [
+{
+"c": "h3",
+"t": "23.1\tRelational databases"
+},
+{
+"c": "h3",
+"t": "23.2\tSQLite: Using the sqlite3 database"
+}
+],
+"blank": false
+},
+{
+"p": 500,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 500,
+"pr": "468",
+"chars": 1826,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 501,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 501,
+"pr": "469",
+"chars": 1630,
+"code": 18,
+"heads": [],
+"blank": false
+},
+{
+"p": 502,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 502,
+"pr": "470",
+"chars": 2629,
+"code": 1,
+"heads": [
+{
+"c": "h3",
+"t": "23.3\tUsing MySQL, PostgreSQL, and other relational databases"
+},
+{
+"c": "h3",
+"t": "23.4\tMaking database handling easier with an object relational mapper"
+}
+],
+"blank": false
+},
+{
+"p": 503,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 503,
+"pr": "471",
+"chars": 2581,
+"code": 12,
+"heads": [],
+"blank": false
+},
+{
+"p": 504,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 504,
+"pr": "472",
+"chars": 2207,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 505,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 505,
+"pr": "473",
+"chars": 1635,
+"code": 26,
+"heads": [],
+"blank": false
+},
+{
+"p": 506,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 506,
+"pr": "474",
+"chars": 1412,
+"code": 29,
+"heads": [],
+"blank": false
+},
+{
+"p": 507,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 507,
+"pr": "475",
+"chars": 2446,
+"code": 6,
+"heads": [],
+"blank": false
+},
+{
+"p": 508,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 508,
+"pr": "476",
+"chars": 1603,
+"code": 27,
+"heads": [],
+"blank": false
+},
+{
+"p": 509,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 509,
+"pr": "477",
+"chars": 1818,
+"code": 22,
+"heads": [],
+"blank": false
+},
+{
+"p": 510,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 510,
+"pr": "478",
+"chars": 2882,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "23.5\tNoSQL databases"
+},
+{
+"c": "h3",
+"t": "23.6\tKey-value stores with Redis"
+}
+],
+"blank": false
+},
+{
+"p": 511,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 511,
+"pr": "479",
+"chars": 2206,
+"code": 11,
+"heads": [],
+"blank": false
+},
+{
+"p": 512,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 512,
+"pr": "480",
+"chars": 904,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 513,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 513,
+"pr": "481",
+"chars": 1394,
+"code": 20,
+"heads": [],
+"blank": false
+},
+{
+"p": 514,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 514,
+"pr": "482",
+"chars": 2433,
+"code": 6,
+"heads": [
+{
+"c": "h3",
+"t": "23.7\tDocuments in MongoDB"
+}
+],
+"blank": false
+},
+{
+"p": 515,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 515,
+"pr": "483",
+"chars": 2620,
+"code": 4,
+"heads": [],
+"blank": false
+},
+{
+"p": 516,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 516,
+"pr": "484",
+"chars": 2056,
+"code": 24,
+"heads": [],
+"blank": false
+},
+{
+"p": 517,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 517,
+"pr": "485",
+"chars": 2192,
+"code": 34,
+"heads": [
+{
+"c": "h3",
+"t": "485"
+},
+{
+"c": "h3",
+"t": "Documents in MongoDB"
+},
+{
+"c": "h3",
+"t": "We can also fetch a record by its ObjectId, but to do that we first need to import the"
+},
+{
+"c": "h3",
+"t": "ObjectId class from bson.objectid. Using the ObjectId, we can also update a specific"
+},
+{
+"c": "h3",
+"t": "record:"
+},
+{
+"c": "h3",
+"t": "In updating the record, all fields will be updated to match the object passed in. Simi\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 518,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 518,
+"pr": "486",
+"chars": 2003,
+"code": 17,
+"heads": [
+{
+"c": "h3",
+"t": "23.8\tCreating a database"
+}
+],
+"blank": false
+},
+{
+"p": 519,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 519,
+"pr": "487",
+"chars": 1027,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 520,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 520,
+"pr": "488",
+"chars": 651,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "24"
+},
+{
+"c": "h1",
+"t": "Exploring data"
+},
+{
+"c": "h3",
+"t": "This chapter covers"
+},
+{
+"c": "h3",
+"t": "24.1\tPython tools for data exploration"
+}
+],
+"blank": false
+},
+{
+"p": 521,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 521,
+"pr": "489",
+"chars": 2906,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "24.2\tPython and pandas"
+}
+],
+"blank": false
+},
+{
+"p": 522,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 522,
+"pr": "490",
+"chars": 2081,
+"code": 10,
+"heads": [],
+"blank": false
+},
+{
+"p": 523,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 523,
+"pr": "491",
+"chars": 1368,
+"code": 23,
+"heads": [],
+"blank": false
+},
+{
+"p": 524,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 524,
+"pr": "492",
+"chars": 2215,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "24.3\tData cleaning"
+}
+],
+"blank": false
+},
+{
+"p": 525,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 525,
+"pr": "493",
+"chars": 2076,
+"code": 39,
+"heads": [
+{
+"c": "h3",
+"t": "493"
+},
+{
+"c": "h3",
+"t": "Data cleaning"
+},
+{
+"c": "h3",
+"t": "This code gives you a data frame like the following:"
+},
+{
+"c": "h3",
+"t": "For another example of how simple reading data into pandas is, we can load some data"
+},
+{
+"c": "h3",
+"t": "from the CSV file of temperature data from chapter 22. To read a CSV file, we can use"
+},
+{
+"c": "h3",
+"t": "the read_csv() method:"
+}
+],
+"blank": false
+},
+{
+"p": 526,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 526,
+"pr": "494",
+"chars": 1876,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 527,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 527,
+"pr": "495",
+"chars": 2484,
+"code": 25,
+"heads": [],
+"blank": false
+},
+{
+"p": 528,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 528,
+"pr": "496",
+"chars": 1740,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 529,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 529,
+"pr": "497",
+"chars": 2049,
+"code": 19,
+"heads": [
+{
+"c": "h3",
+"t": "24.4\tData aggregation and manipulation"
+}
+],
+"blank": false
+},
+{
+"p": 530,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 530,
+"pr": "498",
+"chars": 1984,
+"code": 26,
+"heads": [
+{
+"c": "h3",
+"t": "498"
+},
+{
+"c": "h3",
+"t": "Chapter 24 Exploring data"
+},
+{
+"c": "h3",
+"t": "Clearly, it would be very useful to link revenue and team member activity. These two"
+},
+{
+"c": "h3",
+"t": "files are very simple, yet merging them with plain Python isn’t entirely trivial. Pandas"
+},
+{
+"c": "h3",
+"t": "has a function to merge two data frames:"
+},
+{
+"c": "h3",
+"t": "The merge function creates a new data frame by joining the two frames on the columns"
+}
+],
+"blank": false
+},
+{
+"p": 531,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 531,
+"pr": "499",
+"chars": 2277,
+"code": 27,
+"heads": [
+{
+"c": "h3",
+"t": "499"
+},
+{
+"c": "h3",
+"t": "Data aggregation and manipulation"
+},
+{
+"c": "h3",
+"t": "In this example, you select only rows in which the territory is equal to 3 but using"
+},
+{
+"c": "h3",
+"t": "exactly that expression, revenue.Territory==3, as the index for the data frame. From"
+},
+{
+"c": "h3",
+"t": "the point of view of plain Python, such use is nonsense and illegal, but for a pandas"
+},
+{
+"c": "h3",
+"t": "data frame, it works and makes for a much more concise expression."
+}
+],
+"blank": false
+},
+{
+"p": 532,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 532,
+"pr": "500",
+"chars": 1757,
+"code": 30,
+"heads": [
+{
+"c": "h3",
+"t": "500"
+},
+{
+"c": "h3",
+"t": "Chapter 24 Exploring data"
+},
+{
+"c": "h3",
+"t": "24.4.3\tGrouping and aggregation"
+},
+{
+"c": "h3",
+"t": "As you might expect, pandas has plenty of tools to summarize and aggregate data as"
+},
+{
+"c": "h3",
+"t": "well. In particular, getting the sum, mean, median, minimum, and maximum values"
+},
+{
+"c": "h3",
+"t": "from a column uses clearly named column methods:"
+}
+],
+"blank": false
+},
+{
+"p": 533,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 533,
+"pr": "501",
+"chars": 2117,
+"code": 8,
+"heads": [
+{
+"c": "h3",
+"t": "24.5\tPlotting data"
+}
+],
+"blank": false
+},
+{
+"p": 534,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 534,
+"pr": "502",
+"chars": 1621,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "24.6\tWhy you might not want to use pandas"
+},
+{
+"c": "h3",
+"t": "Summary"
+}
+],
+"blank": false
+},
+{
+"p": 535,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 535,
+"pr": "503",
+"chars": 898,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 536,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 536,
+"pr": "504",
+"chars": 1463,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Case study"
+}
+],
+"blank": false
+},
+{
+"p": 537,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 537,
+"pr": "505",
+"chars": 2110,
+"code": 26,
+"heads": [
+{
+"c": "h3",
+"t": "Downloading the data"
+}
+],
+"blank": false
+},
+{
+"p": 538,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 538,
+"pr": "506",
+"chars": 2249,
+"code": 36,
+"heads": [
+{
+"c": "h3",
+"t": "506"
+},
+{
+"c": "h3",
+"t": "Case study"
+},
+{
+"c": "h3",
+"t": "➥date]."
+},
+{
+"c": "h3",
+"t": "In particular, you’re interested in section II, which lists the contents:"
+},
+{
+"c": "h3",
+"t": "➥directory"
+},
+{
+"c": "h3",
+"t": "➥coordinates)"
+}
+],
+"blank": false
+},
+{
+"p": 539,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 539,
+"pr": "507",
+"chars": 2083,
+"code": 38,
+"heads": [
+{
+"c": "h3",
+"t": "507"
+},
+{
+"c": "h3",
+"t": "Downloading the data"
+},
+{
+"c": "h3",
+"t": "➥coordinates)"
+},
+{
+"c": "h3",
+"t": "➥inventory.txt')"
+},
+{
+"c": "h3",
+"t": "➥stations.txt')"
+},
+{
+"c": "h3",
+"t": "When you have those files, you can save them to your local disk so that you won’t need"
+}
+],
+"blank": false
+},
+{
+"p": 540,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 540,
+"pr": "508",
+"chars": 1770,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "508"
+},
+{
+"c": "h3",
+"t": "Case study"
+},
+{
+"c": "h3",
+"t": "If we look at section VII of the readme.txt file, we can see that the format of the inven\u0000"
+},
+{
+"c": "h3",
+"t": "tory file is"
+},
+{
+"c": "h3",
+"t": "These variables have the following definitions:"
+},
+{
+"c": "h3",
+"t": "➥stations.txt\""
+}
+],
+"blank": false
+},
+{
+"p": 541,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 541,
+"pr": "509",
+"chars": 2264,
+"code": 19,
+"heads": [
+{
+"c": "h3",
+"t": "Parsing the inventory data"
+}
+],
+"blank": false
+},
+{
+"p": 542,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 542,
+"pr": "510",
+"chars": 2521,
+"code": 25,
+"heads": [
+{
+"c": "h3",
+"t": "510"
+},
+{
+"c": "h3",
+"t": "Case study"
+},
+{
+"c": "h2",
+"t": "Selecting a station based on latitude and longitude"
+},
+{
+"c": "h3",
+"t": "Now that the inventory is loaded, you can use the latitude and longitude to find the"
+},
+{
+"c": "h3",
+"t": "stations closest to your location and then pick the one with the longest run of tempera\u0000"
+},
+{
+"c": "h3",
+"t": "tures based on start and end years. At even the first line of the data, you can see two"
+}
+],
+"blank": false
+},
+{
+"p": 543,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 543,
+"pr": "511",
+"chars": 2950,
+"code": 32,
+"heads": [
+{
+"c": "h3",
+"t": "511"
+},
+{
+"c": "h3",
+"t": "Selecting a station based on latitude and longitude"
+},
+{
+"c": "h3",
+"t": "That leaves the problem of selecting the station nearest your location. To do that,"
+},
+{
+"c": "h3",
+"t": "compare the latitude and longitude of the station inventories with those of your loca\u0000"
+},
+{
+"c": "h3",
+"t": "tion. There are various ways to get the latitude and longitude of any place, but probably"
+},
+{
+"c": "h3",
+"t": "the easiest way is to use an online mapping application or online search. (When I do"
+}
+],
+"blank": false
+},
+{
+"p": 544,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 544,
+"pr": "512",
+"chars": 2150,
+"code": 37,
+"heads": [
+{
+"c": "h3",
+"t": "512"
+},
+{
+"c": "h3",
+"t": "Case study"
+},
+{
+"c": "h2",
+"t": "Selecting a station and getting the station metadata"
+},
+{
+"c": "h3",
+"t": "As you look at the top 20 entries in your newly sorted list, it seems that the first station,"
+},
+{
+"c": "h3",
+"t": "USC00110338, is a good fit. It’s got both TMIN and TMAX and one of the longer series,"
+},
+{
+"c": "h3",
+"t": "starting in 1893 and running up through 2017, for more than 120 years’ worth of data."
+}
+],
+"blank": false
+},
+{
+"p": 545,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 545,
+"pr": "513",
+"chars": 2317,
+"code": 46,
+"heads": [
+{
+"c": "h3",
+"t": "513"
+},
+{
+"c": "h3",
+"t": "Selecting a station and getting the station metadata"
+}
+],
+"blank": false
+},
+{
+"p": 546,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 546,
+"pr": "514",
+"chars": 2160,
+"code": 18,
+"heads": [
+{
+"c": "h3",
+"t": "Fetching and parsing the actual weather data"
+}
+],
+"blank": false
+},
+{
+"p": 547,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 547,
+"pr": "515",
+"chars": 2094,
+"code": 28,
+"heads": [
+{
+"c": "h3",
+"t": "515"
+},
+{
+"c": "h3",
+"t": "Fetching and parsing the actual weather data"
+},
+{
+"c": "h3",
+"t": "➥process over without downloadng the file)"
+},
+{
+"c": "h3",
+"t": "➥6  -83  6  -33  6 -178  6 -150  6 -128  6 -172  6 -200  6 -189  6 -150"
+},
+{
+"c": "h3",
+"t": "➥6 -106  6  -61  6  -94  6  -33  6  -33  6  -33  6  -33  6    6  6  -33"
+},
+{
+"c": "h3",
+"t": "➥6  -78  6  -33  6   44  6  -89 I6  -22  6    6  6"
+}
+],
+"blank": false
+},
+{
+"p": 548,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 548,
+"pr": "516",
+"chars": 1699,
+"code": 34,
+"heads": [
+{
+"c": "h3",
+"t": "516"
+},
+{
+"c": "h3",
+"t": "Case study"
+},
+{
+"c": "h3",
+"t": "➥stations.txt\""
+},
+{
+"c": "h3",
+"t": "➥April,"
+},
+{
+"c": "h3",
+"t": "The key points you care about right now are that the station ID is the 11 characters of a"
+},
+{
+"c": "h3",
+"t": "row; the year is the next 4, the month the next 2, and the element the next 4 after that."
+}
+],
+"blank": false
+},
+{
+"p": 549,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 549,
+"pr": "517",
+"chars": 2433,
+"code": 19,
+"heads": [],
+"blank": false
+},
+{
+"p": 550,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 550,
+"pr": "518",
+"chars": 1834,
+"code": 23,
+"heads": [
+{
+"c": "h3",
+"t": "518"
+},
+{
+"c": "h3",
+"t": "Case study"
+},
+{
+"c": "h3",
+"t": "➥earlier and return"
+},
+{
+"c": "h3",
+"t": "If you test this function with the first line of your raw weather data, you get the follow\u0000"
+},
+{
+"c": "h3",
+"t": "ing result:"
+},
+{
+"c": "h3",
+"t": "So it looks like you have a function that will work to parse your data. If that func\u0000"
+}
+],
+"blank": false
+},
+{
+"p": 551,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 551,
+"pr": "519",
+"chars": 1666,
+"code": 30,
+"heads": [
+{
+"c": "h3",
+"t": "519"
+},
+{
+"c": "h3",
+"t": "Selecting and graphing data"
+},
+{
+"c": "h3",
+"t": "➥min, mean, count) values (?,?,?,?,?,?,?,?) \"\"\","
+},
+{
+"c": "h3",
+"t": "When you have the data stored, you could retrieve it from the database with code like"
+},
+{
+"c": "h3",
+"t": "the following, which fetches only the TMAX records:"
+},
+{
+"c": "h3",
+"t": "➥ month\"\"\")"
+}
+],
+"blank": false
+},
+{
+"p": 552,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 552,
+"pr": "520",
+"chars": 2278,
+"code": 16,
+"heads": [
+{
+"c": "h3",
+"t": "Using pandas to graph your data"
+}
+],
+"blank": false
+},
+{
+"p": 553,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 553,
+"pr": "521",
+"chars": 1626,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "appendix"
+},
+{
+"c": "h1",
+"t": "A guide to Python’s"
+},
+{
+"c": "h1",
+"t": "documentation"
+},
+{
+"c": "h3",
+"t": "A.1"
+},
+{
+"c": "h3",
+"t": "Accessing Python documentation on the web"
+}
+],
+"blank": false
+},
+{
+"p": 554,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 554,
+"pr": "522",
+"chars": 2859,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "A.2"
+},
+{
+"c": "h3",
+"t": "Best practices: How to become a Pythonista"
+}
+],
+"blank": false
+},
+{
+"p": 555,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 555,
+"pr": "523",
+"chars": 2832,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "A.3"
+},
+{
+"c": "h3",
+"t": "PEP 8: Style guide for Python code"
+}
+],
+"blank": false
+},
+{
+"p": 556,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 556,
+"pr": "524",
+"chars": 2427,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 557,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 557,
+"pr": "525",
+"chars": 2260,
+"code": 15,
+"heads": [],
+"blank": false
+},
+{
+"p": 558,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 558,
+"pr": "526",
+"chars": 1463,
+"code": 9,
+"heads": [],
+"blank": false
+},
+{
+"p": 559,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 559,
+"pr": "527",
+"chars": 814,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 560,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 560,
+"pr": "528",
+"chars": 854,
+"code": 21,
+"heads": [],
+"blank": false
+},
+{
+"p": 561,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 561,
+"pr": "529",
+"chars": 1917,
+"code": 12,
+"heads": [
+{
+"c": "h3",
+"t": "A.4"
+},
+{
+"c": "h3",
+"t": "Comments"
+}
+],
+"blank": false
+},
+{
+"p": 562,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 562,
+"pr": "530",
+"chars": 1858,
+"code": 4,
+"heads": [],
+"blank": false
+},
+{
+"p": 563,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 563,
+"pr": "531",
+"chars": 2221,
+"code": 3,
+"heads": [],
+"blank": false
+},
+{
+"p": 564,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 564,
+"pr": "532",
+"chars": 2434,
+"code": 1,
+"heads": [],
+"blank": false
+},
+{
+"p": 565,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 565,
+"pr": "533",
+"chars": 2697,
+"code": 2,
+"heads": [],
+"blank": false
+},
+{
+"p": 566,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 566,
+"pr": "534",
+"chars": 2556,
+"code": 2,
+"heads": [],
+"blank": false
+},
+{
+"p": 567,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 567,
+"pr": "535",
+"chars": 1982,
+"code": 17,
+"heads": [],
+"blank": false
+},
+{
+"p": 568,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 568,
+"pr": "536",
+"chars": 1169,
+"code": 13,
+"heads": [],
+"blank": false
+},
+{
+"p": 569,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 569,
+"pr": "537",
+"chars": 1814,
+"code": 4,
+"heads": [
+{
+"c": "h3",
+"t": "A.5"
+},
+{
+"c": "h3",
+"t": "The Zen of Python"
+}
+],
+"blank": false
+},
+{
+"p": 570,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 570,
+"pr": "538",
+"chars": 686,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 571,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 571,
+"pr": "539",
+"chars": 1082,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "index"
+}
+],
+"blank": false
+},
+{
+"p": 572,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 572,
+"pr": "540",
+"chars": 2015,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 573,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 573,
+"pr": "541",
+"chars": 2074,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 574,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 574,
+"pr": "542",
+"chars": 1936,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 575,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 575,
+"pr": "543",
+"chars": 1930,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 576,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 576,
+"pr": "544",
+"chars": 1970,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 577,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 577,
+"pr": "545",
+"chars": 1918,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 578,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 578,
+"pr": "546",
+"chars": 1951,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 579,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 579,
+"pr": "547",
+"chars": 2144,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 580,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 580,
+"pr": "548",
+"chars": 1962,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 581,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 581,
+"pr": "549",
+"chars": 2184,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 582,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 582,
+"pr": "550",
+"chars": 2126,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 583,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 583,
+"pr": "551",
+"chars": 1958,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 584,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 584,
+"pr": "552",
+"chars": 1499,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 585,
+"f": "the-quick-python-book-fourth-edition/the-quick-python-book-fourth-edition.pdf",
+"fp": 585,
+"pr": null,
+"chars": 2151,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "Naomi Ceder ●Foreword by Luciano Ramalho"
+},
+{
+"c": "h1",
+"t": "S"
+},
+{
+"c": "h3",
+"t": "The Quick Python Book, Fourth Edition teaches you the essential"
+},
+{
+"c": "h2",
+"t": "What’s Inside"
+},
+{
+"c": "h3",
+"t": "Naomi Ceder has been learning, teaching, and writing about"
+},
+{
+"c": "h1",
+"t": "The Quick Python BookFourth Edition"
+}
+],
+"blank": false
+}
+],
+"tocSource": "merged-per-file-with-offset"
+}

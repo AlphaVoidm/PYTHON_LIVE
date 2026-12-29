@@ -1,0 +1,4675 @@
+{
+"book": "B10",
+"title": "Introduction to Scientific Computing in Python (Johansson notes)",
+"pages": 177,
+"toc": [
+[
+1,
+"Introduction to scientific computing with Python",
+7
+],
+[
+2,
+"The role of computing in science",
+7
+],
+[
+3,
+"References",
+7
+],
+[
+2,
+"Requirements on scientific computing",
+8
+],
+[
+3,
+"Tools for managing source code",
+8
+],
+[
+2,
+"What is Python?",
+9
+],
+[
+2,
+"What makes python suitable for scientific computing?",
+9
+],
+[
+3,
+"The scientific python software stack",
+10
+],
+[
+3,
+"Python environments",
+10
+],
+[
+3,
+"Python interpreter",
+10
+],
+[
+3,
+"IPython",
+10
+],
+[
+3,
+"IPython notebook",
+10
+],
+[
+3,
+"Spyder",
+11
+],
+[
+2,
+"Versions of Python",
+11
+],
+[
+2,
+"Installation",
+11
+],
+[
+3,
+"Conda",
+11
+],
+[
+3,
+"Linux",
+11
+],
+[
+3,
+"MacOS X",
+12
+],
+[
+3,
+"Windows",
+12
+],
+[
+2,
+"Further reading",
+12
+],
+[
+2,
+"Python and module versions",
+12
+],
+[
+1,
+"Introduction to Python programming",
+14
+],
+[
+2,
+"Python program files",
+14
+],
+[
+3,
+"Example:",
+14
+],
+[
+3,
+"Character encoding",
+15
+],
+[
+2,
+"IPython notebooks",
+15
+],
+[
+2,
+"Modules",
+15
+],
+[
+3,
+"References",
+15
+],
+[
+3,
+"Looking at what a module contains, and its documentation",
+16
+],
+[
+2,
+"Variables and types",
+17
+],
+[
+3,
+"Symbol names",
+17
+],
+[
+3,
+"Assignment",
+17
+],
+[
+3,
+"Fundamental types",
+18
+],
+[
+3,
+"Type utility functions",
+19
+],
+[
+3,
+"Type casting",
+19
+],
+[
+2,
+"Operators and comparisons",
+20
+],
+[
+2,
+"Compound types: Strings, List and dictionaries",
+21
+],
+[
+3,
+"Strings",
+21
+],
+[
+3,
+"List",
+23
+],
+[
+3,
+"Tuples",
+26
+],
+[
+3,
+"Dictionaries",
+27
+],
+[
+2,
+"Control Flow",
+27
+],
+[
+3,
+"Conditional statements: if, elif, else",
+27
+],
+[
+2,
+"Loops",
+29
+],
+[
+3,
+"for loops:",
+29
+],
+[
+3,
+"List comprehensions: Creating lists using for loops:",
+30
+],
+[
+3,
+"while loops:",
+30
+],
+[
+2,
+"Functions",
+31
+],
+[
+3,
+"Default argument and keyword arguments",
+32
+],
+[
+3,
+"Unnamed functions (lambda function)",
+33
+],
+[
+2,
+"Classes",
+33
+],
+[
+2,
+"Modules",
+34
+],
+[
+2,
+"Exceptions",
+36
+],
+[
+2,
+"Further reading",
+38
+],
+[
+2,
+"Versions",
+38
+],
+[
+1,
+"Numpy - multidimensional data arrays",
+39
+],
+[
+2,
+"Introduction",
+39
+],
+[
+2,
+"Creating numpy arrays",
+39
+],
+[
+3,
+"From lists",
+39
+],
+[
+3,
+"Using array-generating functions",
+41
+],
+[
+2,
+"File I/O",
+43
+],
+[
+3,
+"Comma-separated values (CSV)",
+43
+],
+[
+3,
+"Numpy's native file format",
+44
+],
+[
+2,
+"More properties of the numpy arrays",
+45
+],
+[
+2,
+"Manipulating arrays",
+45
+],
+[
+3,
+"Indexing",
+45
+],
+[
+3,
+"Index slicing",
+46
+],
+[
+3,
+"Fancy indexing",
+47
+],
+[
+2,
+"Functions for extracting data from arrays and creating arrays",
+48
+],
+[
+3,
+"where",
+48
+],
+[
+3,
+"diag",
+49
+],
+[
+3,
+"take",
+49
+],
+[
+3,
+"choose",
+49
+],
+[
+2,
+"Linear algebra",
+49
+],
+[
+3,
+"Scalar-array operations",
+50
+],
+[
+3,
+"Element-wise array-array operations",
+50
+],
+[
+3,
+"Matrix algebra",
+51
+],
+[
+3,
+"Array/Matrix transformations",
+52
+],
+[
+3,
+"Matrix computations",
+53
+],
+[
+3,
+"Data processing",
+53
+],
+[
+3,
+"Computations on subsets of arrays",
+55
+],
+[
+3,
+"Calculations with higher-dimensional data",
+56
+],
+[
+2,
+"Reshaping, resizing and stacking arrays",
+57
+],
+[
+2,
+"Adding a new dimension: newaxis",
+58
+],
+[
+2,
+"Stacking and repeating arrays",
+58
+],
+[
+3,
+"tile and repeat",
+58
+],
+[
+3,
+"concatenate",
+58
+],
+[
+3,
+"hstack and vstack",
+59
+],
+[
+2,
+"Copy and ``deep copy''",
+59
+],
+[
+2,
+"Iterating over array elements",
+60
+],
+[
+2,
+"Vectorizing functions",
+61
+],
+[
+2,
+"Using arrays in conditions",
+62
+],
+[
+2,
+"Type casting",
+62
+],
+[
+2,
+"Further reading",
+63
+],
+[
+2,
+"Versions",
+63
+],
+[
+1,
+"SciPy - Library of scientific algorithms for Python",
+64
+],
+[
+2,
+"Introduction",
+64
+],
+[
+2,
+"Special functions",
+65
+],
+[
+2,
+"Integration",
+66
+],
+[
+3,
+"Numerical integration: quadrature",
+66
+],
+[
+2,
+"Ordinary differential equations (ODEs)",
+68
+],
+[
+2,
+"Fourier transform",
+73
+],
+[
+2,
+"Linear algebra",
+74
+],
+[
+3,
+"Linear equation systems",
+75
+],
+[
+3,
+"Eigenvalues and eigenvectors",
+75
+],
+[
+3,
+"Matrix operations",
+76
+],
+[
+3,
+"Sparse matrices",
+76
+],
+[
+2,
+"Optimization",
+78
+],
+[
+3,
+"Finding a minima",
+79
+],
+[
+3,
+"Finding a solution to a function",
+80
+],
+[
+2,
+"Interpolation",
+81
+],
+[
+2,
+"Statistics",
+82
+],
+[
+3,
+"Statistical tests",
+83
+],
+[
+2,
+"Further reading",
+84
+],
+[
+2,
+"Versions",
+84
+],
+[
+1,
+"matplotlib - 2D and 3D plotting in Python",
+85
+],
+[
+2,
+"Introduction",
+85
+],
+[
+2,
+"MATLAB-like API",
+86
+],
+[
+3,
+"Example",
+86
+],
+[
+2,
+"The matplotlib object-oriented API",
+87
+],
+[
+3,
+"Figure size, aspect ratio and DPI",
+92
+],
+[
+3,
+"Saving figures",
+93
+],
+[
+3,
+"Legends, labels and titles",
+93
+],
+[
+3,
+"Formatting text: LaTeX, fontsize, font family",
+95
+],
+[
+3,
+"Setting colors, linewidths, linetypes",
+98
+],
+[
+3,
+"Control over axis appearance",
+100
+],
+[
+3,
+"Placement of ticks and custom tick labels",
+101
+],
+[
+3,
+"Axis number and axis label spacing",
+103
+],
+[
+3,
+"Axis grid",
+105
+],
+[
+3,
+"Axis spines",
+106
+],
+[
+3,
+"Twin axes",
+106
+],
+[
+3,
+"Axes where x and y is zero",
+107
+],
+[
+3,
+"Other 2D plot styles",
+108
+],
+[
+3,
+"Text annotation",
+110
+],
+[
+3,
+"Figures with multiple subplots and insets",
+110
+],
+[
+3,
+"Colormap and contour figures",
+114
+],
+[
+2,
+"3D figures",
+117
+],
+[
+3,
+"Animations",
+120
+],
+[
+3,
+"Backends",
+122
+],
+[
+2,
+"Further reading",
+124
+],
+[
+2,
+"Versions",
+125
+],
+[
+1,
+"Sympy - Symbolic algebra in Python",
+126
+],
+[
+2,
+"Introduction",
+126
+],
+[
+2,
+"Symbolic variables",
+126
+],
+[
+3,
+"Complex numbers",
+127
+],
+[
+3,
+"Rational numbers",
+127
+],
+[
+2,
+"Numerical evaluation",
+128
+],
+[
+2,
+"Algebraic manipulations",
+129
+],
+[
+3,
+"Expand and factor",
+129
+],
+[
+3,
+"Simplify",
+130
+],
+[
+3,
+"apart and together",
+130
+],
+[
+2,
+"Calculus",
+130
+],
+[
+3,
+"Differentiation",
+131
+],
+[
+2,
+"Integration",
+131
+],
+[
+3,
+"Sums and products",
+131
+],
+[
+2,
+"Limits",
+132
+],
+[
+2,
+"Series",
+132
+],
+[
+2,
+"Linear algebra",
+133
+],
+[
+3,
+"Matrices",
+133
+],
+[
+2,
+"Solving equations",
+133
+],
+[
+2,
+"Further reading",
+134
+],
+[
+2,
+"Versions",
+134
+],
+[
+1,
+"Using Fortran and C code with Python",
+135
+],
+[
+2,
+"Fortran",
+135
+],
+[
+3,
+"F2PY",
+135
+],
+[
+3,
+"Example 0: scalar input, no output",
+135
+],
+[
+3,
+"Example 1: vector input and scalar output",
+137
+],
+[
+3,
+"Example 2: cummulative sum, vector input and vector output",
+141
+],
+[
+3,
+"Further reading",
+144
+],
+[
+2,
+"C",
+144
+],
+[
+2,
+"ctypes",
+144
+],
+[
+3,
+"Product function:",
+146
+],
+[
+3,
+"Cummulative sum:",
+146
+],
+[
+3,
+"Simple benchmark",
+146
+],
+[
+3,
+"Further reading",
+147
+],
+[
+2,
+"Cython",
+147
+],
+[
+3,
+"Cython in the IPython notebook",
+149
+],
+[
+3,
+"Further reading",
+149
+],
+[
+2,
+"Versions",
+149
+],
+[
+1,
+"Lecture 6B - Tools for high-performance computing applications",
+150
+],
+[
+2,
+"multiprocessing",
+150
+],
+[
+2,
+"IPython parallel",
+151
+],
+[
+3,
+"Further reading",
+154
+],
+[
+2,
+"MPI",
+154
+],
+[
+3,
+"Example 1",
+154
+],
+[
+3,
+"Example 2",
+155
+],
+[
+3,
+"Example 3: Matrix-vector multiplication",
+155
+],
+[
+3,
+"Example 4: Sum of the elements in a vector",
+156
+],
+[
+3,
+"Further reading",
+157
+],
+[
+2,
+"OpenMP",
+157
+],
+[
+3,
+"Example: matrix vector multiplication",
+158
+],
+[
+3,
+"Further reading",
+161
+],
+[
+2,
+"OpenCL",
+161
+],
+[
+3,
+"Further reading",
+163
+],
+[
+2,
+"Versions",
+163
+],
+[
+1,
+"Revision control software",
+164
+],
+[
+2,
+"There are two main purposes of RCS systems:",
+164
+],
+[
+2,
+"Basic principles and terminology for RCS systems",
+164
+],
+[
+3,
+"Some good RCS software",
+165
+],
+[
+2,
+"Installing git",
+165
+],
+[
+2,
+"Creating and cloning a repository",
+165
+],
+[
+2,
+"Status",
+166
+],
+[
+2,
+"Adding files and committing changes",
+166
+],
+[
+2,
+"Commiting changes",
+167
+],
+[
+2,
+"Removing files",
+168
+],
+[
+2,
+"Commit logs",
+169
+],
+[
+2,
+"Diffs",
+169
+],
+[
+2,
+"Discard changes in the working directory",
+170
+],
+[
+2,
+"Checking out old revisions",
+170
+],
+[
+2,
+"Tagging and branching",
+172
+],
+[
+3,
+"Tags",
+172
+],
+[
+2,
+"Branches",
+173
+],
+[
+2,
+"pulling and pushing changesets between repositories",
+175
+],
+[
+3,
+"pull",
+176
+],
+[
+3,
+"push",
+176
+],
+[
+2,
+"Hosted repositories",
+176
+],
+[
+2,
+"Graphical user interfaces",
+177
+],
+[
+2,
+"Further reading",
+177
+]
+],
+"index": [
+{
+"p": 1,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 1,
+"pr": null,
+"chars": 67,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 2,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 2,
+"pr": "1",
+"chars": 2481,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Contents"
+}
+],
+"blank": false
+},
+{
+"p": 3,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 3,
+"pr": "60",
+"chars": 3330,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 4,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 4,
+"pr": "60",
+"chars": 2939,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 5,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 5,
+"pr": "6",
+"chars": 3204,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 6,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 6,
+"pr": "5",
+"chars": 1589,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 7,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 7,
+"pr": "6",
+"chars": 2416,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter1"
+},
+{
+"c": "h1",
+"t": "Introductiontoscientiﬁccomputing"
+},
+{
+"c": "h1",
+"t": "withPython"
+},
+{
+"c": "h2",
+"t": "1.1"
+},
+{
+"c": "h2",
+"t": "Theroleofcomputinginscience"
+},
+{
+"c": "h3",
+"t": "1.1.1"
+}
+],
+"blank": false
+},
+{
+"p": 8,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 8,
+"pr": "7",
+"chars": 2211,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "1.2"
+},
+{
+"c": "h2",
+"t": "Requirementsonscientiﬁccomputing"
+},
+{
+"c": "h3",
+"t": "1.2.1"
+},
+{
+"c": "h3",
+"t": "Toolsformanagingsourcecode"
+}
+],
+"blank": false
+},
+{
+"p": 9,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 9,
+"pr": "8",
+"chars": 2095,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "1.3"
+},
+{
+"c": "h2",
+"t": "WhatisPython?"
+},
+{
+"c": "h2",
+"t": "1.4"
+},
+{
+"c": "h2",
+"t": "Whatmakespythonsuitableforscientiﬁccomputing?"
+}
+],
+"blank": false
+},
+{
+"p": 10,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 10,
+"pr": "9",
+"chars": 2526,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.4.1"
+},
+{
+"c": "h3",
+"t": "Thescientiﬁcpythonsoftwarestack"
+},
+{
+"c": "h3",
+"t": "1.4.2"
+},
+{
+"c": "h3",
+"t": "Pythonenvironments"
+},
+{
+"c": "h3",
+"t": "1.4.3"
+},
+{
+"c": "h3",
+"t": "Pythoninterpreter"
+}
+],
+"blank": false
+},
+{
+"p": 11,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 11,
+"pr": "10",
+"chars": 1702,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.4.6"
+},
+{
+"c": "h3",
+"t": "Spyder"
+},
+{
+"c": "h2",
+"t": "1.5"
+},
+{
+"c": "h2",
+"t": "VersionsofPython"
+},
+{
+"c": "h2",
+"t": "1.6"
+},
+{
+"c": "h2",
+"t": "Installation"
+}
+],
+"blank": false
+},
+{
+"p": 12,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 12,
+"pr": "11",
+"chars": 2391,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "1.6.3"
+},
+{
+"c": "h3",
+"t": "MacOSX"
+},
+{
+"c": "h3",
+"t": "1.6.4"
+},
+{
+"c": "h3",
+"t": "Windows"
+},
+{
+"c": "h2",
+"t": "1.7"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+}
+],
+"blank": false
+},
+{
+"p": 13,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 13,
+"pr": "12",
+"chars": 424,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 14,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 14,
+"pr": "13",
+"chars": 1081,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter2"
+},
+{
+"c": "h1",
+"t": "IntroductiontoPythonprogramming"
+},
+{
+"c": "h2",
+"t": "2.1"
+},
+{
+"c": "h2",
+"t": "Pythonprogramﬁles"
+},
+{
+"c": "h3",
+"t": "2.1.1"
+},
+{
+"c": "h3",
+"t": "Example:"
+}
+],
+"blank": false
+},
+{
+"p": 15,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 15,
+"pr": "14",
+"chars": 1433,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.1.2"
+},
+{
+"c": "h3",
+"t": "Characterencoding"
+},
+{
+"c": "h2",
+"t": "2.2"
+},
+{
+"c": "h2",
+"t": "IPythonnotebooks"
+},
+{
+"c": "h2",
+"t": "2.3"
+},
+{
+"c": "h2",
+"t": "Modules"
+}
+],
+"blank": false
+},
+{
+"p": 16,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 16,
+"pr": "15",
+"chars": 1243,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.3.2"
+},
+{
+"c": "h3",
+"t": "Lookingatwhatamodulecontains,anditsdocumentation"
+}
+],
+"blank": false
+},
+{
+"p": 17,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 17,
+"pr": "16",
+"chars": 1637,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.4"
+},
+{
+"c": "h2",
+"t": "Variablesandtypes"
+},
+{
+"c": "h3",
+"t": "2.4.1"
+},
+{
+"c": "h3",
+"t": "Symbolnames"
+},
+{
+"c": "h3",
+"t": "2.4.2"
+},
+{
+"c": "h3",
+"t": "Assignment"
+}
+],
+"blank": false
+},
+{
+"p": 18,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 18,
+"pr": "17",
+"chars": 761,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.4.3"
+},
+{
+"c": "h3",
+"t": "Fundamentaltypes"
+}
+],
+"blank": false
+},
+{
+"p": 19,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 19,
+"pr": "18",
+"chars": 684,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.4.4"
+},
+{
+"c": "h3",
+"t": "Typeutilityfunctions"
+},
+{
+"c": "h3",
+"t": "2.4.5"
+},
+{
+"c": "h3",
+"t": "Typecasting"
+}
+],
+"blank": false
+},
+{
+"p": 20,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 20,
+"pr": "19",
+"chars": 899,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.5"
+},
+{
+"c": "h2",
+"t": "Operatorsandcomparisons"
+}
+],
+"blank": false
+},
+{
+"p": 21,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 21,
+"pr": "20",
+"chars": 896,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.6"
+},
+{
+"c": "h2",
+"t": "Compoundtypes:Strings,Listanddictionaries"
+},
+{
+"c": "h3",
+"t": "2.6.1"
+},
+{
+"c": "h3",
+"t": "Strings"
+}
+],
+"blank": false
+},
+{
+"p": 22,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 22,
+"pr": "21",
+"chars": 1013,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 23,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 23,
+"pr": "22",
+"chars": 923,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.6.2"
+},
+{
+"c": "h3",
+"t": "List"
+}
+],
+"blank": false
+},
+{
+"p": 24,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 24,
+"pr": "23",
+"chars": 938,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 25,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 25,
+"pr": "24",
+"chars": 733,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 26,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 26,
+"pr": "25",
+"chars": 819,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.6.3"
+},
+{
+"c": "h3",
+"t": "Tuples"
+}
+],
+"blank": false
+},
+{
+"p": 27,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 27,
+"pr": "26",
+"chars": 1050,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.6.4"
+},
+{
+"c": "h3",
+"t": "Dictionaries"
+},
+{
+"c": "h2",
+"t": "2.7"
+},
+{
+"c": "h2",
+"t": "ControlFlow"
+},
+{
+"c": "h3",
+"t": "2.7.1"
+},
+{
+"c": "h3",
+"t": "Conditionalstatements:if,elif,else"
+}
+],
+"blank": false
+},
+{
+"p": 28,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 28,
+"pr": "27",
+"chars": 1147,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 29,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 29,
+"pr": "28",
+"chars": 790,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.8"
+},
+{
+"c": "h2",
+"t": "Loops"
+},
+{
+"c": "h3",
+"t": "2.8.1"
+},
+{
+"c": "h3",
+"t": "forloops:"
+}
+],
+"blank": false
+},
+{
+"p": 30,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 30,
+"pr": "0",
+"chars": 643,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.8.2"
+},
+{
+"c": "h3",
+"t": "Listcomprehensions:Creatinglistsusingforloops:"
+},
+{
+"c": "h3",
+"t": "2.8.3"
+},
+{
+"c": "h3",
+"t": "whileloops:"
+}
+],
+"blank": false
+},
+{
+"p": 31,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 31,
+"pr": "30",
+"chars": 868,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.9"
+},
+{
+"c": "h2",
+"t": "Functions"
+}
+],
+"blank": false
+},
+{
+"p": 32,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 32,
+"pr": "31",
+"chars": 1059,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.9.1"
+},
+{
+"c": "h3",
+"t": "Defaultargumentandkeywordarguments"
+}
+],
+"blank": false
+},
+{
+"p": 33,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 33,
+"pr": "32",
+"chars": 1432,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "2.9.2"
+},
+{
+"c": "h3",
+"t": "Unnamedfunctions(lambdafunction)"
+},
+{
+"c": "h2",
+"t": "2.10"
+},
+{
+"c": "h2",
+"t": "Classes"
+}
+],
+"blank": false
+},
+{
+"p": 34,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 34,
+"pr": "33",
+"chars": 1674,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.11"
+},
+{
+"c": "h2",
+"t": "Modules"
+}
+],
+"blank": false
+},
+{
+"p": 35,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 35,
+"pr": "34",
+"chars": 784,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 36,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 36,
+"pr": "35",
+"chars": 1041,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.12"
+},
+{
+"c": "h2",
+"t": "Exceptions"
+}
+],
+"blank": false
+},
+{
+"p": 37,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 37,
+"pr": "36",
+"chars": 1016,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 38,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 38,
+"pr": "37",
+"chars": 394,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "2.13"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "2.14"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 39,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 39,
+"pr": "v",
+"chars": 1228,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter3"
+},
+{
+"c": "h1",
+"t": "Numpy-multidimensionaldata"
+},
+{
+"c": "h1",
+"t": "arrays"
+},
+{
+"c": "h2",
+"t": "3.1"
+},
+{
+"c": "h2",
+"t": "Introduction"
+},
+{
+"c": "h2",
+"t": "3.2"
+}
+],
+"blank": false
+},
+{
+"p": 40,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 40,
+"pr": "39",
+"chars": 1473,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 41,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 41,
+"pr": "40",
+"chars": 1395,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.2.2"
+},
+{
+"c": "h3",
+"t": "Usingarray-generatingfunctions"
+}
+],
+"blank": false
+},
+{
+"p": 42,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 42,
+"pr": "41",
+"chars": 1490,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 43,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 43,
+"pr": "42",
+"chars": 883,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.3"
+},
+{
+"c": "h2",
+"t": "FileI/O"
+},
+{
+"c": "h3",
+"t": "3.3.1"
+},
+{
+"c": "h3",
+"t": "Comma-separatedvalues(CSV)"
+}
+],
+"blank": false
+},
+{
+"p": 44,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 44,
+"pr": "43",
+"chars": 1030,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.3.2"
+},
+{
+"c": "h3",
+"t": "Numpy’snativeﬁleformat"
+}
+],
+"blank": false
+},
+{
+"p": 45,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 45,
+"pr": "44",
+"chars": 994,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.4"
+},
+{
+"c": "h2",
+"t": "Morepropertiesofthenumpyarrays"
+},
+{
+"c": "h2",
+"t": "3.5"
+},
+{
+"c": "h2",
+"t": "Manipulatingarrays"
+},
+{
+"c": "h3",
+"t": "3.5.1"
+},
+{
+"c": "h3",
+"t": "Indexing"
+}
+],
+"blank": false
+},
+{
+"p": 46,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 46,
+"pr": "45",
+"chars": 1019,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.5.2"
+},
+{
+"c": "h3",
+"t": "Indexslicing"
+}
+],
+"blank": false
+},
+{
+"p": 47,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 47,
+"pr": "46",
+"chars": 934,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.5.3"
+},
+{
+"c": "h3",
+"t": "Fancyindexing"
+}
+],
+"blank": false
+},
+{
+"p": 48,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 48,
+"pr": "47",
+"chars": 1114,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.6"
+},
+{
+"c": "h2",
+"t": "Functionsforextractingdatafromarraysandcreatingarrays"
+},
+{
+"c": "h3",
+"t": "3.6.1"
+},
+{
+"c": "h3",
+"t": "where"
+}
+],
+"blank": false
+},
+{
+"p": 49,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 49,
+"pr": "48",
+"chars": 901,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.6.2"
+},
+{
+"c": "h3",
+"t": "diag"
+},
+{
+"c": "h3",
+"t": "3.6.3"
+},
+{
+"c": "h3",
+"t": "take"
+},
+{
+"c": "h3",
+"t": "3.6.4"
+},
+{
+"c": "h3",
+"t": "choose"
+}
+],
+"blank": false
+},
+{
+"p": 50,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 50,
+"pr": "49",
+"chars": 1005,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.7.1"
+},
+{
+"c": "h3",
+"t": "Scalar-arrayoperations"
+},
+{
+"c": "h3",
+"t": "3.7.2"
+},
+{
+"c": "h3",
+"t": "Element-wisearray-arrayoperations"
+}
+],
+"blank": false
+},
+{
+"p": 51,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 51,
+"pr": "50",
+"chars": 983,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.7.3"
+},
+{
+"c": "h3",
+"t": "Matrixalgebra"
+}
+],
+"blank": false
+},
+{
+"p": 52,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 52,
+"pr": "51",
+"chars": 1202,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.7.4"
+},
+{
+"c": "h3",
+"t": "Array/Matrixtransformations"
+}
+],
+"blank": false
+},
+{
+"p": 53,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 53,
+"pr": "52",
+"chars": 1134,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.7.5"
+},
+{
+"c": "h3",
+"t": "Matrixcomputations"
+},
+{
+"c": "h3",
+"t": "3.7.6"
+},
+{
+"c": "h3",
+"t": "Dataprocessing"
+}
+],
+"blank": false
+},
+{
+"p": 54,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 54,
+"pr": "53",
+"chars": 837,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 55,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 55,
+"pr": "54",
+"chars": 1129,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.7.7"
+},
+{
+"c": "h3",
+"t": "Computationsonsubsetsofarrays"
+}
+],
+"blank": false
+},
+{
+"p": 56,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 56,
+"pr": "55",
+"chars": 735,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.7.8"
+},
+{
+"c": "h3",
+"t": "Calculationswithhigher-dimensionaldata"
+}
+],
+"blank": false
+},
+{
+"p": 57,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 57,
+"pr": "56",
+"chars": 1214,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.8"
+},
+{
+"c": "h2",
+"t": "Reshaping,resizingandstackingarrays"
+}
+],
+"blank": false
+},
+{
+"p": 58,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 58,
+"pr": "57",
+"chars": 887,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.9"
+},
+{
+"c": "h2",
+"t": "Addinganewdimension:newaxis"
+},
+{
+"c": "h2",
+"t": "3.10"
+},
+{
+"c": "h2",
+"t": "Stackingandrepeatingarrays"
+},
+{
+"c": "h3",
+"t": "3.10.1"
+},
+{
+"c": "h3",
+"t": "tileandrepeat"
+}
+],
+"blank": false
+},
+{
+"p": 59,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 59,
+"pr": "58",
+"chars": 881,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "3.10.3"
+},
+{
+"c": "h3",
+"t": "hstackandvstack"
+},
+{
+"c": "h2",
+"t": "3.11"
+},
+{
+"c": "h2",
+"t": "Copyand“deepcopy”"
+}
+],
+"blank": false
+},
+{
+"p": 60,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 60,
+"pr": "m",
+"chars": 1099,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.12"
+},
+{
+"c": "h2",
+"t": "Iteratingoverarrayelements"
+}
+],
+"blank": false
+},
+{
+"p": 61,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 61,
+"pr": "60",
+"chars": 1364,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.13"
+},
+{
+"c": "h2",
+"t": "Vectorizingfunctions"
+}
+],
+"blank": false
+},
+{
+"p": 62,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 62,
+"pr": "61",
+"chars": 1090,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.14"
+},
+{
+"c": "h2",
+"t": "Usingarraysinconditions"
+},
+{
+"c": "h2",
+"t": "3.15"
+},
+{
+"c": "h2",
+"t": "Typecasting"
+}
+],
+"blank": false
+},
+{
+"p": 63,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 63,
+"pr": "62",
+"chars": 231,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "3.16"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "3.17"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 64,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 64,
+"pr": "63",
+"chars": 1369,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter4"
+},
+{
+"c": "h1",
+"t": "SciPy-Libraryofscientiﬁc"
+},
+{
+"c": "h1",
+"t": "algorithmsforPython"
+},
+{
+"c": "h2",
+"t": "4.1"
+},
+{
+"c": "h2",
+"t": "Introduction"
+}
+],
+"blank": false
+},
+{
+"p": 65,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 65,
+"pr": "64",
+"chars": 1028,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.2"
+},
+{
+"c": "h2",
+"t": "Specialfunctions"
+}
+],
+"blank": false
+},
+{
+"p": 66,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 66,
+"pr": "65",
+"chars": 745,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.3"
+},
+{
+"c": "h2",
+"t": "Integration"
+},
+{
+"c": "h3",
+"t": "4.3.1"
+},
+{
+"c": "h3",
+"t": "Numericalintegration:quadrature"
+}
+],
+"blank": false
+},
+{
+"p": 67,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 67,
+"pr": "66",
+"chars": 1033,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 68,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 68,
+"pr": "67",
+"chars": 2045,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.4"
+},
+{
+"c": "h2",
+"t": "Ordinarydiﬀerentialequations(ODEs)"
+}
+],
+"blank": false
+},
+{
+"p": 69,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 69,
+"pr": "6",
+"chars": 1010,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 70,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 70,
+"pr": "69",
+"chars": 454,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 71,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 71,
+"pr": "70",
+"chars": 231,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 72,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 72,
+"pr": "71",
+"chars": 1174,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 73,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 73,
+"pr": "72",
+"chars": 891,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.5"
+},
+{
+"c": "h2",
+"t": "Fouriertransform"
+}
+],
+"blank": false
+},
+{
+"p": 74,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 74,
+"pr": "73",
+"chars": 913,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.6"
+},
+{
+"c": "h2",
+"t": "Linearalgebra"
+}
+],
+"blank": false
+},
+{
+"p": 75,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 75,
+"pr": "74",
+"chars": 1008,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.6.1"
+},
+{
+"c": "h3",
+"t": "Linearequationsystems"
+},
+{
+"c": "h3",
+"t": "4.6.2"
+},
+{
+"c": "h3",
+"t": "Eigenvaluesandeigenvectors"
+}
+],
+"blank": false
+},
+{
+"p": 76,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 76,
+"pr": "75",
+"chars": 2061,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.6.3"
+},
+{
+"c": "h3",
+"t": "Matrixoperations"
+},
+{
+"c": "h3",
+"t": "4.6.4"
+},
+{
+"c": "h3",
+"t": "Sparsematrices"
+}
+],
+"blank": false
+},
+{
+"p": 77,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 77,
+"pr": "76",
+"chars": 1162,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 78,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 78,
+"pr": "77",
+"chars": 1065,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.7"
+},
+{
+"c": "h2",
+"t": "Optimization"
+}
+],
+"blank": false
+},
+{
+"p": 79,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 79,
+"pr": "78",
+"chars": 588,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.7.1"
+},
+{
+"c": "h3",
+"t": "Findingaminima"
+}
+],
+"blank": false
+},
+{
+"p": 80,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 80,
+"pr": "79",
+"chars": 859,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.7.2"
+},
+{
+"c": "h3",
+"t": "Findingasolutiontoafunction"
+}
+],
+"blank": false
+},
+{
+"p": 81,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 81,
+"pr": "80",
+"chars": 948,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.8"
+},
+{
+"c": "h2",
+"t": "Interpolation"
+}
+],
+"blank": false
+},
+{
+"p": 82,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 82,
+"pr": "81",
+"chars": 896,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.9"
+},
+{
+"c": "h2",
+"t": "Statistics"
+}
+],
+"blank": false
+},
+{
+"p": 83,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 83,
+"pr": "82",
+"chars": 715,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "4.9.1"
+},
+{
+"c": "h3",
+"t": "Statisticaltests"
+}
+],
+"blank": false
+},
+{
+"p": 84,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 84,
+"pr": "83",
+"chars": 850,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "4.10"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "4.11"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 85,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 85,
+"pr": "84",
+"chars": 1555,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter5"
+},
+{
+"c": "h1",
+"t": "matplotlib-2Dand3Dplottingin"
+},
+{
+"c": "h1",
+"t": "Python"
+},
+{
+"c": "h2",
+"t": "5.1"
+},
+{
+"c": "h2",
+"t": "Introduction"
+}
+],
+"blank": false
+},
+{
+"p": 86,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 86,
+"pr": "85",
+"chars": 667,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "5.2"
+},
+{
+"c": "h2",
+"t": "MATLAB-likeAPI"
+},
+{
+"c": "h3",
+"t": "5.2.1"
+},
+{
+"c": "h3",
+"t": "Example"
+}
+],
+"blank": false
+},
+{
+"p": 87,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 87,
+"pr": "86",
+"chars": 1163,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "5.3"
+},
+{
+"c": "h2",
+"t": "Thematplotlibobject-orientedAPI"
+}
+],
+"blank": false
+},
+{
+"p": 88,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 88,
+"pr": "87",
+"chars": 459,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 89,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 89,
+"pr": "88",
+"chars": 291,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 90,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 90,
+"pr": "89",
+"chars": 132,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 91,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 91,
+"pr": "90",
+"chars": 379,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 92,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 92,
+"pr": "91",
+"chars": 586,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.1"
+},
+{
+"c": "h3",
+"t": "Figuresize,aspectratioandDPI"
+}
+],
+"blank": false
+},
+{
+"p": 93,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 93,
+"pr": "92",
+"chars": 1521,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.2"
+},
+{
+"c": "h3",
+"t": "Savingﬁgures"
+},
+{
+"c": "h3",
+"t": "5.3.3"
+},
+{
+"c": "h3",
+"t": "Legends,labelsandtitles"
+}
+],
+"blank": false
+},
+{
+"p": 94,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 94,
+"pr": "93",
+"chars": 1009,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 95,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 95,
+"pr": "94",
+"chars": 1287,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.4"
+},
+{
+"c": "h3",
+"t": "Formattingtext:LaTeX,fontsize,fontfamily"
+}
+],
+"blank": false
+},
+{
+"p": 96,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 96,
+"pr": "95",
+"chars": 561,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 97,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 97,
+"pr": "96",
+"chars": 361,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 98,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 98,
+"pr": "97",
+"chars": 916,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.5"
+},
+{
+"c": "h3",
+"t": "Settingcolors,linewidths,linetypes"
+}
+],
+"blank": false
+},
+{
+"p": 99,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 99,
+"pr": "98",
+"chars": 1029,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 100,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 100,
+"pr": "99",
+"chars": 1105,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.6"
+},
+{
+"c": "h3",
+"t": "Controloveraxisappearance"
+}
+],
+"blank": false
+},
+{
+"p": 101,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 101,
+"pr": "100",
+"chars": 718,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.7"
+},
+{
+"c": "h3",
+"t": "Placementofticksandcustomticklabels"
+}
+],
+"blank": false
+},
+{
+"p": 102,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 102,
+"pr": "101",
+"chars": 1117,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 103,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 103,
+"pr": "102",
+"chars": 399,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.8"
+},
+{
+"c": "h3",
+"t": "Axisnumberandaxislabelspacing"
+}
+],
+"blank": false
+},
+{
+"p": 104,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 104,
+"pr": "103",
+"chars": 480,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 105,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 105,
+"pr": "104",
+"chars": 405,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.9"
+},
+{
+"c": "h3",
+"t": "Axisgrid"
+}
+],
+"blank": false
+},
+{
+"p": 106,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 106,
+"pr": "105",
+"chars": 844,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.10"
+},
+{
+"c": "h3",
+"t": "Axisspines"
+},
+{
+"c": "h3",
+"t": "5.3.11"
+},
+{
+"c": "h3",
+"t": "Twinaxes"
+}
+],
+"blank": false
+},
+{
+"p": 107,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 107,
+"pr": "106",
+"chars": 381,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.12"
+},
+{
+"c": "h3",
+"t": "Axeswherexandyiszero"
+}
+],
+"blank": false
+},
+{
+"p": 108,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 108,
+"pr": "107",
+"chars": 640,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.13"
+},
+{
+"c": "h3",
+"t": "Other2Dplotstyles"
+}
+],
+"blank": false
+},
+{
+"p": 109,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 109,
+"pr": "108",
+"chars": 459,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 110,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 110,
+"pr": "109",
+"chars": 535,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.14"
+},
+{
+"c": "h3",
+"t": "Textannotation"
+},
+{
+"c": "h3",
+"t": "5.3.15"
+},
+{
+"c": "h3",
+"t": "Figureswithmultiplesubplotsandinsets"
+}
+],
+"blank": false
+},
+{
+"p": 111,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 111,
+"pr": "110",
+"chars": 251,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 112,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 112,
+"pr": "111",
+"chars": 190,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 113,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 113,
+"pr": "112",
+"chars": 432,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 114,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 114,
+"pr": "113",
+"chars": 768,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.3.16"
+},
+{
+"c": "h3",
+"t": "Colormapandcontourﬁgures"
+}
+],
+"blank": false
+},
+{
+"p": 115,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 115,
+"pr": "114",
+"chars": 181,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 116,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 116,
+"pr": "115",
+"chars": 126,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 117,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 117,
+"pr": "116",
+"chars": 856,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "5.4"
+},
+{
+"c": "h2",
+"t": "3Dﬁgures"
+}
+],
+"blank": false
+},
+{
+"p": 118,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 118,
+"pr": "117",
+"chars": 465,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 119,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 119,
+"pr": "118",
+"chars": 418,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 120,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 120,
+"pr": "119",
+"chars": 1003,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.4.1"
+},
+{
+"c": "h3",
+"t": "Animations"
+}
+],
+"blank": false
+},
+{
+"p": 121,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 121,
+"pr": "120",
+"chars": 1539,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 122,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 122,
+"pr": "121",
+"chars": 1660,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "5.4.2"
+},
+{
+"c": "h3",
+"t": "Backends"
+}
+],
+"blank": false
+},
+{
+"p": 123,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 123,
+"pr": "122",
+"chars": 1298,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 124,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 124,
+"pr": "123",
+"chars": 925,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "5.5"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+}
+],
+"blank": false
+},
+{
+"p": 125,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 125,
+"pr": "124",
+"chars": 99,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "5.6"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 126,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 126,
+"pr": "125",
+"chars": 1485,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter6"
+},
+{
+"c": "h1",
+"t": "Sympy-SymbolicalgebrainPython"
+},
+{
+"c": "h2",
+"t": "6.1"
+},
+{
+"c": "h2",
+"t": "Introduction"
+},
+{
+"c": "h2",
+"t": "6.2"
+},
+{
+"c": "h2",
+"t": "Symbolicvariables"
+}
+],
+"blank": false
+},
+{
+"p": 127,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 127,
+"pr": "126",
+"chars": 604,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.2.1"
+},
+{
+"c": "h3",
+"t": "Complexnumbers"
+},
+{
+"c": "h3",
+"t": "6.2.2"
+},
+{
+"c": "h3",
+"t": "Rationalnumbers"
+}
+],
+"blank": false
+},
+{
+"p": 128,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 128,
+"pr": "127",
+"chars": 911,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "6.3"
+},
+{
+"c": "h2",
+"t": "Numericalevaluation"
+}
+],
+"blank": false
+},
+{
+"p": 129,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 129,
+"pr": "128",
+"chars": 1741,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "6.4"
+},
+{
+"c": "h2",
+"t": "Algebraicmanipulations"
+},
+{
+"c": "h3",
+"t": "6.4.1"
+},
+{
+"c": "h3",
+"t": "Expandandfactor"
+}
+],
+"blank": false
+},
+{
+"p": 130,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 130,
+"pr": "129",
+"chars": 862,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.4.2"
+},
+{
+"c": "h3",
+"t": "Simplify"
+},
+{
+"c": "h3",
+"t": "6.4.3"
+},
+{
+"c": "h3",
+"t": "apartandtogether"
+},
+{
+"c": "h2",
+"t": "6.5"
+},
+{
+"c": "h2",
+"t": "Calculus"
+}
+],
+"blank": false
+},
+{
+"p": 131,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 131,
+"pr": "130",
+"chars": 1069,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "6.5.1"
+},
+{
+"c": "h3",
+"t": "Diﬀerentiation"
+},
+{
+"c": "h2",
+"t": "6.6"
+},
+{
+"c": "h2",
+"t": "Integration"
+},
+{
+"c": "h3",
+"t": "6.6.1"
+},
+{
+"c": "h3",
+"t": "Sumsandproducts"
+}
+],
+"blank": false
+},
+{
+"p": 132,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 132,
+"pr": "131",
+"chars": 1163,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "6.7"
+},
+{
+"c": "h2",
+"t": "Limits"
+},
+{
+"c": "h2",
+"t": "6.8"
+},
+{
+"c": "h2",
+"t": "Series"
+}
+],
+"blank": false
+},
+{
+"p": 133,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 133,
+"pr": "132",
+"chars": 946,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "6.9"
+},
+{
+"c": "h2",
+"t": "Linearalgebra"
+},
+{
+"c": "h3",
+"t": "6.9.1"
+},
+{
+"c": "h3",
+"t": "Matrices"
+},
+{
+"c": "h2",
+"t": "6.10"
+},
+{
+"c": "h2",
+"t": "Solvingequations"
+}
+],
+"blank": false
+},
+{
+"p": 134,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 134,
+"pr": "133",
+"chars": 300,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "6.11"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "6.12"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 135,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 135,
+"pr": "134",
+"chars": 1312,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter7"
+},
+{
+"c": "h1",
+"t": "UsingFortranandCcodewith"
+},
+{
+"c": "h1",
+"t": "Python"
+},
+{
+"c": "h2",
+"t": "7.1"
+},
+{
+"c": "h2",
+"t": "Fortran"
+},
+{
+"c": "h3",
+"t": "7.1.1"
+}
+],
+"blank": false
+},
+{
+"p": 136,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 136,
+"pr": "135",
+"chars": 1838,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 137,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 137,
+"pr": "136",
+"chars": 2032,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.1.3"
+},
+{
+"c": "h3",
+"t": "Example1:vectorinputandscalaroutput"
+}
+],
+"blank": false
+},
+{
+"p": 138,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 138,
+"pr": "137",
+"chars": 1147,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 139,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 139,
+"pr": "138",
+"chars": 1796,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 140,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 140,
+"pr": "139",
+"chars": 2088,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 141,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 141,
+"pr": "140",
+"chars": 1089,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.1.4"
+},
+{
+"c": "h3",
+"t": "Example2:cummulativesum,vectorinputandvectoroutput"
+}
+],
+"blank": false
+},
+{
+"p": 142,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 142,
+"pr": "141",
+"chars": 1583,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 143,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 143,
+"pr": "142",
+"chars": 2404,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 144,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 144,
+"pr": "143",
+"chars": 756,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.1.5"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "7.2"
+},
+{
+"c": "h2",
+"t": "C"
+},
+{
+"c": "h2",
+"t": "7.3"
+},
+{
+"c": "h2",
+"t": "ctypes"
+}
+],
+"blank": false
+},
+{
+"p": 145,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 145,
+"pr": "144",
+"chars": 1224,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 146,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 146,
+"pr": "145",
+"chars": 767,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.3.1"
+},
+{
+"c": "h3",
+"t": "Productfunction:"
+},
+{
+"c": "h3",
+"t": "7.3.2"
+},
+{
+"c": "h3",
+"t": "Cummulativesum:"
+},
+{
+"c": "h3",
+"t": "7.3.3"
+},
+{
+"c": "h3",
+"t": "Simplebenchmark"
+}
+],
+"blank": false
+},
+{
+"p": 147,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 147,
+"pr": "146",
+"chars": 1141,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.3.4"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "7.4"
+},
+{
+"c": "h2",
+"t": "Cython"
+}
+],
+"blank": false
+},
+{
+"p": 148,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 148,
+"pr": "147",
+"chars": 1462,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 149,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 149,
+"pr": "148",
+"chars": 880,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "7.4.1"
+},
+{
+"c": "h3",
+"t": "CythonintheIPythonnotebook"
+},
+{
+"c": "h3",
+"t": "7.4.2"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "7.5"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 150,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 150,
+"pr": "149",
+"chars": 778,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter8"
+},
+{
+"c": "h1",
+"t": "Lecture6B-Toolsfor"
+},
+{
+"c": "h1",
+"t": "high-performancecomputing"
+},
+{
+"c": "h1",
+"t": "applications"
+},
+{
+"c": "h2",
+"t": "8.1"
+},
+{
+"c": "h2",
+"t": "multiprocessing"
+}
+],
+"blank": false
+},
+{
+"p": 151,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 151,
+"pr": "150",
+"chars": 1542,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "8.2"
+},
+{
+"c": "h2",
+"t": "IPythonparallel"
+}
+],
+"blank": false
+},
+{
+"p": 152,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 152,
+"pr": "151",
+"chars": 1473,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 153,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 153,
+"pr": "152",
+"chars": 1258,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 154,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 154,
+"pr": "153",
+"chars": 1057,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.2.1"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "8.3"
+},
+{
+"c": "h2",
+"t": "MPI"
+},
+{
+"c": "h3",
+"t": "8.3.1"
+},
+{
+"c": "h3",
+"t": "Example1"
+}
+],
+"blank": false
+},
+{
+"p": 155,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 155,
+"pr": "154",
+"chars": 1065,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3.2"
+},
+{
+"c": "h3",
+"t": "Example2"
+},
+{
+"c": "h3",
+"t": "8.3.3"
+},
+{
+"c": "h3",
+"t": "Example3:Matrix-vectormultiplication"
+}
+],
+"blank": false
+},
+{
+"p": 156,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 156,
+"pr": "155",
+"chars": 1083,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3.4"
+},
+{
+"c": "h3",
+"t": "Example4:Sumoftheelementsinavector"
+}
+],
+"blank": false
+},
+{
+"p": 157,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 157,
+"pr": "156",
+"chars": 1410,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.3.5"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "8.4"
+},
+{
+"c": "h2",
+"t": "OpenMP"
+}
+],
+"blank": false
+},
+{
+"p": 158,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 158,
+"pr": "157",
+"chars": 1101,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.4.1"
+},
+{
+"c": "h3",
+"t": "Example:matrixvectormultiplication"
+}
+],
+"blank": false
+},
+{
+"p": 159,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 159,
+"pr": "158",
+"chars": 1131,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 160,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 160,
+"pr": "159",
+"chars": 1240,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 161,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 161,
+"pr": "160",
+"chars": 897,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.4.2"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "8.5"
+},
+{
+"c": "h2",
+"t": "OpenCL"
+}
+],
+"blank": false
+},
+{
+"p": 162,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 162,
+"pr": "161",
+"chars": 1116,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 163,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 163,
+"pr": "162",
+"chars": 1008,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "8.5.1"
+},
+{
+"c": "h3",
+"t": "Furtherreading"
+},
+{
+"c": "h2",
+"t": "8.6"
+},
+{
+"c": "h2",
+"t": "Versions"
+}
+],
+"blank": false
+},
+{
+"p": 164,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 164,
+"pr": "163",
+"chars": 1874,
+"code": 0,
+"heads": [
+{
+"c": "h1",
+"t": "Chapter9"
+},
+{
+"c": "h1",
+"t": "Revisioncontrolsoftware"
+},
+{
+"c": "h2",
+"t": "9.1"
+},
+{
+"c": "h2",
+"t": "TherearetwomainpurposesofRCSsystems:"
+},
+{
+"c": "h2",
+"t": "9.2"
+},
+{
+"c": "h2",
+"t": "BasicprinciplesandterminologyforRCSsystems"
+}
+],
+"blank": false
+},
+{
+"p": 165,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 165,
+"pr": "164",
+"chars": 1616,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.2.1"
+},
+{
+"c": "h3",
+"t": "SomegoodRCSsoftware"
+},
+{
+"c": "h2",
+"t": "9.3"
+},
+{
+"c": "h2",
+"t": "Installinggit"
+},
+{
+"c": "h2",
+"t": "9.4"
+},
+{
+"c": "h2",
+"t": "Creatingandcloningarepository"
+}
+],
+"blank": false
+},
+{
+"p": 166,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 166,
+"pr": "165",
+"chars": 1102,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.5"
+},
+{
+"c": "h2",
+"t": "Status"
+},
+{
+"c": "h2",
+"t": "9.6"
+},
+{
+"c": "h2",
+"t": "Addingﬁlesandcommittingchanges"
+}
+],
+"blank": false
+},
+{
+"p": 167,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 167,
+"pr": "166",
+"chars": 1167,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.7"
+},
+{
+"c": "h2",
+"t": "Commitingchanges"
+}
+],
+"blank": false
+},
+{
+"p": 168,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 168,
+"pr": "167",
+"chars": 919,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.8"
+},
+{
+"c": "h2",
+"t": "Removingﬁles"
+}
+],
+"blank": false
+},
+{
+"p": 169,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 169,
+"pr": "168",
+"chars": 1454,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.9"
+},
+{
+"c": "h2",
+"t": "Commitlogs"
+},
+{
+"c": "h2",
+"t": "9.10"
+},
+{
+"c": "h2",
+"t": "Diﬀs"
+}
+],
+"blank": false
+},
+{
+"p": 170,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 170,
+"pr": "169",
+"chars": 1139,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.11"
+},
+{
+"c": "h2",
+"t": "Discardchangesintheworkingdirectory"
+},
+{
+"c": "h2",
+"t": "9.12"
+},
+{
+"c": "h2",
+"t": "Checkingoutoldrevisions"
+}
+],
+"blank": false
+},
+{
+"p": 171,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 171,
+"pr": "170",
+"chars": 1374,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 172,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 172,
+"pr": "171",
+"chars": 1227,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.13"
+},
+{
+"c": "h2",
+"t": "Taggingandbranching"
+},
+{
+"c": "h3",
+"t": "9.13.1"
+},
+{
+"c": "h3",
+"t": "Tags"
+}
+],
+"blank": false
+},
+{
+"p": 173,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 173,
+"pr": "172",
+"chars": 1386,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.14"
+},
+{
+"c": "h2",
+"t": "Branches"
+}
+],
+"blank": false
+},
+{
+"p": 174,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 174,
+"pr": "173",
+"chars": 781,
+"code": 0,
+"heads": [],
+"blank": false
+},
+{
+"p": 175,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 175,
+"pr": "174",
+"chars": 1007,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.15"
+},
+{
+"c": "h2",
+"t": "pullingandpushingchangesetsbetweenrepositories"
+}
+],
+"blank": false
+},
+{
+"p": 176,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 176,
+"pr": "175",
+"chars": 1750,
+"code": 0,
+"heads": [
+{
+"c": "h3",
+"t": "9.15.1"
+},
+{
+"c": "h3",
+"t": "pull"
+},
+{
+"c": "h3",
+"t": "9.15.2"
+},
+{
+"c": "h3",
+"t": "push"
+},
+{
+"c": "h2",
+"t": "9.16"
+},
+{
+"c": "h2",
+"t": "Hostedrepositories"
+}
+],
+"blank": false
+},
+{
+"p": 177,
+"f": "Scientific-Computing-with-Python/Scientific-Computing-with-Python.pdf",
+"fp": 177,
+"pr": "176",
+"chars": 344,
+"code": 0,
+"heads": [
+{
+"c": "h2",
+"t": "9.17"
+},
+{
+"c": "h2",
+"t": "Graphicaluserinterfaces"
+},
+{
+"c": "h2",
+"t": "9.18"
+},
+{
+"c": "h2",
+"t": "Furtherreading"
+}
+],
+"blank": false
+}
+],
+"tocSource": "merged-per-file-with-offset"
+}
