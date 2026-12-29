@@ -268,40 +268,76 @@ print("guard demo:", __name__ == "__main__")`}
 
 ## Debugging challenge
 
-The script works when run directly and explodes when imported by the test suite. Predict the
-traceback.
+A test suite that imports this module "just stops" with no traceback. Predict the exact failure.
 
 ```python
+# expected-error — SystemExit
 import sys
+from pathlib import Path
 
 
-def main():
-    print("doing work")
-    sys.exit(0)          # exits the INTERPRETER, even when imported
+def load_config(path):
+    if not Path(path).exists():
+        sys.exit(f"config missing: {path}")     # exits the INTERPRETER with status 1
+    return {"path": str(path)}
 
 
-try:
-    main()               # no __main__ guard: this runs on import
-except SystemExit as exit_signal:
-    print("SystemExit caught by the caller, status:", exit_signal.code)
-
-
-def main_returns_status():
-    print("doing work for real")
-    return 0             # a library returns a status instead of exiting
-
-
-if __name__ == "__main__":
-    raise SystemExit(main_returns_status())
-print("imported cleanly: no exit, no work")
+print(load_config("does-not-exist.toml"))
+print("unreachable: the interpreter already exited")
 ```
 
+`SystemExit` is not a normal error: `sys.exit("message")` prints the message to stderr and terminates
+the process with status 1, so an importer never regains control — `pytest` sees a dead worker, not a
+failure. Notice there is no `if __name__ == "__main__"` anywhere: the module *is* the program.
 
-Run that file and the process ends inside `main()`; import it and the same thing happens, which
-is why a test suite importing the module "just stops". The fix is two changes, both shown above:
-`main()` returns a status instead of calling `sys.exit`, and only the `__main__` branch converts
-that status into an exit code. A library that calls `sys.exit` cannot be tested, imported, or
-reused.
+The fix is two-part, and both parts matter:
+
+```python
+import pathlib
+import tempfile
+from pathlib import Path
+
+
+class ConfigMissing(Exception):
+    """A library-level error: something the caller can handle."""
+
+
+def load_config(path):
+    if not Path(path).exists():
+        raise ConfigMissing(f"config missing: {path}")
+    return {"path": str(path)}
+
+
+def main(argv=None) -> int:
+    try:
+        config = load_config("does-not-exist.toml")
+    except ConfigMissing as err:
+        print("reported:", err)
+        return 1                      # a status, not a process exit
+    print("loaded:", config)
+    return 0
+
+
+print("main() returns:", main())
+
+with tempfile.TemporaryDirectory() as tmp:
+    good = pathlib.Path(tmp) / "app.toml"
+    good.write_text("debug = false\n", encoding="utf-8")
+    print("loads when present:", load_config(good))
+```
+
+The script footer stays outside the logic — written once per program:
+
+```text
+if __name__ == "__main__":
+    raise SystemExit(main())
+```
+
+That is the whole reason the guard exists: a library raises and returns, and only the `__main__`
+branch converts a status into a process exit code.
+
+A library raises; only the `__main__` guard converts a status into an exit code. That is the whole
+reason the guard exists.
 
 ## Common mistakes
 

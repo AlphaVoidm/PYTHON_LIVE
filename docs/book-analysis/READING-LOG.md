@@ -44,3 +44,33 @@ book's outline so the map has no holes.
 * The topic tags are keyword evidence, not a semantic understanding of the page:
   they are used for navigation and for lesson source maps, and every one of them
   points at a page a reader can open and check.
+
+## Enhancement sweep (Round 46–47)
+
+Every one of the 36 lessons was re-written against freshly re-read pages, not from
+memory: the earlier draft of a lesson was replaced, and each new lesson carries the
+same five parts — a page-cited *Verified insights* table (`Where it is stated` with
+book + PDF page), runnable examples, a `<CodeLab>` lab, a debugging challenge whose
+exact exception is asserted by the verifier, and a *Sources & verification notes*
+list that names the pages behind each claim.
+
+| module | lessons | pages re-read for the rewrite |
+|---|---|---|
+| 01 the machine model | 01-1, 01-2, 01-3 | B9 pp. 82–84, 112, 228–236, 576–577; B2 pp. 330–338, 353; B5 pp. 157–158, 244; B7 pp. 556–557; B1 pp. 37, 44 |
+| 02 values | 02-1, 02-2, 02-3 | B9 pp. 186–198, 214, 223, 243, 257–262, 290, 356–357, 433–436, 1222–1262; B6 p. 24; B5 pp. 178–179, 373; B2 pp. 35, 536; B7 pp. 67–68 |
+| 03 collections | 03-1..03-3 | B9 pp. 298–333; B2 pp. 150, 420; B5 pp. 108, 157 |
+| 04 control flow | 04-1..04-3 | B5 pp. 167–183; B9 pp. 400–651; B2 p. 325 |
+| 05 functions | 05-1..05-3 | B3 pp. 116–122; B9 pp. 460–545; B4 p. 596; B5 p. 108 |
+| 06 errors | 06-1..06-3 | B9 pp. 1138–1183; B5 p. 313; B4 pp. 596–604; B3 p. 406; B9 p. 136 |
+| 07 files | 07-1..07-3 | B4 pp. 160–161, 343; B9 pp. 1254–1255; B7 p. 247; B5 pp. 264, 278 |
+| 08 modules | 08-1..08-3 | B4 pp. 415–439; B5 pp. 437–438; B9 pp. 690–760 |
+| 09 OOP | 09-1..09-3 | B2 Ch. 1/5; B9 pp. 700–760; B4 pp. 320–340 |
+| 10 iteration | 10-1, 10-2, 10-3 | B2 Ch. 17 pp. 876–895; B3 Item 36 pp. 141–167, index p. 463; B4 Ch. 4, Ch. 9 |
+| 11 quality | 11-1..11-3 | B3 Item 79 p. 398; B4 pp. 584, 604–614; B1 Ch. 11 p. 250; B2 pp. 392, 406, 447; B9 Ch. 21 pp. 690–720 |
+| 12 capstone | 12-1..12-3 | B4 Recipes 13.2–13.4 pp. 559–562; B7 Ch. 6 p. 188, Ch. 7 pp. 207–224; B2 pp. 1032–1188; B3 Items 53, 61–64, 70; B10 p. 40; B6 p. 451; B5 pp. 373–379, 522 |
+
+Verification state after the sweep: **406/406 executable blocks** pass on CPython
+3.11.2 (`scripts/verify-lessons.py`), one block is skipped because pandas is not
+installed in the sandbox (its standard-library twin runs), `tsc --noEmit` is clean,
+vitest 9/9, and `npm run build` compiles all routes. Every lesson's challenge block
+is asserted to raise the exception named in its `# expected-error` marker.
