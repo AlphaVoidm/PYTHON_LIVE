@@ -1,29 +1,460 @@
-# Designing a real CLI data pipeline
+# Capstone I — designing a real CLI data pipeline
 
-The capstone brings every module together: structured dataclasses (`M09`), lazy generators (`M10`), strict boundary validation (`M06`), CSV/JSON I/O (`M07`), clean package layout (`M08`), and automated tests (`M11`).
+Everything from Modules 01–11 now has to hold together in one program that a stranger can run.
+That imposes a shape: a thin **shell** (argument parsing, file handles, `print`), a pure
+**core** (transform records), and a small **boundary layer** (parsing and validating rows).
+The books converge on the same advice from three directions — `B4` Recipe 13.3 ("Parsing
+Command-Line Options", PDF pp. 559–562) for the shell, `B7` Ch. 6 (PDF p. 188) for the minimal
+`sys.argv` version, and `B2` pp. 1066 / `B3` Item 79 for "keep the logic testable".
 
 <BigIdea>
-  Keep pure business logic separated from I/O (files, network, `input()`/`print()`). Pure functions are trivial to test, reuse, and reason about.
+A pipeline is <em>composition of pure steps around impure edges</em>. Read once at the start,
+transform in the middle, write once at the end — and let every function in the middle take and
+return ordinary data, so tests never have to touch a file.
 </BigIdea>
 
-```python
-# check: m12-1-pipeline
-from dataclasses import dataclass
+## Verified insights from the ten books
 
-@dataclass(frozen=True)
+| Insight | Where it is stated | Why it matters for the capstone |
+|---|---|---|
+| `argparse.ArgumentParser` + `add_argument(dest=..., metavar=..., action=...)`: `store`, `append`, `store_true`, `nargs='*'` | `B4` Recipe 13.3, PDF pp. 559–561 | The whole CLI surface, in five lines |
+| `append` collects repeats into a list; `store_true` makes a Boolean flag; `nargs='*'` collects leftovers | `B4` p. 560 | `-p spam --pat=eggs` → `['spam','eggs']` |
+| Missing required option → usage message and exit **2**; `-h` prints help and exits 0 | `B4` p. 560 | Free, consistent error handling |
+| `raise SystemExit(1)` can carry the message: `SystemExit('It failed!')` prints it to stderr | `B4` Recipe 13.2, PDF p. 559 | Exit codes without `sys.stderr.write` |
+| Prefer `argparse` over hand-parsed `sys.argv`, `getopt`, and the deprecated `optparse` | `B4` p. 562 | Don't reimplement the parser |
+| Minimal scripts do check `len(sys.argv) < 2` then print a usage line and `sys.exit()` | `B7` Ch. 6, PDF p. 188 | The zero-dependency fallback |
+| `getpass.getpass()` reads a secret without echoing it | `B4` Recipe 13.4, PDF p. 562 | Never put a token in argv |
+| Interactive prompting (`input()`, `input('\n> ')` loop) belongs at the edge, not the core | `B5` Ch. 11, PDF p. 237; `B7` Ch. 6 | Keeps functions testable |
+
+## Layer 0 — the records
+
+```python
+from dataclasses import dataclass, field
+from datetime import date
+
+
+@dataclass(frozen=True, slots=True)
 class Sale:
     item: str
     qty: int
     unit_price: float
+    sold_on: date = field(default=date(2026, 1, 1))
 
-def summarize_sales(sales: list[Sale]) -> dict[str, float]:
-    totals: dict[str, float] = {}
-    for sale in sales:
-        totals[sale.item] = totals.get(sale.item, 0.0) + sale.qty * sale.unit_price
-    return totals
+    @property
+    def total(self) -> float:
+        return round(self.qty * self.unit_price, 2)
 
-sample = [Sale("book", 2, 15.0), Sale("pen", 3, 2.0), Sale("book", 1, 15.0)]
-out = summarize_sales(sample)
-assert out == {"book": 45.0, "pen": 6.0}
-print(out)
+
+@dataclass(frozen=True)
+class ItemReport:
+    item: str
+    units: int
+    revenue: float
+
+
+s = Sale("widget", 3, 9.99)
+print(s)
+print("total:", s.total)
+try:
+    s.qty = 4
+except Exception as err:
+    print(type(err).__name__, "->", err)
 ```
+
+`frozen=True` gives value equality and hashing; `slots=True` blocks accidental attribute
+invention. `Sale` is a *record*, so it can be logged, compared, and passed between layers.
+
+## Layer 1 — the boundary: parse, validate, never guess
+
+```python
+import csv
+import io
+
+RAW = io.StringIO("item,qty,unit_price\nwidget,3,9.99\ngadget,1,24.5\nwidget,2,9.99\nbad,oops,1.0\n")
+
+
+class RowError(ValueError):
+    """A single row failed validation; the pipeline reports and continues."""
+
+
+def parse_row(row: dict[str, str], line_no: int) -> tuple[str, int, float]:
+    try:
+        item = row["item"].strip()
+        qty = int(row["qty"])
+        price = float(row["unit_price"])
+    except (KeyError, AttributeError, ValueError) as err:
+        raise RowError(f"line {line_no}: bad row {row!r}") from err
+    if not item:
+        raise RowError(f"line {line_no}: empty item name")
+    if qty <= 0 or price < 0:
+        raise RowError(f"line {line_no}: qty/price out of range")
+    return item, qty, price
+
+
+def read_rows(stream) -> tuple[list[tuple[str, int, float]], list[str]]:
+    good, errors = [], []
+    reader = csv.DictReader(stream)
+    for line_no, row in enumerate(reader, start=2):   # header is line 1
+        try:
+            good.append(parse_row(row, line_no))
+        except RowError as err:
+            errors.append(str(err))
+    return good, errors
+
+
+rows, problems = read_rows(RAW)
+print("valid rows:", rows)
+print("problems:", problems)
+```
+
+The `from err` clause keeps the original exception attached (`__cause__`), which is what makes a
+traceback readable when a real file misbehaves. Note the shape: **errors are values**, not
+exceptions escaping to the top level — a batch job should finish the rest of the file.
+
+## Layer 2 — the core: pure transformation
+
+```python
+from collections import defaultdict
+
+
+class ItemReport:
+    __slots__ = ("item", "units", "revenue")
+
+    def __init__(self, item, units=0, revenue=0.0):
+        self.item, self.units, self.revenue = item, units, revenue
+
+    def __repr__(self):
+        return f"ItemReport({self.item!r}, units={self.units}, revenue={self.revenue:.2f})"
+
+
+def summarise(rows) -> list[ItemReport]:
+    """Pure: rows in, sorted reports out. No I/O, no globals, no printing."""
+    buckets: dict[str, ItemReport] = {}
+    for item, qty, price in rows:
+        rep = buckets.setdefault(item, ItemReport(item))
+        rep.units += qty
+        rep.revenue = round(rep.revenue + qty * price, 2)
+    return sorted(buckets.values(), key=lambda r: (-r.revenue, r.item))
+
+
+data = [("widget", 3, 9.99), ("gadget", 1, 24.5), ("widget", 2, 9.99)]
+for report in summarise(data):
+    print(report)
+```
+
+`summarise` is the piece worth unit-testing: it takes a list, returns a list, and is
+deterministic. The sort key `(-revenue, item)` makes output stable — ties break alphabetically,
+so two runs on the same data produce byte-identical files.
+
+## Layer 3 — the shell: argparse, exit codes, `if __name__ == "__main__"`
+
+```python
+import argparse
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="sales", description="Summarise a sales CSV into per-item totals.")
+    parser.add_argument("csvfile", metavar="FILE", help="input CSV with item,qty,unit_price")
+    parser.add_argument("-o", "--out", metavar="PATH", help="write JSON here instead of stdout")
+    parser.add_argument("-p", "--pat", metavar="PATTERN", action="append", default=[],
+                        dest="patterns", help="keep only items matching PATTERN (repeatable)")
+    parser.add_argument("-v", "--verbose", action="store_true", help="log rejected rows")
+    parser.add_argument("--limit", type=int, default=10, help="rows to print (default 10)")
+    return parser
+
+
+args = build_parser().parse_args(["sales.csv", "-v", "-p", "wid", "-p", "gad"])
+print(args)
+```
+
+```python
+import argparse
+import sys
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="sales")
+    p.add_argument("csvfile", metavar="FILE")
+    p.add_argument("-o", "--out", metavar="PATH")
+    p.add_argument("--limit", type=int, default=10)
+    return p
+
+
+# What argparse does on bad input, without touching the real sys.argv:
+for argv in (["--help"], ["--limit", "notanint", "x.csv"]):
+    try:
+        build_parser().parse_args(argv)
+    except SystemExit as exit_request:
+        print(f"argv={argv} -> SystemExit({exit_request.code})")
+```
+
+`--help` exits 0, a bad value exits 2 (`B4` p. 560 shows the usage-then-error output). Nothing in
+your pipeline code needs to handle that; `argparse` already did.
+
+```python
+import sys
+
+
+def main(argv=None) -> int:
+    """Return an exit status; never call sys.exit() deep inside the logic."""
+    argv = sys.argv[1:] if argv is None else argv
+    if not argv:
+        print("usage: sales FILE [-o PATH]", file=sys.stderr)
+        return 2
+    print("would process:", argv)
+    return 0
+
+
+print("status:", main(["data.csv"]))
+print("status:", main([]))
+```
+
+The script footer, which you write literally once per program:
+
+```text
+if __name__ == "__main__":          # pragma: no cover - only when run as a script
+    raise SystemExit(main())
+```
+
+Returning an `int` from `main` and converting it to `SystemExit` only in the `__main__` guard is
+what makes the CLI testable: a test calls `main([...])` and asserts `== 0`. `B4` p. 559 notes the
+short form — `SystemExit("It failed!")` prints the message to stderr and exits 1.
+
+## Layer 4 — streaming and the end-to-end wiring
+
+```python
+import csv
+import io
+import json
+
+
+def parse_stream(lines):
+    """Generator: one validated tuple at a time, constant memory."""
+    reader = csv.DictReader(lines)
+    for line_no, row in enumerate(reader, start=2):
+        try:
+            yield (row["item"].strip(), int(row["qty"]), float(row["unit_price"])), None
+        except (KeyError, ValueError, AttributeError) as exc:
+            yield None, f"line {line_no}: {exc}"
+
+
+def summarise(pairs):
+    out = {}
+    for record, err in pairs:
+        if err:
+            continue
+        item, qty, price = record
+        units, revenue = out.get(item, (0, 0.0))
+        out[item] = (units + qty, round(revenue + qty * price, 2))
+    return [{"item": k, "units": v[0], "revenue": v[1]}
+            for k, v in sorted(out.items(), key=lambda kv: -kv[1][1])]
+
+
+data = io.StringIO("item,qty,unit_price\nwidget,3,9.99\ngadget,1,24.5\nnope,x,y\n")
+report = summarise(parse_stream(data))
+print(json.dumps(report, indent=2))
+```
+
+The end-to-end shell in listing form — the part you actually ship:
+
+```text
+#!/usr/bin/env python3
+"""sales.py — summarise a sales CSV. Exit codes: 0 ok, 1 bad input, 2 usage."""
+import argparse, csv, json, sys
+from pathlib import Path
+
+def build_parser():
+    p = argparse.ArgumentParser(prog="sales", description=__doc__.splitlines()[0])
+    p.add_argument("csvfile", metavar="FILE")
+    p.add_argument("-o", "--out", metavar="PATH")
+    p.add_argument("-v", "--verbose", action="store_true")
+    return p
+
+def parse_stream(lines):
+    for line_no, row in enumerate(csv.DictReader(lines), start=2):
+        try:
+            yield (row["item"].strip(), int(row["qty"]), float(row["unit_price"])), None
+        except (KeyError, ValueError, AttributeError) as exc:
+            yield None, f"line {line_no}: {exc}"
+
+def summarise(pairs):
+    out = {}
+    for rec, err in pairs:
+        if err:
+            continue
+        item, qty, price = rec
+        units, rev = out.get(item, (0, 0.0))
+        out[item] = (units + qty, round(rev + qty * price, 2))
+    return [{"item": k, "units": u, "revenue": r}
+            for k, (u, r) in sorted(out.items(), key=lambda kv: -kv[1][1])]
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    path = Path(args.csvfile)
+    if not path.is_file():
+        raise SystemExit(f"no such file: {path}")     # message + exit 1  (B4 p.559)
+    with path.open(newline="", encoding="utf-8") as fh:
+        rows = list(parse_stream(fh))
+    bad = [err for rec, err in rows if err]
+    if args.verbose:
+        for err in bad:
+            print(err, file=sys.stderr)
+    report = summarise(iter(rows))
+    text = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    else:
+        print(text)
+    return 1 if bad else 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+```
+
+## Testing the pipeline without a filesystem
+
+```python
+import io
+import unittest
+
+
+def parse_stream(lines):
+    import csv
+    for line_no, row in enumerate(csv.DictReader(lines), start=2):
+        try:
+            yield row["item"], int(row["qty"])
+        except (KeyError, ValueError) as exc:
+            yield None, f"line {line_no}: {exc}"
+
+
+class ParseTest(unittest.TestCase):
+    def test_good_and_bad_rows(self):
+        rows = list(parse_stream(io.StringIO("item,qty\nwidget,3\nbroken,x\n")))
+        self.assertEqual(rows[0], ("widget", 3))
+        self.assertTrue(rows[1][1].startswith("line 3:"))
+
+    def test_empty_stream(self):
+        self.assertEqual(list(parse_stream(io.StringIO("item,qty\n"))), [])
+
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(ParseTest)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print("ok:", result.wasSuccessful())
+```
+
+`io.StringIO` stands in for the file, so the parser is tested in microseconds with no temp
+directory and no cleanup — the payoff for pushing I/O to the edge.
+
+## Lab 12.1 — build the pipeline
+
+<CodeLab
+  id="lab-12-1-pipeline"
+  title="Pure core, thin shell, reportable errors"
+  starterCode={`import csv, io, json, argparse
+
+RAW = io.StringIO(
+    "item,qty,unit_price\\n"
+    "widget,3,9.99\\n"
+    "gadget,1,24.5\\n"
+    "widget,2,9.99\\n"
+    "bad,oops,1.0\\n"
+    "ghost,0,5.0\\n"
+)
+
+class RowError(ValueError):
+    pass
+
+def parse_row(row, line_no):
+    try:
+        item = row["item"].strip()
+        qty = int(row["qty"])
+        price = float(row["unit_price"])
+    except (KeyError, AttributeError, ValueError) as err:
+        raise RowError(f"line {line_no}: bad row") from err
+    if not item:
+        raise RowError(f"line {line_no}: empty name")
+    if qty <= 0 or price < 0:
+        raise RowError(f"line {line_no}: range error")
+    return item, qty, price
+
+def read(stream):
+    good, bad = [], []
+    for n, row in enumerate(csv.DictReader(stream), start=2):
+        try:
+            good.append(parse_row(row, n))
+        except RowError as err:
+            bad.append(str(err))
+    return good, bad
+
+def summarise(rows):
+    out = {}
+    for item, qty, price in rows:
+        u, r = out.get(item, (0, 0.0))
+        out[item] = (u + qty, round(r + qty * price, 2))
+    return sorted(out.items(), key=lambda kv: (-kv[1][1], kv[0]))
+
+good, bad = read(RAW)
+print("valid:", good)
+print("rejected:", bad)
+report = summarise(good)
+print(json.dumps([{"item": k, "units": v[0], "revenue": v[1]} for k, v in report], indent=2))
+
+p = argparse.ArgumentParser(prog="sales")
+p.add_argument("csvfile")
+p.add_argument("-v", "--verbose", action="store_true")
+p.add_argument("-o", "--out")
+args = p.parse_args(["data.csv", "-v"])
+print(args)
+print("exit status:", 1 if bad else 0)`}
+/>
+
+## Debugging challenge
+
+The pipeline silently loses rows. Predict the exact failure.
+
+```python
+# expected-error — KeyError
+import csv, io
+
+RAW = io.StringIO("item,qty\nwidget,3\n")
+
+
+def rows():
+    for row in csv.DictReader(RAW):
+        yield row["item"], int(row["qtyprice"])   # typo'd column name
+
+
+print(list(rows()))
+```
+
+`DictReader` does not validate header names — a missing column raises `KeyError` only when you
+touch it, which is why the boundary layer must wrap the whole row extraction in one
+`try/except (KeyError, ValueError)` and turn it into a row error. A second, quieter bug in the
+same family: iterating `csv.DictReader` twice over one stream yields nothing the second time.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `KeyError` mid-batch, no report | Column accessed lazily per field | Wrap the whole row parse; collect errors |
+| Second pass over input is empty | Original stream already consumed | Materialise once, or re-open the file |
+| `main()` can't be tested | `sys.exit()` called inside it | `return int`; wrap in `SystemExit` at the guard |
+| Extra `\r\n` in output | Opened without `newline=""` | `open(..., newline="")` for CSV |
+| Windows `UnicodeDecodeError` | No explicit `encoding=` | Always `encoding="utf-8"` |
+| Non-deterministic report | Dict/set iteration order relied on | Sort with a total key |
+| Flag ignored | `action="store"` with no `dest` | `store_true` for booleans, `append` for repeats |
+
+## Sources & verification notes
+
+* `argparse` end-to-end, including the four worked invocations and the exit-2 usage error:
+  `B4` Recipe 13.3, PDF pp. 559–562. `store` / `append` / `store_true` / `nargs` semantics:
+  same pages.
+* `SystemExit` carrying a message instead of `sys.stderr.write` + `raise SystemExit(1)`:
+  `B4` Recipe 13.2, PDF p. 559.
+* `getpass.getpass()` for secrets: `B4` Recipe 13.4, PDF p. 562.
+* Minimal `sys.argv` usage check + usage string + `sys.exit()`: `B7` Ch. 6, PDF p. 188.
+* Running scripts from a shell, `python script.py`, and the editor-less workflow: `B5` Ch. 11,
+  PDF p. 237.
+* Every code block above is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the
+  `expected-error` block is asserted to raise exactly `KeyError`.

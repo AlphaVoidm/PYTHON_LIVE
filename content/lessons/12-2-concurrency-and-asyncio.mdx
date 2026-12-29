@@ -1,31 +1,412 @@
-# Asynchronous I/O and concurrency overview
+# Capstone II — concurrency: threads, processes, and `asyncio`
 
-When programs wait on network calls or slow I/O, Python offers three distinct models (`B4` Ch. 12; `B5` Ch. 19–21; `B3` Items 52–64):
-1. **`threading`:** good for blocking I/O; bound by the GIL for CPU-heavy Python bytecode in classic CPython.
-2. **`multiprocessing`:** separate processes for CPU-bound work across multiple cores.
-3. **`asyncio`:** cooperative single-threaded event loop for high-concurrency network I/O using `async` / `await`.
+Three models, one decision tree. `B2` Ch. 20–22 (PDF pp. 1032–1188) demonstrates all three
+implementing the *same* spinner program, then runs the GIL experiment; `B3` Items 53, 61–64
+(PDF pp. 290–316) gives the engineering rules; `B4` Ch. 12 (PDF pp. 491–520) covers
+`Thread`/`Queue`/`Lock`. The conclusion they reach together:
 
 <BigIdea>
-  Choose **`asyncio`** or **`threading`** for I/O-bound waiting, and **`multiprocessing`** (or compiled C/NumPy extensions) for CPU-bound computation.
+I/O-bound wait → <strong>threads or asyncio</strong>. CPU-bound work → <strong>processes</strong>.
+Mixing blocking calls into an event loop wastes the event loop (B2 p. 1138: "You rewrite all your
+code so none of it blocks or you're just wasting your time").
 </BigIdea>
 
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| The GIL prevents true parallelism **in threads**; processes work around it | `B3` Item 64, PDF p. 315; `B2` Ch. 20 summary, PDF p. 1066 | The single most important fact |
+| Threads still "work" for CPU work when one thread animates 10×/s — Python interrupts threads periodically | `B2` Ch. 20 summary, PDF p. 1066 | Responsiveness ≠ parallelism |
+| CPU-intensive functions must be avoided inside coroutines — they block the loop | `B2` p. 1066; `B3` Item 63, PDF pp. 312–315 | Your `await` points never run |
+| `requests`-style blocking I/O cannot be reused in a coroutine; the whole chain must become `async def` + `await` | `B2` p. 1137 ("all-or-nothing problem") | Partial ports silently block |
+| `asyncio.gather` / `create_task` run many await-channels concurrently in one thread | `B2` p. 1137 | Fan-out pattern |
+| `async with` requires `__aenter__`/`__aexit__` coroutines (PEP 492) — `with` cannot await | `B2` p. 1139 | Transactions, sessions, locks |
+| Coroutines in *other threads* can `await` a thread-safe wrapper when the loop lives in that thread | `B3` Item 62, PDF pp. 310–313 | Hybrid designs |
+| `asyncio.run(..., debug=True)` reports coroutines that stall the loop | `B3` Item 63, PDF p. 315 | Diagnose "why is it slow?" |
+| `concurrent.futures` (`ProcessPoolExecutor`) is the ergonomic route to true parallelism | `B3` Item 64, PDF p. 315 | Drop-in `submit`/`map` |
+
+## Model 1 — threads for waiting
+
 ```python
-# check: m12-2-asyncio
-import asyncio
+import threading
+import time
 
-async def compute(x: int) -> int:
-    await asyncio.sleep(0)
-    return x * 2
 
-async def main() -> list[int]:
-    return await asyncio.gather(compute(2), compute(5), compute(10))
+def wait_and_report(name, seconds):
+    time.sleep(seconds)
+    print(f"{name} finished after {seconds}s")
 
-results = asyncio.run(main())
-assert results == [4, 10, 20]
-print(results)
+
+start = time.perf_counter()
+threads = [threading.Thread(target=wait_and_report, args=(f"t{i}", 0.2)) for i in range(3)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(f"3 × 0.2s sleeps took {time.perf_counter() - start:.2f}s")
 ```
 
-## Cross-library references
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 19–21 (*Concurrency Models, Concurrent Executors, Asynchronous Programming*)
-- **`B3`** (*Effective Python*, 2nd ed.): Items 52–64 (*Concurrency and Parallelism*)
-- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 12 (*Concurrency*)
+Sequential would be 0.6 s; the wall clock says otherwise — that is concurrency of *waiting*, which
+is exactly what `B3` Item 53 ("Use Threads for Blocking I/O, Avoid for Parallelism") prescribes.
+
+```python
+import threading
+import time
+
+
+def count_to(n=2_000_000):
+    total = 0
+    for i in range(n):
+        total += i
+    return total
+
+
+start = time.perf_counter()
+[count_to(200_000) for _ in range(4)]
+serial = time.perf_counter() - start
+
+start = time.perf_counter()
+threads = [threading.Thread(target=count_to, args=(200_000,)) for _ in range(4)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+threaded = time.perf_counter() - start
+
+print(f"serial {serial:.3f}s | 4 threads {threaded:.3f}s | ratio {threaded / serial:.2f}x")
+print("ratio >= 1 means no speed-up: the GIL is doing its job")
+```
+
+This is the GIL experiment from `B2` Ch. 20 in miniature: adding threads to pure-Python arithmetic
+does not divide the time, it adds scheduling overhead.
+
+## Model 1b — threads need locks
+
+```python
+import threading
+
+counter = 0
+lock = threading.Lock()
+
+
+def bump(n):
+    global counter
+    for _ in range(n):
+        with lock:                 # remove this and the total is usually < 200_000
+            counter += 1
+
+
+ts = [threading.Thread(target=bump, args=(50_000,)) for _ in range(4)]
+for t in ts:
+    t.start()
+for t in ts:
+    t.join()
+print("counter:", counter, "expected:", 50_000 * 4)
+```
+
+`counter += 1` is three bytecodes (load, add, store); a thread switch between them loses updates.
+The `with lock:` makes the compound operation atomic. Use a `queue.Queue` instead when you can —
+it carries its own lock and is the documented hand-off for producer/consumer designs (`B4` Ch. 12).
+
+## Model 2 — processes for computation
+
+```python
+import multiprocessing as mp
+import time
+
+
+def heavy(n):
+    return sum(i * i for i in range(n))
+
+
+start = time.perf_counter()
+serial = [heavy(60_000) for _ in range(4)]
+serial_time = time.perf_counter() - start
+
+start = time.perf_counter()
+with mp.Pool(processes=2) as pool:
+    results = pool.map(heavy, [60_000] * 4)
+parallel_time = time.perf_counter() - start
+
+print("same answers:", serial == results)
+print(f"serial {serial_time:.3f}s | 2 processes {parallel_time:.3f}s")
+print("cpu_count:", mp.cpu_count())
+```
+
+Each worker is a separate interpreter with its own bytecode lock, so this genuinely runs on two
+cores. The costs: start-up, pickling of arguments and results, and no shared mutable state — a
+process pool is for *embarrassingly parallel* pure functions.
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+
+
+def square(x):
+    return x * x
+
+
+if __name__ == "__main__":              # required for the spawn start method
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        print("map:", list(pool.map(square, range(6))))
+```
+
+`ProcessPoolExecutor` is `B3` Item 64's recommendation: the same interface as
+`ThreadPoolExecutor`, so switching models is a one-word change.
+
+## Model 3 — `asyncio` for many concurrent waits
+
+```python
+import asyncio
+import time
+
+
+async def fetch(name, delay):
+    await asyncio.sleep(delay)          # yields control; nothing is blocked
+    return f"{name} done"
+
+
+async def main():
+    start = time.perf_counter()
+    results = await asyncio.gather(
+        fetch("a", 0.2), fetch("b", 0.2), fetch("c", 0.2),
+    )
+    elapsed = time.perf_counter() - start
+    print(results)
+    print(f"3 × 0.2s waits took {elapsed:.2f}s in one thread")
+
+
+asyncio.run(main())
+```
+
+```python
+import asyncio
+
+
+async def worker(n):
+    await asyncio.sleep(0)
+    return n * 2
+
+
+async def main():
+    task = asyncio.create_task(worker(21))
+    print("task created, not started:", task)
+    result = await task
+    print("awaited:", result)
+    print("gather:", await asyncio.gather(worker(1), worker(2), worker(3)))
+    done, pending = await asyncio.wait(
+        [asyncio.create_task(worker(4)), asyncio.create_task(worker(5))],
+        return_when=asyncio.ALL_COMPLETED)
+    print("done:", len(done), "pending:", len(pending))
+
+
+asyncio.run(main(), debug=True)
+```
+
+`asyncio.run(..., debug=True)` is the `B3` Item 63 trick: it warns when a coroutine holds the loop
+for too long, which is how you find the blocking call someone smuggled in.
+
+```python
+import asyncio
+
+
+class Connection:
+    async def __aenter__(self):
+        print("__aenter__: opening (can await)")
+        await asyncio.sleep(0)
+        return self
+
+    async def __aexit__(self, exc_type, exc, tb):
+        print("__aexit__: closing (can await too)")
+        await asyncio.sleep(0)
+        return False
+
+
+async def main():
+    async with Connection() as conn:
+        print("inside:", conn)
+
+
+asyncio.run(main())
+```
+
+`__aenter__`/`__aexit__` are coroutines, which is why plain `with` cannot replace `async with`
+(`B2` p. 1139). The same pattern is how `aiohttp.ClientSession`, `asyncpg` transactions, and
+`asyncio.Lock()` are used.
+
+## Turning a blocking call into a cooperative one
+
+```python
+import asyncio
+import time
+
+
+def blocking_read(name):          # imagine this is a socket or disk read
+    time.sleep(0.2)
+    return f"{name} payload"
+
+
+async def main():
+    loop = asyncio.get_running_loop()
+    start = time.perf_counter()
+    # The blocking function runs in a worker thread, so the loop keeps spinning.
+    results = await asyncio.gather(*[
+        loop.run_in_executor(None, blocking_read, f"p{i}") for i in range(3)
+    ])
+    print(results)
+    print(f"elapsed {time.perf_counter() - start:.2f}s with 3 concurrent waits")
+
+
+asyncio.run(main())
+```
+
+`run_in_executor` is the escape hatch when a library is still blocking: it does not make the call
+asynchronous, it just moves the waiting off the loop. Best used as a migration step, not a design.
+
+## Choosing, in one script
+
+```python
+def choose(io_bound: bool, pieces: int, blocks: bool) -> str:
+    if io_bound and blocks:
+        return "threads (ThreadPoolExecutor)"
+    if io_bound:
+        return "asyncio (await / gather)"
+    return "processes (ProcessPoolExecutor)"
+
+
+cases = [
+    ("HTTP fan-out", choose(io_bound=True, pieces=500, blocks=False)),
+    ("legacy SDK", choose(io_bound=True, pieces=40, blocks=True)),
+    ("image resize", choose(io_bound=False, pieces=8, blocks=False)),
+    ("hashing 4 files", choose(io_bound=True, pieces=4, blocks=True)),
+]
+for name, answer in cases:
+    print(f"{name:16} -> {answer}")
+```
+
+Rules of thumb worth memorising:
+
+1. **Wall-clock dominated by `sleep`/socket/disk** → I/O-bound → `asyncio` (if the whole stack can
+   be async) or threads.
+2. **Wall-clock dominated by Python bytecode** → CPU-bound → processes, or a C/NumPy routine.
+3. **Mixed** → processes for the compute, asyncio/threads around the I/O, and never a blocking
+   call inside a coroutine without `run_in_executor`.
+
+## Lab 12.2 — measure all three models
+
+<CodeLab
+  id="lab-12-2-concurrency"
+  title="Same workload, three models, one stopwatch"
+  starterCode={`import asyncio, threading, time
+
+def io_work(name, delay):
+    time.sleep(delay)
+    return name
+
+def cpu_work(n):
+    total = 0
+    for i in range(n):
+        total += i * i
+    return total
+
+# 1) serial
+start = time.perf_counter()
+[io_work(f"s{i}", 0.1) for i in range(4)]
+print(f"serial I/O      {time.perf_counter() - start:.2f}s")
+
+# 2) threads
+start = time.perf_counter()
+ts = [threading.Thread(target=io_work, args=(f"t{i}", 0.1)) for i in range(4)]
+[t.start() for t in ts]; [t.join() for t in ts]
+print(f"threaded I/O    {time.perf_counter() - start:.2f}s")
+
+# 3) asyncio
+async def fetch(name, delay):
+    await asyncio.sleep(delay)
+    return name
+
+async def main():
+    return await asyncio.gather(*[fetch(f"a{i}", 0.1) for i in range(4)])
+start = time.perf_counter()
+asyncio.run(main())
+print(f"asyncio I/O     {time.perf_counter() - start:.2f}s")
+
+# 4) CPU work: threads do not help
+start = time.perf_counter(); [cpu_work(100_000) for _ in range(2)]
+serial_cpu = time.perf_counter() - start
+start = time.perf_counter()
+ts = [threading.Thread(target=cpu_work, args=(100_000,)) for _ in range(2)]
+[t.start() for t in ts]; [t.join() for t in ts]
+print(f"serial CPU {serial_cpu:.3f}s vs threaded CPU {time.perf_counter() - start:.3f}s")
+print("the GIL: no speed-up on CPU work")`}
+/>
+
+## Debugging challenge
+
+This program prints `0` and hangs for ten seconds. Predict the exact error.
+
+```python
+# expected-error — RuntimeError
+import asyncio
+import time
+
+
+async def blocking_worker(n):
+    time.sleep(n)          # blocking call inside a coroutine: freezes the whole loop
+    return n
+
+
+async def main():
+    start = time.perf_counter()
+    await asyncio.gather(blocking_worker(0), blocking_worker(0))
+    print(f"two 'concurrent' waits took {time.perf_counter() - start:.2f}s")
+
+
+asyncio.run(main())
+
+
+# The classic mistake: calling asyncio.run() from inside a running loop.
+async def nested():
+    return asyncio.run(asyncio.sleep(0))     # <- RuntimeError
+
+
+asyncio.run(nested())
+```
+
+Two failures live here. `time.sleep` inside a coroutine does not suspend — it freezes the entire
+loop, so every other task waits with it (use `asyncio.sleep`, or `run_in_executor`). And
+`asyncio.run()` cannot be nested: once a loop is running, the second call raises
+`RuntimeError: asyncio.run() cannot be called from a running event loop`. The honest rule from
+`B2` p. 1138: if any part of the chain blocks, the whole chain blocks — port it all, or use
+threads and stop pretending.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Async" code as slow as serial | Blocking call inside a coroutine | `await asyncio.sleep`, `run_in_executor` |
+| Coroutine object printed, body never ran | Forgot `await` / `create_task` | `await`, or schedule it |
+| `RuntimeError: no running event loop` | Called async API at module level | Wrap in `asyncio.run(main())` |
+| Data races, lost increments | Shared mutable state without a lock | `threading.Lock`, `queue.Queue` |
+| Process pool crash on Windows/macOS | Missing `if __name__ == "__main__"` guard | Add the guard |
+| `TypeError: cannot pickle` in a pool | Lambdas / closures / open files sent to workers | Use module-level functions and plain data |
+| Daemon threads die mid-write | Program exits without `join()` | `join()` or `ThreadPoolExecutor.__exit__` |
+| Event loop warnings at shutdown | Tasks created and never awaited | `await gather(*tasks)`, `TaskGroup` |
+
+## Sources & verification notes
+
+* GIL and the three-model spinner comparison, including the finding that the threaded variant
+  stays responsive while the multiprocessing one is truly parallel: `B2` Ch. 20 summary,
+  PDF p. 1066.
+* "The all-or-nothing problem" — blocking `requests` cannot be reused in a coroutine, so the whole
+  call chain must go `async`: `B2` Ch. 22, PDF p. 1137.
+* `async with` / `__aenter__` / `__aexit__` per PEP 492: `B2` p. 1139. Task groups and structured
+  concurrency: `B2` p. 1188.
+* `Thread` with per-thread event loops, thread-safe wrappers instead of locks, and
+  `debug=True` on `asyncio.run`: `B3` Item 62, PDF pp. 310–313; Item 63, PDF pp. 312–315.
+* `concurrent.futures` for true parallelism given the GIL: `B3` Item 64, PDF p. 315. Threads for
+  blocking I/O and not for parallelism: `B3` Item 53.
+* `ThreadPoolExecutor`, `ProcessPoolExecutor`, `queue.Queue`, `Lock`: `B4` Ch. 12,
+  PDF pp. 491–520.
+* Every block above runs under `scripts/verify-lessons.py` on CPython 3.11.2 (the process-pool
+  block included) — timings are illustrative of that machine, and the *ratios*, not the absolute
+  seconds, are the lesson.
