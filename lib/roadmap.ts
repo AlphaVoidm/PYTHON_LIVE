@@ -72,6 +72,9 @@ const L = {
   arrays: "/learn/algorithms/arrays-deques-and-queues",
   structures: "/learn/algorithms/hash-tables-trees-and-recursion",
   sorting: "/learn/algorithms/sorting-and-complexity",
+  style: "/learn/tooling/style-and-static-checks",
+  docs: "/learn/tooling/docs-doctest-and-sphinx",
+  delivery: "/learn/tooling/packaging-environments-and-ci",
 } as const;
 
 export const ROADMAP_GROUPS: RoadmapGroup[] = [
@@ -200,15 +203,15 @@ export const ROADMAP_GROUPS: RoadmapGroup[] = [
     branch: "Package Managers · Configuration · Static Typing · Code Formatting · Documentation · Testing",
     nodes: [
       { label: "PyPI / pip", status: "covered", lessons: [L.envs], note: "Installing, pip per environment, requirements.txt, why Debian splits pip out." },
-      { label: "Poetry / Conda / Pipenv", status: "partial", lessons: [L.envs], note: "Named and compared in the packaging lesson; lockfiles and per-tool workflows are Module 14." },
+      { label: "Poetry / Conda / Pipenv", status: "covered", lessons: [L.delivery], note: "A by-problem comparison of venv, pip, pyenv, conda, poetry, pipenv and uv; lock files, dependency graphs and where each layer sits." },
       { label: "pyproject.toml", status: "covered", lessons: [L.envs], note: "Project metadata, build backends, dependency groups, tool configuration sections." },
-      { label: "virtualenv / pyenv / uv / Environments", status: "partial", lessons: [L.envs], note: "venv, activation per platform and interpreter pinning are taught; pyenv/uv fast paths are Module 14." },
+      { label: "virtualenv / pyenv / uv / Environments", status: "covered", lessons: [L.delivery], note: "pyvenv.cfg inspected, sys.prefix vs sys.base_prefix, venv.EnvBuilder, and the interpreter-vs-packages split that pyenv and uv occupy." },
       { label: "Static typing — mypy", status: "covered", lessons: [L.typing], note: "Annotations, Optional, protocols, mypy runs and what it does/does not catch." },
       { label: "Static typing — Pydantic / pyright / pyre", status: "partial", lessons: [L.typing], note: "Pydantic is named as the runtime-validation counterpart; Python-based type checkers beyond mypy are Module 14." },
-      { label: "Code formatting — ruff / black / yapf", status: "planned", note: "Module 14: formatter vs linter, ruff format/ruff check, pre-commit hooks, and a team config." },
-      { label: "Documentation — Sphinx", status: "planned", note: "Module 14: docstring conventions, doctest, and building docs with Sphinx." },
+      { label: "Code formatting — ruff / black / yapf", status: "covered", lessons: [L.style], note: "Formatter vs linter, flake8/blue/black -S from the books, quote normalisation breaking doctests, and one [tool.*] config parsed with tomllib." },
+      { label: "Documentation — Sphinx", status: "covered", lessons: [L.docs], note: "Docstrings as data, inspect.getdoc, doctest as executable docs, pydoc plaintext/HTML rendering, and the reST/autodoc build Sphinx performs." },
       { label: "Testing — pytest / unittest", status: "covered", lessons: [L.testing], note: "Arrange-Act-Assert, fixtures, parametrisation, mocking, coverage, unittest equivalence." },
-      { label: "Testing — doctest / tox / nose", status: "partial", lessons: [L.testing, L.profiling], note: "doctest-style examples and test isolation are discussed; tox matrices are Module 14 (nose is unmaintained)." },
+      { label: "Testing — doctest / tox / nose", status: "covered", lessons: [L.docs, L.delivery], note: "doctest run for real (including tracebacks and ELLIPSIS), tox env_list parsed and a compile+unittest matrix executed; nose is unmaintained and only named." },
       { label: "Common packages", status: "partial", lessons: [L.csvJson, L.electives], note: "csv/json/pathlib/itertools/collections are covered, plus NumPy/pandas pointers; no survey of requests/httpx/click beyond mentions." },
     ],
   },
@@ -245,8 +248,9 @@ export const ROADMAP_GROUPS: RoadmapGroup[] = [
       },
       {
         label: "DevOps",
-        status: "planned",
-        note: "Module 14: CI with GitHub Actions, locked builds, container basics and what a deployment actually runs.",
+        status: "partial",
+        lessons: [L.delivery],
+        note: "CI matrices, locked dependency sets, sdist artifacts and the interpreter/packages split are taught and run; containers, deployment targets and observability are Module 15/16 material.",
       },
     ],
   },

@@ -479,6 +479,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "tooling",
+    order: 14,
+    title: "Tooling and delivery",
+    tagline: "linters, docs & CI",
+    description:
+      "The machinery around the code: static checks you can read, docstrings that double as tests, documentation builds, dependency resolution, distributable archives, and a CI matrix.",
+    lessons: [
+      lesson(
+        "tooling",
+        1,
+        "style-and-static-checks",
+        "Linters & checks",
+        "Style, linters, and static checks that actually run",
+        "PEP 8 as a program, tokenize and ast checks that catch real bugs, annotation traps, and one tool config file.",
+      ),
+      lesson(
+        "tooling",
+        2,
+        "docs-doctest-and-sphinx",
+        "Docs & doctest",
+        "Docstrings, doctest, and Sphinx",
+        "Docstrings as data, executable examples that cannot rot, pydoc with no setup, and what Sphinx adds.",
+      ),
+      lesson(
+        "tooling",
+        3,
+        "packaging-environments-and-ci",
+        "Packaging & CI",
+        "Packaging, environments, and CI matrices",
+        "venv and pyvenv.cfg, simulated dependency conflicts, sdist contents, and a matrix run in the sandbox.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

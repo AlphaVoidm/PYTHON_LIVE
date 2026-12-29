@@ -43,6 +43,9 @@ A page may support several topics; a topic lists its strongest pages.
 | `m12-l3a` | Regex & text processing | 129 | B1, B2, B3, B4, B5, B6, B7, B9 |
 | `m12-l3b` | Scientific stack: NumPy & pandas | 531 | B1, B2, B3, B4, B5, B6, B9, B10 |
 | `m12-l3c` | Web, automation & data formats | 308 | B1, B2, B3, B4, B5, B6, B7, B9, B10 |
+| `m14-l1` | Style, linters & static checks | 155 | B1, B2, B3, B5, B6, B7, B9 |
+| `m14-l2` | Docstrings, doctest & Sphinx | 140 | B1, B2, B3, B4, B5, B6, B7, B8, B9, B10 |
+| `m14-l3` | Virtual environments, packaging & CI | 49 | B1, B3, B4, B5, B7, B9, B10 |
 | `m13-l1` | Arrays, deques, stacks & queues | 355 | B1, B2, B3, B4, B5, B6, B7, B9, B10 |
 | `m13-l2` | Hash tables, trees & recursion | 121 | B1, B2, B3, B4, B5, B6, B8, B9 |
 | `m13-l3` | Sorting, searching & complexity | 125 | B1, B2, B3, B4, B5, B6, B7, B8, B9 |
@@ -62,5 +65,5 @@ Topics with no page support: none
 | B6 | 571 | 541 | 30 |
 | B7 | 594 | 544 | 50 |
 | B8 | 480 | 429 | 51 |
-| B9 | 1594 | 1531 | 63 |
+| B9 | 1594 | 1532 | 62 |
 | B10 | 177 | 161 | 16 |

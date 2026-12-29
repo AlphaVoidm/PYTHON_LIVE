@@ -118,3 +118,22 @@ clean, vitest 9/9 (the registry test now expects 13 modules / 39 lessons).
 Roadmap status after Module 13: **35 covered / 6 partial / 6 planned (47 nodes)** — the
 remaining planned clusters are formatters+docs tooling (Module 14) and web frameworks
 (Module 15).
+
+## Module 14 — tooling and delivery
+
+| Lesson | File | Book loci verified by page grep |
+|---|---|---|
+| 14.1 Linters & static checks | `content/lessons/14-1-style-and-static-checks.mdx` | `B3` Item 3, p. 28 (PEP 8 import rules, Pylint); `B2` pp. 397–398 (annotation spacing, `color=str` + mypy message, flake8/blue, `black -S`, doctest/`repr()` quotes); `B2` p. 442 (runtime annotation consumers); `B9` p. 499 (`__doc__`) |
+| 14.2 Docs, doctest & Sphinx | `content/lessons/14-2-docs-doctest-and-sphinx.mdx` | `B9` Table 15-1 p. 496, `__doc__` p. 499, pydoc all-browser mode pp. 504–506, HTML-to-file p. 512, Sphinx p. 513; `B2` pp. 12–13 (doctest as the book's own verifier, `python3 -m doctest`), p. 26 (`+ELLIPSIS`) |
+| 14.3 Packaging, environments & CI | `content/lessons/14-3-packaging-environments-and-ci.mdx` | `B3` Item 83, pp. 414–417 (one global version, Sphinx/Flask Jinja2 conflict, `pip freeze`, `deactivate`); `B5` §19.5 pp. 437–439 (venv, pyenv, "more choices"); `B4` Recipes 10.13–10.15 pp. 450–453 (`--user`, `pyvenv`, package layout, `MANIFEST.in`, `sdist`, subpackage gotcha); `B1` p. 431 (venv as step one) |
+
+`pyproject.toml`, build backends, entry points, tox `env_list`, GitHub Actions and the
+poetry/uv/pipenv/conda comparison are **not** in the ten books; every lesson says so explicitly and
+presents those as parsed/executed configuration rather than quotations.
+
+Scan wiring: topics `m14-l1`/`m14-l2`/`m14-l3` added, corpus re-scored (7,128 pages, 6,669 tagged),
+atlas regenerated (**45 topics, none empty**). Verification: **479/479** blocks pass, citation audit
+zero findings, `tsc` clean, vitest 9/9 (registry now 14 modules / 42 lessons).
+
+Roadmap status after Module 14: **40 covered / 4 partial / 3 planned (47 nodes)** — remaining planned
+clusters are the three framework rows of Module 15; the DevOps row moved to partial.

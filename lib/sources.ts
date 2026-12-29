@@ -81,6 +81,7 @@ const MODULE_ORDER: Record<string, number> = {
   testing: 11,
   capstone: 12,
   algorithms: 13,
+  tooling: 14,
 };
 
 export function moduleSlugToNumber(slug: string): number | undefined {

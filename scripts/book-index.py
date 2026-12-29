@@ -152,6 +152,16 @@ TOPICS: dict[str, tuple[str, list[tuple[str, float]]]] = {
     "m12-l3c": ("Web, automation & data formats", [
         ("requests", 3), ("http", 3), ("flask", 4), ("django", 4), ("selenium", 4),
         ("beautifulsoup", 4), ("scraping", 4), ("smtplib", 3), ("sqlite", 4)]),
+    "m14-l1": ("Style, linters & static checks", [
+        ("pep 8", 5), ("style guide", 3), ("flake8", 5), ("pylint", 5), ("linter", 4),
+        ("static analys", 4), ("type hint", 3), ("annotation", 2), ("mypy", 4), ("docstring", 2)]),
+    "m14-l2": ("Docstrings, doctest & Sphinx", [
+        ("docstring", 5), ("__doc__", 4), ("pydoc", 5), ("sphinx", 5), ("doctest", 4),
+        ("reStructuredText", 4), ("documentation", 3), ("help(", 2)]),
+    "m14-l3": ("Virtual environments, packaging & CI", [
+        ("virtual environment", 5), ("venv", 5), ("pyvenv", 4), ("pip install", 3),
+        ("requirements", 3), ("site-packages", 3), ("sdist", 5), ("setup.py", 4),
+        ("pyenv", 4), ("dependency", 2)]),
     "m13-l1": ("Arrays, deques, stacks & queues", [
         ("deque", 5), ("heapq", 5), ("priority queue", 5), ("queue", 3), ("stack", 2),
         ("array", 3), ("memoryview", 4), ("appendleft", 4), ("popleft", 4),

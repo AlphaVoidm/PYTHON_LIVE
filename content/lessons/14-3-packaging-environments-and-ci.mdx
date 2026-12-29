@@ -1,0 +1,459 @@
+# Packaging, environments, and CI matrices
+
+Three questions decide whether other people can run your code: *which packages does it need, which
+versions of those packages, and which interpreter?* Everything in this lesson is machinery for
+answering those questions mechanically — environments that pin the answers, metadata that declares
+them, archives that carry them, and a CI matrix that re-answers them on every push. The books cover
+this ground well, and the disagreements between them are instructive: a 2018 book recommends
+`setup.py` plus `sdist`, a 2020 book recommends `venv` plus `pip freeze`, and both are right about the
+principle while being wrong about the current default.
+
+<BigIdea>
+An environment is a directory; a dependency is a declared version range; a lock file is a measured
+answer. Once you see the three as data, "works on my machine" becomes a diff you can print.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Python "can have only a single global version of a module in" a given installation, so two packages needing different versions of one dependency cannot both work globally | `B3` Item 83, PDF p. 414 | The reason environments exist |
+| The conflict is concrete: Sphinx requires `Jinja2`, Flask requires `Jinja2`, and upgrading it for one can break the other | `B3` p. 414 | Your first real dependency conflict |
+| `pip freeze` saves "all of my explicit package dependencies into a file" which, by convention, is `requirements.txt` | `B3` p. 417 | The 2020-era lock file |
+| `deactivate` "restores my environment to the system defaults", including which `python3` you get | `B3` p. 417 | Environments are path precedence |
+| Creating a venv is a project's first step; the interpreter used to create it is the default inside it | `B1` Ch. 18, PDF p. 431; `B5` §19.5, p. 437 | Reproducibility starts before code |
+| Other options exist for managing both packages and environments — Pyenv among them — and "as work continues in this area, I would expect even more choices" | `B5` p. 438 | Poetry/uv/pipenv are the "more choices" |
+| Installing into the system `site-packages` needs admin rights; `--user` is a workaround, and a virtual environment is the real answer | `B4` Recipe 10.13, PDF p. 450 | Why `sudo pip` is a smell |
+| A distributable package is a directory with `README`, docs, the package, and `examples`; `setup.py` names the package **and every subpackage** | `B4` Recipe 10.15, PDF pp. 452–453 | The forgotten-subpackage bug |
+| `MANIFEST.in` lists non-source files to include, and `python3 setup.py sdist` produces a `.tar.gz` suitable for giving away or uploading | `B4` p. 452 | What an sdist actually is |
+
+## An environment is a directory with a `pyvenv.cfg`
+
+You can prove this in ten lines, without installing anything: `venv.EnvBuilder` creates the tree and
+writes `pyvenv.cfg`; `sys.prefix` versus `sys.base_prefix` tells any running process whether it is
+inside one.
+
+```python
+import pathlib
+import sys
+import venv
+
+print("current prefix     :", sys.prefix)
+print("base prefix        :", sys.base_prefix)
+print("inside a venv?     :", sys.prefix != sys.base_prefix)
+
+with __import__("tempfile").TemporaryDirectory() as tmp:
+    target = pathlib.Path(tmp, "demo-env")
+    # with_pip=False keeps this offline and fast; a real project wants pip.
+    venv.EnvBuilder(with_pip=False, symlinks=True).create(target)
+    cfg = (target / "pyvenv.cfg").read_text().splitlines()
+    print("--- pyvenv.cfg ---")
+    for line in cfg:
+        print(line)
+    exe = target / "bin" / "python"
+    print("interpreter present:", exe.exists())
+    print("site-packages present:", (target / "lib").exists())
+```
+
+`pyvenv.cfg` is the entire trick: the interpreter in `bin/` is (usually) a symlink to the base one, and
+`home =` in that file is how it finds the standard library. That is why activating a venv changes which
+`python3` you get (`B3` p. 417) without copying an interpreter.
+
+## The tool zoo, and what each one actually solves
+
+`B5` p. 438 says new options keep appearing; the useful way to hold the current set is by the *problem*
+each one solves, not by popularity. (None of this table is a book quotation — it is the state of the
+practice, and the versions matter less than the columns.)
+
+| Tool | Creates environments? | Solves the dependency graph? | Lock file | Notable property |
+|---|---|---|---|---|
+| `venv` (stdlib) | yes | no | no | Always available; you pair it with pip |
+| `pip` + `requirements.txt` | no | no | `pip freeze` pin, no hashes by default | The 2020-era default in `B3` p. 417 |
+| `pyenv` | no — manages **interpreters** | no | no | `pyenv local 3.12.1` picks the interpreter |
+| `conda` | yes | yes, with binary packages | `environment.yml` | Non-Python dependencies, e.g. BLAS |
+| `poetry` | yes | yes | `poetry.lock` | One tool for metadata + build + install |
+| `pipenv` | yes | yes | `Pipfile.lock` | Hash-pinned, env-per-project |
+| `uv` | yes | yes | `uv.lock` | Rust implementation; resolves and installs very fast |
+
+The mental model: `venv`/`pyenv` answer *which interpreter*, `pip`/`uv`/`poetry` answer *which
+packages*, and `requirements.txt`/`*.lock` answer *which exact versions*. Mixing the layers is what
+produces "it worked yesterday".
+
+## A dependency conflict, simulated
+
+`B3` p. 414 describes Sphinx and Flask both needing `Jinja2`. A resolver is just set arithmetic over
+version ranges; here it is in miniature, including the failure message you would see.
+
+```python
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Requirement:
+    name: str
+    minimum: tuple[int, ...]
+    maximum: tuple[int, ...]
+    owner: str
+
+
+@dataclass
+class Resolver:
+    available: dict[str, list[tuple[int, ...]]] = field(default_factory=dict)
+    requirements: list[Requirement] = field(default_factory=list)
+
+    def require(self, name, minimum, maximum, owner):
+        self.requirements.append(Requirement(name, minimum, maximum, owner))
+        return self
+
+    def resolve(self):
+        chosen, conflicts = {}, []
+        for req in self.requirements:
+            candidates = [v for v in self.available.get(req.name, [])
+                          if req.minimum <= v <= req.maximum]
+            if not candidates:
+                conflicts.append(f"{req.owner} needs {req.name} {req.minimum}..{req.maximum} "
+                                 f"but choices are {self.available.get(req.name, [])}")
+                continue
+            chosen.setdefault(req.name, []).append((req.owner, candidates[-1]))
+        for name, claims in chosen.items():
+            versions = {v for _, v in claims}
+            if len(versions) > 1:
+                conflicts.append(f"{name}: " + ", ".join(f"{o} wants {v}" for o, v in claims))
+        return chosen, conflicts
+
+
+resolver = Resolver(available={"jinja2": [(2, 10), (3, 0), (3, 1)]})
+resolver.require("jinja2", (2, 10), (2, 11), owner="sphinx-1.8")
+resolver.require("jinja2", (3, 1), (3, 2), owner="flask-3.0")
+
+chosen, conflicts = resolver.resolve()
+print("chosen:", chosen)
+print("conflicts:")
+for line in conflicts:
+    print("  -", line)
+
+# Same resolver, both owners now willing to share a version:
+agreed = Resolver(available={"jinja2": [(2, 10), (3, 0), (3, 1)]})
+agreed.require("jinja2", (3, 0), (3, 2), owner="sphinx-7.2")
+agreed.require("jinja2", (3, 1), (3, 2), owner="flask-3.0")
+print("agreed:", agreed.resolve())
+```
+
+Two environments is the only fix, because the constraint is global-per-interpreter (`B3` p. 414). The
+same resolver, with both owners agreeing on a range, lands on a single version — the conflict message
+disappears rather than being papered over.
+
+## What is actually installed here?
+
+`pip freeze` has a standard-library equivalent: `importlib.metadata` reads the same `*.dist-info`
+directories. This is how a program can inspect its own environment at runtime — and how you generate a
+lock file without shelling out to pip.
+
+```python
+import importlib.metadata as md
+
+dists = sorted(
+    ((d.metadata["Name"], d.version) for d in md.distributions() if d.metadata["Name"]),
+    key=lambda pair: pair[0].lower(),
+)
+print("installed distributions:", len(dists))
+for name, version in dists[:12]:
+    print(f"{name}=={version}")
+print("...")
+print("python itself:", __import__("platform").python_version())
+```
+
+```python
+import importlib.metadata as md
+
+for name in ("pip", "setuptools"):
+    try:
+        print(f"{name}: {md.version(name)}")
+    except md.PackageNotFoundError:
+        print(f"{name}: not installed in this interpreter")
+
+print("which distributions provide package 'email'?",
+      md.packages_distributions().get("email", []))
+
+entry_points = md.entry_points()
+console = entry_points.select(group="console_scripts")
+print("console scripts available here:", len(console))
+print("a few:", sorted(ep.name for ep in console)[:6])
+```
+
+That `entry_points` table is why `pip` can create executables: a package declares
+`[project.scripts] mytool = "mypkg.cli:main"`, and the installer writes a launcher. Nothing magic, just
+metadata.
+
+## Metadata: from `pyproject.toml` to an installable sdist
+
+`B4` Recipe 10.15 (pp. 452–453) shows the older `setup.py` + `MANIFEST.in` route; the modern equivalent
+puts the same facts in `pyproject.toml`. Either way an **sdist** is a tarball of the project with its
+metadata, and its most common defect is a subpackage missing from the manifest.
+
+```python
+import pathlib
+import tarfile
+import tempfile
+import tomllib
+
+PYPROJECT = '''
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "salarytools"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+salary = "salarytools.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["salarytools", "README.md", "tests"]
+'''
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp, "salarytools-0.3.0")
+    (root / "salarytools" / "utils").mkdir(parents=True)
+    (root / "salarytools" / "__init__.py").write_text('__version__ = "0.3.0"\n')
+    (root / "salarytools" / "cli.py").write_text("def main():\n    return 0\n")
+    (root / "salarytools" / "utils" / "__init__.py").write_text("")
+    (root / "README.md").write_text("# salarytools\n")
+    (root / "pyproject.toml").write_text(PYPROJECT)
+
+    meta = tomllib.loads(PYPROJECT)
+    print("name/version:", meta["project"]["name"], meta["project"]["version"])
+    print("runtime deps:", meta["project"]["dependencies"])
+    print("dev extras  :", meta["project"]["optional-dependencies"]["dev"])
+    print("console script:", meta["project"]["scripts"]["salary"])
+
+    archive = pathlib.Path(tmp, "salarytools-0.3.0.tar.gz")
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.add(root, arcname="salarytools-0.3.0")
+    with tarfile.open(archive) as tar:
+        names = sorted(n.split("/", 1)[1] for n in tar.getnames() if "/" in n)
+    print("sdist contents:", names)
+    print("subpackage included:", any(n.startswith("salarytools/utils/") for n in names))
+```
+
+The last line is the check `B4` p. 453 warns about: `packages=['projectname', 'projectname.utils']` —
+forgetting the subpackage ships a broken distribution that installs fine and fails at import.
+
+## A CI matrix is a loop over (interpreter × dependency set)
+
+`tox`, `nox`, GitHub Actions, GitLab CI are all the same idea: run the test command once per cell of a
+matrix, in a fresh environment. The configuration is data, so you can read it:
+
+```python
+import configparser
+import io
+
+TOX_INI = '''
+[tox]
+env_list = py311, py312, py313, lint
+
+[testenv]
+deps = pytest
+commands = python -m pytest -q {posargs}
+
+[testenv:lint]
+deps = ruff
+commands = ruff check src tests
+'''
+
+config = configparser.ConfigParser()
+config.read_string(TOX_INI)
+envs = [e.strip() for e in config["tox"]["env_list"].split(",")]
+print("envs:", envs)
+for env in envs:
+    section = f"testenv:{env}"
+    if config.has_section(section):
+        print(f"{env:6} deps={config[section]['deps']!r} commands={config[section]['commands']!r}")
+    else:
+        print(f"{env:6} uses [testenv] defaults: {config['testenv']['commands']!r}")
+```
+
+And here is the matrix *executed* for the one interpreter that exists in this sandbox — the honest
+version of the idea, run against a real temporary package:
+
+```python
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+PACKAGE = '''
+def add(a, b):
+    return a + b
+'''
+
+TEST = '''
+import unittest
+from mini import add
+
+class TestAdd(unittest.TestCase):
+    def test_adds(self):
+        self.assertEqual(add(2, 3), 5)
+
+if __name__ == "__main__":
+    unittest.main()
+'''
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    (root / "mini.py").write_text(PACKAGE)
+    (root / "test_mini.py").write_text(TEST)
+
+    matrix = [("compile", [sys.executable, "-m", "compileall", "-q", "."]),
+              ("unit", [sys.executable, "-m", "unittest", "-q", "test_mini"])]
+    for cell, command in matrix:
+        proc = subprocess.run(command, cwd=root, capture_output=True, text=True)
+        tail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or ["(no output)"]
+        print(f"{cell:8} exit={proc.returncode} :: {tail[0]}")
+```
+
+`compileall` as a matrix cell looks redundant until a module that no test imports has a syntax error —
+which is exactly the class of bug a single `pytest` run misses.
+
+## What the CI YAML looks like
+
+```text
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m compileall -q src
+      - run: ruff check src tests
+      - run: python -m pytest -q
+```
+
+## Lab 14.3 — environments, metadata, and a matrix
+
+<CodeLab
+  id="lab-14-3-environments"
+  title="Inspect the environment, then lock it"
+  starterCode={`import importlib.metadata as md
+import pathlib, platform, sys, tempfile, venv
+
+# 1) am I in a virtual environment?
+print("prefix:", sys.prefix)
+print("base  :", sys.base_prefix)
+print("venv? :", sys.prefix != sys.base_prefix)
+
+# 2) create one and read its config
+with tempfile.TemporaryDirectory() as tmp:
+    env = pathlib.Path(tmp, "env")
+    venv.EnvBuilder(with_pip=False).create(env)
+    cfg = dict(
+        line.split(" = ", 1)
+        for line in (env / "pyvenv.cfg").read_text().splitlines()
+        if " = " in line
+    )
+    print("pyvenv.cfg keys:", sorted(cfg))
+    print("home:", cfg.get("home"))
+    print("has bin/python:", (env / "bin" / "python").exists())
+
+# 3) a lock file from metadata
+dists = sorted(
+    (d.metadata["Name"], d.version)
+    for d in md.distributions()
+    if d.metadata["Name"]
+)
+print("distributions:", len(dists))
+requirements = "\\n".join(f"{n}=={v}" for n, v in dists)
+print("requirements.txt lines:", len(requirements.splitlines()))
+print("first three:", requirements.splitlines()[:3])
+
+# 4) interpreter facts a matrix would vary
+print("python:", platform.python_version())
+print("implementation:", platform.python_implementation())
+print("stdlib modules known:", len(sys.stdlib_module_names))
+
+# 5) which distribution owns a module?
+mapping = md.packages_distributions()
+print("owner of 'pip':", mapping.get("pip"))
+print("One entry point group:", len(md.entry_points().select(group="console_scripts")))`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — PackageNotFoundError
+import importlib.metadata as md
+
+print(md.version("salarytools"))
+```
+
+`importlib.metadata.PackageNotFoundError: No package metadata was found for salarytools` — the package
+is not installed *in this interpreter*, even though its source directory may be sitting right next to
+you. That distinction ("on the disk" versus "on the import path") is the single most common packaging
+confusion, and it is why `pip install -e .` (editable install) exists: it writes the metadata that makes
+`md.version()` and `import salarytools` agree.
+
+```python
+import importlib.metadata as md
+import sys
+
+print("this interpreter:", sys.executable)
+try:
+    md.version("salarytools")
+except md.PackageNotFoundError:
+    print("not installed here - metadata lives with the install, not the source tree")
+
+for candidate in ("pip", "setuptools", "wheel"):
+    try:
+        print(f"{candidate}: installed as {md.version(candidate)}")
+    except md.PackageNotFoundError:
+        print(f"{candidate}: absent")
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `ModuleNotFoundError` right after `pip install` | Installed into a different interpreter | Check `sys.executable` / activate the env |
+| `md.version("mypkg")` fails but `import mypkg` works | Source on the path, no metadata | `pip install -e .` |
+| `sudo pip install` "fixes" imports | System `site-packages` | venv, or `--user` (`B4` p. 450) |
+| Two packages break each other after one upgrade | Global-per-interpreter dependency | Separate environments (`B3` p. 414) |
+| sdist installs but submodule import fails | Subpackage missing from the manifest | List every subpackage (`B4` p. 453) |
+| CI green locally, red in the matrix | Local env is not the matrix cell | Pin `requires-python`, test the lowest version |
+| `requirements.txt` has no versions | `pip list` instead of `pip freeze` | `pip freeze > requirements.txt` (`B3` p. 417) |
+| Wheel builds but the sdist is empty | `MANIFEST.in`/include config | Inspect the archive, as in the block above |
+
+## Sources & verification notes
+
+* One global version per interpreter, and the Sphinx/Flask `Jinja2` conflict: `B3` Item 83, PDF p. 414.
+  `pip freeze` into `requirements.txt` and `deactivate` restoring the system defaults: `B3` p. 417.
+* venv as the first step of a project: `B1` Ch. 18, PDF p. 431; creating/activating environments and the
+  note that more tooling choices keep appearing (Pyenv is named): `B5` §19.5, PDF pp. 437–439.
+* System `site-packages` needing admin rights, `--user` as a workaround, venv as the real answer:
+  `B4` Recipe 10.13, PDF p. 450; `pyvenv`/`python -m venv` layout: Recipe 10.14, p. 450.
+* Package layout, `setup.py`, `MANIFEST.in`, `python3 setup.py sdist`, and the missing-subpackage
+  gotcha: `B4` Recipe 10.15, PDF pp. 452–453.
+* `pyproject.toml`, build backends, `[project.scripts]` entry points, tox/`env_list`, and GitHub Actions
+  are **post-book practice** — no page in the ten books uses them, so they are presented as
+  configuration data (parsed and executed by `tomllib`/`configparser` in the blocks) rather than as
+  quotations. The `sdist` block builds a real `tar.gz` and inspects it, so the claim "an sdist is a
+  tarball with metadata" is verified rather than asserted.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block raises
+  `importlib.metadata.PackageNotFoundError` by design.

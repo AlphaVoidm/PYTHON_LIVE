@@ -77,7 +77,7 @@ export default function RoadmapPage() {
             </div>
             <div className="pixel-inset px-4 py-3">
               <p className="font-display text-2xl font-black text-muted">{t.planned}</p>
-              <p className="text-sm text-muted">planned in Modules 14–15</p>
+              <p className="text-sm text-muted">planned in Module 15</p>
             </div>
           </div>
           <div>
@@ -157,12 +157,13 @@ export default function RoadmapPage() {
             trees, recursion and its limits, sorting algorithms and their complexity.
           </li>
           <li>
-            <strong>Module 14 — tooling and delivery.</strong> Formatters and linters, Sphinx and
-            docstring conventions, poetry/uv/pyenv workflows, tox matrices, CI with GitHub Actions.
+            <strong>Module 14 — tooling and delivery: shipped.</strong> PEP 8 as a runnable check,
+            tokenize/ast linters, annotation traps, docstrings as data, doctest, pydoc and Sphinx,
+            environments and pyvenv.cfg, dependency conflicts, sdist contents and a CI matrix.
           </li>
           <li>
-            <strong>Module 15 — frameworks.</strong> A stdlib server first, then the sync
-            (WSGI) vs async (ASGI) split, FastAPI/Flask/Django and the async servers.
+            <strong>Module 15 — frameworks.</strong> A stdlib HTTP server first, then the sync
+            (WSGI) vs async (ASGI) split, Flask/Django/FastAPI shapes, and what a deployment runs.
           </li>
         </ol>
         <p className="mt-3 text-sm text-muted">

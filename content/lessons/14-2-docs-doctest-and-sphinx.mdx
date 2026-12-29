@@ -1,0 +1,522 @@
+# Docstrings, doctest, and Sphinx
+
+A docstring is the only comment Python keeps. Comments are discarded when the file is compiled;
+docstrings survive in `__doc__`, which means `help()`, `pydoc`, `doctest`, IDEs, `inspect` and every
+documentation generator all read the same text (`B9` Ch. 15, PDF p. 499). That single fact is why
+Python's documentation tooling is unusually cheap to adopt: you are not writing documentation *about*
+the code, you are writing it *into* the code, and then choosing how to render it.
+
+<BigIdea>
+Docs, tests and types are three views of one object. A docstring example that is executable becomes a
+test; a signature that is annotated becomes schema; a module that can be imported becomes a page. Write
+the object well and the three views come out right for free.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Documentation sources ranked: `#` comments, `dir()`, docstrings (`__doc__`), PyDoc `help()`, PyDoc HTML reports, Sphinx, the standard manual set | `B9` Table 15-1, PDF p. 496 | The ladder you climb as a project grows |
+| "The whole point of this documentation protocol is that your comments are retained for inspection in `__doc__` attributes after the file is imported" | `B9` p. 499 | Importable = documentable |
+| "You will generally want to use `print` to print docstrings" — otherwise you see `\n` escapes | `B9` p. 499 | The first surprise when reading `__doc__` raw |
+| PyDoc's all-browser mode (`pydoc -b`, 3.3+) starts a **local web server** on an arbitrary free port and documents every importable module on the search path | `B9` pp. 504–506 | Zero-setup documentation |
+| PyDoc "can also be run to save the HTML documentation for a module in a file for later viewing or printing" | `B9` p. 512 | Docs without a server |
+| Sphinx is "a more sophisticated way" to document a system; it "uses simple reStructuredText", inherits from Docutils, and **is what documents CPython itself** | `B9` p. 513 | The industry default for API docs |
+| `doctest` "works by simulating console sessions and verifying that the expressions evaluate to the responses shown" — the author used it to check most code in the book | `B2` Preface, PDF p. 12 | Tests written as documentation |
+| `python3 -m doctest example_script.py` verifies a script's examples from the shell | `B2` p. 13 | One command, no test framework |
+| `# doctest: +ELLIPSIS` lets a `...` stand in for elided output | `B2` p. 26 | Long output without brittle exactness |
+
+## Docstrings are data, and `inspect.getdoc` cleans them
+
+The raw `__doc__` of a well-indented class is not what you want to print — it carries the indentation
+of the class body. `inspect.getdoc` dedents it, and it also inherits documentation from the parent class
+when a subclass has none.
+
+```python
+import inspect
+
+
+class Shape:
+    """A closed figure.
+
+    Subclasses must implement area().
+    """
+
+    def area(self) -> float:
+        """Return the enclosed area in square units."""
+        raise NotImplementedError
+
+
+class Square(Shape):
+    def __init__(self, side: float):
+        self.side = side
+
+    def area(self) -> float:
+        return self.side ** 2
+
+
+print("raw __doc__ repr:", repr(Shape.__doc__[:40]))
+print("--- getdoc() ---")
+print(inspect.getdoc(Shape))
+print("--- inherited by Square.area ---")
+print(inspect.getdoc(Square.area) or "(none declared: inherits Shape.area)")
+print("module has no docstring:", __doc__ is None)
+```
+
+That last line is worth pausing on: this lesson file's code contains no module docstring, and Python
+reports `None` rather than failing. A missing docstring is invisible — which is why projects enforce
+presence with a check rather than with discipline.
+
+## Three docstring conventions, one input
+
+Google, NumPy and Sphinx/reST styles are formatting conventions *inside the same string*. Nothing in
+Python parses them; tools do. So the choice is a choice of renderer, and the content — parameters,
+returns, raises — is what actually matters.
+
+```python
+import inspect
+import re
+
+def parse_sections(doc: str) -> dict:
+    """Split a docstring into its named sections (Google and NumPy spellings)."""
+    text = inspect.cleandoc(doc)
+    sections: dict[str, list[str]] = {}
+    current = None
+    for line in text.splitlines():
+        stripped = line.strip()
+        google = re.fullmatch(r"(Args|Arguments|Parameters|Returns|Raises|Yields|Examples|Note):", stripped)
+        numpy = re.fullmatch(r"(Parameters|Returns|Raises|Examples)\n?-+", stripped)
+        if google:
+            current = google.group(1).lower()
+            sections[current] = []
+            continue
+        if stripped and set(stripped) <= {"-"} and current is not None:
+            continue
+        if current and stripped:
+            sections[current].append(stripped)
+    return sections
+
+
+GOOGLE = '''Convert a temperature.
+
+    Args:
+        value: the reading.
+    Returns:
+        the value in kelvin.
+    Raises:
+        ValueError: if the value is below absolute zero.
+    '''
+
+print("sections:", sorted(parse_sections(GOOGLE)))
+print("args      :", parse_sections(GOOGLE)["args"])
+print("raises    :", parse_sections(GOOGLE)["raises"])
+```
+
+```python
+import inspect
+import re
+
+
+def google_to_rest(doc: str) -> str:
+    """Rewrite `Args:`/`Returns:` blocks as Sphinx `:param:`/`:returns:` fields."""
+    lines = inspect.cleandoc(doc).splitlines()
+    out, mode = [], None
+    for line in lines:
+        stripped = line.strip()
+        if stripped in {"Args:", "Arguments:", "Parameters:"}:
+            mode = "args"
+            continue
+        if stripped in {"Returns:", "Return:"}:
+            mode = "returns"
+            continue
+        if mode == "args" and ":" in stripped:
+            name, _, desc = stripped.partition(":")
+            out.append(f":param {name.strip()}: {desc.strip()}")
+            continue
+        if mode == "returns":
+            out.append(f":returns: {stripped}")
+            mode = None
+            continue
+        out.append(stripped)
+    return "\n".join(out)
+
+
+DOC = """Convert a temperature.
+
+    Args:
+        value: the reading.
+        unit: 'C', 'F' or 'K'.
+    Returns:
+        the value in kelvin.
+    """
+print(google_to_rest(DOC))
+```
+
+This is exactly what a documentation pipeline does — Sphinx does not read your Google-style docstring
+natively; `napoleon` rewrites it to reST, and then `autodoc` walks the import graph. `B9` p. 513
+describes that layering ("simple reStructuredText … inherits much from the Docutils suite").
+
+## doctest: the documentation becomes the test suite
+
+`B2` p. 12 says the author checked most of the book's code with `doctest`. The mechanism is embarrassingly
+simple: a line starting `>>>` is a statement, the following lines are the expected `stdout`, compared
+**as text**.
+
+```python
+import doctest
+
+
+def slugify(title: str) -> str:
+    """Turn a title into a URL slug.
+
+    >>> slugify("Hello, World!")
+    'hello-world'
+    >>> slugify("  Spaced   Out  ")
+    'spaced-out'
+    >>> slugify("")
+    ''
+    """
+    cleaned = "".join(ch.lower() if ch.isalnum() else "-" for ch in title)
+    return "-".join(part for part in cleaned.split("-") if part)
+
+
+print(slugify("A B"))
+results = doctest.testmod(verbose=False)
+print("attempted:", results.attempted, "failed:", results.failed)
+```
+
+Change the implementation to return `"hello--world"` and the same module fails with a diff pointing at
+the docstring line. That is the whole value proposition: the example cannot rot, because the example is
+executed.
+
+Now the part that trips everybody — expected output is compared as **text**, so `repr()` decides, and
+timings, object addresses and float formatting are all traps:
+
+```python
+import doctest
+
+DOC = '''
+>>> 0.1 + 0.2
+0.3
+>>> sum([0.1] * 10)
+1.0
+>>> sorted({"b": 1, "a": 2})
+['a', 'b']
+>>> def f(): ...
+>>> f
+<function f at 0x...>
+'''
+
+parser = doctest.DocTestParser()
+test = parser.get_doctest(DOC, {}, "traps", "traps", 0)
+runner = doctest.DocTestRunner(verbose=False, optionflags=doctest.ELLIPSIS)
+runner.run(test)
+print("outcome:", runner.summarize(verbose=False))
+```
+
+`0.1 + 0.2` prints `0.30000000000000004`, so the `0.3` example fails; `ELLIPSIS` does **not** rescue it
+(elision is not numeric tolerance), but it does rescue `<function f at 0x...>`. This is the practical
+rule: doctest numeric examples should print a rounded value, not a raw float.
+
+```python
+import doctest
+import pathlib
+import tempfile
+
+SCRIPT = '''\
+"""Totals with doctests, runnable as a script."""
+
+
+def total(values):
+    """Sum a sequence.
+
+    >>> total([1, 2, 3])
+    6
+    >>> total([])
+    0
+    >>> total([0.1, 0.2])
+    Traceback (most recent call last):
+        ...
+    AssertionError: floats are not money
+    """
+    if any(isinstance(v, float) for v in values):
+        raise AssertionError("floats are not money")
+    return sum(values)
+
+
+if __name__ == "__main__":
+    import doctest
+    print(doctest.testmod())
+'''
+
+with tempfile.TemporaryDirectory() as tmp:
+    path = pathlib.Path(tmp, "totals.py")
+    path.write_text(SCRIPT)
+    print("file written:", path.name, f"({len(SCRIPT.splitlines())} lines)")
+    results = doctest.testfile(str(path), module_relative=False, verbose=False)
+    print("testfile:", results)
+```
+
+`Traceback (most recent call last):` followed by `...` is how a doctest asserts an *exception* — the
+`...` is required, because the traceback path differs per machine. That is the same trick the
+`# expected-error` challenges in this course use, and it is why they survive moving between CPython
+3.11 and the 3.13 build in the browser.
+
+## pydoc: documentation with no configuration at all
+
+`pydoc` is in the standard library, it imports your module and renders `__doc__`. You can use it three
+ways: `help()` in the REPL, `python -m pydoc -b` (a local web server, per `B9` pp. 504–506), or
+programmatically. The programmatic form is the interesting one, because it means you can ship docs as a
+build artefact.
+
+```python
+import pydoc
+from dataclasses import dataclass
+
+
+@dataclass
+class Invoice:
+    """A bill for one order.
+
+    Attributes:
+        number: sequential invoice id.
+        total: amount in the smallest currency unit.
+    """
+
+    number: int
+    total: int
+
+    def as_money(self) -> str:
+        """Render the total with two decimals."""
+        return f"{self.total / 100:.2f}"
+
+
+text = pydoc.render_doc(Invoice, renderer=pydoc.plaintext)
+print("\n".join(text.splitlines()[:14]))
+```
+
+```python
+import pydoc
+
+html = pydoc.render_doc("json.dumps", renderer=pydoc.HTMLDoc())
+marks = ["<html", "dumps", "Serialize", "pre"]
+print("looks like HTML:", all(m in html for m in ("<", "dumps")))
+print("contains the docstring text:", "Serialize" in html)
+print("head:", " ".join(html.split())[:120])
+```
+
+```python
+import pathlib
+import pydoc
+import sys
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    pathlib.Path(tmp, "broken_mod.py").write_text("raise ImportError('missing dependency')\n")
+    sys.path.insert(0, tmp)
+    try:
+        pydoc.render_doc("broken_mod")
+    except pydoc.ErrorDuringImport as err:
+        print("pydoc import failure:", err)
+    finally:
+        sys.path.remove(tmp)
+```
+
+That `ErrorDuringImport` is why documentation builds fail on a dependency you forgot to install: the
+generator has to import the package to read its docstrings.
+
+## Which public functions have no docstring?
+
+The check every mature project runs. Walk the module, look at `__doc__`, and report — the same
+`ast`-free approach works on imported objects, so it also covers compiled extensions.
+
+```python
+import inspect
+from dataclasses import dataclass
+import json
+
+
+def undocumented(module) -> list[str]:
+    missing = []
+    for name, obj in vars(module).items():
+        if name.startswith("_"):
+            continue
+        if inspect.isclass(obj) or inspect.isfunction(obj):
+            if obj.__module__ != module.__name__:
+                continue
+            if not (obj.__doc__ or "").strip():
+                missing.append(f"{module.__name__}.{name}")
+    return sorted(missing)
+
+
+print("json:", undocumented(json))
+
+
+@dataclass
+class Order:
+    """An order."""
+
+    id: int
+
+
+def helper():
+    return 1
+
+
+def documented():
+    """Has a docstring."""
+
+
+current = __import__(__name__)
+print("undocumented here:", undocumented(current))
+```
+
+## What Sphinx adds
+
+Sphinx is not "better docstrings", it is a **build**: `conf.py` + reStructuredText/Markdown files +
+`autodoc` directives that import your modules and pull in `__doc__`, rendered to HTML, LaTeX, man pages
+or a JSON inventory. The directive that ties it to everything above:
+
+```text
+.. automodule:: mypackage.core
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+Read it as a sentence: "import `mypackage.core`, take every documented member, and render their
+docstrings as reST". The `.rst` file names the module; the docstrings supply the content; `doctest`
+supplies the correctness. That is the whole architecture, and it is why `B9` p. 513 puts Sphinx at the
+top of Table 15-1 immediately above "the standard manual set" — CPython's own documentation is a Sphinx
+build of exactly this kind.
+
+## Lab 14.2 — docstrings, doctests and a doc build
+
+<CodeLab
+  id="lab-14-2-docs"
+  title="Extract, test, and render documentation"
+  starterCode={`import doctest, inspect, pydoc
+
+class Money:
+    """An amount in cents.
+
+    >>> m = Money(1250)
+    >>> str(m)
+    '12.50'
+    >>> Money(100) + Money(50)
+    Money(150)
+    """
+
+    def __init__(self, cents: int):
+        self.cents = cents
+
+    def __str__(self) -> str:
+        return f"{self.cents / 100:.2f}"
+
+    def __add__(self, other: "Money") -> "Money":
+        return Money(self.cents + other.cents)
+
+    def __repr__(self) -> str:
+        return f"Money({self.cents})"
+
+# 1) getdoc dedents and inherits
+print("doc first line:", inspect.getdoc(Money).splitlines()[0])
+
+# 2) the doctest in the class docstring runs
+finder = doctest.DocTestFinder()
+runner = doctest.DocTestRunner(verbose=False)
+for test in finder.find(Money, "Money"):
+    runner.run(test)
+print("doctest:", runner.summarize(verbose=False))
+
+# 3) scan for missing docstrings
+def undocumented(obj):
+    out = []
+    for name, member in vars(obj).items():
+        if name.startswith("_"):
+            continue
+        if inspect.isfunction(member) and not (member.__doc__ or "").strip():
+            out.append(name)
+    return out
+print("undocumented methods:", undocumented(Money))
+
+# 4) render text docs
+text = pydoc.render_doc(Money, renderer=pydoc.plaintext)
+print("render length:", len(text), "| has class doc:", "An amount in cents" in text)
+
+# 5) HTML without a server
+html = pydoc.render_doc(Money, renderer=pydoc.HTMLDoc())
+print("html built:", html.lstrip().startswith("<"), "| bytes:", len(html))`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — NameError
+from typing import get_type_hints
+
+
+def make() -> "Moneyy":
+    return None
+
+
+print(make.__doc__)
+print(get_type_hints(make))
+```
+
+`NameError: name 'Moneyy' is not defined` in the documentation pipeline — the annotation is a string, so
+`Sphinx`'s `autodoc`, `pydoc`'s cross-referencing and any `get_type_hints()` consumer blow up when they
+resolve it, long after the module itself imported fine. This is the docs-flavoured twin of the
+`color=str` mistake from Lesson 14.1, and the fix is the same: a test that resolves every hint.
+
+```python
+import typing
+import types
+
+
+def resolve_all(module: types.ModuleType) -> dict:
+    resolved = {}
+    for name, obj in vars(module).items():
+        if isinstance(obj, types.FunctionType):
+            resolved[name] = typing.get_type_hints(obj)
+    return resolved
+
+
+def build(year: int) -> str:
+    return str(year)
+
+
+print(resolve_all(__import__(__name__)))
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `__doc__` prints with `\n` | Raw string | `print(f.__doc__)` or `inspect.getdoc` |
+| Every class "inherits" its parent's docs unexpectedly | `getdoc` walks the MRO | Check `__doc__` on the class itself |
+| Doctest fails on `0.30000000000000004` | Floats are repr-compared | Print a rounded value |
+| Doctest fails on `<function f at 0x...>` | Object address in output | `# doctest: +ELLIPSIS` |
+| Doctest fails on a traceback | Path/line differ per machine | `Traceback (most recent call last):` then `...` |
+| pydoc raises `ErrorDuringImport` | The module cannot be imported | Install the dependency, fix the import |
+| Sphinx shows an empty page | `autodoc` needs the package importable | `sys.path`/`pip install -e .` in `conf.py` docs |
+| Docs build breaks after a refactor | Annotation strings unresolved | `get_type_hints()` in a test |
+
+## Sources & verification notes
+
+* The documentation-source ladder (comments → `dir` → `__doc__` → `help` → HTML reports → Sphinx →
+  manual set): `B9` Ch. 15, Table 15-1, PDF p. 496.
+* Docstrings retained in `__doc__` after import, and the advice to `print` them: `B9` p. 499.
+* PyDoc's all-browser mode starting a local server on an arbitrary free port: `B9` pp. 504–506; saving
+  HTML for later viewing: `B9` p. 512.
+* Sphinx as reStructuredText + Docutils, used for the standard documentation: `B9` p. 513.
+* `doctest` simulating console sessions, the author's use of it to verify the book, `python3 -m
+  doctest script.py`: `B2` Preface, PDF pp. 12–13. `# doctest: +ELLIPSIS`: `B2` p. 26.
+* `pydoc`'s `ErrorDuringImport` and the `HTMLDoc`/`plaintext` renderers are standard-library behaviour,
+  demonstrated by the running blocks rather than quoted from a book. Sphinx directives, `conf.py`,
+  `napoleon` and the `:param:` field syntax are shown as text because Sphinx is not installed here —
+  the block that converts Google-style sections to reST is course-written and verified.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block is
+  asserted to raise `NameError`.

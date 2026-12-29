@@ -1,0 +1,518 @@
+# Style, linters, and static checks that actually run
+
+"Python has a style guide" is the least interesting half of the story. The interesting half is that
+the style guide is **mechanically checkable**, and that the same tools which check style also catch
+real bugs before you run the program: an unclosed file, a bare `except:` that swallows
+`KeyboardInterrupt`, a mutable default argument shared between calls, a type hint that is actually a
+default value in disguise. This lesson builds those checks up from `tokenize` and `ast` so you can
+read a linter's output as a diagnosis rather than a rebuke, then shows where the tools sit in a
+project (`B3` Item 3, PDF p. 28; `B2` Ch. 8, PDF pp. 397–398).
+
+<BigIdea>
+A linter is a program that reads your source without running it. Everything it can tell you is
+therefore something you could have discovered from the <code>ast</code> tree — which is exactly why
+the fastest way to trust a linter is to write a tiny one.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| PEP 8 asks for imports at the top of the file, absolute names, and three alphabetical sections: standard library, third-party, your own | `B3` Item 3, PDF p. 28 | The one convention every tool agrees on |
+| "Pylint provides automated enforcement of the PEP 8 style guide and detects many other types of common errors" | `B3` Item 3, PDF p. 28 | Style checking and bug finding are the same pass |
+| "Instead of memorizing such silly rules, use tools like flake8 and blue" — flake8 reports style issues, blue rewrites the source | `B2` Ch. 8, PDF p. 398 | Do not memorise; automate |
+| `black` normalises quotes to double, and `black -S` leaves them alone; `blue` prefers single quotes because CPython's `repr()` does and **doctest depends on `repr()`** | `B2` p. 398 | A formatter can break your doctests |
+| Annotation spacing: no space before `:`, one after; spaces both sides of `=` before a default **when there is an annotation**, none when there is not | `B2` p. 397 | The rule that looks arbitrary until you see it in a diff |
+| `def hex2rgb(color=str)` is not an annotation — it sets the default to the `str` type, and mypy reports "Function is missing a type annotation for one or more arguments" | `B2` p. 397 | Static checks catch an error that runs happily |
+| Docstrings are retained in `__doc__` and are the input every documentation tool reads | `B9` Ch. 15, PDF p. 499 | Lesson 14.2 builds on this |
+
+## PEP 8 is a program, not a preference
+
+The three-section import rule is the clearest example, because it is decidable: classify each module,
+group, sort, compare.
+
+```python
+import ast
+import sys
+
+SOURCE = '''
+import requests
+import json
+from myapp import models
+import os
+from os import path
+import numpy
+'''
+
+STDLIB = set(sys.stdlib_module_names)
+
+
+def classify(module: str) -> str:
+    root = module.split(".")[0]
+    if root in STDLIB:
+        return "stdlib"
+    if root in {"myapp", "app", "tests"}:
+        return "local"
+    return "third-party"
+
+
+def import_report(source: str):
+    tree = ast.parse(source)
+    rows = []
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+            kind = classify(names[0])
+            rows.append((kind, node.lineno, f"import {', '.join(names)}"))
+        elif isinstance(node, ast.ImportFrom):
+            kind = classify(node.module or "")
+            rows.append((kind, node.lineno, f"from {node.module} import ..."))
+    return rows
+
+
+rows = import_report(SOURCE)
+for kind, line, text in rows:
+    print(f"line {line:2}  {kind:12} {text}")
+
+order = {"stdlib": 0, "third-party": 1, "local": 2}
+already_ordered = all(
+    order[rows[i][0]] <= order[rows[i + 1][0]] for i in range(len(rows) - 1)
+)
+print("PEP 8 section order respected:", already_ordered)
+print("sorted correctly:", [text for _, _, text in sorted(rows, key=lambda r: (order[r[0]], r[2]))])
+```
+
+Two things are worth noticing. `from os import path` is **stdlib** even though it is a `from` import —
+classification must look at the module, not the statement kind. And `import numpy` sitting after local
+imports is the violation the eye skips and the linter does not.
+
+## Style checks you can write in twenty lines
+
+Line length, tabs versus spaces and trailing whitespace are lexical, so `tokenize` is enough — and
+`tokenize` is better than a regex because it will not fire on a long line *inside* a string literal
+that you cannot legally wrap.
+
+```python
+import io
+import tokenize
+
+SAMPLE = """\
+def total(items):
+\treturn sum(items)   \n"""
+
+
+def lexical_findings(source: str, max_len: int = 79):
+    findings = []
+    tokens = tokenize.generate_tokens(io.StringIO(source).readline)
+
+    for tok in tokens:
+        if tok.type == tokenize.INDENT and "\t" in tok.string:
+            findings.append((tok.start[0], "indent uses a tab"))
+        if tok.type == tokenize.COMMENT and tok.string.rstrip() != tok.string:
+            findings.append((tok.start[0], "trailing whitespace after comment"))
+
+    # Only complain about long *code* lines: a long string token is not a code line.
+    long_string_lines = {
+        tok.start[0]
+        for tok in tokenize.generate_tokens(io.StringIO(source).readline)
+        if tok.type == tokenize.STRING and len(tok.string) > max_len
+    }
+    for lineno, line in enumerate(source.splitlines(), start=1):
+        if len(line) > max_len and lineno not in long_string_lines:
+            findings.append((lineno, f"line longer than {max_len}"))
+    return findings
+
+
+for line, message in lexical_findings(SAMPLE):
+    print(f"line {line}: {message}")
+
+clean = "def total(items):\n    return sum(items)\n"
+print("clean source findings:", lexical_findings(clean))
+```
+
+`tokenize` needs the `TokenInfo` fields by name rather than position — that is deliberate style, since
+`t[2][0]` breaks the moment you care about which line a comment ends on.
+
+## The checks that find bugs, not opinions
+
+These five `ast` inspections are the ones that pay for themselves: bare `except`, `== None`, a mutable
+default, a star import, and an unused import.
+
+```python
+import ast
+
+
+def static_findings(source: str):
+    tree = ast.parse(source)
+    findings = []
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ExceptHandler) and node.type is None:
+            findings.append((node.lineno, "bare except: catches KeyboardInterrupt too"))
+
+        if isinstance(node, ast.Compare):
+            for op, right in zip(node.ops, node.comparators):
+                if isinstance(op, (ast.Eq, ast.NotEq)) and isinstance(right, ast.Constant):
+                    if right.value is None:
+                        findings.append((node.lineno, "compare to None with ==/!=; use 'is'"))
+
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            for default in node.args.defaults:
+                if isinstance(default, (ast.List, ast.Dict, ast.Set)):
+                    findings.append((node.lineno, f"mutable default in {node.name}()"))
+        if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
+            findings.append((node.lineno, "star import hides the namespace"))
+
+    used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                bound = alias.asname or alias.name.split(".")[0]
+                if bound not in used:
+                    findings.append((node.lineno, f"unused import: {alias.name}"))
+    return sorted(set(findings))
+
+
+BAD = '''import os
+import json
+
+def load(path, cache=[]):
+    if path == None:
+        return cache
+    try:
+        return json.load(open(path))
+    except:
+        return cache
+'''
+
+for line, message in static_findings(BAD):
+    print(f"line {line:2}: {message}")
+print("clean code:", static_findings("import json\nprint(json.dumps([]))\n"))
+```
+
+Every one of those five is a *behaviour* difference, not a taste difference: a mutable default is
+shared across calls, a bare `except` swallows Ctrl-C, `== None` is False for numpy arrays, a star
+import breaks `dir()`. That is the sense in which a linter is a test suite you did not have to write
+(`B3` p. 28's "detects many other types of common errors").
+
+## Syntax errors are a different category
+
+Style and bug checks read a tree; a syntax error means there is no tree. `compile()` gives you the
+precise location, which is what every editor's red squiggle is showing you:
+
+```python
+bad_source = "def total(items)\n    return sum(items)\n"
+
+try:
+    compile(bad_source, "<snippet>", "exec")
+except SyntaxError as err:
+    print("type   :", type(err).__name__)
+    print("message:", err.msg)
+    print("where  :", err.filename, "line", err.lineno, "offset", err.offset)
+    print("text   :", (err.text or "").rstrip())
+```
+
+```python
+import pathlib
+import py_compile
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    (root / "good.py").write_text("def double(x):\n    return 2 * x\n")
+    (root / "broken.py").write_text("def double(x)\n    return 2 * x\n")
+
+    ok = py_compile.compile(str(root / "good.py"), doraise=False)
+    print("good compiled to:", pathlib.Path(ok).name)
+
+    try:
+        py_compile.compile(str(root / "broken.py"), doraise=True)
+    except py_compile.PyCompileError as err:
+        print("broken:", str(err).splitlines()[-1])
+```
+
+`py_compile` is the program behind `python -m compileall .` — the cheapest CI gate there is, because it
+catches a syntax error in a module that no test happens to import.
+
+## Type hints: the check that a default is not an annotation
+
+`B2` p. 397 records the classic: writing `color=str` where you meant `color: str`. At runtime the
+function works — and quietly expects a class as its argument. `inspect.signature` shows the difference
+immediately, which is why mypy's message ("missing a type annotation") points at the argument.
+
+```python
+import inspect
+
+
+def hex2rgb(color=str) -> tuple:
+    """Looks annotated. Is not."""
+    return color
+
+
+sig = inspect.signature(hex2rgb)
+param = sig.parameters["color"]
+print("annotation:", param.annotation)
+print("default   :", param.default)
+print("same object? ", param.annotation is param.default)
+print("type hints:", hex2rgb.__annotations__)
+print("called with a string it still 'works':", hex2rgb("#ff0000"))
+```
+
+```python
+from typing import get_type_hints
+
+
+def area(width: float, height: "float" = 1.0) -> float:
+    return width * height
+
+
+print("raw annotations (strings stay strings):", area.__annotations__)
+print("resolved with get_type_hints():", get_type_hints(area))
+```
+
+The second block is the mechanism that makes `from __future__ import annotations` safe: annotations are
+stored as strings and resolved on demand — which is exactly how `pydantic` and FastAPI read your
+signatures at runtime (`B2` p. 442). It is also how a typo in an annotation survives to runtime:
+
+```python
+from typing import get_type_hints
+
+source = '''
+def make() -> "Widget":
+    return None
+'''
+namespace: dict = {}
+exec(source, namespace)
+print("annotations:", namespace["make"].__annotations__)
+try:
+    get_type_hints(namespace["make"])
+except NameError as err:
+    print("resolving fails:", type(err).__name__, err)
+```
+
+## Quotes, formatters, and the doctest trap
+
+`B2` p. 398 makes an argument that is easy to miss: CPython's `repr()` prefers single quotes, `doctest`
+compares against `repr()`, so a formatter that rewrites `'x'` to `"x"` can break a documentation test
+that was passing. Count the quotes before and after a hypothetical rewrite:
+
+```python
+import io
+import tokenize
+
+source = '''
+value = 'single'
+other = "double"
+print({'key': 'value'})
+'''
+
+
+def quote_style(source: str) -> dict:
+    counts = {"single": 0, "double": 0}
+    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+        if tok.type == tokenize.STRING:
+            counts["single" if tok.string.startswith("'") else "double"] += 1
+    return counts
+
+
+print("before:", quote_style(source))
+print("repr() of a string is:", repr("mixed"))
+
+import doctest
+
+DOC = '''
+>>> repr("abc")
+"'abc'"
+>>> repr('abc')
+"'abc'"
+'''
+parser = doctest.DocTestParser()
+test = parser.get_doctest(DOC, {}, "quote-demo", "quote-demo", 0)
+print("examples found:", len(test.examples))
+print("first example source:", test.examples[0].source.strip())
+```
+
+## Tool configuration lives in one file
+
+`pyproject.toml` is plain TOML, and `tomllib` reads it with no dependency. That means a project's tool
+settings are *data you can test* — you can assert in CI that the line length the linter uses matches the
+one the formatter uses.
+
+```python
+import tomllib
+
+PYPROJECT = '''
+[project]
+name = "demo"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["ruff", "mypy", "pytest"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.black]
+line-length = 100
+skip-string-normalization = true
+'''
+
+config = tomllib.loads(PYPROJECT)
+print("requires-python:", config["project"]["requires-python"])
+print("dev extras:", config["project"]["optional-dependencies"]["dev"])
+print("ruff rules:", config["tool"]["ruff"]["select"])
+print("same line length:", config["tool"]["ruff"]["line-length"] == config["tool"]["black"]["line-length"])
+print("string normalisation off:", config["tool"]["black"]["skip-string-normalization"])
+```
+
+`skip-string-normalization = true` is the config-file spelling of `black -S` from `B2` p. 398 — the
+setting that keeps your doctests intact.
+
+## Lab 14.1 — build the checker, then use it
+
+<CodeLab
+  id="lab-14-1-static-checks"
+  title="A five-rule static checker"
+  starterCode={`import ast, io, sys, tokenize
+
+SRC = '''
+import os, sys
+import requests
+
+def read(path, cache=[]):
+    if path == None:
+        raise ValueError("no path")
+    try:
+        f = open(path)
+        return f.read()
+    except:
+        return cache
+
+def load(*args):
+    pass
+'''
+
+STDLIB = set(sys.stdlib_module_names)
+
+def imports(tree):
+    rows = []
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                rows.append((node.lineno, a.name, a.name.split(".")[0] in STDLIB))
+        elif isinstance(node, ast.ImportFrom):
+            rows.append((node.lineno, node.module or "", (node.module or "").split(".")[0] in STDLIB))
+    return rows
+
+tree = ast.parse(SRC)
+print("imports (line, module, stdlib?):", imports(tree))
+
+problems = []
+for node in ast.walk(tree):
+    if isinstance(node, ast.ExceptHandler) and node.type is None:
+        problems.append((node.lineno, "bare except"))
+    if isinstance(node, ast.Compare):
+        for op, right in zip(node.ops, node.comparators):
+            if isinstance(op, (ast.Eq, ast.NotEq)) and isinstance(right, ast.Constant) and right.value is None:
+                problems.append((node.lineno, "== None"))
+    if isinstance(node, ast.FunctionDef):
+        for d in node.args.defaults:
+            if isinstance(d, (ast.List, ast.Dict, ast.Set)):
+                problems.append((node.lineno, f"mutable default in {node.name}"))
+
+used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+for node in tree.body:
+    if isinstance(node, ast.Import):
+        for a in node.names:
+            if (a.asname or a.name.split(".")[0]) not in used:
+                problems.append((node.lineno, f"unused import {a.name}"))
+
+for line, msg in sorted(problems):
+    print(f"line {line:2}: {msg}")
+
+# lexical pass: tabs and line length
+def lexical(src, limit=79):
+    out = []
+    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+        if tok.type == tokenize.INDENT and "\\t" in tok.string:
+            out.append((tok.start[0], "tab indent"))
+    for i, line in enumerate(src.splitlines(), 1):
+        if len(line) > limit:
+            out.append((i, f"line > {limit}"))
+    return out
+
+print("lexical:", lexical(SRC))
+print("total findings:", len(problems) + len(lexical(SRC)))`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — NameError
+from typing import get_type_hints
+
+code = '''
+class Report:
+    pass
+
+def build() -> "Reportt":
+    return Report()
+'''
+ns: dict = {}
+exec(code, ns)
+print(get_type_hints(ns["build"]))
+```
+
+`NameError: name 'Reportt' is not defined` — the annotation is a **string**, so the typo is invisible
+until something resolves it. This is the failure mode that makes annotation-checking tools worth
+running in CI: a project can import, run and pass every test while carrying a broken annotation, and the
+first consumer that calls `get_type_hints()` (a validation library, a docs build, a serializer) is the
+one that crashes. The fix is to resolve hints in a test:
+
+```python
+from typing import get_type_hints
+
+
+class Report:
+    pass
+
+
+def build() -> "Report":
+    return Report()
+
+
+print(get_type_hints(build))
+print("annotations are still strings:", build.__annotations__)
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `color=str` "works" but passes a class | Default, not annotation | `color: str = "red"` |
+| Doctests break after formatting | Formatter normalised quotes | `skip-string-normalization = true` / `black -S` |
+| Linter and formatter fight | Two different `line-length` values | One `[tool.*]` block, one number |
+| `SyntaxError` in a file no test imports | Never compiled | `python -m compileall -q .` in CI |
+| Import checks flag `from os import path` as third-party | Classified by statement, not module | Look at `node.module` |
+| A long string is flagged as a long line | Line checks ignore tokens | Exclude `STRING` token lines |
+| `NameError` when a docs build runs | String annotation typo | `get_type_hints()` in a test |
+| Bare `except:` hides Ctrl-C | `except:` catches `BaseException` | `except Exception:` |
+
+## Sources & verification notes
+
+* Import ordering rules (top of file, absolute, stdlib → third-party → local, alphabetical) and the
+  Pylint note: `B3` Item 3, PDF p. 28. `B3` is *Effective Python*; the item is "Know the Differences
+  Between `bytes` and `str`" and the import guidance is its closing section.
+* flake8 for style, `blue`/`black` for rewriting, `black -S`, and the doctest/`repr()` single-quote
+  argument: `B2` Ch. 8, PDF p. 398 ("CODE STYLE: USE FLAKE8 AND BLUE").
+* The `color=str` mistake, mypy's message and the annotation-spacing rules: `B2` p. 397.
+* Runtime consumers of annotations (pydantic, FastAPI): `B2` p. 442.
+* Docstrings retained in `__doc__`: `B9` Ch. 15, PDF p. 499 — expanded in Lesson 14.2.
+* `ruff`, `pre-commit`, `black`'s exact CLI flags and GitHub Actions are **not** in these ten books;
+  the `pyproject.toml` block is labelled as current practice, and its TOML is parsed by the standard
+  library so it is still verified code rather than a screenshot.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block is
+  asserted to raise exactly `NameError`.
