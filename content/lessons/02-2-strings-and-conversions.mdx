@@ -1,156 +1,359 @@
-# Strings as Immutable Sequences, Formatting, `bytes` vs `str`, and Conversions
+# Strings: immutable sequences, formatting, `str` vs `bytes`, conversions
 
-Text in Python is stored as **`str`** — an **immutable sequence of Unicode code points**. Every operation that looks like it "edits" text (`.title()`, `.upper()`, `.strip()`, `.replace()`) actually constructs and returns a **brand-new string object**, leaving the original untouched. Because strings are immutable, aliasing a string is always safe.
+A `str` is a sequence of Unicode code points with no encoding attached; a `bytes` is a sequence of
+integers 0–255. `B9` Ch. 7 (PDF pp. 243–291) covers the sequence mechanics, Ch. 37
+(PDF pp. 1222–1268) covers the Unicode model and conversions; `B2` Ch. 16 (PDF p. 536) explains
+the `repr`/`str` split; `B5` §16.3 (PDF p. 373) explains raw strings.
 
 <BigIdea>
-  Strings are **immutable Unicode sequences**. Methods like `.title()`, `.upper()`, `.strip()`, and `.replace()` never modify the original string — if you do not bind a name to the return value, the new string is immediately discarded.
+There is no such thing as "converting a string to text". There are only <strong>code points in
+memory</strong> (<code>str</code>), <strong>bytes on disk or wire</strong> (<code>bytes</code>),
+and an <strong>encoding</strong> that maps one to the other. Every
+<code>UnicodeDecodeError</code> in your life is a missing or wrong third item.
 </BigIdea>
 
-## Verified Library Insights Across the Books
+## Verified insights from the ten books
 
-- **Case methods & concatenation (`B1`, Ch. 2, PDF pp. 57–58):** `name = "ada lovelace"; name.title()` returns `"Ada Lovelace"`. Combining separate text values uses `+` (or, far cleaner for templates, f-strings).
-- **Adjacent literal concatenation (`B6`, Ch. 2.3, PDF p. 41):** Two string literals placed next to each other are joined at compile time — `'one ' 'two' ' three'` evaluates to `'one two three'`. Useful for wrapping long strings across lines cleanly inside parentheses.
-- **`str` vs `bytes` are NOT interchangeable (`B3`, Item 3, PDF pp. 31–32):** You can compare `str` to `str` and `bytes` to `bytes`, but `'red' > b'blue'` raises `TypeError`. Worse, `'red %s' % b'blue'` calls `__repr__` and silently outputs `"red b'blue'"`. Always decode `bytes` to `str` at input boundaries and encode `str` to `bytes` at output boundaries.
-- **Formatting tools (`B3`, Item 4, PDF pp. 39–40):** Built-in `format(1234.5678, ',.2f')` yields `'1,234.57'` (thousands separator + 2 decimals); `format('my string', '^20s')` centers text in a 20-char field. To print a literal brace inside `str.format()` or an f-string, double it (`{{` / `}}`).
-- **Raw strings for patterns (`B4`, Ch. 2, PDF pp. 61–62):** Prefix regex literals with `r'...'` (e.g. `r'\d+/\d+/\d+'`) so backslashes are passed straight to `re.compile()` instead of being interpreted as string escapes.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Python has no separate character type: a character is a one-character string | `B9` Ch. 7, PDF p. 243 | `'abc'[0]` is `'a'`, a `str` |
+| Strings are **immutable sequences**; slices return new strings | `B9` pp. 243, 290 | `s[0] = 'X'` raises `TypeError` |
+| `ord()` maps one character → code point; `chr()` maps back; ASCII codes are just the low range of Unicode | `B9` p. 290 | `ord('Ä') == 196` |
+| In memory, strings are **encoding-neutral**; an encoding applies only at the boundary (files, sockets, byte strings) | `B9` Ch. 37, PDF p. 1222 | `str` has no `.encoding` |
+| `sys.getdefaultencoding()` is `utf-8`; `bytes(S)` raises `TypeError: string argument without an encoding`; `str(B)` gives `"b'spam'"` — a *print* string, not a conversion | `B9` p. 1230 | `len(str(b'spam')) == 7`, `len(b'spam'.decode()) == 4` |
+| `'AÄBèC'` is 5 chars but 5 bytes in latin-1 and 7 in UTF-8; writing text returns the **character** count | `B9` p. 1252 | Byte length ≠ character length |
+| Text-mode reads must decode; binary files in text mode raise `UnicodeDecodeError` (`charmap` codec, byte 0x90) | `B9` p. 1253 | Open binaries `'rb'` |
+| `repr()` is for developers (what the REPL shows), `str()` is for users (what `print()` shows) | `B2` Ch. 16, PDF p. 536 | Debug output vs UI output |
+| Raw strings (`r'\d'`) stop backslash-escape processing — required for regex and Windows paths | `B5` §16.3, PDF p. 373 | `'\d'` is not a regex |
+| `int("42")`, `str(42)`, `float("1.234E-10")` are the prescribed conversions; `int`/`float` are faster **and safer** than `eval` | `B9` pp. 257–258 | Never `eval` user input |
 
-## Indexing and slicing anatomy
-
-Every character has both a non-negative index from the left (`0, 1, 2, ...`)
-and a negative index from the right (`..., -2, -1`):
+## Indexing and slicing
 
 ```python
 word = "Python"
-print(word[0], word[-1])    # P n
-print(word[0:3])            # Pyt (stop index is EXCLUDED)
-print(word[2:])             # thon (to the end)
-print(word[::2])            # Pto (step 2)
-print(word[::-1])           # nohtyP (reversed new string)
+print(word[0], word[-1], word[1:4], word[:3], word[3:], word[::2], word[::-1])
+print("length:", len(word))
+print(word[2:100])            # slicing clamps, never raises
+try:
+    word[99]
+except IndexError as err:
+    print("IndexError:", err)
 ```
 
-**Why is the stop index excluded?** Half-open ranges `[start, stop)` make
-two properties hold cleanly:
-1. Length of `word[a:b]` is simply `b - a` (when both are in bounds).
-2. Adjacent slices split cleanly with no overlap and no gap:
-   `word[:3] + word[3:] == word`.
-
-**Indexing vs slicing out of bounds:** Single indexing (`word[99]`) raises
-`IndexError`. Slicing (`word[0:99]`) **clamps silently** and returns `"Python"`.
-
-## Why string "mutation" silently does nothing
-
-This is one of the most frequent early bugs in Python:
+Half-open ranges `[start, stop)` are why `word[:2] + word[2:] == word`, and why `line[:-1]` strips
+one trailing character. `B9` p. 257 recommends `rstrip('\n')` over `[:-1]` because it is a no-op
+when the newline is absent — slicing is only safe when you are sure the line is terminated.
 
 ```python
-name = "aisha"
-name.upper()
-print(name)     # still 'aisha'!
+line_with = "data\n"
+line_without = "data"
+print(repr(line_with[:-1]), repr(line_without[:-1]))
+print(repr(line_with.rstrip("\n")), repr(line_without.rstrip("\n")))
+print("32" + "1", "42" * 2, "ab" in "crab")
 ```
 
-Trace what happened in memory (Module 01 model):
-1. `name` points to the string object `"aisha"`.
-2. `name.upper()` creates a **new** object `"AISHA"` and returns it.
-3. Nothing binds a name to `"AISHA"`, so it is discarded.
-4. `name` still points to `"aisha"`.
-
-To keep the result, rebind:
+## Strings are immutable
 
 ```python
-name = "aisha"
-name = name.upper()
-print(name)     # 'AISHA'
+s = "immutable"
+try:
+    s[0] = "I"
+except TypeError as err:
+    print("TypeError:", err)
+
+s2 = "I" + s[1:]
+print(s, s2)
+
+# "Mutation" through rebinding: the name points at a new object
+before = id(s)
+s = s.upper()
+print(before == id(s), s)
+
+parts = []
+for ch in "abc":
+    parts.append(ch.upper())
+print("".join(parts))
+print("".join(reversed("abc")), "-".join(["a", "b", "c"]))
 ```
 
-## `str()` vs `repr()`: human view vs programmer view
+`B9` p. 290 makes the point that every "in-place string change" in Python is really
+concatenation, slicing, formatting or a method call that returns a **new** string.
 
-- **`str(x)`** (what `print(x)` uses): clean, human-readable text.
-- **`repr(x)`**: unambiguous programmer/debugging view — shows quotes,
-  leading/trailing spaces, and escape sequences (`\n`, `\t`).
+## Sequence and search methods
 
 ```python
-raw = "  hello\n"
-print(str(raw))
-print(repr(raw))   # '  hello\n'
+s = "  Spam, Spam, Spam, and eggs  "
+print(s.strip(), "|", s.lower(), "|", s.upper())
+print(s.count("Spam"), s.find("eggs"), s.index("eggs"))
+print(s.replace("Spam", "ham"))
+print(s.split(","), s.strip().split())
+print(s.rjust(40, "."), "|", s.strip().center(30, "*"))
+print("abc".startswith(("x", "a")), "abc".endswith("c"))
+print("a-b-c".partition("-"), "a-b-c".rpartition("-"))
+print(s.find("missing"), end=" <- -1, no exception\n")
+try:
+    s.index("missing")
+except ValueError as err:
+    print("index raises:", err)
 ```
 
-When debugging a string comparison that "should have matched", **always print
-`repr()`** — invisible trailing spaces or newlines immediately become visible.
+The `find`/`index` pair is the pattern to remember: `find` returns `-1`, `index` raises. Choose
+based on whether "not there" is an expected case or a bug.
 
-## f-strings (formatted string literals)
-
-f-strings evaluate expressions inside `{}` directly at runtime and support
-concise format specifiers:
+## `str()` vs `repr()`
 
 ```python
-item = "apples"
-count = 3
-price = 1.5
-print(f"{count} {item} cost {count * price:.2f}")
-print(f"debug: {item=}, {count=}")
+import datetime
+
+value = "spam"
+print(str(value), repr(value))
+print(str(42), repr(42))
+print(str(["a", 1]), repr(["a", 1]))
+print(str(datetime.date(2026, 1, 2)), repr(datetime.date(2026, 1, 2)))
+
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __repr__(self):
+        return f"Point({self.x!r}, {self.y!r})"
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p = Point(1, 2)
+print(str(p), repr(p), f"{p}", f"{p!r}")
 ```
 
-Using `{var=}` (Python 3.8+) prints both the expression name and its `repr()`,
-making quick debugging effortless.
+`repr` should ideally be something that could rebuild the object; `str` is what a person reads.
+`B2` p. 536: `repr()` is what the console shows, `str()` is what `print()` shows. Always define
+`__repr__` — you get `__str__` for free via inheritance.
 
-## Explicit type conversions and `ValueError` vs `TypeError`
+## f-strings and the format mini-language
 
-Python is **strongly typed**: it refuses to guess what `"3" + 4` means and
-raises **`TypeError`** (wrong *type* of operand). Converting explicitly with
-constructor calls can raise **`ValueError`** (right type, bad *content*):
+```python
+name, qty, price = "widget", 3, 9.99
+print(f"{name}: {qty} x {price} = {qty * price:.2f}")
+print(f"{name!r:>10} | {qty:03d} | {price:8.3f} | {qty/7:.1%}")
+print(f"{1234567:,} {1234567:_} {0.0001234:.2e}")
+print(f"{'left':<8}|{'mid':^8}|{'right':>8}|")
+print(f"{255:#x} {255:#b} {255:o} {65:c}")
+print(f"{'nested':*^15}")
+```
 
-| Expression | Result / Exception | Why |
-|---|---|---|
-| `int("42")` | `42` | Valid integer text |
-| `int("3.14")` | `ValueError` | `"3.14"` is not a base-10 integer string |
-| `float("3.14")` | `3.14` | Valid float text |
-| `int(3.9)` | `3` | Truncates toward zero (does **not** round!) |
-| `int(-3.9)` | `-3` | Truncates toward zero (compare `-3.9 // 1 == -4.0`) |
-| `"3" + 4` | `TypeError` | Cannot concatenate `str` and `int` |
+```python
+value = 3.14159
+qty, price = 3, 9.99
+print("{:.2f}".format(value), format(value, ".2f"), "%0.2f" % value)
+print(f"{value=}")                     # debugging shorthand (3.8+)
+print(f"{qty=} {price=}")
+width_report = [("item", 12), ("qty", 5), ("price", 8)]
+row = "".join(f"{h:>{w}}" for h, w in width_report)
+print(row)
+```
 
-## Lab 2.2 — Slice, inspect with `repr()`, format, and convert
+`f"{value=}"` is the fastest debugging tool in the language: it prints `value=3.14159`. Use it
+instead of `print("value is", value)` while narrowing a bug.
+
+## Conversions: `int`, `float`, `str`, `bool`
+
+```python
+print(int("42"), int("  7 "), int("-3"), int("101", 2), int("ff", 16))
+print(float("1.234E-10"), float("inf"), float("nan"))
+print(str(42), repr(42), str(3.1415))
+
+for bad in ("4.2", "0x10", "42x", ""):
+    try:
+        int(bad)
+    except ValueError as err:
+        print(f"int({bad!r}) -> ValueError: {err}")
+
+try:
+    int(None)
+except TypeError as err:
+    print("int(None) -> TypeError:", err)
+```
+
+`ValueError` means "right type, wrong value"; `TypeError` means "wrong type entirely". That
+distinction decides which `except` clause catches what.
+
+```python
+print(bool("0"), bool(""), bool("False"), bool(0), bool([]), bool([0]))
+print(int(True), int(False), True + True, sum([True, True, False]))
+print(round(float("2.5")), int(float("2.5")))
+```
+
+`bool("0")` is `True` — any non-empty string is truthy. This is the single most common parsing bug
+in beginner code: `if input(...)` does not check for "0".
+
+## `str` vs `bytes`
+
+```python
+s = "AÄBèC"
+print(len(s), s)
+
+latin = s.encode("latin-1")
+utf8 = s.encode("utf-8")
+print(latin, len(latin))
+print(utf8, len(utf8))
+print(latin.decode("latin-1") == s, utf8.decode("utf-8") == s)
+
+try:
+    latin.decode("utf-8")
+except UnicodeDecodeError as err:
+    print("UnicodeDecodeError:", err)
+```
+
+This is `B9` p. 1252's own example: five characters, five bytes in latin-1, seven in UTF-8. Byte
+counts depend on the encoding; character counts do not.
+
+```python
+data = b"spam"
+print(len(str(data)), str(data))
+print(len(data.decode("ascii")), data.decode("ascii"))
+try:
+    bytes("spam")
+except TypeError as err:
+    print("TypeError:", err)
+
+print(b"spam"[0], chr(115), ord("s"))
+print(b"A\xc3\x84B".decode("utf-8"))
+print("naïve".encode("ascii", "replace"))
+print("naïve".encode("ascii", "ignore"))
+```
+
+`errors='replace'` and `errors='ignore'` are lossy by design; use them for display, never for data
+you will re-encode. Note `b"spam"[0]` is the integer `115`, not `'s'`.
+
+```python
+import io
+
+buf = io.StringIO()
+n = buf.write("AÄBèC")
+print("characters written:", n, "| buffer:", buf.getvalue())
+
+bbuf = io.BytesIO()
+n = bbuf.write("AÄBèC".encode("utf-8"))
+print("bytes written:", n, "| buffer:", bbuf.getvalue())
+```
+
+`TextIOWrapper.write` returns the number of **characters**, not the number of bytes written to the
+file — `B9` p. 1252 shows `open(...).write(S)` returning `5`.
+
+## Predict the output
+
+```python
+print(len("AÄBèC"), len("AÄBèC".encode("utf-8")))
+print(str(b"spam"), b"spam".decode())
+print("Python"[::-1], "Python"[2:100], "Python"[-2:])
+print("  x ".strip(), "x".center(5, "-"), "x".ljust(5))
+print(bool("0"), bool(""), bool(" "))
+print(f"{3.14159:.2f}", f"{42:05d}", f"{0.5:.0%}")
+print("a,b,,c".split(","), "a b  c".split())
+print("abc".find("z"), "abc".index("b"))
+```
+
+## Lab 2.2 — slice, inspect with `repr`, format, convert
 
 <CodeLab
   id="lab-2-2-strings"
-  title="Immutable strings, f-strings, and safe conversion"
-  starterCode={`text = "  python live  "
-cleaned = text.strip().title()
-print("original:", repr(text))
-print("cleaned: ", repr(cleaned))
+  title="Text in, bytes out, and back again"
+  starterCode={`import unicodedata
 
-print("first 6:", cleaned[:6])
-print("last 4: ", cleaned[-4:])
-print("rejoined:", cleaned[:6] + cleaned[6:])
+text = "AÄBèC — 12 997 €"
+print("chars:", len(text))
+print("utf-8 bytes:", len(text.encode("utf-8")))
+print("repr:", repr(text))
 
-raw = "128"
-print("converted:", int(raw) + 2)
-print("int(3.9):", int(3.9), "int(-3.9):", int(-3.9))`}
+# 1) slices
+print(text[:3], "|", text[-3:], "|", text[::-1][:5])
+
+# 2) search and replace
+print("€" in text, text.find("€"), text.replace("—", "-"))
+print(text.split(), text.split("—"))
+
+# 3) formatting a little report
+rows = [("widget", 3, 9.99), ("gadget", 1, 24.5), ("doohickey", 12, 0.99)]
+print(f"{'item':<12}{'qty':>5}{'total':>10}")
+for name, qty, price in rows:
+    print(f"{name:<12}{qty:>5}{qty * price:>10.2f}")
+
+# 4) code points vs bytes
+ch = "Ä"
+print(ch, ord(ch), hex(ord(ch)), ch.encode("utf-8"))
+print(unicodedata.name(ch), unicodedata.category(ch))
+
+# 5) conversions that fail vs succeed
+for raw in ("42", "4.2", " 7 ", "nan", "1e3"):
+    try:
+        print(f"int({raw!r}) =", int(raw))
+    except ValueError as err:
+        print(f"int({raw!r}) -> ValueError")
+    try:
+        print(f"float({raw!r}) =", float(raw))
+    except ValueError:
+        print(f"float({raw!r}) -> ValueError")
+
+# 6) round trip through bytes
+encoded = text.encode("utf-8")
+print("round trip ok:", encoded.decode("utf-8") == text, len(encoded))
+print("latin-1 lossy:", text.encode("latin-1", "replace"))`}
 />
 
 ## Debugging challenge
 
-Why does this snippet fail, and how do you fix it?
+Predict the exact error.
 
 ```python
-# expected-error — TypeError: str + int
-age_text = "21"
-print("Next year: " + (age_text + 1))
+# expected-error — TypeError
+age_text = "42"
+print(age_text + 1)
 ```
 
-**Trace:** Python evaluates the innermost expression first (`age_text + 1`).
-Because `age_text` is a `str` and `1` is an `int`, Python raises `TypeError`.
+`TypeError: can only concatenate str (not "int") to str` — Python "refuses the temptation to
+guess" (`B9` p. 257): `+` could mean addition or concatenation, so it does neither. The fix
+depends on intent, and the two outcomes are different values:
 
-**Fix:** convert `age_text` with `int(age_text)` before adding `1`, then use
-an f-string: `print(f"Next year: {int(age_text) + 1}")`.
+```python
+age_text = "42"
+print(int(age_text) + 1)     # 43   — arithmetic
+print(age_text + str(1))     # 421  — concatenation
+print(f"{age_text}1")        # 421  — the same, formatted
+```
+
+A second, quieter version of the same bug: `int("4.2")` raises `ValueError` (not `TypeError`) —
+parse decimals with `float` or `Decimal`, then convert.
 
 ## Common mistakes
 
-- Forgetting to rebind after calling `.strip()`, `.lower()`, `.replace()`, or `.upper()`.
-- Expecting `int("3.14")` to work (use `int(float("3.14"))` if truncation is intended).
-- Debugging whitespace bugs with `print(s)` instead of `print(repr(s))`.
-- Forgetting that slice stop indices are excluded (`s[0:3]` has length 3, not 4).
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: can only concatenate str (not "int") to str` | `+` with mixed types | `str(x)` or an f-string |
+| `ValueError: invalid literal for int()` | `int("4.2")`, `int("0x10")` | `float()`, or `int(x, 16)` |
+| `UnicodeDecodeError` reading a file | Wrong encoding or binary file in text mode | Pass `encoding=`, or open `'rb'` |
+| `UnicodeEncodeError` writing a file | Character not in the target encoding | Write UTF-8 |
+| `len()` disagrees with the file size | Byte count vs character count | Encode, then `len` |
+| `str(b"x")` gives `"b'x'"` | That is a *repr*, not a decode | `.decode('utf-8')` |
+| `s[0] = 'X'` raises | Strings are immutable | Build a new string |
+| `if input(...)` accepts "0" | Non-empty string is truthy | Compare explicitly |
+| Regex silently fails | Pattern not a raw string | `r'\d+'` |
+| Emoji counts double | Grapheme clusters vs code points | Use `grapheme` lib, or accept it |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.3/6 (modern Python 3.13 string baseline), `B1` Ch.2 (1st ed. — string methods & deliberate-error pedagogy, L3), and Python 3.13 Standard Library (`str` methods).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Items 3–4 (`bytes` vs `str`, f-strings, PDF pp.28–43) & Item 75 (`repr` debugging, PDF p.377) · `B4` Ch.2 (*Strings and Text*, PDF p.55) · `B9` Part II (global PDF p.143).
-- Strong typing, immutability, slicing, and `str`/`repr` semantics are language guarantees `[LG]`.
+* Strings as immutable sequences, no distinct character type, sequence operations shared with
+  lists/tuples: `B9` Ch. 7, PDF p. 243. Test-your-knowledge answers restating immutability and
+  `ord`/`chr`: `B9` p. 290.
+* Slicing to strip newlines versus `rstrip('\n')`: `B9` p. 257. `int`/`str`/`repr` conversions and
+  the "refuses the temptation to guess" design rule: `B9` pp. 257–258.
+* Method-call syntax and `find` returning `-1`: `B9` p. 262.
+* In-memory strings are encoding-neutral, and the UTF-16 → flexible representation change in 3.3:
+  `B9` Ch. 37, PDF p. 1222. `sys.getdefaultencoding()`, `bytes(S)` → `TypeError`,
+  `str(B)` → `"b'spam'"` with `len == 7`: `B9` p. 1230.
+* `'AÄBèC'` = 5 chars / 5 latin-1 bytes / 7 UTF-8 bytes, and `write()` returning the character
+  count: `B9` p. 1252. `charmap` `UnicodeDecodeError` from reading a binary in text mode:
+  `B9` p. 1253. Pickles are always bytes, even at protocol 0: `B9` p. 1262.
+* `repr()` = developer view, `str()` = user view: `B2` Ch. 16, PDF p. 536.
+* Raw strings for regex patterns: `B5` §16.3, PDF p. 373.
+* Every block above executes on CPython 3.11.2 via `scripts/verify-lessons.py`; the
+  `expected-error` block is asserted to raise exactly `TypeError`.

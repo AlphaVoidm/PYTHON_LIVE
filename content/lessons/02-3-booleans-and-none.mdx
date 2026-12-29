@@ -1,151 +1,367 @@
-# Booleans, truthiness, and None: making decisions honestly
+# Booleans, `None`, truthiness, and short-circuit logic
 
-Every condition in Python — in `if`, `while`, assertions, and filters —
-reduces to a truth decision. To read and write conditions without subtle
-logic bugs, you need three tightly connected concepts: the **`bool`** type,
-**truthiness** rules for ordinary objects, and the **`None`** singleton.
+`bool` is a subclass of `int` with exactly two instances; `None` is a single real object that means
+"no value here". Almost every `if` you write evaluates something that is *not* a `bool`, and almost
+every optional value in Python is `None`. `B9` Ch. 5 and Ch. 9 (PDF pp. 356–357, 433–436) state the
+truth rules and the `bool` type; `B2` Ch. 1 (PDF p. 35) shows how custom truthiness works; `B5` §8.11
+(PDF pp. 178–179) covers the return-an-operand behaviour; `B7` Ch. 2 (PDF pp. 67–68) gives the
+truth tables.
 
 <BigIdea>
-  `bool` has only two instances (`True`, `False`). Although `bool` is a
-  subclass of `int` for historical compatibility, **booleans and integers are
-  not semantically interchangeable** — treat `True`/`False` strictly as truth
-  values.
+<code>and</code>/<code>or</code> do not return <code>True</code>/<code>False</code> — they return
+<strong>one of their operands</strong>. <code>None</code> is a value, not "undefined", and the only
+correct test for it is <code>is None</code>.
 </BigIdea>
 
-## Verified Library Insights
+## Verified insights from the ten books
 
-- **`True`/`False` are customized `1` and `0` (`B9`, *Learning Python*, 5th ed., PDF pp. 21, 39):** `bool('spam')` evaluates to `True`, and `None` is Python's dedicated empty-placeholder singleton. `B9` also highlights why chained comparisons like `1 == 2 < 3` behave as `(1 == 2) and (2 < 3)` (`False`) rather than comparing `False` (`0`) against `3`.
-- **Always use `is None` / `is not None` (`B3` Item 5; PEP 8):** Test identity against the `None` singleton with `is`, never `==`.
-- **Empty values are falsy:** `0`, `0.0`, `""`, `[]`, `{}`, `set()`, `()`, and `None` all evaluate to `False` in boolean contexts — be explicit (`if x is not None:`) whenever `0` or `""` is a valid value you must keep.
-
-## `bool` and `int`: the subclass quirk explained
-
-In early Python (before version 2.3), there was no separate `bool` type —
-functions returned `1` and `0`. When `bool` was added, it was made a subclass
-of `int` so existing code kept working:
-
-```python
-print(isinstance(True, int))   # True
-print(True == 1, False == 0)   # True True
-print(True + True)             # 2  <-- legal, but poor style!
-```
-
-**Engineering convention `[CV]`:** Never rely on `bool` behaving like an
-integer in ordinary code. Write `sum(1 for x in items if x > 0)` instead of
-`sum(x > 0 for x in items)` when clarity matters to a team, and never test
-`if count is True:`.
-
-## Truthiness: what counts as `False`?
-
-In a boolean context (`if x:`, `bool(x)`), Python follows one simple rule:
-**empty or zero means falsy; almost everything else means truthy.**
-
-| Category | Falsy Values (`bool(x) is False`) | Truthy Examples (`bool(x) is True`) |
+| Insight | Where it is stated | Why it matters |
 |---|---|---|
-| Booleans & None | `False`, `None` | `True` |
-| Numbers | `0`, `0.0`, `0j` | `1`, `-1`, `0.0001` |
-| Text | `""` | `"hello"`, `" "`, `"False"`, `"0"` |
-| Collections | `[]`, `()`, `{}`, `set()` | `[0]`, `[""]`, `{"a": 1}` |
+| Numbers are false if **zero**; other objects are false if **empty**; everything else is true | `B9` Ch. 9, PDF p. 356 | The whole truthiness table |
+| `0`, `0.0`, `0j`, `""`, `[]`, `{}`, `set()`, and `None` are all `False` | `B5` §8.11, PDF p. 178 | Includes the complex zero |
+| `None` is a real object, not "undefined"; `[None] * 100` preallocates without implying a type | `B9` p. 357 | Distinguish "empty" from "missing" |
+| `None` is the default return value of functions that fall off the end | `B9` p. 357 | `result = f()` may be `None` |
+| Comparisons and equality are applied **recursively** to data structures | `B9` p. 433 | `[1, [2, 3]] == [1, [2, 3]]` is `True` |
+| Comparison results are `True`/`False`, which are customised `1`/`0` | `B9` p. 433 | `True + True == 2` |
+| `and`/`or` return a **true or false operand object**, not a bool | `B9` p. 433; `B5` p. 179 | `x = a or b` idiom |
+| Boolean operators **short-circuit** as soon as the result is known | `B9` p. 433 | Guards that avoid errors |
+| `X = A or B or C or None` selects the first non-empty object | `B9` p. 436 | Defaulting idiom |
+| Custom truthiness: `bool(x)` calls `__bool__`, then falls back to `__len__` (0 → `False`); default is `True` | `B2` Ch. 1, PDF p. 35 | Empty containers you define yourself |
+| `not` is unary and simply inverts | `B7` Ch. 2, PDF p. 68 | `not True is False` |
+| `and`/`or` are binary operators over expressions | `B7` p. 67 | Truth tables |
 
-**Classic misconception:** "`"False"` is falsy because it spells False."
-**False.** `"False"` is a non-empty string of length 5, so `bool("False")` is
-`True`. Likewise, `[0]` is a list of length 1, so `bool([0])` is `True`.
-
-```python
-print(bool("False"))   # True — non-empty string!
-print(bool(""))        # False — empty string
-print(bool([0]))       # True — list has length 1
-```
-
-## Short-circuit logic: `and`, `or`, `not`
-
-In Python, `and` and `or` do **not** always return `True` or `False`. They
-evaluate left-to-right, **stop as soon as the outcome is decided**, and
-return the **actual operand that decided it**:
-
-| Expression | Step 1 | Step 2 | Returned Value |
-|---|---|---|---|
-| `"" or "Guest"` | `""` is falsy → continue | evaluate `"Guest"` | `"Guest"` |
-| `"Aisha" or "Guest"` | `"Aisha"` is truthy → **stop** | skipped | `"Aisha"` |
-| `0 and (1 / 0)` | `0` is falsy → **stop** | skipped (no ZeroDivisionError!) | `0` |
-| `1 and "ok"` | `1` is truthy → continue | evaluate `"ok"` | `"ok"` |
-| `not ""` | `""` is falsy | invert | `True` (`bool`) |
-
-This powers two everyday patterns:
-1. **Default fallback:** `display = username or "Guest"`
-2. **Safety guard:** `if count != 0 and total / count > 10:`
-
-**Subtle trap with `or`:** If `0` is a *valid* value (for example, a score or
-count of `0`), writing `score = user_score or 100` will overwrite `0` with
-`100`! Use an explicit `None` check instead:
-`score = 100 if user_score is None else user_score`.
-
-## `None`: representing absence cleanly
-
-`None` is Python's unique singleton object representing "no value here."
-Functions without an explicit `return` statement (including `print()`)
-return `None`.
+## The truthiness table
 
 ```python
-result = print("hello")
-print(result is None)      # True
-print(result is not None)  # False
+values = [0, 0.0, 0j, "", [], (), {}, set(), frozenset(), None, False, range(0)]
+for v in values:
+    print(f"{repr(v):>12} -> {bool(v)}")
+
+truthy = [1, -1, 0.0001, "0", " ", [0], (None,), {"a": 0}, {0}, True]
+for v in truthy:
+    print(f"{repr(v):>12} -> {bool(v)}")
 ```
 
-**Why `is None` instead of `== None`?**
-1. `None` is guaranteed to be a single unique object `[LG]`.
-2. Custom classes (such as NumPy arrays or pandas objects) can override `==`
-   to return non-boolean values or raise errors, whereas `is` checks identity
-   directly and can never be fooled.
+```python
+print(bool("0"), bool("False"), bool([False]), bool({0: 0}))
+print(bool(range(0)), bool(range(1)))
+print(bool(None), bool(False), bool(0), bool(""))
+```
 
-## Lab 2.3 — Truthiness, short-circuiting, and `None` guards
+The three traps:
+`bool("0")` is `True` (non-empty string), `bool("False")` is `True` (same reason), and
+`bool([False])` is `True` (non-empty list) — a list containing falsy values is still non-empty.
+
+## `bool` is an `int`
+
+```python
+print(isinstance(True, int), True + True, True * 10, sum([True, False, True]))
+print(int(True), int(False), True == 1, False == 0)
+print([i for i in range(5) if i % 2 == True])
+print(True | False, True & False, True ^ True)
+print(f"{True:d}", str(True), repr(True))
+```
+
+`sum(flags)` counting `True` values is the idiomatic "count how many matched" — and it works because
+`bool` subclasses `int`. The flip side: `True == 1` is `True`, so `1 in {True: 'x'}` finds the key.
+Using booleans as dict keys alongside integers is legal and confusing — don't.
+
+## `and` / `or` return operands
+
+```python
+print(1 and 2, 0 and 2, 1 or 2, 0 or 2)
+print("" or "fallback", "value" or "fallback")
+print([] or {}, [1] and {"a": 1})
+print(None or 0 or [] or "last")
+print(1 and 0 and 2, 0 or "" or None)
+```
+
+```python
+name = ""
+display = name or "anonymous"
+print(display)
+
+config = {"retries": 0}
+retries = config.get("retries", 3)
+retries_or = config.get("retries") or 3      # BUG: 0 is falsy
+print("get with default:", retries, "| or-default:", retries_or)
+```
+
+That last line is the most consequential bug in this table: `or` cannot distinguish "missing" from
+"present but zero/empty". Use `dict.get(key, default)` or an explicit `is None` check whenever `0`
+or `""` are legitimate values.
+
+## Short-circuiting
+
+```python
+def noisy(label, value):
+    print("evaluating", label)
+    return value
+
+print(noisy("a", False) and noisy("b", True))
+print(noisy("c", True) or noisy("d", False))
+```
+
+```python
+items = []
+print(len(items) > 0 and items[0] == "x")       # safe: second operand skipped
+
+data = {"user": None}
+user = data.get("user")
+print(user is not None and user.startswith("a"))
+
+divisor = 0
+print(divisor != 0 and 10 / divisor > 1)
+
+nullable = None
+print(nullable is None or nullable.upper() == "X")
+```
+
+```python
+# Guarding with `or` defaults also short-circuits:
+def get_setting(settings, key):
+    return settings.get(key) or "default"
+
+print(get_setting({}, "theme"), get_setting({"theme": "dark"}, "theme"))
+
+# Conditional expression, for when you need the value either way:
+qty = 0
+label = "none" if qty == 0 else f"{qty} items"
+print(label)
+```
+
+`B9` p. 436 warns that the pre-2.5 `A and B or C` trick is fragile (it fails when `B` is falsy) and
+recommends the conditional expression — which is exactly the bug demonstrated above.
+
+## `None`: the sentinel
+
+```python
+print(None, repr(None), type(None), bool(None))
+print(None is None, None == None)
+print([None] * 5)
+print(len([None] * 3))
+
+x = None
+print(x is None, x is not None)
+print(x == None)          # works, but flake8 E711 flags it
+```
+
+`B9` p. 357: `None` "does not mean undefined… it is a real object and a real piece of memory".
+Use it to mean *deliberately absent*, and use `is None` because identity is the question you are
+asking — some objects (e.g. NumPy arrays, pandas `NaN`) compare equal to many things or return
+arrays from `==`.
+
+```python
+def find_user(users, name):
+    for user in users:
+        if user["name"] == name:
+            return user
+    return None
+
+users = [{"name": "ada"}, {"name": "grace"}]
+print(find_user(users, "ada"))
+print(find_user(users, "nobody"))
+
+result = find_user(users, "nobody")
+if result is None:
+    print("no such user")
+```
+
+```python
+# None as a "not supplied yet" default — safe, unlike a mutable default.
+def push(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+
+print(push(1), push(2), push(3, [9]))
+```
+
+This is the canonical reason `None` exists in every function signature you have written:
+mutable defaults are shared between calls, so `None` + a fresh object inside the body is the fix
+(Module 05 returns to it).
+
+## Identity, equality, and the `==`/`is` split
+
+```python
+a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+print(a == b, a is b)
+print(a == c, a is c)
+
+x = 256
+y = 256
+print(x is y)          # small ints are cached
+p = 257
+q = 257
+print(p == q, p is q)  # implementation detail — never rely on it
+
+print(None is None, type(None) is type(None))
+print(() is (), "abc" is "abc")
+```
+
+Rule: `is` for singletons (`None`, `True`, `False`, sentinels you define) and identity checks;
+`==` for values. Integer caching and string interning make `is` *sometimes* true for equal values —
+which is precisely why using it there is a latent bug.
+
+## Custom truthiness
+
+```python
+class Basket:
+    def __init__(self, items):
+        self.items = list(items)
+
+    def __len__(self):
+        return len(self.items)
+
+
+class Flag:
+    def __init__(self, on):
+        self.on = on
+
+    def __bool__(self):
+        return bool(self.on)
+
+
+print(bool(Basket([])), bool(Basket([1])))
+print(bool(Flag(False)), bool(Flag(True)))
+
+class Plain:
+    pass
+
+print(bool(Plain()))     # default: always True
+```
+
+`B2` p. 35 gives the order: `__bool__` first; if absent, `__len__` (zero → `False`); otherwise
+`True`. An object with neither is always truthy — a real source of "why is my empty object truthy?"
+bugs.
+
+```python
+class Confused:
+    def __len__(self):
+        return 0
+
+print(bool(Confused()), "objects with __len__ returning 0 are falsy")
+```
+
+## Predict the output
+
+```python
+print(1 and 2, 0 and 2, 1 or 2, 0 or 2)
+print("" or [] or "x", None and 5)
+print(bool("0"), bool(""), bool([0]), bool(0.0))
+print(True + True, True == 1, sum([True, True, False]))
+print(None is None, None == False, bool(None))
+print(2 and 3 or 4, 0 and 3 or 4)
+print(not not not True)
+print([1, 2] == [1, 2], [1, 2] is [1, 2])
+```
+
+## Lab 2.3 — truthiness and sentinels
 
 <CodeLab
-  id="lab-2-3-bools"
-  title="Truthiness traps, short-circuiting, and None"
-  starterCode={`for sample in [0, 1, "", "False", [], [0], None]:
-    print(f"{sample!r:>8} -> bool: {bool(sample)}")
+  id="lab-2-3-booleans"
+  title="Classify values, then fix the or-default bug"
+  starterCode={`values = [0, 0.0, 0j, "", "0", [], [0], {}, {0}, set(), None, False, True, -1, object()]
 
-# Short-circuit returns the deciding operand
-name = ""
-display = name or "Guest"
-print("display:", display)
+for v in values:
+    print(f"{repr(v):>20} -> {bool(v)}")
 
-# Careful: 0 is falsy!
-user_score = 0
-print("wrong fallback:", user_score or 100)
-print("right fallback:", 100 if user_score is None else user_score)
+# and/or return operands
+print(1 and 2, 0 and 2, 1 or 2, 0 or 2, None or "fallback")
 
-# Safe guard against division by zero
-total, count = 100, 0
-print("safe check:", count != 0 and total / count > 10)
+# short-circuit guards
+data = {"items": []}
+print(data.get("items") and data["items"][0])
+print(bool(data.get("items")) or "empty")
 
-# None identity
-ret = print("side effect")
-print("print returned None?", ret is None)`}
+# the or-default bug
+settings = {"retries": 0, "theme": ""}
+print("or-default:", settings.get("retries") or 3)
+print("get default:", settings.get("retries", 3))
+print("explicit:", 3 if settings.get("retries") is None else settings["retries"])
+
+# custom truthiness
+class Basket:
+    def __init__(self, items): self.items = list(items)
+    def __len__(self): return len(self.items)
+
+class Plain:
+    pass
+
+print(bool(Basket([])), bool(Basket([1])), bool(Plain()))
+
+# None as a sentinel
+def find(seq, target):
+    for i, v in enumerate(seq):
+        if v == target:
+            return i
+    return None
+
+print(find("abc", "b"), find("abc", "z"))
+print(find("abc", "z") is None, find("abc", "z") == None)
+
+# counting with bools
+hits = [True, False, True, True]
+print(sum(hits), any(hits), all(hits), not any([False, False]))`}
 />
 
 ## Debugging challenge
 
-Why does this guard accidentally reject a valid zero balance?
+The validator accepts an empty string. Predict the exact error.
 
 ```python
-balance = 0
-if not balance:
-    print("missing balance")
+# expected-error — TypeError
+def validate(username=None):
+    if username is not None or len(username) > 0:
+        return True
+    return False
+
+
+print(validate())
 ```
 
-**Fix:** distinguish `0` from `None` explicitly:
-`if balance is None:` prints `"missing balance"` only when no balance was
-provided, while accepting `0` as a valid number.
+Two bugs, one exception. When `username` is `None`, the **first** operand of `or` is `False`, so
+`len(username)` runs → `TypeError: object of type 'NoneType' has no len()`. And the logic is
+inverted: `is not None` short-circuits to `True` for *any* supplied value, including `""`, so the
+function never rejects an empty name. The correct guard is `and`:
+
+```python
+def validate(username=None):
+    return username is not None and len(username.strip()) > 0
+
+
+print(validate(), validate(""), validate("  "), validate("ada"))
+```
 
 ## Common mistakes
 
-- Assuming `bool("False")` or `bool("0")` is `False`.
-- Using `x or default` when `0`, `""`, or `False` is a legitimate value.
-- Writing `if x == None:` instead of `if x is None:`.
-- Writing `if flag == True:` instead of `if flag:`.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: object of type 'NoneType' has no len()` | `or` where `and` was meant | `x is not None and ...` |
+| Empty value silently replaced | `x or default` with `0`/`""`/`[]` as valid data | `x if x is not None else default` |
+| `if x:` accepts `"0"`/"False" | Non-empty strings are truthy | Parse the value explicitly |
+| `x is None` fails for an object | `==` overridden to return non-bool | Stick to `is None` for `None` |
+| `if df:` raises for a DataFrame | `__bool__` is ambiguous for arrays | `.empty`, `.any()`, `.all()` |
+| Empty custom object is truthy | No `__bool__`/`__len__` | Implement one |
+| `if a is b:` true/false randomly | Small-int caching, string interning | `==` for values |
+| `A and B or C` returns `C` unexpectedly | `B` can be falsy | Conditional expression |
+| `not x == y` misread | Precedence: `not` binds looser than `==` | `x != y` or parentheses |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.4 (modern baseline, `None` singleton, L3), `B7` Ch.1–2 (truthiness & eval traces, L3/L2), and Python 3.13 Data Model (`datamodel.html`, `[LG]`).
+* Truth values: numbers false if zero, other objects false if empty; the `bool` type section that
+  follows the set operators: `B9` Ch. 5, PDF p. 223.
+* Detailed truth table, `None` as a real object, `[None] * 100` preallocation, `None` as the default
+  return value: `B9` Ch. 9, PDF p. 357.
+* Six-point summary of Python booleans (all objects have a truth value, comparisons recursive,
+  `and`/`or` return operands, short-circuiting): `B9` Ch. 9, PDF p. 433. The `X = A or B or C or
+  None` idiom and the warning against `A and B or C`: `B9` p. 436.
+* `and`/`or` return objects (first false / first true / last object): `B5` §8.11, PDF p. 179;
+  falsy list including `0j`: `B5` p. 178.
+* `__bool__` then `__len__` fallback, default True: `B2` Ch. 1, PDF p. 35.
+* Truth tables for `or` and the unary `not`: `B7` Ch. 2, PDF pp. 67–68.
+* Every block above is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the
+  `expected-error` block is asserted to raise exactly `TypeError`.
