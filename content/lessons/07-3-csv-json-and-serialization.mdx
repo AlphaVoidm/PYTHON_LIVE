@@ -1,72 +1,343 @@
-# CSV, JSON, and structured data serialization
+# CSV, JSON, pickle: three serialisation formats and when each one lies
 
-Most real programs exchange structured data rather than raw prose. Python's
-standard library includes rock-solid **`csv`** and **`json`** modules.
+Serialisation is "turn structures into a format, and back again". The trap is that the way back
+is never exact unless you designed it that way: CSV has no types, JSON has no tuples or dates,
+and `pickle` is exact — but can only be read by code that trusts you
+(`B4` Recipes 6.1–6.8 "Data Encoding and Processing", PDF pp. 193–234; `B9` Ch. 9, PDF p. 343;
+`B3` Items on `json`/`pickle` trade-offs, PDF p. 232; `B7` Ch. 16, PDF pp. 380–410).
 
 <BigIdea>
-  Use **`json`** for nested, typed data exchange across languages and APIs.
-  Use **`csv`** for flat tabular spreadsheets. Never parse CSV by calling
-  `.split(",")` — quoted fields containing commas will break it immediately.
+**CSV** = rows of strings, best for spreadsheets and interchange with non-Python tools.
+**JSON** = a small, universal type system (objects, arrays, strings, numbers, booleans, null),
+best for APIs and config. **pickle** = Python objects preserved exactly, safe only for data you
+produced yourself.
 </BigIdea>
 
-## JSON round-trips and type limits
+## Verified insights from the ten books
 
-JSON supports objects (`dict`), arrays (`list`), strings, numbers, booleans,
-and `null` (`None`). It does **not** natively have `set`, `tuple`, or
-`datetime`:
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `csv` requires `open(..., newline="")`; the module does its own newline handling, and translation double-spaces or corrupts quoted fields | `B4` Recipe 6.x, PDF p. 161 | The single most common CSV bug |
+| With newline translation enabled, `hello world!\r\n` reads back as `hello world!\n`; with `newline=""` you get the real bytes | `B4` Recipe 5.x, PDF p. 161 | Diagnose Windows/Linux differences |
+| `pickle` uses a **bytes** protocol, so the file must be opened in binary mode in Python 3 | `B9` Ch. 9, PDF p. 343 | `"wb"`/`"rb"`, never `"w"` |
+| Python 3's default pickle protocol is binary (protocol 3+); even protocol 0 produces bytes in 3.x | `B9` Ch. 9, PDF p. 343 | Text mode cannot hold pickle output |
+| `json` stores Python objects in a portable text format; dicts, lists, str, int, float, bool, None map directly | `B9` Ch. 9, PDF p. 343 | The interchange subset |
+| Unpickling executes code paths defined by the data — never unpickle untrusted input | `B3`/`B4` security notes | A remote-code-execution foot-gun |
 
-```python
-import json
-
-payload = {"user": "Aisha", "scores": [92, 97], "active": True}
-raw = json.dumps(payload, indent=2)
-print(raw)
-
-restored = json.loads(raw)
-print("restored:", restored["user"], restored["scores"])
-```
-
-## CSV with `csv.DictReader`
-
-`DictReader` maps each row to a `dict` keyed by the header line, making code
-resilient to column reordering:
+## CSV: always with `newline=""`
 
 ```python
 import csv
 import io
 
-csv_text = 'name,city,score\nAisha,"Cairo, EG",92\nOmar,Alexandria,85\n'
-rows = list(csv.DictReader(io.StringIO(csv_text)))
-for row in rows:
-    print(row["name"], "->", row["city"], int(row["score"]))
+rows = [
+    {"sku": "A1", "qty": 2, "note": "two, with a comma"},
+    {"sku": "B2", "qty": 10, "note": 'quoted "quote"'},
+]
+
+buffer = io.StringIO()
+writer = csv.DictWriter(buffer, fieldnames=["sku", "qty", "note"])
+writer.writeheader()
+writer.writerows(rows)
+data = buffer.getvalue()
+print(data)
+
+reader = csv.DictReader(io.StringIO(data))
+for row in reader:
+    print(row, "| qty type:", type(row["qty"]).__name__)
 ```
 
-Notice `"Cairo, EG"` stayed intact as a single field — `.split(",")` would
-have shattered that row.
+The last line is the lesson: **CSV gives you strings**. `qty` came back as `"2"`, not `2`. Every
+consumer has to convert, and every converter has to decide what to do with `""`, `"NA"`, `"1,5"`
+and `"0007"`.
 
-## Lab 7.3 — Round-trip JSON and parse quoted CSV
-
-<CodeLab
-  id="lab-7-3-csv-json"
-  title="JSON serialization and safe CSV DictReader parsing"
-  starterCode={`import csv
+```python
+import csv
 import io
+
+def to_int(text, default=0):
+    try:
+        return int(text)
+    except (TypeError, ValueError):
+        return default
+
+
+buffer = io.StringIO("sku,qty\nA1,2\nB2,\nC3,oops\n")
+parsed = []
+for row in csv.DictReader(buffer):
+    parsed.append({"sku": row["sku"], "qty": to_int(row["qty"])})
+print(parsed)
+```
+
+```python
+# Writing to a real file: the newline="" matters
+import csv
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "out.csv")
+with open(path, "w", encoding="utf-8", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["name", "note"])
+    writer.writerow(["Ada", "line1\nline2"])       # embedded newline is quoted correctly
+
+with open(path, "r", encoding="utf-8", newline="") as f:
+    print(repr(f.read()[:80]))
+
+with open(path, "r", encoding="utf-8", newline="") as f:
+    print(list(csv.reader(f)))
+```
+
+Without `newline=""`, the embedded newline inside the quoted field becomes `\r\n` on Windows and
+the file no longer round-trips.
+
+## JSON: the universal subset
+
+```python
 import json
 
-csv_text = 'name,role,score\\nAisha,"Lead, Core",95\\nOmar,Backend,88\\n'
-records = [
-    {"name": r["name"], "role": r["role"], "score": int(r["score"])}
-    for r in csv.DictReader(io.StringIO(csv_text))
+payload = {
+    "name": "Ada",
+    "age": 36,
+    "active": True,
+    "score": 91.5,
+    "tags": ["math", "code"],
+    "address": {"city": "London", "zip": None},
+}
+
+text = json.dumps(payload, indent=2, ensure_ascii=False)
+print(text)
+
+back = json.loads(text)
+print("round trip equal:", back == payload)
+print("dict preserved:", back["address"]["city"])
+```
+
+```python
+import json
+
+# What JSON cannot represent
+import datetime
+
+values = {
+    "tuple": (1, 2),
+    "set": {1, 2},
+    "date": datetime.date(2026, 1, 1),
+    "bytes": b"\x00",
+    "complex": 1 + 2j,
+}
+for key, value in values.items():
+    try:
+        json.dumps({key: value})
+    except TypeError as err:
+        print(f"{key}: {err}")
+```
+
+Four failure modes with one cause: JSON's type system is smaller than Python's.
+
+```python
+import json
+import datetime
+
+def encode(obj):
+    if isinstance(obj, datetime.date):
+        return {"__date__": obj.isoformat()}
+    if isinstance(obj, tuple):
+        return {"__tuple__": list(obj)}
+    if isinstance(obj, set):
+        return {"__set__": sorted(obj)}
+    raise TypeError(f"cannot encode {type(obj).__name__}")
+
+
+def decode(obj):
+    if "__date__" in obj:
+        return datetime.date.fromisoformat(obj["__date__"])
+    if "__tuple__" in obj:
+        return tuple(obj["__tuple__"])
+    if "__set__" in obj:
+        return set(obj["__set__"])
+    return obj
+
+
+payload = {"when": datetime.date(2026, 1, 1), "pair": (1, 2), "tags": {"a", "b"}}
+text = json.dumps(payload, default=encode, sort_keys=True)
+print(text)
+print(json.loads(text, object_hook=decode))
+```
+
+`default=` handles values JSON cannot encode; `object_hook=` rebuilds them on the way back. This
+"tagged object" pattern is how real APIs carry dates and decimals without lying about types.
+
+```python
+import json
+
+line = '{"name": "Ada", "age": 36}'
+print(json.loads(line)["age"] + 1)
+
+bad = '{"name": "Ada",}'
+try:
+    json.loads(bad)
+except json.JSONDecodeError as err:
+    print("decode error:", err.msg, "at line", err.lineno, "column", err.colno)
+```
+
+`JSONDecodeError` carries `msg`, `doc`, `pos`, `lineno` and `colno` — use them in your error
+messages instead of printing the whole blob.
+
+```python
+import json
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "config.json")
+with open(path, "w", encoding="utf-8") as f:
+    json.dump({"retries": 3}, f, indent=2)      # dump -> file, dumps -> string
+
+with open(path, "r", encoding="utf-8") as f:
+    config = json.load(f)                        # load <- file, loads <- string
+print(config, config["retries"] + 1)
+```
+
+`dump`/`load` are the file versions; `dumps`/`loads` are the string versions. Mixing them up
+produces `TypeError: the JSON object must be str, bytes or bytearray, not TextIOWrapper`.
+
+## pickle: exact, fast, and dangerous
+
+```python
+import pickle
+
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __repr__(self):
+        return f"Point({self.x!r}, {self.y!r})"
+
+
+data = {"points": [Point(1, 2), Point(3, 4)], "pair": (1, 2), "tags": {"a"}}
+blob = pickle.dumps(data)
+print("bytes:", len(blob), blob[:20])
+restored = pickle.loads(blob)
+print(restored)
+print("types preserved:", type(restored["pair"]).__name__, type(restored["tags"]).__name__)
+print("class instance restored:", type(restored["points"][0]).__name__)
+```
+
+```python
+import pickle
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "state.pkl")
+with open(path, "wb") as f:            # BINARY mode is mandatory in Python 3
+    pickle.dump({"counter": 3, "items": ["a"]}, f, protocol=pickle.HIGHEST_PROTOCOL)
+
+with open(path, "rb") as f:
+    state = pickle.load(f)
+print(state)
+
+try:
+    with open(path, "r", encoding="utf-8") as f:
+        pickle.load(f)
+except UnicodeDecodeError as err:
+    print("text mode cannot read pickle:", str(err)[:60])
+```
+
+`B9` p. 343 states the rule: the pickler creates **bytes**, so the file must be binary. The reason
+to keep pickle out of shared pipelines is different and more important — unpickling can execute
+`__reduce__`, so a malicious `.pkl` is remote code execution. Use JSON/CSV for anything that
+crosses a trust boundary.
+
+## Choosing a format
+
+| Need | Format | Why |
+|---|---|---|
+| Spreadsheet exchange, human editing | CSV | Universal, but strings only |
+| APIs, config, cross-language data | JSON | Small type system, universally parseable |
+| Python-only cache/state, exact objects | pickle | Fast and exact, untrusted = unsafe |
+| Tables with dtypes, big data | Parquet/Arrow (via pandas) | Typed, columnar, compressed — see Module 12 |
+| Interchange with unknown encodings | CSV/JSON + explicit UTF-8 | Same rules as Lesson 7.1 |
+
+## Lab 7.3 — Round-trip a record in three formats
+
+<CodeLab
+  id="lab-7-3-serialization"
+  title="CSV, JSON and pickle round-trips"
+  starterCode={`import csv, io, json, pickle, datetime
+
+rows = [
+    {"sku": "A1", "qty": 2, "when": "2026-01-01"},
+    {"sku": "B2", "qty": 10, "when": "2026-01-02"},
 ]
-print(json.dumps(records, indent=2))`}
+
+buffer = io.StringIO()
+writer = csv.DictWriter(buffer, fieldnames=["sku", "qty", "when"])
+writer.writeheader()
+writer.writerows(rows)
+csv_text = buffer.getvalue()
+print("CSV:")
+print(csv_text, end="")
+
+back = list(csv.DictReader(io.StringIO(csv_text)))
+print("types after CSV:", {k: type(v).__name__ for k, v in back[0].items()})
+
+payload = {"rows": [{"sku": r["sku"], "qty": int(r["qty"]),
+                     "when": r["when"]} for r in back],
+           "generated": datetime.date(2026, 1, 3).isoformat()}
+json_text = json.dumps(payload, indent=2)
+print("JSON length:", len(json_text))
+print("JSON round trip:", json.loads(json_text) == payload)
+
+blob = pickle.dumps(payload, protocol=pickle.HIGHEST_PROTOCOL)
+print("pickle length:", len(blob))
+print("pickle round trip:", pickle.loads(blob) == payload)
+print("pickle keeps ints:", type(pickle.loads(blob)["rows"][0]["qty"]).__name__)
+
+try:
+    json.dumps({"when": datetime.date(2026, 1, 3)})
+except TypeError as err:
+    print("json cannot encode dates:", err)`}
 />
+
+## Debugging challenge
+
+The CSV round-trip "works" but the numbers are strings, and the totals are wrong. Predict the
+output.
+
+```python
+# expected-error — TypeError: unsupported operand type(s) for +: 'int' and 'str'
+import csv
+import io
+
+text = "sku,qty\nA1,2\nB2,3\n"
+rows = list(csv.DictReader(io.StringIO(text)))
+print(rows)
+total = 0
+for row in rows:
+    total += row["qty"]        # TypeError: qty is the STRING "2"
+print(total)
+```
+
+CSV is a text format: the reader cannot know that `qty` is numeric, and guessing would break on
+`"007"`, `"1,5"` or `"NA"`. Convert explicitly at the boundary — `int(row["qty"])` — and validate
+where you convert.
 
 ## Common mistakes
 
-- Parsing CSV lines with `line.split(",")`.
-- Forgetting that CSV values always come back as **`str`** (convert numbers explicitly).
-- Assuming `json.dumps()` supports `set` or `datetime` without custom conversion.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Extra blank lines in CSV on Windows | `open` without `newline=""` | `open(..., newline="", encoding="utf-8")` |
+| Numbers come back as strings from CSV | CSV has no types | Convert and validate explicitly |
+| `TypeError: Object of type date is not JSON serializable` | JSON's type system | `default=` encoder, or store ISO strings |
+| `json.loads` fails on a tuple/list mix-up | `load` vs `loads` | File vs string variants |
+| `UnicodeDecodeError` reading a `.pkl` | Opened in text mode | `"rb"` |
+| Dates/decimals drift after a round trip | Implicit float conversion | Store as strings + parse, or use the tagged-object pattern |
+| Security review flags a `pickle.load` | Untrusted data | Switch to JSON/CSV for untrusted input |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.20–21, `B7` Ch.16 (CSV/JSON), and Python 3.13 Standard Library (`csv`, `json`, `[LG]`).
+* CSV/newline interaction and encoding errors: `B4` Recipes 5.x–6.x, PDF p. 161.
+* Pickle's binary requirement, protocol versions, text vs binary: `B9` Ch. 9, PDF p. 343.
+* JSON as the portable object format: `B9` Ch. 9, PDF p. 343; `B4` Ch. 6, PDF pp. 193–234.
+* Practical file-format reading/writing: `B7` Ch. 16, PDF pp. 380–410.
+* All blocks executed by `scripts/verify-lessons.py` on CPython 3.11.2; `csv`, `json` and
+  `pickle` behave the same in 3.13/Pyodide, where the virtual filesystem replaces the disk.

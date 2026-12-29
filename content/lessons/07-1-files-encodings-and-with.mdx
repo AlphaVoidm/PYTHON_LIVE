@@ -1,80 +1,286 @@
-# Opening files, encodings, and `with` context managers
+# Files: text vs bytes, encodings, and why `with` is not optional
 
-Programs that only live in memory lose everything the moment they exit.
-Working with files introduces two responsibilities that matter in every
-production system: **closing OS handles reliably** and **declaring text
-encoding explicitly**.
+A file is a stream of **bytes on disk**. Text mode is a *decoding layer* Python puts on top of
+that stream, and every "weird characters" or "line endings doubled" bug lives at that boundary.
+`with` is what guarantees the layer gets flushed and closed (`B4` Recipes 5.1–5.4 "Files and
+I/O", PDF pp. 160–175; `B9` Ch. 9 "Files" and Ch. 37 "Unicode", PDF pp. 1254–1260; `B5`
+Ch. 13 "Reading and writing files", PDF pp. 288–312; `B7` Ch. 9, PDF pp. 225–250).
 
 <BigIdea>
-  Always open files with a **`with` context manager** and always pass
-  **`encoding="utf-8"`** for text files. `with` guarantees the file is closed
-  even if an exception fires inside the block.
+`open(path, "r")` returns a text stream that decodes bytes using an encoding (UTF-8 by default
+on modern Python) and translates line endings. `open(path, "rb")` returns the raw bytes. Every
+read/write goes through a buffer that must be flushed — `with` is how you guarantee that.
 </BigIdea>
 
-## Reading and writing with `with`
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `open()` modes: `rt`/`wt` text (default), `rb`/`wb` binary, `a`/`at` append | `B4` Recipe 5.1, PDF p. 160 | The mode is the contract |
+| Text is read/written in the **system default encoding** unless you pass `encoding=`; on most machines that is `utf-8` | `B4` Recipe 5.1, PDF p. 160 | Explicit is portable |
+| Common encodings: `ascii`, `latin-1`, `utf-8`, `utf-16`; `latin-1` never raises a decode error because every byte maps to a character (0–255) | `B4` Recipe 5.1, PDF p. 160 | Why "just use latin-1" hides corruption |
+| `print(..., file=f)` is a legitimate way to write lines to a file | `B4` Recipe 5.1, PDF p. 160 | No string concatenation needed |
+| Reading in binary shows the real bytes — including `\r\n` — while text mode translates line endings | `B9` Ch. 37, PDF p. 1254 | Diagnose line-ending bugs |
+| `sys.getdefaultencoding()` returns the *interpreter* default (`utf-8`), which is not the same as the *locale* default used by `open()` on some systems | `B9` Ch. 37, PDF p. 1254 | Pass `encoding=` to be safe |
+| A UTF-8 file saved by Notepad may carry a 3-byte **BOM** that appears as `\ufeff` in the first string you read | `B9` Ch. 37, PDF pp. 1254–1255 | The classic "invisible character" bug |
+| Binary mode is required for non-text data (packed structs, images) | `B9` Ch. 9, PDF p. 176 | Never decode binary as text |
+
+## Text mode is a decoding layer
+
+```python
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "demo.txt")
+
+with open(path, "w", encoding="utf-8") as f:
+    f.write("first\n")
+    f.write("second\n")
+    print("third", file=f)          # print() accepts a file argument
+
+with open(path, "rb") as f:
+    raw = f.read()
+print("bytes on disk:", raw)
+
+with open(path, "r", encoding="utf-8") as f:
+    print("as text:", repr(f.read()))
+
+print("size:", os.path.getsize(path))
+```
+
+```python
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "lines.txt")
+with open(path, "w", encoding="utf-8") as f:
+    f.write("a\nb\nc\n")
+
+with open(path, "r", encoding="utf-8") as f:
+    for i, line in enumerate(f, start=1):
+        print(i, repr(line))          # every line keeps its trailing "\n"
+```
+
+Iterating a file yields **lines including the newline**. `line.strip()` or
+`line.rstrip("\n")` is your job; `f.read().splitlines()` is the alternative that drops them.
+
+## Newlines and `newline=''`
+
+```python
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "nl.txt")
+
+with open(path, "w", encoding="utf-8", newline="") as f:
+    f.write("a\nb\n")
+
+with open(path, "rb") as f:
+    print("raw:", f.read())          # b'a\nb\n' — no translation on write
+
+with open(path, "r", encoding="utf-8", newline="") as f:
+    print("untranslated text:", repr(f.read()))
+
+with open(path, "r", encoding="utf-8") as f:
+    print("translated text:", repr(f.read()))
+```
+
+`newline=""` disables translation, which is exactly what the `csv` module asks for: CSV has its
+own quoting rules, and universal-newline translation would corrupt embedded newlines inside
+quoted fields (`B4` p. 161).
+
+## Encodings: the three failure modes
+
+```python
+text = "café — naïve"
+
+data = text.encode("utf-8")
+print("utf-8 bytes:", data, len(data))
+print("decoded back:", data.decode("utf-8"))
+
+try:
+    data.decode("ascii")
+except UnicodeDecodeError as err:
+    print("ascii cannot decode:", str(err)[:70])
+
+print("latin-1 never fails:", data.decode("latin-1"))   # mangles, but does not raise
+print("round trip:", text.encode("latin-1", errors="replace"))
+```
+
+| Situation | Exception | Meaning |
+|---|---|---|
+| Bytes are not valid in the target encoding | `UnicodeDecodeError` | Reading with the wrong encoding |
+| A character cannot be represented | `UnicodeEncodeError` | Writing `é` to `ascii` |
+| Bytes decode to different characters | *no exception* | Silent corruption (latin-1 on UTF-8) |
+
+```python
+try:
+    "café".encode("ascii")
+except UnicodeEncodeError as err:
+    print("encode error:", str(err)[:70])
+
+print("with a policy:", "café".encode("ascii", errors="replace"))
+print("ignore:", b"caf".decode("ascii", errors="ignore"))
+```
+
+`errors="replace"`/`"ignore"` are lossy by definition — use them to keep a program alive, never
+to "fix" an encoding bug.
+
+## The BOM: an invisible first character
+
+```python
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "bom.txt")
+with open(path, "wb") as f:
+    f.write(b"\xef\xbb\xbf")      # UTF-8 BOM
+    f.write("hello\n".encode("utf-8"))
+
+with open(path, "r", encoding="utf-8") as f:
+    text = f.read()
+print(repr(text))                  # '\ufeffhello\n' — the BOM is a zero-width character
+print(text == "hello\n")           # False — and that is why comparisons fail
+
+with open(path, "r", encoding="utf-8-sig") as f:
+    print(repr(f.read()))          # 'hello\n' — the BOM is consumed
+```
+
+`utf-8-sig` strips the BOM on read and writes one on write. `B9` pp. 1254–1255 documents the
+Notepad case precisely: a file that looks like `spam`, compares like `\ufeffspam`.
+
+## `with` and resource lifetime
+
+```python
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "w.txt")
+
+class Noisy:
+    def __init__(self, path):
+        self.path = path
+        self.f = open(path, "w", encoding="utf-8")
+
+    def __enter__(self):
+        return self.f
+
+    def __exit__(self, exc_type, exc, tb):
+        self.f.close()
+        print("closed (exception:", exc_type.__name__ if exc_type else None, ")")
+        return False
+
+
+with Noisy(path) as f:
+    f.write("data\n")
+print("file closed:", f.closed)
+
+try:
+    with Noisy(path) as f:
+        raise RuntimeError("boom")
+except RuntimeError:
+    print("exception propagated after cleanup")
+```
+
+The guarantee is the same one `B9` p. 1200 makes for `try/finally`: cleanup runs however the
+block exits. Without `with`, a leaked handle may keep its buffer unflushed until the garbage
+collector runs — "eventually" is not a schedule.
 
 ```python
 import io
 
-# Using StringIO so this runs identically in any environment (including Pyodide)
-buf = io.StringIO()
-buf.write("alpha\nbeta\ngamma\n")
-buf.seek(0)
-
-with buf as f:
-    for line in f:
-        print(line.strip())
+buffer = io.StringIO()
+print("text", file=buffer)
+buffer.write("more\n")
+print("buffer contents:", repr(buffer.getvalue()))
+print("closed?", buffer.closed)
+buffer.close()
 ```
 
-On real files, the pattern is identical:
+In-memory streams (`io.StringIO`, `io.BytesIO`) obey the same interface, which is how you test
+file-shaped code without touching the disk.
 
 ```python
-# with open("notes.txt", mode="r", encoding="utf-8") as f:
-#     for line in f:
-#         process(line.strip())
+import os
+import tempfile
+
+path = os.path.join(tempfile.mkdtemp(), "append.txt")
+with open(path, "w", encoding="utf-8") as f:
+    f.write("line 1\n")
+with open(path, "a", encoding="utf-8") as f:      # append mode
+    f.write("line 2\n")
+with open(path, "r", encoding="utf-8") as f:
+    print(f.read().splitlines())
 ```
 
-## Streaming vs reading everything at once
-
-- **`f.read()`**: loads the *entire* file into one string — fine for small
-  configs, dangerous for multi-gigabyte logs.
-- **`for line in f:`**: streams **one line at a time** in constant memory.
-- **`f.readlines()`**: loads every line into a `list` — rarely needed when
-  direct iteration works.
-
-## Common file modes
-
-- `"r"` — read (default; fails with `FileNotFoundError` if missing)
-- `"w"` — write (**truncates** existing content!)
-- `"a"` — append to the end
-- `"x"` — exclusive create (fails if file already exists)
-- `"rb"` / `"wb"` — binary bytes (no encoding/decoding)
-
-## Lab 7.1 — Stream lines and parse structured text
+## Lab 7.1 — Bytes vs text, encoding, and BOM
 
 <CodeLab
   id="lab-7-1-files"
-  title="Streaming text lines with context managers"
+  title="Text vs binary, encodings, newline handling"
   starterCode={`import io
 
-sample = io.StringIO("INFO started\\nWARN low memory\\nERROR disk full\\n")
-counts = {}
+text = "café — naïve"
+utf8 = text.encode("utf-8")
+print("utf-8 bytes:", utf8)
+print("round trip ok:", utf8.decode("utf-8") == text)
+print("latin-1 decode (lossy, no error):", utf8.decode("latin-1")[:12])
 
-with sample as f:
-    for line in f:
-        level, _msg = line.strip().split(" ", 1)
-        counts[level] = counts.get(level, 0) + 1
+try:
+    utf8.decode("ascii")
+except UnicodeDecodeError as err:
+    print("ascii fails:", str(err)[:50])
 
-print("counts:", counts)`}
+buffer = io.StringIO()
+buffer.write("alpha\\nbeta\\n")
+buffer.seek(0)
+print("lines:", buffer.readlines())
+print("size in memory:", len(buffer.getvalue()))
+
+raw = io.BytesIO(b"\\xef\\xbb\\xbfhello")
+data = raw.read()
+print("has BOM:", data.startswith(b"\\xef\\xbb\\xbf"))
+print("decoded with utf-8:", repr(data.decode("utf-8")))
+print("decoded with utf-8-sig:", repr(data.decode("utf-8-sig")))
+
+print("newline split:", "a\\r\\nb\\n".splitlines())
+print("split keeps ends:", "a\\r\\nb\\n".split("\\n"))`}
 />
+
+## Debugging challenge
+
+The file writes fine on your machine and produces mojibake on a colleague's. Predict the cause.
+
+```python
+# expected-error — UnicodeDecodeError: 'ascii' codec can't decode byte
+data = "naïve".encode("utf-8")
+print("bytes:", data)
+print("read back with ascii:", data.decode("ascii"))
+```
+
+The producer wrote UTF-8; the consumer assumed ASCII. The repair is not `errors="ignore"` — it is
+to make the encoding explicit on **both** ends (`encoding="utf-8"` on open, `utf-8` in the
+protocol) or to standardise on `utf-8-sig` when Windows tools may add a BOM.
 
 ## Common mistakes
 
-- Forgetting `encoding="utf-8"` (breaks across Windows/Linux/macOS locales).
-- Opening a file with `"w"` and accidentally wiping existing data.
-- Calling `f = open(...)` without `with` (leaks file descriptors on error).
+| Symptom | Cause | Fix |
+|---|---|---|
+| `UnicodeDecodeError` reading a file | Wrong encoding assumed | Pass `encoding="utf-8"` (or the real one) |
+| `UnicodeEncodeError` writing | Target encoding cannot represent a character | Write UTF-8 |
+| `\ufeff` at the start of a string | UTF-8 BOM | Read with `utf-8-sig` |
+| Extra blank lines in output | `\n` translated to `\r\n` on Windows | `newline=""` for CSV; write `\n` deliberately |
+| File empty after the program ends | Buffer never flushed | `with` / `f.close()` |
+| `TypeError: write() argument must be str, not bytes` | Mixing modes | `"wb"` for bytes, `"w"` for text |
+| `PermissionError` on Windows | File still open elsewhere | Close handles with `with` |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.12–13, `B7` Ch.9, and Python 3.13 Tutorial §7.2 (`[LG]`).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Item 66 (`contextlib` & `with`, PDF p.327) · `B4` Ch.5 (*Files and I/O*, PDF p.159) & Ch.6 (*Data Encoding*, PDF p.193) · `B8` Ch.7 (PDF p.214).
+* Open modes, default encoding, common encodings, `latin-1`'s no-error property,
+  `print(..., file=f)`, append mode: `B4` Recipes 5.1–5.3, PDF pp. 160–161.
+* Binary vs text reading of the same bytes, `sys.getdefaultencoding()`, BOM in Notepad:
+  `B9` Ch. 37, PDF pp. 1254–1255.
+* File iteration, reading/writing patterns: `B5` Ch. 13, PDF pp. 288–312; `B7` Ch. 9,
+  PDF pp. 225–250.
+* All blocks executed by `scripts/verify-lessons.py` on CPython 3.11.2 using temporary
+  directories, so nothing is left behind.

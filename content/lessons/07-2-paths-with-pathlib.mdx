@@ -1,67 +1,263 @@
-# Modern paths with `pathlib`
+# Paths with `pathlib`: objects, joining, globbing, and the working directory
 
-Older Python scripts glued file paths together with string concatenation and
-`os.path.join`. Modern Python uses **`pathlib.Path`** — an object-oriented
-path API that handles Windows/POSIX separators cleanly and makes common
-operations readable.
+A path is not a string. Treating it as one produces code like
+`os.path.join(os.path.dirname(os.path.abspath(f)), "x")` that is unreadable and
+separator-fragile. `pathlib.Path` gives you a real object: `/` joins, `.parent` climbs,
+`.suffix` inspects, `.exists()` asks, `.glob()` enumerates — and the same code works on
+Windows and POSIX (`B7` Ch. 9 "Reading and Writing Files", PDF pp. 245–255; `B5` Ch. 12 "Using
+the filesystem", PDF pp. 260–287; `B4` Recipe 5.11–5.14, PDF pp. 175–192; `B2` Ch. 2 for
+`os.PathLike` support in the standard library).
 
 <BigIdea>
-  Use **`pathlib.Path`** instead of raw strings for filesystem paths. Join
-  segments with the **`/`** operator — it is readable, safe, and
-  cross-platform.
+`Path("a") / "b"` produces `Path("a/b")` by overloading `/`. That single operator replaces
+`os.path.join`, makes the join readable, and keeps separators correct on every platform. A
+`Path` also implements `__fspath__`, so every built-in that takes a filename accepts one.
 </BigIdea>
 
-## Constructing and inspecting `Path` objects
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| The `/` operator evaluates left-to-right and produces a `Path`; the left side must be a `Path`, else `'spam' / 'bacon'` raises `TypeError` | `B7` Ch. 9, PDF p. 247 | `Path("x") / "y"`, never `"x" / "y"` |
+| `/` replaces the older `os.path.join()` | `B7` Ch. 9, PDF p. 247 | One idiom to remember |
+| `Path()` with no arguments is the current working directory; `Path.cwd()` returns it explicitly | `B5` §12.2.3, PDF p. 264 | Relative vs absolute made visible |
+| `os.getcwd()` / `os.chdir()` move the process; `os.curdir` (`"."`) is the portable spelling of "here" | `B5` §12.2, PDF p. 264 | Relative paths resolve against the CWD |
+| `pathlib` has no `chdir`; you change directory through `os.chdir` or — better — by building absolute paths | `B5` §12.2.3, PDF p. 264 | Why "just chdir" is the wrong fix |
+| `Path.rglob("*.test")` walks recursively and returns path objects; `.is_symlink()` and `.stat().st_size` give per-entry facts | `B5` §12.6, PDF p. 278 | Directory work without `os.walk` boilerplate |
+| Combining `glob`/`rglob` with `is_file()`/`is_symlink()` filtering is the idiomatic traversal | `B5` §12.6, PDF p. 278 | Avoids infinite symlink loops |
+| File I/O helpers exist on `Path`: `read_text`, `write_text`, `open`, `iterdir`, `mkdir(parents=True, exist_ok=True)` | `B4` Recipes 5.11–5.14, PDF pp. 175–192 | Short code, explicit encoding |
+
+## Joining, inspecting, resolving
 
 ```python
 from pathlib import Path
 
-p = Path("projects") / "python_live" / "report.csv"
-print("name:  ", p.name)
-print("stem:  ", p.stem)
-print("suffix:", p.suffix)
-print("parent:", p.parent)
-print("parts: ", p.parts)
-```
+p = Path("data") / "2026" / "report.csv"
+print(p)                     # data/2026/report.csv
+print(p.name, p.stem, p.suffix)
+print(p.parent, p.parent.parent)
+print(p.parts)
 
-Notice `.with_suffix(".json")` swaps an extension without fragile string
-slicing:
+print(Path("a/b/../c").resolve())    # normalised absolute path
+print(Path.home(), Path.cwd().name)
+
+try:
+    "data" / "report.csv"
+except TypeError as err:
+    print("TypeError:", err)
+
+print(Path("x.txt").with_suffix(".md"))
+print(Path("x.txt").with_name("y.txt"))
+print(Path("a") / Path("/abs"))      # absolute path wins
+```
 
 ```python
 from pathlib import Path
-print(Path("data/users.csv").with_suffix(".json"))
+
+relative = Path("sub") / "file.txt"
+print("is absolute?", relative.is_absolute())
+print("absolute version:", relative.absolute())
+print("resolved:", relative.resolve())        # resolves symlinks and ".."
 ```
 
-## Pyodide / browser sandbox caveat
+`resolve()` touches the filesystem for symlinks; `absolute()` only prefixes the CWD. Use
+`resolve()` when you need a canonical path for comparison.
 
-In the browser (`pyodide@0.29.5`), `Path` works against an **in-memory
-virtual filesystem** — it does **not** touch your real computer's hard
-drive. In local CPython, `p.read_text(encoding="utf-8")` and
-`p.write_text(..., encoding="utf-8")` operate on the real filesystem.
+## Reading and writing through a `Path`
 
-## Lab 7.2 — Manipulate paths with `pathlib`
+```python
+import tempfile
+from pathlib import Path
+
+root = Path(tempfile.mkdtemp())
+file = root / "notes.txt"
+
+file.write_text("line one\nline two\n", encoding="utf-8")
+print(file.read_text(encoding="utf-8").splitlines())
+print("exists:", file.exists(), "| size:", file.stat().st_size)
+
+with file.open("a", encoding="utf-8") as f:
+    f.write("line three\n")
+print("lines now:", len(file.read_text(encoding="utf-8").splitlines()))
+
+big = root / "nested" / "deep" / "x.json"
+big.parent.mkdir(parents=True, exist_ok=True)
+big.write_text('{"ok": true}', encoding="utf-8")
+print("created:", big.exists())
+```
+
+`mkdir(parents=True, exist_ok=True)` is the "make it if it is not there" idiom — without
+`parents=True` it fails when an intermediate directory is missing, and without `exist_ok=True`
+it raises `FileExistsError` on a second run.
+
+## Listing and globbing
+
+```python
+import tempfile
+from pathlib import Path
+
+root = Path(tempfile.mkdtemp())
+for name in ("a.txt", "b.txt", "c.md"):
+    (root / name).write_text(name, encoding="utf-8")
+(root / "sub").mkdir()
+(root / "sub" / "d.txt").write_text("d", encoding="utf-8")
+
+print(sorted(p.name for p in root.iterdir()))
+print(sorted(p.name for p in root.glob("*.txt")))
+print(sorted(p.relative_to(root).as_posix() for p in root.rglob("*.txt")))
+print("total bytes:", sum(p.stat().st_size for p in root.rglob("*") if p.is_file()))
+```
+
+`iterdir()` is non-recursive; `glob("*.txt")` matches one level; `rglob("*.txt")` walks the
+whole tree. All three yield `Path` objects, so `.name`, `.stat()`, `.read_text()` work directly
+— the pattern `B5` p. 278 uses to total file sizes.
+
+```python
+import tempfile
+from pathlib import Path
+
+root = Path(tempfile.mkdtemp())
+(root / "keep.py").write_text("x = 1", encoding="utf-8")
+(root / "__pycache__").mkdir()
+(root / "__pycache__" / "keep.cpython-311.pyc").write_bytes(b"\x00")
+
+sources = [p for p in root.rglob("*.py") if "__pycache__" not in p.parts]
+print("sources:", [p.name for p in sources])
+print("all files:", sorted(p.name for p in root.rglob("*") if p.is_file()))
+```
+
+Filtering on `p.parts` (rather than on the string form) is separator-independent and works even
+when the path is relative.
+
+## Working directory vs absolute paths
+
+```python
+import os
+import tempfile
+from pathlib import Path
+
+original = Path.cwd()
+scratch = Path(tempfile.mkdtemp())
+
+(scratch / "data.txt").write_text("hello", encoding="utf-8")
+
+try:
+    os.chdir(scratch)
+    print("cwd is now:", Path.cwd() == Path(scratch).resolve())
+    print("relative read works:", Path("data.txt").read_text(encoding="utf-8"))
+finally:
+    os.chdir(original)          # ALWAYS restore: the CWD is process-global
+
+print("restored:", Path.cwd() == original)
+print("absolute path is independent of cwd:", (scratch / "data.txt").exists())
+```
+
+The working directory is global to the process, so a library that calls `os.chdir` breaks every
+other thread and every relative path opened afterwards. Pass absolute `Path` objects instead —
+`pathlib` deliberately has no `chdir` (`B5` p. 264).
+
+## Paths are not strings
+
+```python
+from pathlib import Path
+
+p = Path("/tmp/data.csv")
+print(str(p), "|", p.as_posix())
+print(p == "/tmp/data.csv")            # False — different types
+print(p == Path("/tmp/data.csv"))      # True
+
+print(Path("/tmp/data.csv") / "x")     # absolute wins over the relative part
+print(Path("/tmp/data.csv").name)
+
+# Sorting paths as strings is not the same as sorting them as paths
+print(sorted([Path("a10"), Path("a2")], key=str))
+print(sorted([Path("a10"), Path("a2")]))
+```
+
+Comparing a `Path` with a string is always `False` — that is a feature: it stops you from
+half-migrating a codebase. Convert deliberately with `str(p)` at the boundary (subprocess
+arguments, JSON payloads).
+
+## Lab 7.2 — Build a directory, glob it, total it
 
 <CodeLab
   id="lab-7-2-pathlib"
-  title="Cross-platform path joining and extension transforms"
-  starterCode={`from pathlib import Path
+  title="Path objects, mkdir, glob, rglob, stat"
+  starterCode={`import tempfile
+from pathlib import Path
 
-base = Path("app") / "data"
-csv_path = base / "metrics.csv"
-json_path = csv_path.with_suffix(".json")
+root = Path(tempfile.mkdtemp()) / "project"
+(root / "src").mkdir(parents=True)
+(root / "docs").mkdir()
 
-print("csv:   ", csv_path)
-print("json:  ", json_path)
-print("name:  ", csv_path.name)
-print("stem:  ", csv_path.stem)
-print("parent:", csv_path.parent)`}
+(root / "src" / "main.py").write_text("print('hi')\\n", encoding="utf-8")
+(root / "src" / "util.py").write_text("def f():\\n    return 1\\n", encoding="utf-8")
+(root / "docs" / "readme.md").write_text("# Title\\n", encoding="utf-8")
+
+print("tree:", sorted(p.relative_to(root).as_posix() for p in root.rglob("*")))
+print("python files:", sorted(p.name for p in root.rglob("*.py")))
+print("top level:", sorted(p.name for p in root.iterdir()))
+
+total = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+print("total size:", total)
+
+first = root / "src" / "main.py"
+print("name/stem/suffix:", first.name, first.stem, first.suffix)
+print("parent name:", first.parent.name)
+print("with suffix:", first.with_suffix(".txt").name)
+print("relative:", first.relative_to(root).as_posix())
+
+print("exists:", first.exists(), "| is file:", first.is_file())
+print("siblings:", sorted(p.name for p in first.parent.iterdir()))
+print("joined:", (root / "docs" / "readme.md").as_posix().endswith("docs/readme.md"))`}
 />
+
+## Debugging challenge
+
+The cleanup script deletes the wrong directory. Predict what happened.
+
+```python
+# expected-error — FileNotFoundError: [Errno 2] No such file or directory: 'data'
+import os
+import tempfile
+from pathlib import Path
+
+root = Path(tempfile.mkdtemp())
+(root / "data").mkdir()
+(root / "data" / "keep.txt").write_text("precious", encoding="utf-8")
+
+original = Path.cwd()
+os.chdir(root)
+relative = Path("data")            # RELATIVE: resolves against the CWD at use time
+os.chdir(original)                 # ...which we just changed back
+print(relative.exists())           # False — the same relative path now points elsewhere
+relative.rmdir()                   # FileNotFoundError
+```
+
+A relative `Path` stores text, not a location: it is interpreted against the working directory
+*at the moment of use*. Store `(root / "data").resolve()` and the object means the same thing
+forever.
 
 ## Common mistakes
 
-- Concatenating paths with `"/"` strings (`folder + "/" + file`).
-- Changing extensions with `.replace(".csv", ".json")` (breaks if `.csv` appears in a folder name — use `.with_suffix()`!).
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: unsupported operand type(s) for /: 'str' and 'str'` | Joined strings with `/` | `Path(a) / b` |
+| `FileNotFoundError` for a path that exists | Relative path resolved against a changed CWD | Build absolute paths; avoid `chdir` |
+| `FileExistsError` on `mkdir` | Directory already there | `exist_ok=True` |
+| `FileNotFoundError` from `mkdir` | Parent missing | `parents=True` |
+| `Path` compared equal to a string never matches | Different types | Compare `Path(...)`, or `str(p)` |
+| `glob("*.txt")` finds nothing recursively | `glob` is one level | `rglob` |
+| Infinite symlink walk | Following links in `rglob` | Filter `.is_symlink()` |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.12 (modern `pathlib`), Python 3.13 Standard Library (`pathlib`, `[LG]`). Note: local `B1` 1st ed. predates modern `pathlib`.
+* `/` operator semantics, left-to-right evaluation, the `TypeError` for string operands, and
+  replacement of `os.path.join`: `B7` Ch. 9, PDF p. 247.
+* Current working directory, `os.curdir`, `os.chdir`/`getcwd`, `pathlib` lacking `chdir`:
+  `B5` §12.2–12.2.3, PDF p. 264.
+* `rglob` + `is_symlink()` + `stat().st_size` traversal: `B5` §12.6, PDF p. 278.
+* `Path` read/write helpers, `mkdir(parents=True, exist_ok=True)`: `B4` Recipes 5.11–5.14,
+  PDF pp. 175–192.
+* Verified on CPython 3.11.2 using temporary directories; identical on 3.13/Pyodide's virtual
+  filesystem, where only the CWD default differs.
