@@ -8,13 +8,15 @@ pixel-art identity.
 
 ## Status
 
-🚧 **Development phase — Module 01 vertical slice built, awaiting user
-acceptance.** The Next.js app (`package.json` present) serves the home
-workshop, curriculum path, and Lessons 1.1–1.3 with a real in-browser
-Python 3.13 lab (Pyodide worker; nothing executes server-side).
-Development remains gated: no expansion beyond the slice until the user
-tests and accepts it. See `docs/reviews/MODULE_01_SLICE_REPORT.md` for
-verification results and known limitations.
+✅ **16 modules, 48 lessons, every roadmap node taught.** The curriculum covers the language
+(Modules 01–12), then the algorithm/tooling/web/ecosystem layers (13–16). Reach is reported
+honestly on `/roadmap`: **47 of 47 roadmap.sh nodes are taught end to end**, each row linked to the
+lesson that teaches it.
+
+Verification for every lesson: `npm run verify:lessons` executes every `python` block
+(**541 blocks**, CPython 3.11.2, one pandas block skipped by design), `scripts/audit-citations.py`
+re-checks every book citation against the scanned book structure (0 findings), `npm test` runs the
+viz/curriculum suite, and `npm run typecheck` is clean. All 52 routes are prerendered (`● SSG`).
 
 ## Run locally
 
@@ -37,17 +39,35 @@ rename the folder (`mv node_modules node_modules-old`) and run
 `npm ci`, or restart the Codespace/environment.
 
 **Fastest testing:** use a production build — `npm run build && npm start`.
-The dev server compiles routes on demand (that is the "Compiling…" badge
-in the corner) and pays Monaco/Pyodide startup costs per page; production
-serves prebuilt chunks, and the labs additionally boot lazily as you
-scroll to them. The first Python run still downloads the ~11 MB Pyodide
-engine once per browser session — after that, runs are warm. (Dev mode
-stays on webpack: Turbopack currently rejects `@next/mdx`'s loader
-options as non-serializable in Next 16.5 — verified twice; if you run
-dev on Windows it will feel far slower than the production build.)
-Measured on a lesson route: dev cold first hit ~30s vs production
-~0.02s server response — compile-on-demand is the whole difference.
-If lessons feel slow, you are almost certainly on the dev server.
+
+The dev server compiles each route the first time it is requested (the "Compiling…" badge), and in a
+small container it can also hit Next's memory threshold and restart, which throws that cache away so
+the next lesson compiles twice. A production build prerenders every route as static HTML instead, so
+a lesson is served in **10–20 ms** at **~30 KB gzipped** instead of 1–2.5 s of compilation plus
+~200 KB unzipped. Measured here:
+
+```text
+production  npm start            lesson TTFB 10-19 ms · 52 routes in 0.7 s · gzip on · ETag set
+dev         npm run dev          lesson TTFB 1.2-2.5 s first hit (compile), ~0.2-0.4 s warm
+dev + warm  npm run warm         precompiles all 52 routes once, so first visits are warm hits
+```
+
+If lessons feel slow, you are almost certainly on the dev server, or on a dev server that has just
+restarted. Three habits keep it fast:
+
+* **`npm run build && npm start`** for anything that is not active development.
+* **`npm run warm`** after starting dev — it walks every route (lessons plus `/atlas`, `/roadmap`,
+  `/curriculum`, `/`) with two concurrent requests and prints per-route timing.
+* Keep the number of Node processes to one. This sandbox has ~4 GB of RAM; a dev server and a
+  production server competing for it is what triggers the restart (and the recompile).
+
+Two deliberate choices behind the numbers: `@monaco-editor/react` and Pyodide live in a lazy chunk
+loaded only when a CodeLab approaches the viewport (`components/lab/CodeLabLazy.tsx`), and
+`browserslist` targets evergreen browsers so first-load JS stays ~720 KB raw / ~200 KB gzipped. The
+lab's first Python run still downloads the ~11 MB Pyodide engine once per session; after that runs
+are warm. Dev mode stays on webpack because Turbopack in Next 16.5 rejects `@next/mdx`'s loader
+options (function-valued `remarkPlugins`) as non-serializable — verified twice; enabling Turbopack
+would require switching to the Rust MDX compiler, which does not support this repo's remark setup.
 
 ## Documents
 

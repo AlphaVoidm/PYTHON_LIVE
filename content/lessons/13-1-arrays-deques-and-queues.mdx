@@ -316,6 +316,172 @@ Hand-written linked lists in pure Python lose to `list` and `deque` for almost e
 because each node is a Python object (allocation, refcount traffic, cache misses) while `deque`'s
 blocks are C arrays. Use the linked list to **understand** the trade; use `deque` to get it.
 
+## Doubly linked lists: O(1) delete when you hold the node
+
+A singly linked list can only walk forwards, so deleting a node you already hold still costs O(n) — you
+must find its predecessor first. A **doubly** linked list stores `prev` as well, which is exactly what
+`OrderedDict` does internally (`B4` Recipe 1.2, p. 31) and what makes an LRU cache possible: move a node to
+the front, or unlink it, in constant time.
+
+```python
+class DoublyNode:
+    __slots__ = ("key", "value", "prev", "next")
+
+    def __init__(self, key=None, value=None):
+        self.key = key
+        self.value = value
+        self.prev = None
+        self.next = None
+
+
+class DoublyLinkedList:
+    """Sentinel-based: head/tail never move, so no branch per operation."""
+
+    def __init__(self):
+        self.head = DoublyNode()
+        self.tail = DoublyNode()
+        self.head.next = self.tail
+        self.tail.prev = self.head
+        self.size = 0
+
+    def push_front(self, node: DoublyNode) -> None:
+        node.prev, node.next = self.head, self.head.next
+        self.head.next.prev = node
+        self.head.next = node
+        self.size += 1
+
+    def unlink(self, node: DoublyNode) -> None:
+        node.prev.next = node.next
+        node.next.prev = node.prev
+        node.prev = node.next = None
+        self.size -= 1
+
+    def move_to_front(self, node: DoublyNode) -> None:
+        self.unlink(node)
+        self.push_front(node)
+
+    def __iter__(self):
+        node = self.head.next
+        while node is not self.tail:
+            yield node
+            node = node.next
+
+    def __len__(self):
+        return self.size
+
+    def values(self):
+        return [node.value for node in self]
+
+    def check_integrity(self) -> bool:
+        forward = [n.value for n in self]
+        backward = []
+        node = self.tail.prev
+        while node is not self.head:
+            backward.append(node.value)
+            node = node.prev
+        return forward == backward[::-1] and len(forward) == self.size
+
+
+dll = DoublyLinkedList()
+a, b, c = DoublyNode("a", 1), DoublyNode("b", 2), DoublyNode("c", 3)
+for node in (a, b, c):
+    dll.push_front(node)
+print("front-pushed:", dll.values(), "| len:", len(dll))
+
+dll.move_to_front(a)
+print("a moved to front:", dll.values())
+dll.unlink(b)
+print("b unlinked by node reference:", dll.values(), "| integrity:", dll.check_integrity())
+print("b's pointers cleared:", b.prev is None and b.next is None)
+```
+
+The two sentinels (`head` and `tail`) are the trick that removes every `if` from insert and delete: a node
+always has a predecessor and a successor, even at the ends of the list. That is why production implementations
+of this structure look so short.
+
+The payoff is an LRU cache — dictionary for lookup, doubly linked list for recency, both O(1):
+
+```python
+class DoublyNode:
+    __slots__ = ("key", "value", "prev", "next")
+
+    def __init__(self, key=None, value=None):
+        self.key, self.value, self.prev, self.next = key, value, None, None
+
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head, self.tail = DoublyNode(), DoublyNode()
+        self.head.next, self.tail.prev = self.tail, self.head
+        self.size = 0
+
+    def push_front(self, node):
+        node.prev, node.next = self.head, self.head.next
+        self.head.next.prev = node
+        self.head.next = node
+        self.size += 1
+
+    def unlink(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+        node.prev = node.next = None
+        self.size -= 1
+
+    def move_to_front(self, node):
+        self.unlink(node)
+        self.push_front(node)
+
+    def __iter__(self):
+        node = self.head.next
+        while node is not self.tail:
+            yield node
+            node = node.next
+
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.nodes: dict = {}
+        self.order = DoublyLinkedList()
+
+    def get(self, key):
+        node = self.nodes.get(key)
+        if node is None:
+            return None
+        self.order.move_to_front(node)
+        return node.value
+
+    def put(self, key, value) -> None:
+        node = self.nodes.get(key)
+        if node is not None:
+            node.value = value
+            self.order.move_to_front(node)
+            return
+        node = DoublyNode(key, value)
+        self.nodes[key] = node
+        self.order.push_front(node)
+        if len(self.nodes) > self.capacity:
+            victim = self.order.tail.prev
+            self.order.unlink(victim)
+            del self.nodes[victim.key]
+
+    def keys_by_recency(self) -> list:
+        return [node.key for node in self.order]
+
+
+cache = LRUCache(capacity=2)
+cache.put("a", 1)
+cache.put("b", 2)
+print("hit a  :", cache.get("a"), "| order:", cache.keys_by_recency())
+cache.put("c", 3)                      # capacity exceeded: evicts the least recently used
+print("after c:", cache.keys_by_recency(), "| a:", cache.get("a"), "b:", cache.get("b"))
+print("all operations were O(1): dict lookup + pointer relinking")
+```
+
+Compare this with the naive LRU (`dict` + `sorted()` by timestamp on every access): correct, and O(n log n)
+per request. The doubly linked list exists precisely to remove that sort — the same argument Lesson 13.3
+makes about heaps versus re-sorting.
+
 ## `array` and `memoryview`: when the numbers are the data
 
 ```python
@@ -545,7 +711,8 @@ Same failure mode with objects that define no `__lt__` (`B3` Item 14, p. 53), an
 ## Sources & verification notes
 
 * `deque` O(1) at both ends versus list O(N) at the front: `B4` Recipe 1.3, PDF p. 25.
-* `OrderedDict`'s internal doubly linked list: `B4` Recipe 1.2, PDF p. 31 ("An OrderedDict internally
+* `OrderedDict`'s internal doubly linked list — the structure the `DoublyLinkedList`/`LRUCache` blocks
+  implement: `B4` Recipe 1.2, PDF p. 31 ("An OrderedDict internally
   maintains a doubly linked list that orders the keys"), and `B9` Ch. 8, PDF p. 308 ("keys are kept
   redundantly in a linked list to support sequence operations", at a space and speed cost). Those two
   sentences are the reason the linked-list section exists: it is a structure you already rely on

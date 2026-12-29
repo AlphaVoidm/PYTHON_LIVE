@@ -547,6 +547,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "ecosystem",
+    order: 16,
+    title: "Ecosystem and design",
+    tagline: "paradigms, libraries, dashboards",
+    description:
+      "The elective layer: the same engine written procedurally, functionally and with objects, the third-party libraries that replace stdlib primitives (rendered as runnable equivalents), and a dashboard built from aggregate to callbacks.",
+    lessons: [
+      lesson(
+        "ecosystem",
+        1,
+        "paradigms-procedural-functional-oop",
+        "Paradigms",
+        "Paradigms: procedural, functional, object-oriented",
+        "One discount engine in three styles, higher-order functions, closures vs objects, purity and frozen dataclasses, and the Strategy refactor measured.",
+      ),
+      lesson(
+        "ecosystem",
+        2,
+        "requests-httpx-click-and-rich",
+        "Libraries",
+        "The wider ecosystem: requests, httpx, click, rich",
+        "argparse to click, urllib to requests, retries with backoff, a progress bar, a width-aware table, and a dependency audit.",
+      ),
+      lesson(
+        "ecosystem",
+        3,
+        "dashboards-from-data-to-page",
+        "Dashboards",
+        "Dashboards: from data to a page you can serve",
+        "Aggregate, build a figure spec, render it as SVG, serve it with callbacks, and cache the expensive part.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

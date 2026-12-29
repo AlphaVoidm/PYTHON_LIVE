@@ -217,6 +217,137 @@ print(assert_type(value, int) if hasattr(__import__("typing"), "assert_type") el
 print("assert_type is a no-op at runtime; checkers read it statically")
 ```
 
+## Choosing a checker: mypy, pyright, pyre
+
+The annotation syntax is standard; the **checker** is a choice, and the choice has consequences (install
+size, speed, strictness defaults, which edge cases they model). `B2` p. 397 shows mypy's message for the
+`color=str` mistake — that error text is a checker's product, not the language's.
+
+| Checker | Written in | How it runs | Strictness default | Notable property |
+|---|---|---|---|---|
+| **mypy** | Python | `python -m mypy src/` | permissive; `--strict` opt-in | the reference implementation; plugins for Django, SQLAlchemy |
+| **pyright** | TypeScript/Node | `pyright` or the Pylance extension | closer to strict; `# pyright: strict` per file | incremental, very fast, best editor latency |
+| **pyre** | OCaml | `pyre check` | permissive; `strict` in config | built for very large codebases at Meta |
+| `typing.assert_type` | runtime stub | runs inside your tests | — | assertions read statically, no-ops at runtime |
+
+```text
+# mypy.ini or [tool.mypy] in pyproject.toml
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+# pyrightconfig.json
+{ "include": ["src"], "strict": ["src/**/*.py"], "pythonVersion": "3.11" }
+```
+
+Running two checkers is a legitimate strategy — they disagree on some edge cases, and a disagreement is
+usually a genuinely ambiguous annotation. What is not legitimate is running none and calling the
+annotations documentation.
+
+## The other half: runtime validation from the same annotations
+
+A static checker reasons about *your code*; it cannot know that a JSON body from the network will contain
+`"limit": "five"`. That is the gap `pydantic` fills, and the reason FastAPI can answer **422 Unprocessable
+Entity** before your view function runs (`B2` p. 1162): it reads the signature with `get_type_hints` and
+validates the incoming data against it (`B2` p. 442).
+
+Here is a small validator with the same shape — coercion, error locations, 422-style payloads:
+
+```python
+import inspect
+import typing
+from typing import get_type_hints
+
+
+def coerce(value, expected):
+    origin = typing.get_origin(expected)
+    if origin in (typing.Union, getattr(typing, "UnionType", typing.Union)):
+        for option in typing.get_args(expected):
+            if option is type(None) and value is None:
+                return None
+            try:
+                return coerce(value, option)
+            except (TypeError, ValueError):
+                continue
+        raise ValueError(f"none of {typing.get_args(expected)} matched")
+    if origin is list:
+        (item_type,) = typing.get_args(expected) or (str,)
+        if not isinstance(value, list):
+            raise TypeError("expected a list")
+        return [coerce(item, item_type) for item in value]
+    if expected is bool:
+        if isinstance(value, bool):
+            return value
+        raise TypeError("expected a bool")
+    if expected is int and not isinstance(value, bool):
+        return int(value)
+    if expected is float:
+        return float(value)
+    if expected is str:
+        return value if isinstance(value, str) else str(value)
+    if isinstance(value, expected):
+        return value
+    raise TypeError(f"expected {expected.__name__}")
+
+
+def validate(model, payload: dict) -> tuple[int, dict]:
+    hints = get_type_hints(model)
+    cleaned, errors = {}, []
+    for field, expected in hints.items():
+        if field not in payload:
+            if type(None) in typing.get_args(expected):
+                continue
+            errors.append({"loc": ["body", field], "msg": "field required", "type": "missing"})
+            continue
+        try:
+            cleaned[field] = coerce(payload[field], expected)
+        except (TypeError, ValueError) as err:
+            errors.append({"loc": ["body", field], "msg": str(err), "type": "type_error"})
+    return (422, {"detail": errors}) if errors else (200, cleaned)
+
+
+class Query:
+    q: str
+    limit: int = 10
+    tags: list[str]
+    note: str | None = None
+
+
+print("good payload :", validate(Query, {"q": "python", "limit": "5", "tags": ["a", "b"]}))
+print("bad payload  :", validate(Query, {"limit": "five", "tags": "nope"}))
+```
+
+Two properties are worth naming. First, `int("5")` is why query strings work at all — everything from HTTP
+arrives as text. Second, the error payload names the field and the reason, which is the difference between a
+dashboard user fixing the problem and filing a bug.
+
+```python
+import inspect
+from typing import get_type_hints
+
+
+def endpoint(q: str, limit: int = 10):
+    """The contract: static checkers verify callers, validators verify callers' data."""
+    return {"q": q, "limit": limit}
+
+
+hints = get_type_hints(endpoint)
+required = {
+    name: hints.get(name, inspect.Parameter.empty)
+    for name, param in inspect.signature(endpoint).parameters.items()
+    if param.default is inspect.Parameter.empty
+}
+print("required fields:", required)
+print("optional fields:", {
+    name: hints[name]
+    for name, param in inspect.signature(endpoint).parameters.items()
+    if param.default is not inspect.Parameter.empty
+})
+print("the same annotation serves: editor completion, CI checking, and the 422")
+```
+
 ## Annotating the boundaries, not the internals
 
 ```python

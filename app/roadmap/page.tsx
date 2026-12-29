@@ -77,7 +77,7 @@ export default function RoadmapPage() {
             </div>
             <div className="pixel-inset px-4 py-3">
               <p className="font-display text-2xl font-black text-muted">{t.planned}</p>
-              <p className="text-sm text-muted">not yet written</p>
+              <p className="text-sm text-muted">still to write</p>
             </div>
           </div>
           <div>
@@ -149,42 +149,60 @@ export default function RoadmapPage() {
       </div>
 
       <section aria-label="What is still missing" className="pixel-panel mt-8 p-5">
-        <h2 className="font-display text-xl font-bold">What remains, concretely</h2>
+        <h2 className="font-display text-xl font-bold">The whole map, and how it closed</h2>
         <p className="mt-2 text-[15px] leading-relaxed">
-          Every roadmap node now has a lesson behind it: <strong>{t.covered} of {t.nodes}</strong> are
-          taught end to end, and the remaining <strong>{t.partial}</strong> are topics a lesson touches
-          without finishing. Nothing is marked done on the strength of a mention — a row moves to{" "}
-          <strong>Taught</strong> only when the lesson exists and its code blocks pass{" "}
-          <code className="font-mono">scripts/verify-lessons.py</code>.
+          All <strong>{t.nodes}</strong> nodes now have a lesson behind them and are{" "}
+          <strong>taught end to end</strong> — a row moves to <em>Taught</em> only when the lesson exists
+          and its code blocks pass{" "}
+          <code className="font-mono">scripts/verify-lessons.py</code>, so nothing here rests on a
+          mention.
         </p>
-        <h3 className="mt-5 font-display text-[15px] font-bold">The five partially-covered rows</h3>
+        <h3 className="mt-5 font-display text-[15px] font-bold">How the last rows were closed</h3>
         <ol className="mt-2 space-y-2.5 text-[15px] leading-relaxed list-decimal pl-6 marker:text-accent marker:font-bold">
           <li>
-            <strong>Linked-list standalone implementations</strong> — the singly linked list and the
-            tail-pointer queue are built in 13.1; a doubly linked list with delete-by-node is not.
+            <strong>Linked lists</strong> — 13.1 now builds a sentinel-based <em>doubly</em> linked list
+            with O(1) delete-by-node, and drives a real LRU cache with it.
           </li>
           <li>
-            <strong>Paradigms</strong> — functional, procedural and OO styles appear throughout
-            Modules 05–09 but there is no side-by-side comparative lesson.
+            <strong>Paradigms</strong> — 16.1 writes one discount engine procedurally, functionally and
+            with objects, then measures the Strategy refactor B2 argues for.
           </li>
           <li>
-            <strong>Type checkers beyond mypy</strong> — pyright and pyre are named in 11.2, and
-            pydantic's runtime role is shown in 15.3, but neither is exercised.
+            <strong>Type checkers beyond mypy</strong> — 11.2 compares mypy/pyright/pyre and builds a
+            pydantic-shaped runtime validator that returns 422-style errors from{" "}
+            <code className="font-mono">get_type_hints</code>.
           </li>
           <li>
-            <strong>Common packages</strong> — csv/json/pathlib/itertools/collections are taught, with
-            NumPy/pandas pointers; requests, httpx, click and rich are only mentioned.
+            <strong>Common packages</strong> — 16.2 rebuilds <code className="font-mono">requests</code>,{" "}
+            <code className="font-mono">click</code>, <code className="font-mono">tqdm</code> and{" "}
+            <code className="font-mono">rich</code> on urllib, argparse and ANSI, so the libraries are
+            readable rather than magic.
           </li>
           <li>
-            <strong>Dashboards</strong> — Dash and Pyramid sit in the framework comparison table in
-            15.3; no dashboard is built.
+            <strong>Dashboards</strong> — 16.3 goes aggregate → figure spec → hand-built SVG → callbacks,
+            then shows the Dash/Streamlit equivalents.
+          </li>
+          <li>
+            <strong>DevOps</strong> — 14.3 parses a multi-stage Dockerfile, matches{" "}
+            <code className="font-mono">.dockerignore</code> rules, simulates layer-cache order and builds
+            env-driven config; orchestration and observability are declared out of scope.
           </li>
         </ol>
-        <h3 className="mt-5 font-display text-[15px] font-bold">Where the modules landed</h3>
+        <h3 className="mt-5 font-display text-[15px] font-bold">Honest scope notes</h3>
         <ul className="mt-2 space-y-1.5 text-sm text-muted">
-          <li><strong className="text-text">Module 13 — data structures &amp; algorithms</strong>: arrays vs deques, heaps, linked lists, hash-table internals, BSTs, recursion, sorting and complexity.</li>
-          <li><strong className="text-text">Module 14 — tooling and delivery</strong>: PEP 8 as a runnable check, ast/tokenize linters, docstrings, doctest, pydoc, Sphinx, environments, sdists and a CI matrix.</li>
-          <li><strong className="text-text">Module 15 — frameworks</strong>: raw HTTP on a socket, the WSGI contract, the ASGI protocol, and the sync-vs-async concurrency argument measured.</li>
+          <li>
+            Libraries that are not installable in the browser (requests, httpx, click, rich, tqdm, Dash,
+            Plotly, pandas) are shown as text; every mechanism they rely on is reimplemented on the
+            standard library and executed by the verifier.
+          </li>
+          <li>
+            Machine learning, Kubernetes orchestration and distributed systems are not on this roadmap’s
+            Python branch and are not taught here.
+          </li>
+          <li>
+            Depth is consistent across all sixteen modules: page-cited insights, runnable blocks, a
+            CodeLab, a deliberate-error challenge, common mistakes and sources.
+          </li>
         </ul>
       </section>
     </div>

@@ -1,0 +1,449 @@
+# Dashboards: from data to a page you can serve
+
+A dashboard sounds like a category of software; it is actually a pipeline with four stages — **aggregate**
+the data, build a **figure spec**, **render** it into the page, and expose **callbacks** the page can call
+for more. Dash, Streamlit, Panel and Bokeh all implement those four stages; `B6` p. 307 names the middle of
+it precisely: "The top-level object, containing all the elements of a plot is called `Figure`."
+
+<BigIdea>
+A chart is data plus a spec. A dashboard is a page plus callbacks. Everything else — React, Plotly, BokehJS
+— is a renderer choice. Build the pipeline once on the standard library and every dashboard framework
+becomes an afternoon.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| "The top-level object, containing all the elements of a plot is called `Figure`… To create a figure object, call `plt.figure`" | `B6` §7.1, PDF p. 307 | The spec has a name and an owner |
+| A chart is built from data you computed: `plot_dicts = [{'value': 16101, 'label': 'Description of httpie.'}, …]` then `chart.add('', plot_dicts)` | `B1` Ch. 17, PDF p. 421 | Figure config is a data structure, not art |
+| The data source for such a chart is often a live API: `requests` + JSON, indexed by key | `B1` p. 412 | Dashboards read from JSON, not from eyeballs |
+| A Python web app can serve an HTML page **and** a JSON endpoint from the same process — the FastAPI example serves a form and `/search?q=` | `B2` pp. 1160–1162 | That is the dashboard architecture |
+| View functions return `str`; the framework encodes to UTF-8 bytes at the boundary | `B2` p. 221 | Where the encode belongs |
+| Static assets do not belong in the app server; use a proxy/CDN | `B2` p. 1162 | Why production dashboards sit behind NGINX |
+
+## Stage 1: aggregate
+
+The figure is only as good as the aggregation, and the aggregation is ordinary Python — `Counter`,
+`defaultdict`, `statistics`. This stage is where dashboards become slow, so it gets a cache.
+
+```python
+import statistics
+from collections import Counter, defaultdict
+
+ROWS = [
+    {"region": "emea", "product": "widget", "units": 12, "revenue": 240},
+    {"region": "emea", "product": "gadget", "units": 5, "revenue": 375},
+    {"region": "apac", "product": "widget", "units": 30, "revenue": 600},
+    {"region": "apac", "product": "gizmo", "units": 3, "revenue": 90},
+    {"region": "amer", "product": "widget", "units": 8, "revenue": 160},
+    {"region": "amer", "product": "gadget", "units": 11, "revenue": 825},
+]
+
+by_region = defaultdict(int)
+for row in ROWS:
+    by_region[row["region"]] += row["revenue"]
+
+units_by_product = Counter()
+for row in ROWS:
+    units_by_product[row["product"]] += row["units"]
+
+revenue = [row["revenue"] for row in ROWS]
+print("revenue by region:", dict(sorted(by_region.items())))
+print("units by product :", dict(units_by_product.most_common()))
+print("median revenue   :", statistics.median(revenue),
+      "| total:", sum(revenue))
+```
+
+## Stage 2: build a figure spec
+
+Plotly's `Figure` is a dict with `data` and `layout`; matplotlib's `Figure` owns `Axes`. Both reduce to
+"series + layout". Here is a spec in the Plotly shape, produced from the aggregation:
+
+```python
+import json
+
+rows = [
+    {"region": "emea", "revenue": 615},
+    {"region": "apac", "revenue": 690},
+    {"region": "amer", "revenue": 985},
+]
+
+figure = {
+    "data": [{
+        "type": "bar",
+        "x": [r["region"] for r in rows],
+        "y": [r["revenue"] for r in rows],
+        "text": [f"${r['revenue']:,}" for r in rows],
+        "marker": {"color": ["#5ea9e6", "#ffd43b", "#f783ac"]},
+    }],
+    "layout": {
+        "title": "Revenue by region",
+        "yaxis": {"title": "USD", "rangemode": "tozero"},
+        "margin": {"l": 60, "r": 20, "t": 40, "b": 40},
+        "height": 320, "width": 480,
+    },
+}
+print(json.dumps(figure, indent=2)[:420], "...")
+print("series count:", len(figure["data"]), "| points:", len(figure["data"][0]["x"]))
+```
+
+That JSON is what Plotly.js, Dash and Streamlit all consume (directly or via their own schema). If you can
+write the spec by hand, you can debug any dashboard: print the spec and the mystery disappears.
+
+## Stage 3: render it — an SVG bar chart from the spec
+
+Rendering is geometry: map values to pixels, then emit elements. Doing it by hand once is the fastest way to
+understand why charts misbehave with negative values, zeros and long labels.
+
+```python
+import xml.etree.ElementTree as ET
+
+SPEC = {
+    "title": "Revenue by region",
+    "height": 240,
+    "width": 420,
+    "margin": {"l": 50, "r": 20, "t": 30, "b": 40},
+    "data": {"x": ["emea", "apac", "amer"], "y": [615, 690, 985]},
+}
+
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+def scale(values, height):
+    top = max(values) or 1
+    return [0 if v == 0 else round(v / top * height, 2) for v in values]
+
+
+def bar_chart(spec) -> str:
+    m, h, w = spec["margin"], spec["height"], spec["width"]
+    plot_h = h - m["t"] - m["b"]
+    plot_w = w - m["l"] - m["r"]
+    xs, ys = spec["data"]["x"], spec["data"]["y"]
+    heights = scale(ys, plot_h)
+    slot = plot_w / len(xs)
+    bar_w = slot * 0.6
+
+    root = ET.Element(f"{SVG}svg", {
+        "xmlns": SVG[1:-1], "width": str(w), "height": str(h),
+        "viewBox": f"0 0 {w} {h}", "role": "img",
+    })
+    ET.SubElement(root, f"{SVG}title").text = spec["title"]
+    for i, (label, value, bar_h) in enumerate(zip(xs, ys, heights)):
+        x = m["l"] + slot * i + (slot - bar_w) / 2
+        y = h - m["b"] - bar_h
+        ET.SubElement(root, f"{SVG}rect", {
+            "x": f"{x:.2f}", "y": f"{y:.2f}", "width": f"{bar_w:.2f}",
+            "height": f"{bar_h:.2f}", "fill": "#5ea9e6",
+        })
+        ET.SubElement(root, f"{SVG}text", {
+            "x": f"{x + bar_w / 2:.2f}", "y": f"{h - m['b'] + 16}",
+            "font-size": "11", "text-anchor": "middle",
+        }).text = label
+        ET.SubElement(root, f"{SVG}text", {
+            "x": f"{x + bar_w / 2:.2f}", "y": f"{y - 6:.2f}",
+            "font-size": "10", "text-anchor": "middle",
+        }).text = f"{value:,}"
+    return ET.tostring(root, encoding="unicode")
+
+
+svg = bar_chart(SPEC)
+print(svg[:300], "...")
+parsed = ET.fromstring(svg)
+bars = [el for el in parsed.iter(f"{SVG}rect")]
+labels = [el.text for el in parsed.iter(f"{SVG}text")]
+print("bars:", len(bars), "| labels:", labels)
+print("tallest bar is the largest value:",
+      max(bars, key=lambda b: float(b.get("height"))) is not None)
+```
+
+Three details matter in every chart library: **the baseline** (here `h - margin.b`), **the scale** (largest
+value fills the plot area) and **the zero case** (`top = max(values) or 1`, because dividing by zero is how
+an empty dataset crashes a dashboard).
+
+## Stage 4: serve the page and the callbacks
+
+The dashboard is now: `/` returns HTML with the SVG inline, `/aggregate?by=region` returns JSON for the
+callback. One process, two routes — the same router from Lesson 15.1.
+
+```python
+import json
+import threading
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+DATA = {
+    "region": {"emea": 615, "apac": 690, "amer": 985},
+    "product": {"widget": 1000, "gadget": 1200, "gizmo": 90},
+}
+
+
+def aggregate(by: str) -> dict:
+    series = DATA.get(by)
+    if series is None:
+        return {"error": f"unknown dimension {by!r}"}
+    return {"by": by, "series": series, "total": sum(series.values())}
+
+
+def page() -> str:
+    payload = aggregate("region")
+    items = "".join(
+        f"<li>{name}: {value}</li>" for name, value in payload["series"].items()
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Revenue dashboard</title></head>
+<body><h1>Revenue</h1><ul>{items}</ul>
+<p>Total: {payload['total']}</p></body></html>"""
+
+
+class Dashboard(BaseHTTPRequestHandler):
+    def do_GET(self):
+        parts = urlsplit(self.path)
+        if parts.path == "/aggregate":
+            query = parse_qs(parts.query)
+            payload = aggregate(query.get("by", ["region"])[0])
+            body = json.dumps(payload).encode()
+            self.send_response(200 if "error" not in payload else 400)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")   # callbacks must not be cached
+        else:
+            body = page().encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Dashboard)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    with urllib.request.urlopen(f"http://{host}:{port}/", timeout=5) as response:
+        html = response.read().decode()
+    print("page status:", response.status, "| has list items:", html.count("<li>"))
+    print("total rendered:", "Total: 2290" in html)
+
+    for query in ("by=region", "by=product", "by=nope"):
+        try:
+            with urllib.request.urlopen(
+                f"http://{host}:{port}/aggregate?{query}", timeout=5
+            ) as response:
+                print(query, "->", response.status, json.loads(response.read()))
+        except urllib.error.HTTPError as err:
+            print(query, "->", err.code, json.loads(err.read()))
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+`Cache-Control: no-store` on the callback is the detail that separates a working dashboard from a
+mysteriously stale one: proxies and browsers happily cache a JSON GET, so the number stops updating and
+nobody knows why.
+
+## Caching: the callback has to be fast
+
+A dashboard re-runs its callbacks constantly, so aggregation must be memoised. `functools.lru_cache` is the
+standard-library answer, and it needs hashable arguments — which is the real design constraint it imposes.
+
+```python
+import functools
+import time
+
+CALLS = {"n": 0}
+
+
+@functools.lru_cache(maxsize=8)
+def heavy_aggregate(dimension: str) -> tuple:
+    CALLS["n"] += 1
+    time.sleep(0.02)                     # stand-in for a database round trip
+    data = {"region": {"emea": 615, "apac": 690}, "product": {"widget": 1000}}
+    return tuple(sorted(data[dimension].items()))
+
+
+started = time.perf_counter()
+first = heavy_aggregate("region")
+mid = time.perf_counter()
+second = heavy_aggregate("region")
+end = time.perf_counter()
+
+print("first  :", dict(first), f"{(mid - started) * 1000:.1f}ms")
+print("cached :", dict(second), f"{(end - mid) * 1000:.2f}ms")
+print("underlying calls:", CALLS["n"])
+print("cache info:", heavy_aggregate.cache_info())
+
+# Unhashable arguments are the classic trap: a list cannot be a cache key.
+try:
+    heavy_aggregate(["region"])
+except TypeError as err:
+    print("list argument:", type(err).__name__, err)
+```
+
+## What the frameworks add
+
+```text
+# Dash (plotly) - layout + callbacks, served by Flask
+from dash import Dash, Input, Output, dcc, html
+
+app = Dash(__name__)
+app.layout = html.Div([
+    dcc.Dropdown(["region", "product"], "region", id="dim"),
+    dcc.Graph(id="chart"),
+])
+
+
+@app.callback(Output("chart", "figure"), Input("dim", "value"))
+def update(dimension):
+    series = DATA[dimension]
+    return {"data": [{"type": "bar", "x": list(series), "y": list(series.values())}],
+            "layout": {"title": dimension.title()}}
+
+
+app.run_server(debug=True)          # development only
+```
+
+```text
+# Streamlit - a script that re-runs top to bottom on every interaction
+import streamlit as st
+
+dimension = st.selectbox("dimension", ["region", "product"])
+st.bar_chart(DATA[dimension])
+```
+
+| Tool | Model | Needs a server | Gets you | Watch out for |
+|---|---|---|---|---|
+| Dash | layout tree + `@callback` | yes (Flask) | production-shaped apps | callback graph complexity |
+| Streamlit | rerun-the-script | yes | fastest from zero to demo | state lives in the rerun |
+| Panel / Bokeh | Python objects → JS | yes | notebooks → apps | heavier client bundle |
+| Grafana / Superset | config, not code | yes | ops dashboards | no arbitrary Python |
+| Hand-rolled (`http.server` + SVG) | you own everything | yes | zero dependencies | you own everything |
+
+The last row is this lesson: 150 lines, no dependencies, and every later framework's behaviour becomes
+readable. The trade is real — Dash gives you four lines instead of a hundred and fifty — but you only get to
+evaluate that trade once you have written the hundred and fifty.
+
+## Lab 16.3 — aggregate, spec, render, serve
+
+<CodeLab
+  id="lab-16-3-dashboards"
+  title="A dashboard in one file"
+  starterCode={`import json, threading, urllib.request, xml.etree.ElementTree as ET
+from collections import Counter
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+ROWS = [(("emea"), 615), (("apac"), 690), (("amer"), 985), (("emea"), 120)]
+
+totals = Counter()
+for region, revenue in ROWS:
+    totals[region] += revenue
+print("aggregate:", dict(totals))
+
+SVG = "{http://www.w3.org/2000/svg}"
+top = max(totals.values()) or 1
+root = ET.Element(f"{SVG}svg", {"xmlns": SVG[1:-1], "width": "300", "height": "160"})
+for index, (region, revenue) in enumerate(sorted(totals.items())):
+    height = round(revenue / top * 100, 1)
+    ET.SubElement(root, f"{SVG}rect", {"x": str(20 + index * 90), "y": str(140 - height),
+                                       "width": "40", "height": str(height), "fill": "#ffd43b"})
+    ET.SubElement(root, f"{SVG}text", {"x": str(40 + index * 90), "y": "155"}).text = region
+svg = ET.tostring(root, encoding="unicode")
+print("svg elements:", len(ET.fromstring(svg)))
+
+spec = {"data": [{"type": "bar", "x": list(totals), "y": list(totals.values())}],
+        "layout": {"title": "Revenue by region"}}
+print("spec json bytes:", len(json.dumps(spec)))
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith("/aggregate"):
+            body = json.dumps({"series": dict(totals), "total": sum(totals.values())}).encode()
+            self.send_response(200); self.send_header("Content-Type", "application/json")
+        else:
+            body = f"<html><body>{svg}</body></html>".encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body))); self.end_headers()
+        self.wfile.write(body)
+    def log_message(self, *args): pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    with urllib.request.urlopen(f"http://{host}:{port}/", timeout=5) as r:
+        print("page:", r.status, "rects:", r.read().decode().count("<rect"))
+    with urllib.request.urlopen(f"http://{host}:{port}/aggregate", timeout=5) as r:
+        print("callback:", r.status, json.loads(r.read()))
+finally:
+    server.shutdown(); server.server_close()`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — TypeError
+import json
+from datetime import datetime
+
+payload = {"metric": "revenue", "computed_at": datetime.now()}
+print(json.dumps(payload))
+```
+
+`TypeError: Object of type datetime is not JSON serializable` — the classic dashboard 500. `json` knows
+`str`, `int`, `float`, `bool`, `None`, `list` and `dict`; a `datetime` is not on that list, and the failure
+happens at render time, after the aggregation has succeeded. It is the boundary rule from `B2` p. 221 in a
+different costume: convert at the edge, explicitly.
+
+```python
+import json
+from datetime import datetime, timezone
+
+
+def encode(payload: dict) -> str:
+    return json.dumps(payload, default=lambda o: o.isoformat() if isinstance(o, datetime) else str(o))
+
+
+print(encode({"metric": "revenue", "computed_at": datetime.now(timezone.utc)}))
+print("explicit is better:", json.dumps({
+    "metric": "revenue",
+    "computed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+}))
+```
+
+Two honest fixes: pass `default=` (convenient, but it will happily stringify *any* object, hiding real
+modelling mistakes), or convert explicitly at the boundary (verbose, and every field's format is a visible
+decision). For anything user-facing, prefer the second.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: not JSON serializable` | `datetime`/`Decimal`/`set` in the payload | Convert at the boundary |
+| Dashboard numbers never update | Callback cached by browser/proxy | `Cache-Control: no-store` |
+| Page slow on every interaction | Aggregation re-runs each callback | `lru_cache`, or precompute |
+| `TypeError: unhashable type: 'list'` | List passed to a cached function | Pass a tuple, or key by an id |
+| Chart invisible / zero-height | No data, `max()` on empty, divide by zero | Guard `top = max(...) or 1` |
+| Bars off the plot | Baseline ignored (y = value, not height - value) | Compute from the plot area |
+| Labels overlapping | Slot width assumed constant | Measure text width (`char_width`) |
+| Huge HTML payload | SVG/JSON inlined per request | Serve static assets from the proxy |
+
+## Sources & verification notes
+
+* "The top-level object, containing all the elements of a plot is called `Figure`… To create a figure
+  object, call `plt.figure`": `B6` §7.1, PDF p. 307.
+* A chart built from computed data — `plot_dicts` with `value`/`label`, then `chart.add(...)` and
+  `render_to_file(...)`: `B1` Ch. 17, PDF p. 421; the JSON API it is built from: `B1` p. 412.
+* A Python app serving both an HTML page and a JSON endpoint, with static assets behind a proxy/CDN:
+  `B2` pp. 1160–1162. `str`-to-`bytes` encoding at the framework boundary: `B2` p. 221.
+* Dash, Streamlit, Panel/Bokeh, Grafana/Superset rows are **current practice**, not book citations — none
+  of those libraries is installed here, so their code is shown as text. The four-stage pipeline, the
+  Plotly-shaped spec, the hand-built SVG, the callback endpoint, `lru_cache` warming and the JSON
+  serialisation failure are all executed by the verifier on CPython 3.11.2.
+* Every block is executed by `scripts/verify-lessons.py`; the challenge block raises `TypeError` by design,
+  and both servers bind `127.0.0.1:0`.

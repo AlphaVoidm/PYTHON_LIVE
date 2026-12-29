@@ -152,6 +152,16 @@ TOPICS: dict[str, tuple[str, list[tuple[str, float]]]] = {
     "m12-l3c": ("Web, automation & data formats", [
         ("requests", 3), ("http", 3), ("flask", 4), ("django", 4), ("selenium", 4),
         ("beautifulsoup", 4), ("scraping", 4), ("smtplib", 3), ("sqlite", 4)]),
+    "m16-l1": ("Paradigms, functional style & design patterns", [
+        ("first-class function", 5), ("higher-order", 5), ("functional programming", 4),
+        ("strategy", 3), ("design pattern", 4), ("closure", 3), ("immutable", 2),
+        ("procedural", 3), ("object-oriented", 2)]),
+    "m16-l2": ("Libraries: requests, click, argparse, tqdm", [
+        ("argparse", 5), ("command line", 3), ("requests", 3), ("progress", 3),
+        ("license", 2), ("package index", 3), ("pip install", 3), ("terminal", 2)]),
+    "m16-l3": ("Dashboards, figures & plotting", [
+        ("figure", 4), ("plot", 3), ("matplotlib", 4), ("chart", 3), ("axis", 2),
+        ("jupyter", 3), ("notebook", 3), ("data visual", 4)]),
     "m15-l1": ("HTTP, requests & the stdlib server", [
         ("http", 4), ("status code", 4), ("header", 3), ("url", 3), ("urllib", 4),
         ("http.server", 5), ("cookie", 4), ("json", 2), ("requests", 3)]),

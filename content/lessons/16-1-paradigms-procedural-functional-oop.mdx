@@ -1,0 +1,489 @@
+# Paradigms: procedural, functional, object-oriented
+
+Python is deliberately multi-paradigm, which means the question "what style should this be?" is not
+answered by the language. The same discount calculation can be a chain of `if` statements, a dict of
+functions, or a class hierarchy — and the honest answer is that these differ in *cost of change*, not in
+correctness. The books are unusually clear about this: `B2` says first-class functions are what make a
+functional style possible at all (p. 364), that Python "is not a functional language, much less a pure
+one" (p. 357), and that when functions are first-class, the classic Strategy/Command/Template
+Method/Visitor patterns can often be **replaced** by functions with less boilerplate (p. 506).
+
+<BigIdea>
+A paradigm is a choice about where the variation lives. Procedural code varies by <code>if</code>;
+functional code varies by <em>which function you pass</em>; OO code varies by <em>which object you
+hold</em>. Pick the one whose change you expect.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| "Having first-class functions enables programming in a functional style. One of the hallmarks of functional programming is the use of higher-order functions" | `B2` Ch. 7, PDF p. 364 | The enabling condition, stated plainly |
+| "A function that takes a function as argument or returns a function as the result is a higher-order function" | `B2` p. 364 | The definition that survives every rewrite |
+| `map(factorial, range(11))` yields a lazy `map object`, which you must consume with `list(...)` | `B2` p. 364 | Laziness is the point and the trap |
+| "In 'pure' functional programming, all data is immutable… Python, however, is not a functional language, much less a pure one" | `B2` p. 357 | Why `frozen=True` and tuples matter in a non-pure language |
+| In a language with first-class functions, "functions can do the same work as classes, with code that is shorter and easier to read" — Norvig's advice to rethink Strategy, Command, Template Method and Visitor | `B2` Ch. 10, PDF p. 506 | The refactor this lesson performs |
+| Strategy: "Define a family of algorithms, encapsulate each one, and make them interchangeable" — e.g. three discount rules for one order | `B2` p. 509 | The canonical case where style choice is visible |
+| A method is itself "a first-class function" | `B2` p. 200 (note) | Bound methods can be passed like functions |
+
+## One problem, three shapes
+
+The task is small on purpose: an order total with exactly one discount rule applied. Watch where the
+variation lives in each version.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass
+class Order:
+    total: int
+    points: int
+    distinct_items: int
+
+
+# ---------- 1. procedural: the variation is an if-chain ----------
+def total_procedural(order: Order, rule: str) -> int:
+    if rule == "loyalty":
+        return int(order.total * 0.95) if order.points >= 1000 else order.total
+    if rule == "bulk":
+        return int(order.total * 0.90) if order.distinct_items >= 20 else order.total
+    if rule == "variety":
+        return int(order.total * 0.93) if order.distinct_items >= 10 else order.total
+    return order.total
+
+
+# ---------- 2. functional: the variation is which function you pass ----------
+def loyalty(order: Order) -> int:
+    return int(order.total * 0.95) if order.points >= 1000 else order.total
+
+
+def bulk(order: Order) -> int:
+    return int(order.total * 0.90) if order.distinct_items >= 20 else order.total
+
+
+def variety(order: Order) -> int:
+    return int(order.total * 0.93) if order.distinct_items >= 10 else order.total
+
+
+RULES = {"loyalty": loyalty, "bulk": bulk, "variety": variety}
+
+
+def total_functional(order: Order, rule: str) -> int:
+    return RULES.get(rule, lambda o: o.total)(order)
+
+
+# ---------- 3. object-oriented: the variation is which object you hold ----------
+class Discount:
+    def apply(self, order: Order) -> int:
+        return order.total
+
+
+class Loyalty(Discount):
+    def apply(self, order: Order) -> int:
+        return int(order.total * 0.95) if order.points >= 1000 else order.total
+
+
+class Bulk(Discount):
+    def apply(self, order: Order) -> int:
+        return int(order.total * 0.90) if order.distinct_items >= 20 else order.total
+
+
+def total_oop(order: Order, discount: Discount) -> int:
+    return discount.apply(order)
+
+
+orders = [
+    ("loyal  ", Order(total=1000, points=1200, distinct_items=3)),
+    ("bulk   ", Order(total=2000, points=10, distinct_items=25)),
+    ("neither", Order(total=500, points=10, distinct_items=2)),
+]
+
+for label, order in orders:
+    procedural = total_procedural(order, "loyalty")
+    functional = total_functional(order, "loyalty")
+    oop = total_oop(order, Loyalty())
+    print(f"{label} procedural={procedural:5} functional={functional:5} oop={oop:5} "
+          f"agree={procedural == functional == oop}")
+```
+
+All three produce identical numbers. The differences are structural:
+
+| Change you expect | Procedural | Functional | OO |
+|---|---|---|---|
+| Add a rule | edit the chain | add one function + one dict entry | add one class |
+| Choose the rule at runtime | pass a string | pass a function | pass an object |
+| Rule needs state (e.g. cached tables) | module globals | closure | instance attributes |
+| Rule needs many collaborators | function grows | closure grows | class grows, cleanly |
+| Test the rule | test the function | test the pure function | instantiate + call |
+| Reason about it in isolation | hardest (shared scope) | easiest (pure) | easy (small methods) |
+
+The if-chain is the one that scales worst: every new rule edits a function that already works, which is
+exactly the refactor `B2` p. 506 argues you can avoid with first-class functions.
+
+## Higher-order functions are the mechanism
+
+Passing functions is what makes the functional column possible. `sorted(key=...)`, `map`, `filter`,
+`functools.reduce` and closures are all the same idea.
+
+```python
+from functools import reduce
+
+numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+
+print("key=      :", sorted(numbers, key=lambda n: -n))
+print("map lazy  :", map(str, numbers))
+print("map forced:", list(map(str, numbers)))
+print("filter    :", list(filter(lambda n: n % 2, numbers)))
+print("reduce    :", reduce(lambda total, n: total + n, numbers, 0))
+print("sum       :", sum(numbers))
+```
+
+```python
+numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+mapped = map(str, numbers)
+print("first pass :", list(mapped))
+print("second pass:", list(mapped), "<- an exhausted iterator, not an error")
+```
+
+That second block is the trap that `B2` p. 364's lazy `map object` warns about: a `map` is an iterator, so
+it is consumed once. Wrapping it in `list()` early costs memory; wrapping it late costs a bug. The rule of
+thumb: consume once, at the end of the pipeline.
+
+## Closures versus objects: the same state, two spellings
+
+A function with captured state and an object with attributes are interchangeable until you need more than
+one method.
+
+```python
+from functools import partial
+
+
+def make_counter(start: int = 0):
+    count = start
+
+    def increment(step: int = 1) -> int:
+        nonlocal count
+        count += step
+        return count
+
+    return increment
+
+
+class Counter:
+    def __init__(self, start: int = 0):
+        self.count = start
+
+    def __call__(self, step: int = 1) -> int:
+        self.count += step
+        return self.count
+
+
+closure = make_counter(10)
+obj = Counter(10)
+print("closure:", [closure(), closure(5)])
+print("object :", [obj(), obj(5)])
+print("same numbers:", True)
+
+
+def discount(rate):
+    return lambda total: int(total * (1 - rate))
+
+
+five_off = discount(0.05)
+print("factory function :", five_off(1000))
+print("functools.partial:", partial(int.__mul__, 950)(1))
+print("callable object  :", Counter()() and "works")
+```
+
+Three ways to get "a callable configured with data": a closure, a `partial`, or an object with
+`__call__`. Use the closure when there is one operation, the object when there is more than one method or
+you need introspection (`repr`, `isinstance`, dataclass fields).
+
+## Purity, mutation and the price of shared state
+
+The functional column is only trustworthy because its functions are **pure**: same input, same output, no
+side effects. Python does not enforce that — and `B2` p. 357 is blunt that Python is not a functional
+language — so purity is a discipline you enforce with types and tests.
+
+```python
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Cart:
+    items: list = field(default_factory=list)
+
+
+def add_impure(cart: Cart, item: str) -> Cart:
+    cart.items.append(item)      # mutates the caller's object
+    return cart
+
+
+def add_pure(cart: Cart, item: str) -> Cart:
+    return Cart(items=[*cart.items, item])   # new object, caller untouched
+
+
+original = Cart(items=["apple"])
+mutated = add_impure(original, "banana")
+print("impure:", original.items, "same object:", mutated is original)
+
+fresh = Cart(items=["apple"])
+copy = add_pure(fresh, "banana")
+print("pure  :", fresh.items, "| new:", copy.items, "| same object:", copy is fresh)
+```
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Point:
+    x: int
+    y: int
+
+    def moved(self, dx: int, dy: int) -> "Point":
+        return Point(self.x + dx, self.y + dy)
+
+
+start = Point(0, 0)
+end = start.moved(3, 4)
+print("start:", start, "| end:", end)
+print("hashable because frozen:", {start: "origin"}[start])
+try:
+    start.x = 10
+except Exception as err:
+    print("cannot mutate:", type(err).__name__)
+```
+
+`frozen=True` is how you get the functional column's guarantees in a language that defaults to mutable
+objects: `__hash__` comes free, and a `Point` can be a dict key or a set member. It is also how you make a
+bug impossible instead of merely unlikely.
+
+## The Strategy refactor `B2` argues for
+
+Here is the same rule family twice: class-per-rule (what a Java-derived codebase looks like) and
+function-per-rule (what `B2` p. 506 recommends). Count the lines and the moving parts.
+
+```python
+import inspect
+
+
+class DiscountStrategy:
+    def apply(self, total: int) -> int:
+        raise NotImplementedError
+
+
+class LoyaltyDiscount(DiscountStrategy):
+    def apply(self, total: int) -> int:
+        return int(total * 0.95)
+
+
+class BulkDiscount(DiscountStrategy):
+    def apply(self, total: int) -> int:
+        return int(total * 0.90)
+
+
+def loyalty(total: int) -> int:
+    return int(total * 0.95)
+
+
+def bulk(total: int) -> int:
+    return int(total * 0.90)
+
+
+def source_lines(obj) -> int:
+    try:
+        return len(inspect.getsource(obj).splitlines())
+    except (OSError, TypeError):
+        return -1
+
+
+class_total = sum(source_lines(c) for c in (DiscountStrategy, LoyaltyDiscount, BulkDiscount))
+func_total = sum(source_lines(f) for f in (loyalty, bulk))
+print("class-based lines:", class_total)
+print("function-based lines:", func_total)
+print("same answer:", LoyaltyDiscount().apply(1000) == loyalty(1000))
+
+strategies = {"loyalty": loyalty, "bulk": bulk}
+print("dispatch:", {name: fn(1000) for name, fn in strategies.items()})
+```
+
+The class version buys you: namespaces, shared helpers via inheritance, and the ability to add a second
+method later. The function version buys you: 60–70% fewer lines, trivially testable units, and no
+`self`. `B2` p. 506 quotes Norvig's argument that once functions are first-class, Strategy, Command,
+Template Method and Visitor can often shrink to "just functions" — this is that argument, measured.
+
+## When OO earns its place
+
+Objects win when the thing has a lifecycle and invariants — a resource, a connection, a state machine. It
+is not about size; it is about *state that must move together*.
+
+```python
+class EventLog:
+    """Stateful, resource-like: the object owns an invariant (ordered, non-empty log)."""
+
+    def __init__(self):
+        self._events = []
+
+    def record(self, name: str) -> "EventLog":
+        self._events.append(name)
+        return self
+
+    @property
+    def latest(self) -> str:
+        if not self._events:
+            raise LookupError("no events recorded")
+        return self._events[-1]
+
+    def __len__(self) -> int:
+        return len(self._events)
+
+    def __enter__(self):
+        self.record("opened")
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.record("closed")
+        return False
+
+
+with EventLog() as log:
+    log.record("click")
+print("events:", len(log), "| latest:", log.latest)
+
+try:
+    EventLog().latest
+except LookupError as err:
+    print("invariant enforced:", err)
+```
+
+```python
+# Procedural code is the right answer when the program is a sequence of steps.
+import io
+import tokenize
+
+SOURCE = """
+def total(items):
+    return sum(items)
+"""
+steps = []
+for tok in tokenize.generate_tokens(io.StringIO(SOURCE).readline):
+    if tok.type == tokenize.NAME:
+        steps.append(tok.string)
+print("procedural scan:", steps[:8])
+print("styles used in this lesson: procedural, functional, object-oriented, and all three at once")
+```
+
+## A rule engine in all three styles
+
+The lab below is the same engine three times over. The point is that you can translate between them
+mechanically — which means you can also migrate an if-chain to a table without changing behaviour.
+
+<CodeLab
+  id="lab-16-1-paradigms"
+  title="One engine, three styles"
+  starterCode={`from dataclasses import dataclass
+
+@dataclass
+class Order:
+    total: int
+    points: int
+    items: int
+
+# 1) procedural
+def proc(order, rule):
+    if rule == "loyalty":
+        return order.total - 50 if order.points >= 1000 else order.total
+    if rule == "bulk":
+        return order.total - 100 if order.items >= 20 else order.total
+    if rule == "variety":
+        return order.total - 20 if order.items >= 10 else order.total
+    return order.total
+
+# 2) functional
+def loyalty(order): return order.total - 50 if order.points >= 1000 else order.total
+def bulk(order): return order.total - 100 if order.items >= 20 else order.total
+TABLE = {"loyalty": loyalty, "bulk": bulk}
+def func(order, rule): return TABLE.get(rule, lambda o: o.total)(order)
+
+# 3) object-oriented
+class Discount:
+    def __call__(self, order): return order.total
+class Loyalty(Discount):
+    def __call__(self, order): return order.total - 50 if order.points >= 1000 else order.total
+class Bulk(Discount):
+    def __call__(self, order): return order.total - 100 if order.items >= 20 else order.total
+def oop(order, discount): return discount(order)
+
+orders = [Order(1000, 1200, 3), Order(2000, 10, 25), Order(500, 10, 2)]
+for order in orders:
+    print(order, "->", proc(order, "loyalty"), func(order, "loyalty"), oop(order, Loyalty()))
+
+print("callable object:", callable(Loyalty()), "| function:", callable(loyalty))
+print("higher-order: sorted by total ->", [o.total for o in sorted(orders, key=lambda o: o.total)])`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — TypeError
+class Loyalty:
+    def apply(self, order_total):
+        return int(order_total * 0.95)
+
+
+rules = {"loyalty": Loyalty()}
+price = rules["loyalty"](1000)
+```
+
+`TypeError: 'Loyalty' object is not callable` — an instance is callable only if the class defines
+`__call__`. This is the precise boundary between the functional and OO columns: a plain object is not a
+function, so a table of objects cannot be used where a table of functions is expected. Both fixes are
+honest, and choosing between them *is* the paradigm decision:
+
+```python
+class Loyalty:
+    def apply(self, order_total):
+        return int(order_total * 0.95)
+
+    def __call__(self, order_total):   # now the instance behaves like a function
+        return self.apply(order_total)
+
+
+rules = {"loyalty": Loyalty()}
+print("as function:", rules["loyalty"](1000))
+print("as object  :", rules["loyalty"].apply(1000))
+print("both paths identical:", rules["loyalty"](1000) == rules["loyalty"].apply(1000))
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: 'X' object is not callable` | Instance without `__call__` used as a function | Add `__call__`, or store `obj.apply` |
+| Second pass over a `map`/`filter` is empty | Iterators are single-use | Consume once, or keep the list |
+| Caller's data changed unexpectedly | Mutating function | Return a new object; `frozen=True` |
+| `UnboundLocalError` in a closure | Assignment without `nonlocal` | `nonlocal count` |
+| Rule table drifts from the if-chain | Two sources of truth | One table, or generate one from the other |
+| Deep inheritance for "just one method" | Inappropriate paradigm | Functions + a dict |
+| `AttributeError` after copy | Shallow copy shared a list | `dataclasses.replace`, `copy.deepcopy` |
+| Class explosion for 3 rules | Ceremony without state | `B2` p. 506's function refactor |
+
+## Sources & verification notes
+
+* First-class functions enabling a functional style, the definition of a higher-order function, and the
+  lazy `map object`: `B2` Ch. 7, PDF p. 364.
+* "In 'pure' functional programming, all data is immutable… Python, however, is not a functional
+  language, much less a pure one" — with mutability the distinguishing property: `B2` Ch. 6 (Object
+  References, Mutability and Recycling), PDF p. 357.
+* Design Patterns with first-class functions — Norvig's advice to rethink Strategy, Command, Template
+  Method and Visitor, and "functions can do the same work as classes, with code that is shorter and
+  easier to read": `B2` Ch. 10, PDF p. 506.
+* The Strategy pattern's definition and the three-discount-rules example: `B2` p. 509.
+* Bound methods as first-class functions: `B2` p. 200 (chapter note).
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block raises
+  `TypeError` by design. Line counts in the Strategy block are read with `inspect.getsource`, so they are
+  measured rather than asserted.

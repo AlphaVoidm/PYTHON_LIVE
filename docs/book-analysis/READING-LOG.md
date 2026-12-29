@@ -157,3 +157,28 @@ clean, vitest 9/9 (registry now 15 modules / 45 lessons).
 
 Roadmap status after Module 15: **42 covered / 5 partial / 0 planned (47 nodes)** — the five partial
 rows are listed explicitly on `/roadmap` with what is missing from each.
+
+## Module 16 — ecosystem and design (closing the last roadmap rows)
+
+| Lesson | File | Book loci verified by page grep |
+|---|---|---|
+| 16.1 Paradigms | `content/lessons/16-1-paradigms-procedural-functional-oop.mdx` | `B2` Ch. 7 p. 364 (first-class functions, higher-order definition, lazy `map`), Ch. 6 p. 357 ("Python is not a functional language"), Ch. 10 p. 506 (Norvig: rethink Strategy/Command/Template Method/Visitor), p. 509 (Strategy definition + discount rules), p. 200 note (bound method as first-class function) |
+| 16.2 The wider ecosystem | `content/lessons/16-2-requests-httpx-click-and-rich.mdx` | `B7` Ch. 12 p. 313 (`status_code == requests.codes.ok`, `res.text`); `B1` p. 412 (JSON API fields); `B4` Recipe 13.3 p. 559 (argparse `nargs`/`action='append'`/`metavar`); `B5` Ch. 11 p. 13 (CLI/argparse anatomy); `B2` p. 1104 (`tqdm`); `B3` Items 82–83 pp. 413–414 (licences, one global version) |
+| 16.3 Dashboards | `content/lessons/16-3-dashboards-from-data-to-page.mdx` | `B6` §7.1 p. 307 ("top-level object… is called Figure"); `B1` Ch. 17 p. 421 (`plot_dicts` → `chart.add` → `render_to_file`) and p. 412 (API as the data source); `B2` pp. 1160–1162 (page + JSON endpoint in one app, proxy/CDN for static) and p. 221 (str→bytes boundary) |
+
+Also extended: **11.2** now compares mypy/pyright/pyre and builds a pydantic-shaped runtime
+validator over `get_type_hints` (citations: `B2` p. 397 mypy output, pp. 442 and 1162 for runtime
+annotation consumers); **13.1** now builds a sentinel-based doubly linked list with O(1)
+delete-by-node and drives an LRU cache with it (`B4` p. 31, `B9` p. 308); **14.3** now parses a
+multi-stage Dockerfile, matches `.dockerignore` rules, simulates layer-cache order and builds
+env-driven 12-factor config (`B2` p. 1063 for the container link, p. 1061 for the server/proxy split).
+
+Scan wiring: topics `m16-l1`/`m16-l2`/`m16-l3` added; corpus re-scored (7,128 pages, 6,733 tagged,
+94.5%); atlas regenerated (**51 topics, none empty**).
+
+Final verification: **541/541** executable blocks on CPython 3.11.2 (1 pandas skip), citation audit
+0 findings after fixing one chapter label (`B2` p. 357 is Ch. 6, not Ch. 7), `tsc` clean, vitest 9/9
+(registry: 16 modules / 48 lessons), `next build` succeeds with all 52 routes prerendered.
+
+Roadmap: **47 covered / 0 partial / 0 planned** — every node of the supplied roadmap.sh map now has
+a lesson that teaches it and code that runs.

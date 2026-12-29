@@ -43,6 +43,9 @@ A page may support several topics; a topic lists its strongest pages.
 | `m12-l3a` | Regex & text processing | 129 | B1, B2, B3, B4, B5, B6, B7, B9 |
 | `m12-l3b` | Scientific stack: NumPy & pandas | 531 | B1, B2, B3, B4, B5, B6, B9, B10 |
 | `m12-l3c` | Web, automation & data formats | 308 | B1, B2, B3, B4, B5, B6, B7, B9, B10 |
+| `m16-l1` | Paradigms, functional style & design patterns | 89 | B2, B3, B4, B5, B6, B9, B10 |
+| `m16-l2` | Libraries: requests, click, argparse, tqdm | 144 | B1, B2, B3, B4, B5, B6, B7, B9 |
+| `m16-l3` | Dashboards, figures & plotting | 698 | B1, B2, B3, B4, B5, B6, B7, B8, B9, B10 |
 | `m15-l1` | HTTP, requests & the stdlib server | 476 | B1, B2, B3, B4, B5, B6, B7, B8, B9, B10 |
 | `m15-l2` | WSGI, Flask & Django | 223 | B1, B2, B3, B4, B5, B6, B7, B8, B9, B10 |
 | `m15-l3` | ASGI, asyncio & async frameworks | 194 | B1, B2, B3, B4, B8 |
@@ -60,13 +63,13 @@ Topics with no page support: none
 
 | book | pages | tagged | untagged |
 |---|---:|---:|---:|
-| B1 | 562 | 510 | 52 |
-| B2 | 1390 | 1280 | 110 |
+| B1 | 562 | 516 | 46 |
+| B2 | 1390 | 1281 | 109 |
 | B3 | 469 | 447 | 22 |
 | B4 | 706 | 687 | 19 |
-| B5 | 585 | 548 | 37 |
-| B6 | 571 | 542 | 29 |
-| B7 | 594 | 546 | 48 |
-| B8 | 480 | 429 | 51 |
+| B5 | 585 | 549 | 36 |
+| B6 | 571 | 553 | 18 |
+| B7 | 594 | 549 | 45 |
+| B8 | 480 | 448 | 32 |
 | B9 | 1594 | 1534 | 60 |
-| B10 | 177 | 162 | 15 |
+| B10 | 177 | 169 | 8 |

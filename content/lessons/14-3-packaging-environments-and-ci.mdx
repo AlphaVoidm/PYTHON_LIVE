@@ -345,6 +345,234 @@ jobs:
       - run: python -m pytest -q
 ```
 
+## Containers and what production actually runs
+
+A deployment is three separable things, and conflating them is why "it works locally" happens: **what
+runs** (a WSGI/ASGI app imported by a server — Lesson 15), **what it runs inside** (an interpreter plus
+installed distributions — the environment above), and **what it runs surrounded by** (a proxy, env vars,
+health checks). `B2` p. 1063 already connects the middle to the outer layer when it notes that
+`mod_wsgi-express` is "more suitable for use in Docker containers".
+
+A container image is these three steps: copy a file tree (the **context**), apply instructions (**layers**),
+and start a command. The mechanics that cause real incidents are the context, the ignore file and layer
+ordering — all of which are data, so they can be tested.
+
+```python
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Stage:
+    base: str
+    alias: str | None = None
+    instructions: list[tuple[str, str]] = field(default_factory=list)
+
+    @property
+    def name(self) -> str:
+        return self.alias or self.base.split(":")[0]
+
+
+def parse_dockerfile(text: str) -> list[Stage]:
+    stages: list[Stage] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        verb, _, args = line.partition(" ")
+        verb = verb.upper()
+        if verb == "FROM":
+            image, _, alias = args.partition(" AS ")
+            aliased = alias.strip() if alias.strip() else None
+            stages.append(Stage(image.strip(), aliased))
+        elif stages:
+            stages[-1].instructions.append((verb, args.strip()))
+    return stages
+
+
+DOCKERFILE = """
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim AS builder
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --prefix=/install -r requirements.txt
+COPY . .
+RUN python -m compileall -q src
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY --from=builder /install /usr/local
+COPY --from=builder /app/src ./src
+EXPOSE 8000
+HEALTHCHECK CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"
+CMD ["gunicorn", "app.wsgi:application", "-b", "0.0.0.0:8000", "-w", "4"]
+"""
+
+stages = parse_dockerfile(DOCKERFILE)
+for stage in stages:
+    print(f"stage {stage.name!r} from {stage.base}")
+    for verb, args in stage.instructions:
+        print(f"   {verb:10} {args}")
+print("stages:", len(stages), "| final command:",
+      next(args for verb, args in stages[-1].instructions if verb == "CMD"))
+```
+
+Two-stage builds are the reason the image is small: the compiler toolchain and build cache live in
+`builder` and never reach the final stage — only `/install` and `src` are copied across. Read `COPY --from`
+as "this is the artefact I keep".
+
+The build **context** is whatever you send to the daemon, and `.dockerignore` decides what that is. A `COPY .`
+after a missing ignore rule ships your `.git` directory, virtualenv and secrets into the image — so the
+matcher is worth writing:
+
+```python
+import fnmatch
+from pathlib import PurePosixPath
+
+
+def ignore_pattern_matches(pattern: str, path: str) -> bool:
+    """Approximate Docker's ignore rules: leading / anchors, ! negates, ** crosses directories."""
+    negate = pattern.startswith("!")
+    body = pattern[1:] if negate else pattern
+    anchored = body.startswith("/")
+    body = body.lstrip("/")
+    if body.endswith("/"):
+        body += "*"
+    matched = fnmatch.fnmatch(path, body) if anchored else (
+        fnmatch.fnmatch(path, body) or fnmatch.fnmatch(path, f"*/{body}")
+    )
+    if "**" in body:
+        greedy = body.replace("**/", "").replace("**", "*")
+        matched = matched or fnmatch.fnmatch(path, greedy) or fnmatch.fnmatch(path, f"*/{greedy}")
+    return matched and not negate
+
+
+IGNORE = """
+.git/
+**/__pycache__/
+.venv/
+*.sqlite3
+secrets.env
+!secrets.env.example
+"""
+
+CONTEXT = [
+    "src/app.py",
+    "src/__pycache__/app.cpython-312.pyc",
+    ".git/config",
+    ".venv/lib/python3.12/site-packages/pip/__init__.py",
+    "requirements.txt",
+    "secrets.env",
+    "secrets.env.example",
+    "data/orders.sqlite3",
+    "README.md",
+]
+
+patterns = [line.strip() for line in IGNORE.strip().splitlines() if line.strip()]
+included, excluded = [], []
+for path in CONTEXT:
+    hits = [p for p in patterns if ignore_pattern_matches(p, path)]
+    (excluded if hits else included).append(path)
+
+print("sent to the daemon:", included)
+print("kept out         :", excluded)
+print("secret leaked    :", "secrets.env" in included)
+```
+
+Layer order is the third mechanic, and it is pure caching: every instruction produces a layer keyed on its
+parent plus its own content, so the **first changed instruction invalidates everything after it**.
+
+```python
+def cache_simulation(builds: list[list[str]]) -> dict:
+    """Given several builds (lists of instruction strings), report how many layers were reused."""
+    previous = None
+    results = {}
+    for index, instructions in enumerate(builds, start=1):
+        if previous is None:
+            reused = 0
+        else:
+            reused = 0
+            for old, new in zip(previous, instructions):
+                if old != new:
+                    break
+                reused += 1
+        results[f"build {index}"] = {"reused": reused, "rebuilt": len(instructions) - reused}
+        previous = instructions
+    return results
+
+
+BAD_ORDER = [
+    "COPY . .",                      # source changes on every commit
+    "RUN pip install -r requirements.txt",
+    "RUN python -m compileall -q src",
+]
+GOOD_ORDER = [
+    "COPY requirements.txt .",       # changes rarely
+    "RUN pip install -r requirements.txt",
+    "COPY . .",
+    "RUN python -m compileall -q src",
+]
+
+print("source edit with COPY . first :", cache_simulation([BAD_ORDER, ["COPY . . (changed)", *BAD_ORDER[1:]]]))
+print("source edit with deps first   :", cache_simulation([GOOD_ORDER, [*GOOD_ORDER[:3], "COPY . . (changed)", GOOD_ORDER[3]]]))
+```
+
+That is the whole reason for the `COPY requirements.txt` ritual: with dependencies installed in an early
+layer, a source edit reuses the expensive `pip install` layer. Reversing them makes every commit reinstall
+the world.
+
+Finally, configuration belongs in **environment variables**, not in the image — the "twelve-factor" rule that
+makes one build runnable in staging and production:
+
+```python
+import os
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Settings:
+    host: str = "127.0.0.1"
+    port: int = 8000
+    workers: int = 2
+    debug: bool = False
+    database_url: str = "sqlite:///local.db"
+
+    @classmethod
+    def from_env(cls, environ: dict | None = None) -> "Settings":
+        env = environ if environ is not None else os.environ
+        defaults = cls()
+        return cls(
+            host=env.get("APP_HOST", defaults.host),
+            port=int(env.get("APP_PORT", defaults.port)),
+            workers=int(env.get("WEB_CONCURRENCY", defaults.workers)),
+            debug=env.get("APP_DEBUG", "0") in {"1", "true", "yes"},
+            database_url=env.get("DATABASE_URL", defaults.database_url),
+        )
+
+
+print("defaults  :", Settings.from_env({}))
+print("production:", Settings.from_env({
+    "APP_HOST": "0.0.0.0", "APP_PORT": "8080", "WEB_CONCURRENCY": "4",
+    "DATABASE_URL": "postgresql://app@db/app",
+}))
+print("one image, many environments: the build is identical, the env differs")
+```
+
+```text
+# what runs, where
+dev            python manage.py runserver        # auto-reload, one process, never public
+               flask --app app run --debug
+wsgi prod      gunicorn app.wsgi:application -w 4 -b 0.0.0.0:8000
+asgi prod      gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 4
+reverse proxy  nginx  ->  proxy_pass http://127.0.0.1:8000;  serves /static/ itself
+orchestration  docker compose up / Kubernetes: the same image, env-driven config, health checks
+```
+
+**What this section does not teach:** orchestration (Kubernetes objects, autoscaling), secrets managers, and
+observability (metrics, traces, log aggregation). Those are platform skills with no Python content, and
+nothing in these ten books covers them. What it does teach — context, layers, ignore rules, cache order and
+env-driven config — is where container bugs actually live, and every claim above is a program you just ran.
+
 ## Lab 14.3 — environments, metadata, and a matrix
 
 <CodeLab
@@ -450,6 +678,11 @@ for candidate in ("pip", "setuptools", "wheel"):
   `B4` Recipe 10.13, PDF p. 450; `pyvenv`/`python -m venv` layout: Recipe 10.14, p. 450.
 * Package layout, `setup.py`, `MANIFEST.in`, `python3 setup.py sdist`, and the missing-subpackage
   gotcha: `B4` Recipe 10.15, PDF pp. 452–453.
+* Containers: `B2` p. 1063 notes that `mod_wsgi-express` is "more suitable for use in Docker containers", and
+  `B2` pp. 1061–1063 describes the application-server/proxy split the deployment table reproduces. The
+  Dockerfile parser, ignore matcher, layer-cache simulation and env-driven `Settings` are course-written and
+  executed here — no container runtime exists in this sandbox, so the runtime rows of the table are labelled
+  as practice, and orchestration/observability are explicitly declared out of scope.
 * `pyproject.toml`, build backends, `[project.scripts]` entry points, tox/`env_list`, and GitHub Actions
   are **post-book practice** — no page in the ten books uses them, so they are presented as
   configuration data (parsed and executed by `tomllib`/`configparser` in the blocks) rather than as

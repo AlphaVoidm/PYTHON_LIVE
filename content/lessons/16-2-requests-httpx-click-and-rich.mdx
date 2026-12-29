@@ -1,0 +1,529 @@
+# The wider ecosystem: requests, httpx, click, rich
+
+Four third-party libraries account for most of what a working Python project installs: an HTTP client
+(`requests`, now often `httpx`), a CLI builder (`click`, or `typer` built on it), a terminal renderer
+(`rich`) and a progress bar (`tqdm`). None of them do anything the standard library cannot do — they do it
+with fewer lines and better defaults. That is the right way to evaluate a dependency: name the stdlib thing
+it replaces, then decide whether the ergonomics are worth the install.
+
+<BigIdea>
+Every popular library is a thin, opinionated wrapper over a primitive you already own:
+<code>urllib.request</code>, <code>argparse</code>, <code>str.format</code>, and a loop that counts. Learn
+the primitive and the library becomes a convenience; skip the primitive and the library becomes magic that
+breaks in ways you cannot debug.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `requests.get(...)` returns a `Response`; success is checked with `res.status_code == requests.codes.ok`, and `res.text` holds the decoded body | `B7` Ch. 12, PDF p. 313 | The three attributes every HTTP client has |
+| An API's JSON becomes Python data you index: `"total_count"`, `"items"`, `"incomplete_results"` | `B1` Ch. 17, PDF p. 412 | The client's job is decode + validate |
+| `argparse` builds the parser: `add_argument(dest='filenames', nargs='*')`, `('-p','--pat', action='append', required=True)` and `help=` strings become usage text | `B4` Recipe 13.3, PDF p. 559 | What `click` wraps |
+| Command-line arguments, `argparse`, and "executing code only as main script" are the core of turning a script into a program | `B5` Ch. 11, PDF p. 13 (contents) | The CLI anatomy |
+| `tqdm` exists as a drop-in progress wrapper inside loops | `B2` Ch. 21, PDF p. 1104 | The pattern is `for x in tqdm(items)` |
+| "Each module in the PyPI has its own software license"; most popular ones are free/open source | `B3` Item 82, PDF p. 413 | A dependency is a legal decision too |
+| A new dependency can conflict with an existing one (Sphinx and Flask both pin `Jinja2`) | `B3` Item 83, PDF p. 414 | The real cost of `pip install` |
+
+## `argparse`: the CLI primitive, with real behaviour
+
+A parser is a spec that produces both a namespace and a `--help` page. Note the two failure modes: a bad
+value exits with status **2** via `SystemExit`, and missing required options do the same — which is why
+service code never wraps parsing in a bare `except:`.
+
+```python
+import argparse
+import shlex
+
+parser = argparse.ArgumentParser(prog="search", description="Search some files")
+parser.add_argument("filenames", metavar="filename", nargs="*")
+parser.add_argument("-p", "--pat", metavar="pattern", required=True,
+                    dest="patterns", action="append", help="text pattern to search for")
+parser.add_argument("-v", "--verbose", action="store_true", help="be chatty")
+parser.add_argument("--limit", type=int, default=10, help="max hits per file")
+
+
+def run(argv: str) -> None:
+    args = parser.parse_args(shlex.split(argv))
+    print(f"patterns={args.patterns} files={args.filenames} limit={args.limit} verbose={args.verbose}")
+
+
+run("notes.txt README.md -p TODO -p FIXME --limit 3 -v")
+
+for bad in ("--limit 3", "-p TODO --limit=three"):
+    try:
+        run(bad)
+    except SystemExit as exc:
+        print(f"{bad!r} -> SystemExit code {exc.code} (argparse uses 2 for usage errors)")
+```
+
+`action="append"` turns a repeated flag into a list, `nargs="*"` makes positionals optional, and `type=int`
+converts *and validates*. Every CLI framework you will meet is a superset of these four ideas.
+
+## What `click` adds: decorators instead of a parser object
+
+`click` (and `typer`) let you write the function first and attach the options with decorators. The
+mechanism is a registry: each decorator records metadata, and a builder turns the collected metadata into
+an `argparse` parser. Here is that mechanism, so the real thing is not magic.
+
+```python
+import argparse
+import inspect
+import shlex
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Command:
+    name: str
+    handler: callable
+    params: list = field(default_factory=list)
+
+    def option(self, *flags, type=str, default=None, help=""):
+        self.params.append((flags, type, default, help))
+        return self
+
+
+COMMANDS = {}
+
+
+def command(prog):
+    def register(fn):
+        cmd = Command(prog, fn)
+        COMMANDS[prog] = cmd
+        annotate(cmd, fn)
+        return cmd
+
+    return register
+
+
+def annotate(cmd, fn):
+    """Turn type hints into CLI flags: name (no default) is required, others optional."""
+    signature = inspect.signature(fn)
+    hints = {name: p.annotation for name, p in signature.parameters.items()}
+    for name, param in signature.parameters.items():
+        flags = (f"--{name.replace('_', '-')}",)
+        default = None if param.default is inspect.Parameter.empty else param.default
+        cmd.params.append((flags, hints.get(name, str), default, ""))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="tool")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name, cmd in COMMANDS.items():
+        child = sub.add_parser(name)
+        for flags, type_, default, help_ in cmd.params:
+            kwargs = {"dest": flags[-1].lstrip("-").replace("-", "_"), "help": help_}
+            if default is None:
+                kwargs["required"] = True
+            else:
+                kwargs["default"] = default
+            child.add_argument(*flags, type=type_, **kwargs)
+    return parser
+
+
+@command("greet")
+def greet(name: str, times: int = 1):
+    return " | ".join(f"hello {name}" for _ in range(times))
+
+
+@command("add")
+def add(a: int, b: int):
+    return a + b
+
+
+if __name__ == "__main__":
+    args = build_parser().parse_args(shlex.split("greet --name ada --times 2"))
+    handler = COMMANDS[args.command].handler
+    payload = {k: v for k, v in vars(args).items() if k != "command"}
+    print("command:", args.command, "->", handler(**payload))
+
+    args = build_parser().parse_args(shlex.split("add --a 2 --b 40"))
+    print("command:", args.command, "->", COMMANDS[args.command].handler(a=args.a, b=args.b))
+```
+
+That is `click`'s architecture: decorators register, signatures become options, a builder makes the parser.
+The real library adds prompts, colour, nested groups, context objects and shell completion — all on top of
+this shape.
+
+## An HTTP client that behaves like `requests`
+
+`requests`' value is the ergonomics: `.json()`, `.status_code`, `.raise_for_status()`, timeouts in seconds,
+and a session for connection reuse. All of it is a wrapper over `urllib.request` + `json`.
+
+```python
+import json
+import threading
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Api(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith("/books/1"):
+            status, payload = 200, {"id": 1, "title": "Fluent Python"}
+        else:
+            status, payload = 404, {"error": "not found"}
+        body = json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+class Response:
+    """The four attributes that make a client pleasant to use."""
+
+    def __init__(self, status: int, headers: dict, body: bytes):
+        self.status_code = status
+        self.headers = headers
+        self.content = body
+
+    @property
+    def text(self) -> str:
+        return self.content.decode("utf-8")
+
+    def json(self):
+        return json.loads(self.content)
+
+    def raise_for_status(self) -> "Response":
+        if self.status_code >= 400:
+            raise RuntimeError(f"{self.status_code} error for {self.headers.get('url')}")
+        return self
+
+
+def get(url: str, timeout: float = 5.0) -> Response:
+    request = urllib.request.Request(url, headers={"Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as raw:
+            return Response(raw.status, {"url": url, **dict(raw.headers)}, raw.read())
+    except urllib.error.HTTPError as err:      # 4xx/5xx are responses, not exceptions
+        return Response(err.code, {"url": url, **dict(err.headers)}, err.read())
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Api)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    ok = get(f"http://{host}:{port}/books/1")
+    print("200 path:", ok.status_code, ok.json())
+    print("raise_for_status returns self:", ok.raise_for_status() is ok)
+
+    missing = get(f"http://{host}:{port}/books/9")
+    print("404 path:", missing.status_code, missing.json())
+    try:
+        missing.raise_for_status()
+    except RuntimeError as err:
+        print("raise_for_status raised:", err)
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+The subtle part is the `except HTTPError` branch: `urllib` raises on 4xx/5xx, while `requests` returns the
+response. Wrapping it correctly is what makes retry logic possible, because a 503 is a *retryable answer*,
+not a catastrophe.
+
+## Timeouts and retries: the part people skip
+
+A client without a timeout can hang forever; a client without retries fails on the first blip. Both are
+three lines of policy — and `httpx`/`requests` adapters implement exactly this, so writing it once makes
+the library's version legible.
+
+```python
+import functools
+import time
+
+
+class Retryable(Exception):
+    """A failure worth trying again (timeout, 503, connection reset)."""
+
+
+def with_retries(attempts: int = 3, base_delay: float = 0.01, max_delay: float = 0.08):
+    def decorator(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            last_error = None
+            for attempt in range(1, attempts + 1):
+                try:
+                    return fn(*args, **kwargs)
+                except Retryable as err:
+                    last_error = err
+                    delay = min(base_delay * 2 ** (attempt - 1), max_delay)
+                    print(f"  attempt {attempt} failed ({err}); sleeping {delay:.3f}s")
+                    if attempt < attempts:
+                        time.sleep(delay)
+            raise RuntimeError(f"gave up after {attempts} attempts") from last_error
+
+        return wrapper
+
+    return decorator
+
+
+CALLS = {"count": 0}
+
+
+@with_retries(attempts=4)
+def flaky_endpoint():
+    CALLS["count"] += 1
+    if CALLS["count"] < 3:
+        raise Retryable("503 Service Unavailable")
+    return {"status": "ok", "after": CALLS["count"]} 
+
+
+print("result:", flaky_endpoint())
+```
+
+`2 ** (attempt - 1)` is exponential backoff; `max_delay` caps it; real clients add **jitter** so a thousand
+clients do not retry in lockstep. And the retry must be keyed on retryable errors only — retrying a 400 is
+just wasting the server's time.
+
+## Progress: `tqdm` in twenty lines
+
+A progress bar is arithmetic plus a carriage return: `\r` rewrites the line, `elapsed/done * remaining`
+estimates the rest. The only hard parts are `isatty()` and cleaning up the line at the end.
+
+```python
+import sys
+import time
+
+
+def progress(iterable, width: int = 24, stream=sys.stderr, total=None):
+    items = list(iterable) if total is None else iterable
+    total = len(items) if total is None else total
+    started = time.perf_counter()
+    for index, item in enumerate(items, start=1):
+        yield item
+        fraction = index / total
+        filled = int(width * fraction)
+        elapsed = time.perf_counter() - started
+        eta = (elapsed / fraction - elapsed) if fraction else 0.0
+        bar = "#" * filled + "-" * (width - filled)
+        stream.write(f"\r|{bar}| {index}/{total} {fraction:6.1%} eta {eta:5.2f}s")
+        stream.flush()
+    stream.write("\n")
+    stream.flush()
+
+
+total = 0
+for value in progress(range(5)):
+    time.sleep(0.01)
+    total += value
+print("sum:", total, "(bar went to stderr, output to stdout)")
+print("do not draw in CI logs:", not sys.stderr.isatty(), "-> guard with stream.isatty()")
+```
+
+That last line is the production bug hiding in every hand-rolled progress bar: when stderr is not a
+terminal (CI, cron, a log file), 400 carriage returns become 400 corrupted log lines. `tqdm` guards with
+`disable=None`, and so should you.
+
+## Terminal output: what `rich` gives you
+
+`rich` is tables, colour, panels and tracebacks — all built on ANSI escapes and column arithmetic. The two
+decisions it encodes are worth copying: **detect colour support** (and honour `NO_COLOR`) and **measure
+width in characters**, not bytes.
+
+```python
+import os
+import shutil
+import unicodedata
+
+
+def char_width(text: str) -> int:
+    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
+
+
+def table(rows: list[tuple[str, str]], headers: tuple[str, str] = ("package", "replaces")) -> str:
+    width_a = max(char_width(headers[0]), *(char_width(a) for a, _ in rows))
+    width_b = max(char_width(headers[1]), *(char_width(b) for _, b in rows))
+    edge = f"+-{'-' * width_a}-+-{'-' * width_b}-+"
+    lines = [edge, f"| {headers[0]:{width_a}} | {headers[1]:{width_b}} |", edge]
+    for left, right in rows:
+        lines.append(f"| {left:{width_a}} | {right:{width_b}} |")
+    lines.append(edge)
+    return "\n".join(lines)
+
+
+print(table([
+    ("requests", "urllib.request"),
+    ("click", "argparse"),
+    ("tqdm", "a counter and \\r"),
+    ("rich", "format strings"),
+    ("日本語", "wide characters count as 2"),
+]))
+
+color_enabled = os.environ.get("NO_COLOR") is None and shutil.get_terminal_size().columns > 0
+print("colour allowed here:", color_enabled, "| NO_COLOR:", os.environ.get("NO_COLOR"))
+print("sample escape:", "\033[1;32mOK\033[0m" if color_enabled else "OK (plain)")
+```
+
+`char_width` is why a table of CJK text misaligns in naive `f"{text:<10}"` formatting: padding counts
+code points, terminals count columns. `unicodedata.east_asian_width` is the standard-library answer.
+
+## Is this dependency worth it?
+
+`B3` p. 413 (licences) and p. 414 (one global version, real conflicts) are the two costs. The metadata for
+every installed distribution is available offline, so the audit is a loop:
+
+```python
+import importlib.metadata as md
+
+rows = []
+for name in ("pip", "setuptools"):
+    try:
+        dist = md.distribution(name)
+    except md.PackageNotFoundError:
+        continue
+    meta = dist.metadata
+    requires = dist.requires or []
+    rows.append((name, dist.version, meta.get("License") or "unspecified",
+                 meta.get("Requires-Python") or "any", len(requires)))
+
+print(f"{'package':10} {'version':10} {'license':22} {'python':10} deps")
+for name, version, license_, python_, dep_count in rows:
+    print(f"{name:10} {version:10} {license_[:22]:22} {python_[:10]:10} {dep_count}")
+```
+
+```python
+import re
+
+REQUIREMENTS = """\
+requests>=2.31
+httpx==0.27.0
+click
+rich>=13,<14
+tqdm>=4.66.1
+"""
+
+PINNED = re.compile(r"^[A-Za-z0-9_.\-]+(==|>=|<=|~=|!=)")
+
+
+def audit(text: str) -> list[str]:
+    notes = []
+    for line in text.splitlines():
+        spec = line.strip()
+        if not spec or spec.startswith("#"):
+            continue
+        if "==" not in spec:
+            notes.append(f"{spec}: not pinned to an exact version (a lock file's job)")
+        if "<" not in spec and ">" in spec:
+            notes.append(f"{spec}: open upper bound (major release can break you)")
+        if not PINNED.match(spec):
+            notes.append(f"{spec}: no version constraint at all")
+    return notes
+
+
+for note in audit(REQUIREMENTS):
+    print("-", note)
+print("dependencies listed:", len([l for l in REQUIREMENTS.splitlines() if l.strip()]))
+```
+
+The policy that falls out: libraries declare ranges, applications lock exact versions, and CI installs from
+the lock. That is the same split Lesson 14.3 built by hand.
+
+## Lab 16.2 — CLI, client and report in one script
+
+<CodeLab
+  id="lab-16-2-ecosystem"
+  title="A tool with a parser, a client and a table"
+  starterCode={`import argparse, json, shlex, shutil, unicodedata, urllib.request
+
+def parse(argv):
+    p = argparse.ArgumentParser(prog="report")
+    p.add_argument("url")
+    p.add_argument("-n", "--times", type=int, default=1)
+    p.add_argument("--timeout", type=float, default=2.0)
+    return p.parse_args(shlex.split(argv))
+
+args = parse("http://127.0.0.1:9/nothing --times 2 --timeout 0.5")
+print("parsed:", args)
+
+try:
+    parse("--times two")
+except SystemExit as exc:
+    print("bad int -> SystemExit", exc.code)
+
+def width(text):
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
+
+rows = [("requests", "urllib.request"), ("click", "argparse"), ("tqdm", "manual counter")]
+w = max(width(x) for pair in rows for x in pair)
+for left, right in rows:
+    print(f"| {left}{' ' * (w - width(left))} | {right}")
+print("terminal columns:", shutil.get_terminal_size().columns)
+
+try:
+    urllib.request.urlopen("http://127.0.0.1:9/", timeout=0.5)
+except Exception as err:
+    print("offline failure to handle:", type(err).__name__)
+
+print("json round-trip:", json.loads(json.dumps({"ok": True})))`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — ModuleNotFoundError
+import requests
+
+response = requests.get("http://example.com", timeout=5)
+print(response.status_code)
+```
+
+`ModuleNotFoundError: No module named 'requests'` — the single most common Python error in the wild, and the
+one that teaches the real lesson: **`requests` is not in the standard library.** Neither are `httpx`,
+`click`, `tqdm` or `rich`. If a script imports one of them, that script has an installation requirement,
+which means a `pyproject.toml` (Lesson 14.3), a lock file, and a CI matrix that installs before testing.
+
+```python
+import importlib.util
+
+def installed(name: str) -> bool:
+    return importlib.util.find_spec(name) is not None
+
+
+for package in ("urllib.request", "requests", "httpx", "click", "tqdm", "rich"):
+    print(f"{package:16} available={installed(package)}")
+
+print("urllib.request is stdlib, so it is always there - which is why the shim above exists")
+```
+
+`find_spec` is the safe probe: it answers "could I import this?" without executing the module, so it never
+triggers a side effect or a slow import in a diagnostics path.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `ModuleNotFoundError: requests` | Third-party, not stdlib | Declare it; `pip install -e .[dev]` |
+| Request hangs for minutes | No timeout | Always pass `timeout=` |
+| Retry storm after an outage | No jitter/backoff | Exponential backoff + jitter |
+| Retried a 400 forever | Retrying non-retryable errors | Retry 5xx/timeouts only |
+| Progress spam in CI logs | Bar written when stderr is not a tty | Guard with `isatty()` / `disable=None` |
+| Tables misaligned with CJK text | Padding counts code points | `east_asian_width` |
+| Colour codes in a log file | Unconditional ANSI | Honour `NO_COLOR`, check tty |
+| `--help` exits nonzero | Treating `SystemExit(0)` as failure | Only `code != 0` is an error |
+| Unpinned dependencies drift | `>=` ranges in production | Lock file, install from it |
+
+## Sources & verification notes
+
+* `requests`' `status_code == requests.codes.ok` and `res.text`: `B7` Ch. 12, PDF p. 313. JSON API payloads
+  and `"items"`: `B1` Ch. 17, p. 412.
+* `argparse` with `metavar`, `nargs='*'`, `action='append'`, `required=True`: `B4` Recipe 13.3,
+  PDF p. 559. CLI/`argparse`/main-script anatomy: `B5` Ch. 11, p. 13.
+* `tqdm` as a drop-in loop wrapper: `B2` §21, p. 1104.
+* PyPI licensing and the per-interpreter single-version constraint (the two real costs of adding a
+  dependency): `B3` Items 82–83, PDF pp. 413–414.
+* `requests`, `httpx`, `click`, `tqdm` and `rich` are **not installed in this sandbox**, so their code is
+  shown as text; every mechanism they rely on is implemented here on the standard library and executed by
+  the verifier — the decorator-registry CLI, the `urllib` client shim with `raise_for_status`, the backoff
+  retry, the progress bar, the width-aware table and the metadata audit.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block raises
+  `ModuleNotFoundError` by design.
