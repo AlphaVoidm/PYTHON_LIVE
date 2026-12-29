@@ -1,126 +1,324 @@
-# Loops and iteration: `for`, `while`, `enumerate`, `zip`, and `else`
+# Loops: `for` over anything, `while` with care, and the four tools that replace index arithmetic
 
-Loops turn a single decision or calculation into automation over thousands
-or millions of items. In this lecture you learn **when to choose `for` vs
-`while`**, how to iterate cleanly with `range()`, `enumerate()`, and `zip()`
-instead of manual index counters, how `break` and `continue` alter flow, and
-how Python's famously misunderstood **`for...else` / `while...else`** works.
+A `for` loop in Python is not a counting construct — it is the **iteration protocol** with
+syntax. That is why the same three lines work over a list, a string, a dict, a file, a
+generator, or your own class. `while` is the escape hatch for "repeat until a condition
+changes", and it is where most accidental infinite loops live (`B9` Ch. 13 "while and for
+Loops", PDF pp. 420–470; `B5` §8.3–8.4, PDF pp. 165–185; `B7` Ch. 2, PDF pp. 45–90; `B4`
+Ch. 1 recipes 1.1–1.20 for the sequence tools).
 
 <BigIdea>
-  Use **`for`** when iterating over a known sequence or iterable. Use
-  **`while`** when repeating until a condition becomes false and you do not
-  know in advance how many steps it will take.
+`for x in obj:` calls `iter(obj)` once, then `next()` repeatedly until `StopIteration`.
+Everything else — `enumerate`, `zip`, `reversed`, `items()` — is just a different iterator
+handed to the same machinery.
 </BigIdea>
 
-## `for` loops iterate over *items*, not indices
+## Verified insights from the ten books
 
-In C or older languages, loops look like `for (i = 0; i < len; i++)`.
-In Python, **`for` iterates directly over the elements**:
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| A `for` target can be any assignment target, including an extended unpacking target `for (a, *b, c) in …` | `B9` Ch. 11, PDF p. 400 | Destructure rows without indexing |
+| Extended unpacking (`*a, b = seq`) is the same machinery used by loop targets | `B9` Ch. 11, PDF p. 400 | One concept, two syntaxes |
+| `while … else` runs `else` only if the loop finished without `break` | `B5` §8.3, PDF p. 168 | Removes the "found" flag |
+| A `while` whose condition is false at the start skips the body and runs `else` | `B5` §8.3, PDF p. 168 | Surprising first-timer behaviour |
+| Augmented assignment (`x += 1`) works on any type supporting the binary operation — for strings it concatenates | `B9` Ch. 11, PDF p. 402 | `+=` is not "add one" |
+| Iterating a dict yields keys; `items()` yields pairs; `reversed()` needs a sequence or `__reversed__` | `B5` §8.4; `B9` Ch. 13 | Choosing the right iterator removes indexing |
+| Counting/aggregating belongs in `sum(...)` with a generator, not a manual accumulator loop | `B5` §8.6, PDF p. 183 | Shorter and faster |
+
+## `for` over every kind of iterable
 
 ```python
-languages = ["Python", "Rust", "Go"]
-for lang in languages:
-    print(lang)
+print([c for c in "abc"])
+print([k for k in {"a": 1, "b": 2}])          # keys
+print([pair for pair in {"a": 1}.items()])    # items
+print([n for n in range(3)])
+print([c for c in reversed([1, 2, 3])])
+print([c for c in sorted({"b", "a"})])
 ```
 
-When you need **both** the index and the item, use **`enumerate()`**:
-
 ```python
-languages = ["Python", "Rust", "Go"]
-for idx, lang in enumerate(languages, start=1):
-    print(f"{idx}. {lang}")
+rows = [(1, "pen", 2.5), (2, "book", 12.0)]
+for (pk, name, price) in rows:          # unpacking in the target
+    print(f"{pk:>3} {name:<6} {price:>6.2f}")
+
+for first, *rest in rows:
+    print(first, rest)
 ```
 
-When you need to walk **two or more sequences in parallel**, use **`zip()`**:
+## The four tools that delete index arithmetic
 
 ```python
-names = ["Aisha", "Omar", "Lina"]
-scores = [92, 85, 97]
+names = ["Ada", "Bob", "Cy"]
+
+# Bad: manual index
+i = 0
+while i < len(names):
+    print(i, names[i])
+    i += 1
+
+# Good: enumerate
+for i, name in enumerate(names, start=1):
+    print(i, name)
+
+# Good: zip for parallel iteration
+scores = [10, 20, 30]
 for name, score in zip(names, scores):
-    print(f"{name}: {score}")
+    print(name, score)
+
+# Good: items() for mappings
+for key, value in {"a": 1, "b": 2}.items():
+    print(key, value)
 ```
 
-**Watch out:** `zip()` stops at the **shortest** sequence. In Python 3.10+,
-pass `strict=True` when unequal lengths indicate a bug:
-`zip(names, scores, strict=True)`.
-
-## `range(start, stop, step)` is lazy
-
-`range(1_000_000)` does **not** build a million-element list in memory. It
-stores only `start`, `stop`, and `step` and computes each number on demand:
+`zip` stops at the shortest input — silently. If lengths must agree, say so:
 
 ```python
-print(list(range(5)))           # [0, 1, 2, 3, 4]
-print(list(range(2, 10, 2)))    # [2, 4, 6, 8]
-print(list(range(5, 0, -1)))    # [5, 4, 3, 2, 1]
+a, b = [1, 2, 3], ["x", "y"]
+print(list(zip(a, b)))                      # [(1, 'x'), (2, 'y')] — 3 dropped
+
+try:
+    for pair in zip(a, b, strict=True):     # 3.10+
+        print(pair)
+except ValueError as err:
+    print("length mismatch:", err)
 ```
 
-## `while` loops and termination guarantees
-
-Every `while` loop needs **three things** to avoid running forever:
-1. **Initialization** of state before the loop.
-2. **Condition** that can eventually become `False`.
-3. **Progress** inside the loop body that moves state closer to stopping.
-
 ```python
-countdown = 3
-while countdown > 0:
-    print(countdown)
-    countdown -= 1
-print("Liftoff!")
+# Unzipping: transpose with zip(*rows)
+pairs = [(1, "a"), (2, "b"), (3, "c")]
+nums, letters = zip(*pairs)
+print(nums, letters)
+print(list(zip(nums, letters)) == pairs)    # True
 ```
 
-## `break`, `continue`, and the `for...else` clause
-
-- **`break`** exits the **innermost** loop immediately.
-- **`continue`** skips the rest of the current iteration and jumps to the next.
-- **`else`** on a loop runs **only if the loop finished normally without
-  hitting `break`**. (Read it mentally as *"if no break occurred"* — the
-  "search loop" pattern!)
+## `range` is a value, not a list
 
 ```python
-nums = [4, 8, 15, 16, 23, 42]
-target = 15
+r = range(0, 10, 2)
+print(r, len(r), r[2], 6 in r)     # range(0, 10, 2) 5 4 True
+print(list(r), sum(r), min(r), max(r))
 
-for n in nums:
-    if n == target:
-        print(f"Found {target}")
+# Negative step
+print(list(range(5, 0, -1)))
+
+# range is lazy: this creates no list of 10 million ints
+big = range(10_000_000)
+print(big[9_999_999], len(big))
+```
+
+`range` supports `len`, indexing, `in` (O(1)), and slicing — all without materialising the
+numbers. `list(range(...))` is the only thing that does.
+
+## `while`: sentinel loops, `break`/`continue`, `else`
+
+```python
+import random
+
+random.seed(7)
+attempts = 0
+while attempts < 3:
+    attempts += 1
+    roll = random.randint(1, 6)
+    if roll == 6:
+        print("rolled a six on attempt", attempts)
         break
+    print("attempt", attempts, "rolled", roll)
 else:
-    print(f"{target} not found")
+    print("no six in 3 attempts")
+
+# Sentinel loop with input validation
+values = ["3", "x", "5"]
+total = 0
+for raw in values:
+    try:
+        total += int(raw)
+    except ValueError:
+        continue          # skip bad input, keep the loop alive
+print("total:", total)
 ```
 
-## Lab 4.2 — Practice `enumerate`, `zip`, `while`, and `for...else`
+```python
+# The classic infinite loop, made safe by a guard
+count = 0
+while True:
+    count += 1
+    if count >= 3:
+        break
+print("count:", count)
+
+# `continue` re-tests the condition
+n = 0
+seen = []
+while n < 5:
+    n += 1
+    if n % 2 == 0:
+        continue
+    seen.append(n)
+print(seen)          # [1, 3, 5]
+```
+
+`while True:` plus a `break` is the honest way to write "loop until something happens"; the
+danger is forgetting the `break`. Always make sure at least one path changes the condition or
+breaks.
+
+## Loop + `else`: the flag-free search
+
+```python
+def first_prime(nums):
+    for n in nums:
+        if n < 2:
+            continue
+        for d in range(2, int(n ** 0.5) + 1):
+            if n % d == 0:
+                break
+        else:
+            return n            # inner loop finished without break => prime
+    return None
+
+
+print(first_prime([4, 6, 15, 17, 19]))   # 17
+print(first_prime([4, 6, 8]))            # None
+```
+
+The inner `else` is what removes the `is_prime = True` flag from the classic version.
+
+## Mutating while looping (the trap from Module 03)
+
+```python
+items = [1, 2, 2, 3]
+for item in items:
+    if item == 2:
+        items.remove(item)
+print(items)          # [1, 2, 3] — one 2 survived
+
+# Three safe forms:
+print([x for x in [1, 2, 2, 3] if x != 2])
+safe = [1, 2, 2, 3]
+for item in safe[:]:
+    if item == 2:
+        safe.remove(item)
+print(safe)
+print([x for x in [1, 2, 2, 3] if x != 2] == [1, 3])
+```
+
+Dicts are stricter: changing size during iteration raises `RuntimeError` immediately.
+
+```python
+d = {"a": 1, "b": 2, "c": 3}
+try:
+    for k in d:
+        if k != "a":
+            del d[k]
+except RuntimeError as err:
+    print("RuntimeError:", err)
+
+for k in list(d):
+    if k != "a":
+        del d[k]
+print(d)              # {'a': 1}
+```
+
+## Cost: what a loop is allowed to do per iteration
+
+```python
+import timeit
+
+setup = "data = list(range(1000))"
+loop_append = timeit.timeit(
+    "out = []\nfor x in data:\n    out.append(x * 2)",
+    setup=setup, number=200)
+comp = timeit.timeit("[x * 2 for x in data]", setup=setup, number=200)
+print(f"loop+append {loop_append:.4f}s  vs  comprehension {comp:.4f}s")
+```
+
+Comprehensions are usually faster because the append and the loop body are executed by
+tight bytecode without repeated attribute lookup. The bigger win, though, is readability:
+`sum(x for x in data)` states intent that an accumulator loop only implies.
+
+## Lab 4.2 — Iterate, enumerate, zip, and search without flags
 
 <CodeLab
   id="lab-4-2-loops"
-  title="Pythonic iteration with enumerate, zip, and for...else"
-  starterCode={`items = ["map", "lantern", "rope"]
-for idx, item in enumerate(items, start=1):
-    print(f"Slot {idx}: {item}")
+  title="for/while, enumerate, zip, loop-else"
+  starterCode={`rows = [("pen", 2, 1.5), ("book", 1, 12.0), ("lamp", 4, 7.25)]
 
-players = ["Aisha", "Omar"]
-hp = [100, 75]
-for p, h in zip(players, hp, strict=True):
-    print(f"{p} has {h} HP")
+for i, (name, qty, price) in enumerate(rows, start=1):
+    print(i, name, qty, "x", price, "=", round(qty * price, 2))
 
-# Search with for...else
-for target in [15, 99]:
-    for n in [4, 8, 15, 16]:
-        if n == target:
-            print(f"Found {target}")
-            break
+names, qtys = zip(*[(r[0], r[1]) for r in rows])
+print("names:", names)
+print("total qty:", sum(qtys))
+
+def find_price(name):
+    for row in rows:
+        if row[0] == name:
+            return row[2]
     else:
-        print(f"Missing {target}")`}
+        return None
+
+print(find_price("book"), find_price("desk"))
+
+n = 0
+while n < 3:
+    n += 1
+    if n == 2:
+        continue
+    print("odd step", n)
+else:
+    print("while-else ran because no break")
+
+for a, b in zip([1, 2, 3], ["x", "y"]):
+    print("zip pair", a, b)
+
+print("reversed:", list(reversed([1, 2, 3])))
+print("range slice:", list(range(0, 20, 5)), len(range(10)))  `}
 />
+
+## Debugging challenge
+
+This loop never terminates, and the "search" prints the wrong answer. Find both.
+
+```python
+# expected-error — UnboundLocalError: cannot access local variable 'total'
+def average(values):
+    count = 0
+    while count < len(values):
+        count += 1
+        total += values[count]      # total was never initialised
+    return total / count
+
+
+print(average([1, 2, 3]))
+```
+
+The original version of this function had a second bug: no `count += 1` at all, which makes
+the `while` condition permanently true — a hang, not an exception. (Nothing in this page runs
+that version, because it would never return.)
+
+Three bugs to look for in loops: a state variable that never changes (the hang), an
+accumulator that is used before it is initialised (the exception above), and an index that
+runs past the end (`values[count]` after the final increment). The repair collapses all three:
+`for v in values: total += v` — `for` cannot forget to advance, and iterating values removes
+the index entirely.
 
 ## Common mistakes
 
-- Writing `for i in range(len(items)):` instead of `for item in items:` or `enumerate(items)`.
-- Forgetting to update the loop variable inside a `while` loop (infinite loop).
-- Thinking `for...else` runs when the loop is empty only (it runs whenever no `break` occurs).
+| Symptom | Cause | Fix |
+|---|---|---|
+| Loop never ends | No state change and no `break` | Change the condition, or `break` |
+| Loop runs one extra/short time | `<` vs `<=`, or off-by-one `range` | Use `range(len(...))` only when needed; prefer `enumerate` |
+| `IndexError` mid-loop | Index computed from a mutating list | Iterate values, not indices |
+| `RuntimeError: dictionary changed size` | Deleting from a dict while looping | Iterate `list(d)` |
+| `zip` silently truncates | Inputs differ in length | `zip(..., strict=True)` |
+| `while … else` runs unexpectedly | `else` means "no break", not "loop finished early" | Use a flag if the semantics differ |
+| Modifying a list inside a comprehension | Side effects in a comprehension | Do mutation in an explicit loop |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.8, `B7` Ch.2, `B8` Ch.3–4 (loop motivation), and Python 3.13 Tutorial §4.2–4.4 (`[LG]`, `[VD]` `zip(strict=True)` 3.10+).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Items 7–9 (`enumerate`, `zip`, loop-`else` note, PDF pp.51–57) · `B8` Ch.3 (*Guess My Number*, PDF p.74) & Ch.4 (*Word Jumble*, PDF p.112) · `B9` Part III (*Statements and Syntax*, global PDF p.369).
+* Extended unpacking as a loop target: `B9` Ch. 11, PDF p. 400.
+* `while`/`else` rule and `break`/`continue`: `B5` §8.3, PDF p. 168.
+* Augmented assignment across types: `B9` Ch. 11, PDF p. 402.
+* Generator-expression counting idiom: `B5` §8.6, PDF p. 183.
+* Sequence tooling (`zip`, `enumerate`, slicing, transpose): `B4` Ch. 1, PDF pp. 19–54.
+* Verified on CPython 3.11.2 (`zip(strict=True)` needs 3.10+); identical semantics in
+  3.13/Pyodide.

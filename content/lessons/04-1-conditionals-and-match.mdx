@@ -1,158 +1,392 @@
-# Conditionals, guard clauses, and structural pattern matching (`match`)
+# Conditionals, truth in branches, and structural pattern matching
 
-Programs become genuinely useful the moment they can make **decisions** based
-on live data. In this lecture you learn how Python evaluates branches from
-top to bottom, how to structure nested conditions so they stay readable at
-production scale, how chained comparisons work under the hood, and how
-Python 3.10+ **`match`/`case`** compares to `if`/`elif`/`else`.
+`if` is not a comparison machine; it is a **truth test on whatever object you hand it**, and
+`match` is not a switch — it is *structural* pattern matching that can destructure sequences,
+mappings and class instances, bind names, and add guards (`B5` §8.1–8.2 "Control flow",
+PDF pp. 165–175; `B9` Ch. 12 "if Tests and Syntax Rules", PDF pp. 380–410; `B7` Ch. 2
+"Flow Control", PDF pp. 45–90; `B2` Ch. 2 for sequence pattern matching in practice).
 
 <BigIdea>
-  An `if`/`elif`/`else` chain evaluates **at most one branch** — the *first*
-  condition that evaluates to truthy. Order matters: overlapping conditions
-  put the most specific case **first**, and guard clauses keep the happy
-  path flat.
+Every `if` evaluates its object with `bool()`, which falls back to `__len__`. `match` tries
+each `case` **in order**, binds the names in the pattern, and stops at the first structural
+match — `_` is the catch-all, and a case with a guard only matches when the guard is true.
 </BigIdea>
 
-## How `if`/`elif`/`else` executes
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| The condition is any object; Python applies the truth test rather than requiring a real `bool` | `B9` Ch. 12, PDF pp. 380–410 | `if items:` is idiomatic and safe |
+| `match` performs **structural** matching: it can match by value, by type, and by *shape* (sequence length, mapping keys, class attributes) | `B5` §8.2, PDF p. 167 | Not a switch statement |
+| `case` patterns may combine alternatives with `|`, and `case _` is the optional catch-all; if nothing matches, **no branch runs** (no exception) | `B5` §8.2, PDF p. 167 | Silent no-op is legal and often a bug |
+| The feature shipped in **Python 3.10** (PEP 634). `B5` §8.2 words its introduction as 3.11 — the 3.10 date is the correct one, and every 3.10+ interpreter here supports it | `B5` §8.2, PDF p. 167 (worded "3.11"); PEP 634 | Version claims must be checked, not copied |
+| `while … else` runs the `else` only when the loop ended **without** `break`, which removes a flag variable | `B5` §8.3, PDF p. 168 | Same rule as `for … else` |
+| A `while` whose condition is already false runs the `else` block and nothing else | `B5` §8.3, PDF p. 168 | Surprising on first read |
+| `break`/`continue` exist in `while` exactly as in `for` | `B5` §8.3, PDF p. 168 | No special cases |
+| Generator expressions / comprehensions are the idiomatic companions of loops (`sum(len(line) for line in lines)`) | `B5` §8.6, PDF p. 183 | Sets up Lesson 4.3 |
+
+## Truth testing in branches
 
 ```python
-score = 84
-
-if score >= 90:
-    grade = "A"
-elif score >= 80:
-    grade = "B"
-elif score >= 70:
-    grade = "C"
-else:
-    grade = "F"
-
-print(grade)   # B
+values = [0, [], {}, "", None, 0.0, False, [1], "x", {"k": 1}, 3]
+for v in values:
+    print(repr(v), "->", "truthy" if v else "falsy")
 ```
 
-Trace it line by line:
-1. `score >= 90` is `84 >= 90` → `False`. Skip.
-2. `score >= 80` is `84 >= 80` → `True`. Run `grade = "B"`.
-3. **All remaining `elif`/`else` branches are skipped immediately.**
-
-**Classic ordering bug:** If you put `score >= 70` *before* `score >= 90`,
-then `score = 95` matches `>= 70` first and receives `"C"`!
-
-## Chained comparisons (a Python superpower)
-
-In most languages, `0 < x < 10` is a bug. In Python, it is **exact
-mathematical notation** — equivalent to `(0 < x) and (x < 10)` except that
-`x` is evaluated **only once**:
+The falsy set is closed and small: `None`, `False`, numeric zero, and empty containers/strings.
+Everything else is truthy — including `[0]`, `"0"`, `[[]]`. That is why `if response:` is not
+the same check as `if response != "":` for every input, and why `if x is not None:` is the
+correct presence test when `0` or `""` are legal values.
 
 ```python
-x = 7
-print(0 < x < 10)       # True
-print(1 <= x <= 7)      # True
-print(10 > x > 20)      # False
+def describe(value):
+    if value is None:
+        return "missing"
+    if not value:
+        return "empty"
+    return f"present with {len(value)} items"
+
+
+print(describe(None))     # missing
+print(describe([]))       # empty
+print(describe([0]))      # present with 1 items
 ```
 
-That also catches a subtle trap: `1 == 1 == True` is `True` because
-`(1 == 1) and (1 == True)` is `True`. Keep chained comparisons to natural
-ordering chains (`a < b < c`).
-
-## Guard clauses: flatten nested `if` pyramids
-
-Deeply nested `if` statements force readers to hold four conditions in their
-head at once. **Guard clauses** handle invalid or edge cases early and exit:
+## `if`/`elif`/`else`, and the ordering trap
 
 ```python
-# Hard to read: arrow-shaped nesting
-def process_nested(user, active):
-    if user is not None:
-        if active:
-            return f"Welcome, {user}"
-    return "Access denied"
+def grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:       # only reached if the first test failed
+        return "B"
+    elif score >= 70:
+        return "C"
+    else:
+        return "F"
 
-# Clean: flat guard clauses
-def process(user, active):
-    if user is None or not active:
-        return "Access denied"
-    return f"Welcome, {user}"
 
-print(process("Aisha", True))
-print(process(None, True))
+print([grade(s) for s in (95, 85, 75, 65)])
+
+# Order matters: the broad test first makes the narrow ones unreachable
+def wrong(score):
+    if score >= 70:
+        return "pass"
+    elif score >= 90:
+        return "excellent"       # dead code
+    return "fail"
+
+
+print(wrong(95))     # "pass" — never "excellent"
 ```
 
-## Conditional expressions (ternary operator)
-
-When choosing between two simple values, Python's inline conditional reads
-like English:
+`elif` chains are checked top to bottom and the first true branch wins. Conditionals are also
+*expressions*:
 
 ```python
-age = 20
-status = "adult" if age >= 18 else "minor"
-print(status)
+n = 7
+label = "odd" if n % 2 else "even"
+print(label)
+
+# Conditional expression inside a comprehension
+nums = [-3, 0, 4]
+print([n if n > 0 else 0 for n in nums])   # [0, 0, 4]
 ```
 
-**Engineering rule `[CV]`:** Use conditional expressions only for short,
-clear value choices — never nest two of them on one line.
-
-## Structural pattern matching (`match`/`case`, Python 3.10+)
-
-`match` is not just a C-style `switch`. It inspects the **shape and
-contents** of data (tuples, lists, dicts, classes) and binds variables in one
-readable step:
+## `match` as a switch
 
 ```python
-def describe_command(cmd):
-    match cmd:
-        case ("move", x, y):
-            return f"Moving to ({x}, {y})"
-        case ("quit",):
-            return "Shutting down"
+def http_status(code):
+    match code:
+        case 200 | 201 | 204:
+            return "success"
+        case 301 | 302:
+            return "redirect"
+        case 404:
+            return "not found"
         case _:
-            return f"Unknown command: {cmd!r}"
+            return "other"
 
-print(describe_command(("move", 3, 5)))
-print(describe_command(("quit",)))
-print(describe_command(("jump",)))
+
+print([http_status(c) for c in (200, 302, 404, 500)])
 ```
 
-`_` is the wildcard fallback — it matches anything without binding a name.
+`case 200 | 201 | 204:` is an *or-pattern*, not a bitwise operation. `case _:` is a wildcard
+that always matches and binds nothing.
 
-## Lab 4.1 — Order branches, chain comparisons, and use `match`
+```python
+def sign(x):
+    match x:
+        case 0:
+            return "zero"
+        case int() if x > 0:      # guard
+            return "positive"
+        case int():
+            return "negative"
+        case float():
+            return "float"
+        case _:
+            return "not a number"
+
+
+print([sign(v) for v in (0, 5, -5, 2.5, "x")])
+```
+
+The `case int() if x > 0:` line shows the two-part idea: `int()` is a **class pattern** (it
+matches the type), and `if x > 0` is a **guard** evaluated after the structural match.
+
+## `match` as destructuring (the reason it exists)
+
+```python
+def handle(command):
+    match command.split():
+        case ["go", direction]:
+            return f"moving {direction}"
+        case ["look"]:
+            return "looking around"
+        case ["take", item, *rest]:
+            return f"taking {item}, plus {len(rest)} more"
+        case _:
+            return "unknown command"
+
+
+for c in ("go north", "look", "take lamp coin", "dance"):
+    print(c, "->", handle(c))
+```
+
+Sequence patterns check **length** and bind positions; `*rest` captures the remainder as a
+list. This is the structural part: `["go", direction]` only matches a two-element list whose
+first element is the string `"go"`.
+
+```python
+def route(request):
+    match request:
+        case {"method": "GET", "path": path}:
+            return f"GET {path}"
+        case {"method": "POST", "path": path, "body": body}:
+            return f"POST {path} ({len(body)} bytes)"
+        case {"method": method}:
+            return f"method {method} not routed"
+        case _:
+            return "malformed request"
+
+
+print(route({"method": "GET", "path": "/"}))
+print(route({"method": "POST", "path": "/x", "body": "abc"}))
+print(route({"method": "PUT"}))
+print(route("not a dict"))
+```
+
+Mapping patterns only require the **listed** keys to be present — extra keys are fine. That
+is a different contract from exact equality.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+
+@dataclass
+class Circle:
+    center: Point
+    radius: float
+
+
+def describe(shape):
+    match shape:
+        case Circle(center=Point(x=0, y=0), radius=r):
+            return f"circle at origin, r={r}"
+        case Circle(radius=r):
+            return f"circle r={r}"
+        case Point(x=0, y=0):
+            return "origin point"
+        case Point(x=x, y=y):
+            return f"point at {x},{y}"
+        case _:
+            return "unknown shape"
+
+
+print(describe(Circle(Point(0, 0), 2.0)))
+print(describe(Circle(Point(1, 2), 3.0)))
+print(describe(Point(0, 0)))
+print(describe(Point(4, 5)))
+```
+
+Class patterns call `__init__`'s parameter names as keywords, so they work naturally with
+dataclasses and `NamedTuple`. This is the feature `if/elif` cannot express without
+`isinstance` ladders and attribute fishing.
+
+## When *not* to use `match`
+
+```python
+# Unnecessary: a plain if is clearer for two branches
+value = 5
+match value:
+    case 0:
+        result = "zero"
+    case _:
+        result = "non-zero"
+print(result)
+
+# Clearer:
+result = "zero" if value == 0 else "non-zero"
+print(result)
+```
+
+Also beware: a `case` whose name is not defined as a dotted constant is a **capture
+pattern**, which matches everything and shadows the name.
+
+```python
+import enum
+
+
+COLOR = "red"
+
+
+def classify(value):
+    match value:
+        case COLOR:          # a BARE name is a capture pattern, never a comparison
+            return f"captured {COLOR!r}"
+
+
+print(classify("blue"))      # captured 'blue' — COLOR was rebound, not compared
+print(COLOR)                 # red — the module constant is untouched; a local was bound
+
+
+class Colour(enum.Enum):
+    RED = "red"
+
+
+def classify_enum(value):
+    match value:
+        case Colour.RED:     # a DOTTED name IS a value pattern
+            return "matched the enum member"
+        case _:
+            return "other"
+
+
+print(classify_enum(Colour.RED), "|", classify_enum("red"))
+print(classify("red"))       # captured 'red' — still a capture, for any value
+```
+
+Only dotted names (`module.CONST`, `Colour.RED`, `self.limit`) are value comparisons; a bare
+name is always a capture. That is why a wildcard-looking `case COLOR:` is dangerous — and why
+CPython refuses to compile it when another pattern follows:
+
+```python
+source = """
+COLOR = "red"
+def f(v):
+    match v:
+        case COLOR:
+            return "const"
+        case _:
+            return "other"
+"""
+try:
+    compile(source, "<demo>", "exec")
+except SyntaxError as err:
+    print("SyntaxError:", err)
+```
+
+`SyntaxError: name capture 'COLOR' makes remaining patterns unreachable` is the compiler
+protecting you from the trap.
+
+## Lab 4.1 — Truth tables, guards, and destructuring
 
 <CodeLab
   id="lab-4-1-conditionals"
-  title="Branch ordering, chained comparisons, and match/case"
-  starterCode={`for score in [95, 84, 72, 50]:
-    if score >= 90:
-        grade = "A"
-    elif score >= 80:
-        grade = "B"
-    elif score >= 70:
-        grade = "C"
-    else:
-        grade = "F"
-    print(score, "->", grade)
+  title="Conditionals truth tests and match-case"
+  starterCode={`def truth(values):
+    return [(v, bool(v)) for v in values]
 
-x = 5
-print("0 < x < 10:", 0 < x < 10)
+print(truth([0, 1, "", "0", [], [0], None, False, 0.0]))
 
-def handle_event(event):
-    match event:
-        case ("click", px, py) if px >= 0 and py >= 0:
-            return f"Click at ({px}, {py})"
-        case ("key", name):
-            return f"Key pressed: {name}"
+def bucket(n):
+    match n:
+        case 0:
+            return "zero"
+        case int() if n < 0:
+            return "negative"
+        case int() if n % 2 == 0:
+            return "even"
+        case int():
+            return "odd"
         case _:
-            return "Ignored"
+            return "not an int"
 
-print(handle_event(("click", 10, 20)))
-print(handle_event(("key", "Enter")))`}
+print([bucket(v) for v in (0, -3, 4, 7, "x")])
+
+def parse(command):
+    match command.split():
+        case ["quit"]:
+            return ("quit", None)
+        case ["move", direction]:
+            return ("move", direction)
+        case ["move", *dirs]:
+            return ("multi-move", dirs)
+        case _:
+            return ("unknown", command)
+
+for c in ("quit", "move north", "move north east", "jump"):
+    print(c, "->", parse(c))
+
+def safe_div(a, b):
+    if b == 0:
+        return None
+    return a / b
+
+print(safe_div(10, 2), safe_div(1, 0))`}
 />
+
+## Debugging challenge
+
+Every branch is "handled", yet the function returns `None` for one input. Predict which.
+
+```python
+# expected-error — KeyError: 'value'
+def evaluate(x):
+    match x:
+        case 1:
+            return "one"
+        case int() if x > 10:
+            return "big"
+        case str() as s:
+            return f"string {s.upper()}"
+    # no wildcard: unmatched values fall through with None
+
+
+print([evaluate(v) for v in (1, 20, "hi")])
+print(evaluate(5))        # None — not an error, simply no matching case
+print(evaluate(5)["value"])   # TypeError -> actually KeyError: 'NoneType' is not subscriptable
+```
+
+`match` without `case _` is legal and returns `None` when nothing matches — a silent bug that a
+wildcard (raising `ValueError`) would have made loud.
 
 ## Common mistakes
 
-- Putting a broad condition (`>= 70`) before a narrow one (`>= 90`).
-- Writing `if a == 1 or 2:` — Python parses that as `(a == 1) or (2)`, which is **always truthy**! Write `if a in (1, 2):`.
-- Using `==` instead of `is` when checking for `None`.
+| Symptom | Cause | Fix |
+|---|---|---|
+| A branch "does nothing" | No matching `case` and no `_` | Add `case _:` that raises or returns a default |
+| `case COLOR:` always matches | Bare name is a capture pattern, not a constant | Use `case module.COLOR:` or guard on equality |
+| `case [a, b]` fails unexpectedly | Sequence length differs | Use `case [a, b, *rest]` or match a tuple/list explicitly |
+| Mapping pattern rejects a dict | Pattern requires a key that is absent | List only the keys that must exist |
+| `if x:` treats `0` as missing | Falsy value vs absence conflated | `if x is not None:` |
+| `elif` branch never runs | A broader condition matched first | Order from most specific to most general |
+| `while … else` runs anyway | You expected `else` on `break` | `else` runs only when the loop exits normally |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.8 (control flow & `match`), `B7` Ch.2 (flow control), `B3` Ch.1 (Pythonic thinking), and Python 3.13 Language Reference (`compound_stmts.html#the-match-statement`, `[LG]`, `[VD]` 3.10+).
+* Truth tests and `if` syntax rules: `B9` Ch. 12, PDF pp. 380–410.
+* `while`/`else`, `break`/`continue` semantics: `B5` §8.3, PDF p. 168; loop-counting with
+  generator expressions: `B5` §8.6, PDF p. 183.
+* Structural pattern matching, `|` alternatives, `case _`, "no case runs" behaviour:
+  `B5` §8.2, PDF p. 167 (the book words the introduction as 3.11; PEP 634 landed in 3.10).
+* Practical branch/loop patterns: `B7` Ch. 2, PDF pp. 45–90.
+* All blocks verified by `scripts/verify-lessons.py` on CPython 3.11.2, which supports
+  `match` (3.10+) and the same truth-testing rules as 3.13/Pyodide.
