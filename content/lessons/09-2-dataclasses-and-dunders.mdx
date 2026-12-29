@@ -1,37 +1,335 @@
-# Dataclasses, special (dunder) methods, and equality
+# Data classes, dunder methods, and the protocol behind built-in syntax
 
-Most Python classes that simply hold structured data do not need hand-written `__init__`, `__repr__`, and `__eq__` boilerplate. The standard library's **`@dataclass`** decorator (`B5` Ch. 5; `B3` Item 37) generates all three cleanly while keeping full type clarity.
+Two ideas carry this lesson. First: **most of a hand-written class is boilerplate**, and
+`@dataclass` generates exactly that boilerplate from type annotations. Second: **the
+"magic" of Python objects is not magic** — it is a fixed set of double-underscore hooks
+that the interpreter calls when your object meets `print()`, `len()`, `+`, `==`, `in`,
+`for`, `with` (`B2` Ch. 5 "Data Class Builders", PDF pp. 266–300; `B9` Ch. 30 "Operator
+Overloading", PDF pp. 960–1010; `B5` §17.5, PDF p. 392).
 
 <BigIdea>
-  Special methods (`__repr__`, `__eq__`, `__len__`, `__add__`) plug your custom classes directly into Python's **data model** (`B5` Ch. 1 Table 1-2) so built-in operators and functions work naturally.
+`@dataclass` reads your variable annotations and writes `__init__`, `__repr__` and `__eq__`
+for you. Dunder methods are the *same kind of code*, just written by hand: the interpreter
+calls them implicitly, so users of your class never call `__repr__()` — they call
+`repr(obj)` or `print(obj)`.
 </BigIdea>
 
-## Clean data records with `@dataclass`
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Consequence |
+|---|---|---|
+| `@dataclass` reads PEP 526 variable annotations and generates methods from them | `B2` Ch. 5, PDF p. 270 | You declare fields once; no `__init__` body to keep in sync |
+| `typing.NamedTuple` is **not** a real superclass: `issubclass(Coordinate, typing.NamedTuple)` is `False`, while `issubclass(Coordinate, tuple)` is `True` | `B2` Ch. 5, PDF p. 270 | NamedTuple is tuple-with-fields; dataclass is a normal class |
+| Default dataclass options: `eq=True`, `order=False`, `frozen=False`, `unsafe_hash=False`; `order=True` raises if `eq=False` | `B2` Ch. 5, PDF p. 293 | Sorting needs an explicit opt-in |
+| `frozen=True` emulates immutability by generating `__setattr__`/`__delattr__` that raise `dataclass.FrozenInstanceError` (a subclass of `AttributeError`) | `B2` Ch. 5, PDF p. 293 | `frozen=True` is *protection*, not a security boundary |
+| With `eq=True` and `frozen=True`, `@dataclass` generates `__hash__`; with `frozen=False` it sets `__hash__ = None`, making instances unhashable | `B2` Ch. 5, PDF p. 293 | Mutable dataclasses cannot go in a set or be dict keys |
+| If `__repr__` is missing, printing shows `<__main__.adder object at 0x…>`; defining it changes `repr()`, `str()` and `print()` output | `B9` Ch. 30, PDF p. 966 | The default address is a diagnostic, not a design |
+| `__str__` is tried first by `print()` and `str()`; it should be the user-friendly view, `__repr__` the developer/as-code view | `B9` Ch. 30, PDF p. 966 | Implement `__repr__` first; add `__str__` only if the two differ |
+| "Special method attribute" = a class attribute Python calls automatically, never client code | `B5` §17.5, PDF p. 392 | Explains the whole table below |
+| Duck typing is flexible but bug-prone; type hints plus a checker are the modern guard rail | `B5` Ch. 17, PDF p. 392 | Sets up Module 11 |
+
+## Hand-written vs generated
 
 ```python
-# check: m09-2-dataclass
-from dataclasses import dataclass, field
+class PointManual:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 
-@dataclass(frozen=True)
+    def __repr__(self):
+        return f"PointManual(x={self.x!r}, y={self.y!r})"
+
+    def __eq__(self, other):
+        if not isinstance(other, PointManual):
+            return NotImplemented
+        return (self.x, self.y) == (other.x, other.y)
+
+
+from dataclasses import dataclass
+
+
+@dataclass
 class Point:
-    x: float
-    y: float
-    tags: tuple[str, ...] = field(default_factory=tuple)
+    x: int
+    y: int
 
-p1 = Point(3.0, 4.0)
-p2 = Point(3.0, 4.0)
-assert p1 == p2
-assert repr(p1) == "Point(x=3.0, y=4.0, tags=())"
-print(p1)
+
+print(PointManual(1, 2) == PointManual(1, 2))   # True
+print(Point(1, 2) == Point(1, 2))               # True  (generated __eq__)
+print(Point(1, 2))                              # Point(x=1, y=2)  (generated __repr__)
+print(Point(1, 2).__dict__)                     # {'x': 1, 'y': 2}
+print(Point.__dataclass_fields__.keys())        # dict_keys(['x', 'y'])
 ```
 
-Setting `frozen=True` makes instances immutable and hashable (when all fields are hashable), allowing them to live safely inside `set`s and as `dict` keys.
+The generated `__eq__` compares the tuple of fields *and* requires the same class — a
+`Point(1, 2)` never equals a `PointManual(1, 2)`.
 
-## `__repr__` vs `__str__`
-- **`__repr__`** is for developers and debugging — ideally unambiguous and resembling valid Python (`B3` Item 75).
-- **`__str__`** is for end users — readable display output via `print()` and `str()`.
+## Defaults, `field()`, and ordering
 
-## Cross-library references
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 1 (*Python Data Model*), Ch. 5 (*Data Class Builders*)
-- **`B3`** (*Effective Python*, 2nd ed.): Item 75 (*Use `repr` Strings for Debugging Output*)
-- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 8 (*Classes and Objects*)
+```python
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Cart:
+    customer: str
+    items: list[str] = field(default_factory=list)   # per-instance list, never shared
+    discount: float = 0.0
+
+    def total(self, prices):
+        gross = sum(prices[item] for item in self.items)
+        return round(gross * (1 - self.discount), 2)
+
+
+prices = {"pen": 1.5, "book": 12.0}
+a = Cart("Ada")
+b = Cart("Bob")
+a.items.append("pen")
+print(a.items, b.items)          # ['pen'] []  <- no shared default
+print(a.total(prices))           # 1.5
+print(Cart("Cy", ["book"], 0.25).total(prices))  # 9.0
+```
+
+`field(default_factory=list)` exists precisely because `items: list[str] = []` would raise
+`ValueError: mutable default <class 'list'> for field items is not allowed` — dataclasses
+refuse the shared-mutable-default trap from Lesson 5.3 instead of letting you fall into it.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(order=True)
+class Version:
+    major: int
+    minor: int
+    patch: int = 0
+
+
+print(Version(3, 11) < Version(3, 12))     # True  (generated __lt__)
+print(sorted([Version(3, 12), Version(3, 11, 2), Version(3, 11)]))
+# [Version(major=3, minor=11, patch=0), Version(major=3, minor=11, patch=2),
+#  Version(major=3, minor=12, patch=0)]
+```
+
+`order=True` generates `__lt__`, `__le__`, `__gt__`, `__ge__` from the field tuple in
+declaration order — which is why field order is part of the design, not an accident.
+
+## Immutable records: `frozen=True`
+
+```python
+from dataclasses import dataclass, FrozenInstanceError, replace
+
+
+@dataclass(frozen=True)
+class Coordinate:
+    lat: float
+    lon: float
+
+    def __str__(self):
+        ns = "N" if self.lat >= 0 else "S"
+        we = "E" if self.lon >= 0 else "W"
+        return f"{abs(self.lat):.1f}°{ns}, {abs(self.lon):.1f}°{we}"
+
+
+c = Coordinate(55.8, 37.6)
+print(c)                 # 55.8°N, 37.6°E
+print(hash(c) is not None)  # True — frozen + eq => generated __hash__
+print({c: "Moscow"}[Coordinate(55.8, 37.6)])   # Moscow: equal AND same hash
+
+try:
+    c.lat = 0.0
+except FrozenInstanceError as err:
+    print("frozen:", err)
+
+moved = replace(c, lon=38.0)   # the way to "change" a frozen record
+print(c, "->", moved)
+```
+
+Notice the three things that travel together: frozen state, generated `__hash__`, and
+usable-as-a-dict-key. That is the rule from `B2` p. 293 in practice.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass
+class Mutable:
+    value: int
+
+
+try:
+    hash(Mutable(1))
+except TypeError as err:
+    print("unhashable:", err)     # unhashable type: 'Mutable'
+```
+
+A mutable dataclass is deliberately unhashable: if it were hashable and then mutated, it
+would be lost inside a set or dict. `@dataclass(frozen=True)` or a tuple is the fix.
+
+## The dunder protocol table
+
+| You write | Python calls | Typical use |
+|---|---|---|
+| `print(obj)`, `str(obj)` | `__str__` (falls back to `__repr__`) | User-facing text |
+| `repr(obj)` | `__repr__` | Debugging, as-code text |
+| `len(obj)` | `__len__` | Container size |
+| `obj[key]` | `__getitem__` | Indexing, slicing, iteration fallback |
+| `obj[key] = v` | `__setitem__` | Mutation |
+| `x in obj` | `__contains__` (else `__iter__`) | Membership |
+| `for x in obj` | `__iter__`, then `__next__` | Iteration (Module 10) |
+| `a + b`, `a += b` | `__add__`, `__iadd__` | Arithmetic |
+| `a == b`, `a < b` | `__eq__`, `__lt__` | Comparison, sorting |
+| `hash(a)` | `__hash__` | Dict keys, sets (Module 03) |
+| `with obj:` | `__enter__`/`__exit__` | Resource management (Lesson 10.3) |
+| `bool(obj)` | `__bool__` (else `__len__`) | Truthiness (Lesson 2.3) |
+| `obj()` | `__call__` | Callable instances |
+
+A worked example that implements several at once:
+
+```python
+class Playlist:
+    def __init__(self, name, tracks=()):
+        self.name = name
+        self._tracks = list(tracks)
+
+    def __repr__(self):
+        return f"Playlist({self.name!r}, {self._tracks!r})"
+
+    def __str__(self):
+        return f"{self.name} ({len(self)} tracks)"
+
+    def __len__(self):
+        return len(self._tracks)
+
+    def __getitem__(self, index):
+        return self._tracks[index]
+
+    def __contains__(self, track):
+        return track in self._tracks
+
+    def __add__(self, other):
+        if not isinstance(other, Playlist):
+            return NotImplemented
+        return Playlist(f"{self.name}+{other.name}", self._tracks + other._tracks)
+
+    def __eq__(self, other):
+        if not isinstance(other, Playlist):
+            return NotImplemented
+        return (self.name, self._tracks) == (other.name, other._tracks)
+
+
+a = Playlist("Roadtrip", ["A", "B"])
+b = Playlist("Focus", ["C"])
+print(a)                 # Roadtrip (2 tracks)      -> __str__
+print(repr(a))           # Playlist('Roadtrip', ['A', 'B'])  -> __repr__
+print(len(a), a[1])      # 2 B                      -> __len__, __getitem__
+print("C" in a)          # False                    -> __contains__
+print(a + b)             # Roadtrip+Focus (3 tracks) -> __add__ then __str__
+print(a == Playlist("Roadtrip", ["A", "B"]))  # True   -> __eq__
+print([t for t in a])    # ['A', 'B']               -> iteration via __getitem__
+```
+
+`print(a)` uses `__str__`; `print(repr(a))` uses `__repr__`; `print(a + b)` shows that a
+returned *new* `Playlist` is then stringified. Returning `NotImplemented` (not raising, not
+returning `False`) from `__eq__`/`__add__` is what lets Python try the reflected operation
+instead of silently producing a wrong answer.
+
+## The three-method minimum for your own classes
+
+1. `__repr__` — always. It is the first thing you see in a debugger or traceback.
+2. `__eq__` — if two objects with the same data should compare equal.
+3. `__hash__` — only if the object is immutable and will be used as a dict key or set
+   member. Defining `__eq__` without `__hash__` sets `__hash__` to `None`, so the class
+   becomes unhashable — the same rule dataclasses encode.
+
+## Lab 9.2 — A frozen record and a mutable container
+
+<CodeLab
+  id="lab-9-2-dataclass"
+  title="Dataclasses: defaults, frozen records, ordering and dunders"
+  starterCode={`from dataclasses import dataclass, field, replace, FrozenInstanceError
+
+@dataclass(frozen=True, order=True)
+class Money:
+    currency: str
+    cents: int
+
+    def __str__(self):
+        return f"{self.cents / 100:.2f} {self.currency}"
+
+@dataclass
+class Ledger:
+    owner: str
+    entries: list = field(default_factory=list)
+
+    def add(self, amount: Money):
+        self.entries.append(amount)
+        return self
+
+    def total(self):
+        return sum(e.cents for e in self.entries)
+
+m1 = Money("USD", 1250)
+m2 = Money("USD", 999)
+print(m1, "|", repr(m1))
+print("ordered:", m1 > m2)
+print("equal + hash:", m1 == Money("USD", 1250), hash(m1) == hash(Money("USD", 1250)))
+
+ledger = Ledger("Ada").add(m1).add(m2)
+print(ledger)
+print("total cents:", ledger.total())
+print("second ledger empty:", Ledger("Bob").entries)
+
+try:
+    m1.cents = 0
+except FrozenInstanceError:
+    print("frozen record rejected the write")
+
+print("replaced:", replace(m1, cents=2000))`}
+/>
+
+## Debugging challenge
+
+This class is meant to be a set-safe record, but adding two equal records to a set keeps
+both, and sorting raises. Predict each error before you look.
+
+```python
+# expected-error — TypeError: '<' not supported between instances of 'Tag'
+class Tag:
+    def __init__(self, name):
+        self.name = name
+
+    def __repr__(self):
+        return f"Tag({self.name!r})"
+
+
+print({Tag("a"), Tag("a")})     # two objects: identity hashing, no __eq__
+print(sorted([Tag("b"), Tag("a")]))   # TypeError: no ordering
+```
+
+The `set` used `object.__hash__` and `object.__eq__` (identity), so both survive. Adding
+`__eq__` alone would make the class unhashable unless you also define `__hash__` or use
+`@dataclass(frozen=True)`, and sorting needs `order=True` (or explicit `__lt__`).
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `ValueError: mutable default for field items is not allowed` | `items: list = []` in a dataclass | `field(default_factory=list)` |
+| `TypeError: unhashable type` | Mutable dataclass (default `frozen=False`) in a set/dict | `frozen=True`, or keep it out of hash containers |
+| `TypeError: '<' not supported between instances` | `order=False` | `@dataclass(order=True)` or write `__lt__` |
+| `FrozenInstanceError` on a "change" | You tried to assign to a frozen field | `dataclasses.replace(obj, field=value)` |
+| `__eq__` returns `False` for equal-looking objects | You compared with `is`, or compared different classes | Compare the field tuple; return `NotImplemented` for foreign types |
+| Printing shows `<__main__.X object at 0x…>` | No `__repr__` | Define it; never rely on the default address |
+
+## Sources & verification notes
+
+* `@dataclass` generation from annotations, `NamedTuple` vs `dataclass`:
+  `B2` Ch. 5, PDF p. 270 (Examples 5-2 and 5-3).
+* Dataclass options table — `eq`, `order`, `unsafe_hash`, `frozen` — and the
+  `FrozenInstanceError` / `__hash__` consequences: `B2` Ch. 5, PDF p. 293.
+* Default vs custom display, `__repr__`/`__str__` roles: `B9` Ch. 30, PDF p. 966.
+* "Special method attribute" definition and `__str__` in action: `B5` §17.5, PDF p. 392.
+* Duck typing vs explicit hints as a design trade-off: `B5` Ch. 17, PDF p. 392.
+* All code blocks run under CPython 3.11 via `scripts/verify-lessons.py`; dataclass
+  behaviour (`frozen`, `order`, `default_factory`) is unchanged in 3.13/Pyodide.

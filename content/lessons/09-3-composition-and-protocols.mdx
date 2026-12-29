@@ -1,47 +1,403 @@
-# Composition, inheritance, and duck typing / protocols
+# Composition, inheritance, `super()`, and protocols
 
-Favor **composition ("has-a")** over deep **inheritance ("is-a")** hierarchies (`B3` Item 40–41; `B5` Ch. 13–14). In Python, shared behavior often needs no base class at all — **duck typing** and **`typing.Protocol`** let unrelated classes satisfy the same interface.
+Inheritance is the *loudest* tool in object-oriented Python and the one most often used
+badly. The books converge on a different order of preference: **compose first** (an object
+holds other objects), **inherit second** (an object *is a* specialised version), and
+**type structurally** where possible — a protocol says "anything with these methods will do",
+which is duck typing that a type checker can verify (`B2` Ch. 11–13, PDF pp. 320–470 and
+660–700; `B9` Ch. 29 "Class Coding Details", PDF pp. 916–940; `B3` Item 38–43; `B5`
+Ch. 15, PDF pp. 341–370).
 
 <BigIdea>
-  If an object implements the expected methods or attributes, Python functions can use it directly — **`Protocol`** adds optional static checking without forcing inheritance.
+A subclass says "use this behaviour, with these changes". Composition says "this object
+*has* that object and delegates to it". Protocols say "I do not care what class you are,
+only that you implement these methods" — structural typing, checked statically.
 </BigIdea>
 
-## Composition + `Protocol` example
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Python locates and calls **exactly one** `__init__` at construction time; if a subclass constructor needs the parent's initialisation it must call it explicitly | `B9` Ch. 29, PDF p. 916 | Explains missing-attribute bugs in subclasses |
+| `Super.__init__(self, x)` and `super().__init__(x)` are the two forms; the explicit class call is the pre-3.0 idiom | `B9` Ch. 29, PDF p. 916 | You will meet both in real code |
+| Calling a method through the class with the wrong instance form raises `TypeError: unbound method ... must be called with ... instance` | `B9` Ch. 29, PDF p. 916 | Explains "why do I need self here?" |
+| `typing.Protocol` is PEP 544 "structural subtyping (static duck typing)": the nominal type of the argument is irrelevant as long as it implements the needed method | `B2` Ch. 13, PDF p. 675 | Interfaces without inheritance |
+| `@runtime_checkable` makes a `Protocol` usable with `isinstance`/`issubclass`; it works because `typing.Protocol` is an ABC and supports `__subclasshook__` | `B2` Ch. 13, PDF p. 675 | Runtime vs static checks |
+| The `typing` module ships ready-made protocols such as `SupportsComplex` with one abstract method `__complex__` | `B2` Ch. 13, PDF p. 676 | Standard vocabulary for "convertible to X" |
+| Duck typing increases flexibility but lets bugs through; explicit hints plus a checker are the modern guard | `B5` Ch. 17, PDF p. 392 | The design trade-off in one sentence |
+| Prefer small classes with narrow interfaces; `B3` devotes items to replacing deep inheritance with composition and `__init_subclass__`-free design | `B3` Items 38–43, PDF pp. 168–203 | Keeps change cheap |
+
+## Inheritance: "is a" with exactly one `__init__`
 
 ```python
-# check: m09-3-protocol
-from typing import Protocol
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
 
-class Summarizable(Protocol):
-    def summary(self) -> str: ...
+    def describe(self):
+        return f"{self.name} earns {self.salary}"
 
-class Order:
-    def __init__(self, order_id: str, total: float) -> None:
-        self.order_id = order_id
-        self.total = total
 
-    def summary(self) -> str:
-        return f"Order {self.order_id}: ${self.total:.2f}"
+class Manager(Employee):
+    def __init__(self, name, salary, reports):
+        super().__init__(name, salary)   # run the parent's init FIRST
+        self.reports = reports
 
-class Shipment:
-    def __init__(self, order: Order, carrier: str) -> None:
-        self.order = order          # composition: Shipment HAS an Order
-        self.carrier = carrier
+    def describe(self):
+        base = super().describe()        # extend, do not copy
+        return f"{base} and manages {len(self.reports)} people"
 
-    def summary(self) -> str:
-        return f"{self.order.summary()} via {self.carrier}"
 
-def format_report(items: list[Summarizable]) -> list[str]:
-    return [item.summary() for item in items]
-
-o = Order("A-10", 42.5)
-s = Shipment(o, "DHL")
-out = format_report([o, s])
-assert out == ["Order A-10: $42.50", "Order A-10: $42.50 via DHL"]
-print(out)
+m = Manager("Ada", 90000, ["Bob", "Cy"])
+print(m.describe())
+print(Manager.__mro__)
+print(isinstance(m, Employee))            # True
 ```
 
-## Cross-library references
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 13 (*Interfaces, Protocols, and ABCs*)
-- **`B3`** (*Effective Python*, 2nd ed.): Items 40–43 (*Inheritance & Mix-ins*)
-- **`B9`** (*Learning Python*, 5th ed.): Ch. 30–31 (*OOP and Delegation*)
+Delete the `super().__init__` line and `describe()` fails with
+`AttributeError: 'Manager' object has no attribute 'name'` — the exact bug `B9` p. 916 warns
+about. Python does **not** call both constructors for you.
+
+`super()` is not "the parent class", it is "the next class in the MRO of `type(self)`". In
+diamond-shaped hierarchies that is what makes cooperative multiple inheritance work:
+
+```python
+class A:
+    def __init__(self):
+        self.trace = ["A"]
+        super().__init__()
+
+
+class B(A):
+    def __init__(self):
+        self.trace = getattr(self, "trace", []) + ["B"]
+        super().__init__()
+
+
+class C(A):
+    def __init__(self):
+        self.trace = getattr(self, "trace", []) + ["C"]
+        super().__init__()
+
+
+class D(B, C):
+    pass
+
+
+print(D().trace)      # ['B', 'C', 'A'] — each class ran once, in MRO order
+print([c.__name__ for c in D.__mro__])
+```
+
+## Composition: "has a", delegated explicitly
+
+```python
+class Engine:
+    def __init__(self, power):
+        self.power = power
+
+    def start(self):
+        return f"engine {self.power}kW starting"
+
+
+class Radio:
+    def start(self):
+        return "radio on"
+
+
+class Car:
+    """Has an engine and a radio; does not inherit from either."""
+
+    def __init__(self, power):
+        self.engine = Engine(power)
+        self.radio = Radio()
+        self.running = False
+
+    def start(self):
+        messages = [self.engine.start(), self.radio.start()]
+        self.running = True
+        return " | ".join(messages)
+
+    def __repr__(self):
+        return f"Car(power={self.engine.power})"
+
+
+car = Car(110)
+print(car.start())
+print(car)
+```
+
+Why this often beats inheritance: `Car` can be tested with a fake `Engine`, `Engine` can be
+reused by a boat, and neither class's internals leak into the other. `B3` Items 38–43 make
+this argument with concrete refactors.
+
+```python
+class Engine:
+    def start(self):
+        return f"engine {self.power}kW starting"
+
+    def __init__(self, power):
+        self.power = power
+
+
+class Radio:
+    def start(self):
+        return "radio on"
+
+
+class Car:
+    def __init__(self, engine, radio):
+        self.engine = engine
+        self.radio = radio
+
+    def start(self):
+        return " | ".join([self.engine.start(), self.radio.start()])
+
+
+class FakeEngine:
+    """Test double: same method, no hardware."""
+
+    def start(self):
+        return "fake engine (test double)"
+
+
+print(Car(Engine(110), Radio()).start())   # real collaborators
+print(Car(FakeEngine(), Radio()).start())  # swapped in without touching Car
+```
+
+`Car` never checks `isinstance(engine, Engine)`; it only calls `.start()`. That is the
+practical payoff of composition: the collaborator can be replaced by anything with the same
+shape — including a test double.
+
+## Delegation vs inheritance, side by side
+
+```python
+class LoudList(list):
+    """Inheritance: IS a list, overrides one behaviour."""
+
+    def append(self, item):
+        super().append(str(item).upper())
+
+
+class BoxedList:
+    """Composition: HAS a list, exposes only what it wants."""
+
+    def __init__(self):
+        self._items = []
+
+    def append(self, item):
+        self._items.append(str(item).upper())
+
+    def __len__(self):
+        return len(self._items)
+
+    def __getitem__(self, i):
+        return self._items[i]
+
+    def __repr__(self):
+        return f"BoxedList({self._items!r})"
+
+
+loud = LoudList()
+loud.append("hi")
+print(loud, isinstance(loud, list))     # ['HI'] True — all list methods inherited too
+box = BoxedList()
+box.append("hi")
+print(box, isinstance(box, list))       # BoxedList(['HI']) False — only what you exposed
+```
+
+Subclassing `list` gives you every list method, including ones that can break your
+invariant (`extend`, `+=`, `insert` all bypass your `append`). Wrapping it gives you a small
+surface you control — the practical version of "prefer composition".
+
+## Structural typing with `typing.Protocol`
+
+```python
+from typing import Protocol, runtime_checkable
+
+
+@runtime_checkable
+class Sized(Protocol):
+    def __len__(self) -> int: ...
+
+
+class Basket:
+    def __init__(self, items):
+        self._items = list(items)
+
+    def __len__(self):
+        return len(self._items)
+
+
+print(len(Basket([1, 2, 3])))          # 3
+print(isinstance(Basket([]), Sized))    # True — no inheritance needed
+print(isinstance("abc", Sized))         # True — str has __len__
+print(isinstance(42, Sized))            # False
+```
+
+`Basket` never mentions `Sized`. The `isinstance` check succeeds because the protocol is a
+structural contract ("has `__len__`"), not a nominal one — this is PEP 544, quoted in `B2`
+Ch. 13 p. 675. A static checker (Module 11) verifies the same rule before the program runs.
+
+```python
+from typing import Protocol
+
+
+class Notifier(Protocol):
+    def send(self, message: str) -> None: ...
+
+
+def alert(notifier: Notifier, message: str) -> None:
+    notifier.send(message)
+
+
+class Email:
+    def send(self, message):
+        print("email:", message)
+
+
+class Sms:
+    def send(self, message):
+        print("sms:", message)
+
+
+alert(Email(), "disk full")
+alert(Sms(), "disk full")
+```
+
+`alert` accepts anything with `send(message)`. Swapping implementations requires no change
+to `alert`, no shared base class, and no `isinstance` ladder.
+
+## Abstract base classes: when you want enforcement
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self) -> float:
+        ...
+
+    def describe(self) -> str:
+        return f"{type(self).__name__} with area {self.area():.2f}"
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+
+
+print(Square(3).describe())     # Square with area 9.00
+try:
+    Shape()
+except TypeError as err:
+    print("abstract:", err)
+```
+
+A protocol is the *loose* end ("anything with `area`"), an ABC is the *strict* end ("you
+must subclass this and implement `area`"). Choose the loosest one that catches the mistakes
+you actually make.
+
+## Lab 9.3 — Compose a payment flow, then plug in a protocol
+
+<CodeLab
+  id="lab-9-3-protocols"
+  title="Composition, protocols and super()"
+  starterCode={`from abc import ABC, abstractmethod
+
+class PaymentGateway(ABC):
+    @abstractmethod
+    def charge(self, cents: int) -> str:
+        ...
+
+class Stripe(PaymentGateway):
+    def charge(self, cents):
+        return f"stripe charged {cents}"
+
+class FakeGateway(PaymentGateway):
+    def charge(self, cents):
+        return f"fake charged {cents}"
+
+class Order:
+    def __init__(self, order_id, gateway):
+        self.order_id = order_id
+        self.gateway = gateway        # composition: the order HAS a gateway
+        self.charged = 0
+
+    def checkout(self, cents):
+        receipt = self.gateway.charge(cents)
+        self.charged += cents
+        return f"{self.order_id}: {receipt}"
+
+    def __repr__(self):
+        return f"Order({self.order_id!r}, charged={self.charged})"
+
+print(Order("A-1", Stripe()).checkout(2500))
+print(Order("A-2", FakeGateway()).checkout(999))
+print(Order("A-3", FakeGateway()))
+
+class Refundable:
+    def refund(self, cents: int) -> str:
+        return f"refunded {cents}"
+
+class RefundableStripe(Stripe):
+    def refund(self, cents):
+        return f"stripe {super().charge(-cents)} then refunded {cents}"
+
+print(RefundableStripe().refund(500))
+print("is protocol-shaped:", hasattr(Refundable(), "refund"))`}
+/>
+
+## Debugging challenge
+
+Three objects, three failures. Predict each message before running it.
+
+```python
+# expected-error — TypeError: Can't instantiate abstract class Report with abstract method render
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    @abstractmethod
+    def render(self):
+        ...
+
+
+class Html(Report):
+    def render(self):
+        return "<p>hi</p>"
+
+
+print(Html().render())
+print(Report())            # cannot instantiate: render is abstract
+```
+
+If you remove `@abstractmethod`, `Report()` succeeds and the failure moves to the call site
+(`AttributeError` on `render`) — ABCs convert a late runtime crash into an immediate,
+explicit one.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `AttributeError` on an inherited attribute right after construction | Subclass `__init__` never called `super().__init__(...)` | Call it first |
+| `TypeError: super(type, obj): obj must be an instance` | Called `super()` outside a method, or with the wrong class | Use bare `super()` inside methods |
+| A subclass breaks a parent invariant | Inheriting from a concrete container (`list`, `dict`) | Compose instead, or inherit `collections.abc` interfaces |
+| `isinstance(x, MyProtocol)` raises `TypeError` | Protocol not decorated with `@runtime_checkable` | Add the decorator (or check structurally) |
+| `isinstance(x, MyProtocol)` returns `False` although `x` has the methods | Protocol declares attributes/values, not just methods | Runtime protocols only check method presence |
+| `TypeError: Can't instantiate abstract class` | Missing implementation of an `@abstractmethod` | Implement it, or drop the ABC |
+
+## Sources & verification notes
+
+* One `__init__` per construction, explicit superclass constructor call, class-vs-instance
+  method calls: `B9` Ch. 29, PDF p. 916.
+* PEP 544 structural subtyping, `typing.Protocol`, `@runtime_checkable`, ready-made
+  `SupportsComplex`: `B2` Ch. 13, PDF pp. 675–676.
+* Duck typing's flexibility and its risks, resolved by hints: `B5` Ch. 17, PDF p. 392.
+* Composition over deep inheritance: `B3` Items 38–43, PDF pp. 168–203.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11; `Protocol` and
+  `runtime_checkable` behave identically on 3.13/Pyodide.

@@ -1,31 +1,431 @@
-# Decorators and custom context managers
+# Context managers (`with`) and decorators (`@`)
 
-**Decorators** wrap functions to add reusable cross-cutting behavior (timing, caching, logging) without modifying the wrapped body (`B5` Ch. 9; `B3` Item 26). **Context managers** guarantee cleanup on both normal return and exceptions (`with` statements, `contextlib.contextmanager`).
+Both features look like magic and are in fact the same trick twice: **the interpreter calls
+a dunder method you defined**. `with` calls `__enter__`/`__exit__`; `@decorator` calls a
+function that takes your function and returns a replacement. Once you see the mechanism you
+stop needing the syntax diagram (`B2` Ch. 18 "Context Managers and else Blocks", PDF
+pp. 924–960; `B9` Ch. 34 "Exception Objects" and Ch. 39 "Decorators", PDF pp. 1200–1220 and
+1450–1500; `B4` Ch. 9 "Metaprogramming", PDF pp. 347–414).
 
 <BigIdea>
-  Always preserve wrapped metadata with **`@functools.wraps(fn)`** inside decorators so `__name__` and docstrings stay intact (`B3` Item 26).
+`with expr as target:` evaluates `expr` to get a **context manager**, then binds `target`
+to what `__enter__()` returns — not necessarily the manager itself. When the block exits for
+any reason (including exceptions), `__exit__` runs. A decorator is a callable that receives
+a function and returns a callable; `@dec` above `def f` is exactly `f = dec(f)`.
 </BigIdea>
 
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `with` binds the target to the **return value of `__enter__`**, which may differ from the context manager object | `B2` Ch. 18, PDF p. 930 | `open()` happens to return `self`; many managers return something else |
+| `__exit__` is invoked on the **context manager object**, not on whatever `__enter__` returned, and it runs however the block exits | `B2` Ch. 18, PDF p. 930 | That is the entire cleanup guarantee |
+| The `as` clause is optional; some managers return `None` because there is nothing useful to bind | `B2` Ch. 18, PDF p. 930 | `with suppress(FileNotFoundError):` has no target |
+| Context managers are "almost as important as the subroutine itself" because they do setup **and** teardown | `B2` Ch. 18, PDF p. 924 (Hettinger epigraph) | The reason `with` is not just shorter syntax |
+| `try/finally` is the general, explicit way to guarantee termination actions; `with` is the same job, less code | `B9` Ch. 34, PDF p. 1200 | Know both; use `with` |
+| Files are closed on garbage collection "if still open", but *when* is hard to be sure of | `B9` Ch. 34, PDF p. 1200 | Never rely on the garbage collector for cleanup |
+| `__enter__`/`__exit__` are the protocol behind `with`; `contextlib.contextmanager` builds a manager from a generator | `B2` Ch. 18 | Two ways to write one |
+| Decorators are applied at definition time — `@dec` runs *before* the function is ever called | `B4` Ch. 9, `B9` Ch. 39 | Explains why import-time errors appear at import |
+
+## A context manager by hand
+
 ```python
-# check: m10-3-decorator
-from functools import wraps
+class Timer:
+    """Measures the block, even if it raises."""
 
-def double_result(fn):
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        return fn(*args, **kwargs) * 2
-    return wrapper
+    def __init__(self, label):
+        self.label = label
 
-@double_result
-def add(x: int, y: int) -> int:
-    return x + y
+    def __enter__(self):
+        import time
+        self._start = time.perf_counter()
+        return self                 # `as t` binds this
 
-assert add(3, 4) == 14
-assert add.__name__ == "add"
-print(add(3, 4), add.__name__)
+    def __exit__(self, exc_type, exc, tb):
+        import time
+        elapsed = time.perf_counter() - self._start
+        print(f"{self.label}: {elapsed:.4f}s (error: {exc_type.__name__ if exc_type else None})")
+        return False                # False => do not swallow the exception
+
+
+with Timer("sum") as t:
+    total = sum(range(100_000))
+print("total:", total, "| manager bound:", isinstance(t, Timer))
 ```
 
-## Cross-library references
-- **`B3`** (*Effective Python*, 2nd ed.): Item 26 (*Define Function Decorators with `functools.wraps`*), Item 66 (*`contextlib` and `with`*)
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 9 (*Decorators and Closures*), Ch. 18 (*`with`, `match`, and `else` Blocks*)
-- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 9 (*Metaprogramming*)
+`__exit__` receives the exception triple. Returning `False` (or `None`) lets the exception
+propagate; returning `True` swallows it. That single return value is how `contextlib.suppress`
+works:
+
+```python
+class Ignore:
+    def __init__(self, *types):
+        self.types = types
+
+    def __enter__(self):
+        return None                 # nothing useful to bind
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type is not None and issubclass(exc_type, self.types):
+            print(f"swallowed {exc_type.__name__}")
+            return True
+        return False
+
+
+with Ignore(ValueError):
+    int("not a number")
+
+try:
+    with Ignore(ValueError):
+        int("still not a number")
+        raise KeyError("this one escapes")
+except KeyError as err:
+    print("propagated:", err)
+```
+
+## The generator shortcut: `@contextmanager`
+
+```python
+from contextlib import contextmanager
+
+
+@contextmanager
+def tagged(label):
+    print(f"<{label}>")
+    try:
+        yield label.upper()          # everything before `yield` is __enter__
+    finally:
+        print(f"</{label}>")         # everything after is __exit__
+
+
+with tagged("section") as inner:
+    print("inside:", inner)
+```
+
+The generator must `yield` exactly once. Code before `yield` is the setup; code after is the
+teardown. A `try/finally` around the `yield` is how you guarantee teardown on exceptions —
+without it, an exception in the block re-raises at the `yield` point and the code after the
+`yield` never runs.
+
+```python
+from contextlib import contextmanager, ExitStack
+
+
+@contextmanager
+def opened(paths):
+    handles = []
+    try:
+        for p in paths:
+            handles.append(open(p, "w"))
+        yield handles
+    finally:
+        for h in handles:
+            h.close()
+        print("all closed:", len(handles))
+
+
+import tempfile, os
+
+with tempfile.TemporaryDirectory() as tmp:
+    paths = [os.path.join(tmp, f"f{i}.txt") for i in range(3)]
+    with opened(paths) as handles:
+        for h in handles:
+            h.write("data")
+    print("exists:", all(os.path.exists(p) for p in paths))
+```
+
+`ExitStack` generalises this when the number of resources is dynamic — `B4` recipe 8.x and
+`B2` Ch. 18 both cover it; the important part is that cleanup is registered as you acquire,
+so a failure halfway through still unwinds correctly.
+
+## Decorators: functions that wrap functions
+
+```python
+import functools
+
+
+def logged(fn):
+    @functools.wraps(fn)              # keeps __name__, __doc__, __module__
+    def wrapper(*args, **kwargs):
+        print(f"-> {fn.__name__}{args}")
+        result = fn(*args, **kwargs)
+        print(f"<- {fn.__name__} = {result!r}")
+        return result
+
+    return wrapper
+
+
+@logged
+def add(a, b):
+    """Add two numbers."""
+    return a + b
+
+
+print(add(2, 3))
+print(add.__name__, "|", add.__doc__)   # add | Add two numbers.
+print(add is add.__wrapped__)           # False — but the original is reachable
+```
+
+Without `@functools.wraps`, `add.__name__` would be `"wrapper"` and the docstring would be
+lost — which breaks help(), logging, and test discovery. That is not cosmetic; it is the
+decorator's own version of "do not shadow the truth".
+
+## Decorators with arguments
+
+```python
+import functools
+
+
+def retry(times=3):
+    def decorator(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            last = None
+            for attempt in range(1, times + 1):
+                try:
+                    return fn(*args, **kwargs)
+                except ValueError as err:
+                    last = err
+                    print(f"attempt {attempt} failed: {err}")
+            raise last
+
+        return wrapper
+
+    return decorator
+
+
+calls = {"n": 0}
+
+
+@retry(times=3)
+def flaky():
+    calls["n"] += 1
+    if calls["n"] < 3:
+        raise ValueError("not yet")
+    return "ok"
+
+
+print(flaky(), "after", calls["n"], "calls")
+```
+
+Three levels: `retry(times=3)` returns a decorator, the decorator receives the function, the
+wrapper runs the retries. Getting the levels wrong is the classic `@retry` vs `@retry()`
+confusion — `@retry` without parentheses would pass the *function* as `times`.
+
+```python
+import functools
+
+
+def counted(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        return fn(*args, **kwargs)
+
+    wrapper.calls = 0
+    return wrapper
+
+
+@counted
+def ping():
+    return "pong"
+
+
+for _ in range(3):
+    ping()
+print(ping.calls)         # 3 — the wrapper carries the state
+```
+
+## Class-based decorators and stacking
+
+```python
+class Cache:
+    def __init__(self, fn):
+        self.fn = fn
+        self.store = {}
+        self.__name__ = fn.__name__
+
+    def __call__(self, *args):
+        if args not in self.store:
+            self.store[args] = self.fn(*args)
+        return self.store[args]
+
+
+@Cache
+def slow_square(n):
+    print("computing", n)
+    return n * n
+
+
+print(slow_square(4))
+print(slow_square(4))     # no "computing" line: cached
+print(slow_square.store)  # {(4,): 16}
+```
+
+```python
+import functools
+
+
+def bold(fn):
+    @functools.wraps(fn)
+    def wrapper():
+        return f"**{fn()}**"
+
+    return wrapper
+
+
+def italic(fn):
+    @functools.wraps(fn)
+    def wrapper():
+        return f"_{fn()}_"
+
+    return wrapper
+
+
+@bold
+@italic
+def hello():
+    return "hi"
+
+
+print(hello())     # **_hi_** — closest decorator (italic) applies first
+```
+
+## `else` on loops and `try` (the B2 companion topic)
+
+```python
+def find_first_negative(values):
+    for v in values:
+        if v < 0:
+            return f"found {v}"
+    else:
+        return "none negative"
+
+
+print(find_first_negative([3, -1, 5]))   # found -1
+print(find_first_negative([3, 1, 5]))    # none negative
+
+try:
+    int("x")
+except ValueError:
+    print("conversion failed")
+else:
+    print("only when no exception")
+finally:
+    print("always runs")
+```
+
+`for ... else` runs the `else` only when the loop finished without `break`; `try ... else`
+runs only when the `try` block raised nothing. Both are documented in `B2` Ch. 18 and both
+remove a flag variable from your code.
+
+## Lab 10.3 — Build a manager and a decorator
+
+<CodeLab
+  id="lab-10-3-managers"
+  title="Context managers, decorators and cleanup"
+  starterCode={`from contextlib import contextmanager
+import functools
+
+@contextmanager
+def section(title):
+    print("== " + title + " ==")
+    try:
+        yield title.lower()
+    finally:
+        print("== end " + title + " ==")
+
+with section("Report") as slug:
+    print("slug:", slug)
+
+def trace(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        print("call", fn.__name__, args)
+        return fn(*args, **kwargs)
+    return wrapper
+
+@trace
+def double(n):
+    """Double a number."""
+    return n * 2
+
+print(double(21))
+print(double.__name__, "|", double.__doc__)
+
+class Opened:
+    def __init__(self, name):
+        self.name = name
+        self.closed = False
+    def __enter__(self):
+        print("open", self.name)
+        return self
+    def __exit__(self, exc_type, exc, tb):
+        self.closed = True
+        print("close", self.name, "| exception:", exc_type.__name__ if exc_type else None)
+        return False
+
+o = Opened("log.txt")
+with o:
+    print("working")
+print("closed flag:", o.closed)`}
+/>
+
+## Debugging challenge
+
+The manager below is supposed to always release a lock, but an exception inside the block
+skips the cleanup. Predict the trace, then fix it.
+
+```python
+# expected-error — RuntimeError: not locked
+class Lock:
+    def __init__(self):
+        self.locked = False
+
+    def __enter__(self):
+        self.locked = True
+        print("locked")
+        return self
+
+    def release(self):
+        self.locked = False
+        print("released")
+
+    def __exit__(self, exc_type, exc, tb):
+        print("exit saw:", exc_type.__name__ if exc_type else None)
+        return False
+
+
+lock = Lock()
+with lock:
+    print("inside")
+print("locked after block:", lock.locked)   # still True: release was never called
+lock.release()
+raise RuntimeError("not locked") if lock.locked else print("clean")
+```
+
+The manager marked itself exited but never did the cleanup, so the resource stayed held. Put
+`self.release()` in `__exit__` — and in a `finally` if you use the generator form.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Cleanup never runs on errors | `release()` written after the `with` block | Put it in `__exit__` (or a `finally` around the `yield`) |
+| `AttributeError: __enter__` | Object is not a context manager | Implement `__enter__`/`__exit__`, or use `contextlib` |
+| `@contextmanager` raises `RuntimeError: generator didn't yield` | The function has no `yield` (or returned early) | Ensure one `yield`, and `return` only inside `try` |
+| Wrapped function lost its name/docstring | Missing `@functools.wraps` | Add it to every wrapper |
+| `TypeError: 'function' object is not callable` on `@dec(...)` | Decorator takes no arguments but was called | Remove the parentheses, or add the outer layer |
+| Exception silently swallowed | `__exit__` returns `True` | Return `False` unless suppressing is intentional |
+| `@retry` retries once instead of three times | `@retry` used without `()` | `@retry(times=3)` |
+
+## Sources & verification notes
+
+* `with` binding rule, `__enter__` return value, `__exit__` on the manager, optional `as`:
+  `B2` Ch. 18, PDF p. 930; chapter framing and the Hettinger epigraph: PDF p. 924.
+* `try/finally` as the explicit form, files closed only "eventually" by GC: `B9` Ch. 34,
+  PDF p. 1200.
+* Decorators as definition-time transformations and the metaprogramming recipes:
+  `B4` Ch. 9, PDF pp. 347–414; `B9` Ch. 39.
+* All blocks executed by `scripts/verify-lessons.py` on CPython 3.11; `contextlib`,
+  `ExitStack` and `functools.wraps` are unchanged in 3.13/Pyodide.

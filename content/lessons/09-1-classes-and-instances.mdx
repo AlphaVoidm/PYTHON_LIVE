@@ -1,46 +1,376 @@
-# Classes, instances, `self`, and attributes
+# Classes, instances, `self`, and the attribute lookup chain
 
-Object-oriented programming in Python lets you bundle **data (state)** and **behavior (methods)** inside custom types. Rather than forcing every problem into deep class hierarchies, Pythonic OOP starts with small, readable classes backed by the same object-and-reference model from Module 01.
+A class in Python is not a template drawn on paper — it is a **real object** that lives in
+memory, holds a namespace, and is callable. Everything object-oriented in Python follows
+from that one fact: an instance is a small namespace that points at a class, and attribute
+lookup walks *instance → class → base classes* until something matches
+(`B9` Ch. 26 "OOP: The Big Picture", Ch. 27 "Class Coding Basics", PDF pp. 835–870; `B5`
+Ch. 15 "Classes and object-oriented programming", PDF pp. 341–370).
 
 <BigIdea>
-  A **class** is a blueprint and callable factory. Calling `Account("Ada", 100)` creates a new **instance**, passes it as `self` into `__init__`, and binds attributes directly onto that instance's `__dict__`.
+A **class** is a callable namespace object. Calling `Account("Ada", 100)` builds a fresh
+instance namespace, runs `Account.__init__(instance, "Ada", 100)`, and returns the instance.
+`self` is not magic — it is simply the first positional argument, the instance being
+processed.
 </BigIdea>
 
-## Class attributes vs instance attributes
+## Verified insights from the ten books
 
-A classic bug happens when a mutable object (like a `list`) is placed directly on the class body instead of inside `__init__`. Every instance then shares that one list (`B9` Ch. 26–29; `B3` Item 37):
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `__init__` is the *constructor hook*: Python calls it automatically for every new instance, passing the new object as `self` | `B9` Ch. 26, PDF p. 843 | You never call `__init__` yourself; you call the class |
+| Double-underscore "dunder" methods are **operator overloading** hooks Python runs implicitly; they are optional, and if omitted the operation is simply unsupported | `B9` Ch. 26, PDF p. 843 | Explains `len()`, `+`, `==`, `print()` on your own types |
+| Class attributes are **shared** by every instance; assignment through `self.name = …` creates a *per-instance* attribute that shadows the class one | `B9` Ch. 28 "Class Coding Details", PDF p. 914 | The root cause of the shared-list bug |
+| Methods are ordinary functions created by `def` inside the class body; they are bound at attribute lookup, which is why `self` is passed automatically | `B9` Ch. 28, PDF p. 914 | `obj.method` vs `Class.method(obj)` |
+| Instances get their own namespace (`self.__dict__`); class bodies create the class namespace; module globals are a third namespace above them | `B5` Ch. 15, PDF p. 361 (Listing 15.3) | Explains LEGB inside methods |
+| `__priv` names are **name-mangled** to `_ClassName__priv`, so subclasses cannot accidentally read private superclass state | `B5` Ch. 15, PDF p. 361 | Real encapsulation story in Python |
+| A first class is just `__init__` + methods that read `self.<attr>` (`Car.get_descriptive_name`) | `B1` Ch. 9, PDF p. 200 | Start here, not with hierarchies |
+| `self.x = x` in `__init__` is the standard way to store per-instance state; forgetting `self.` makes a temporary local that vanishes | `B1` Ch. 9, PDF pp. 200–206 | The second most common beginner bug |
+| Prefer many small classes with clear responsibilities over deep trees; `B2` and `B3` both spend chapters on replacing inheritance with composition and protocols | `B2` Ch. 5/11–12, `B3` Items 37–43 | Sets up Lesson 9.3 |
+| `dataclasses` exist because hand-written `__init__`/`__repr__`/`__eq__` triples are pure boilerplate | `B2` Ch. 5 "Data Class Builders", PDF pp. 266–300 | Sets up Lesson 9.2 |
+
+## The class object is real
 
 ```python
-# check: m09-1-instances
-class Wallet:
-    currency = "USD"  # shared immutable class attribute
+class Account:
+    """A minimal account: class body = class namespace."""
 
-    def __init__(self, owner: str, balance: float = 0.0) -> None:
-        self.owner = owner        # per-instance attribute
-        self.balance = balance
-        self.history: list[float] = []  # fresh list per instance
+    kind = "bank"          # class attribute: shared by every instance
 
-    def deposit(self, amount: float) -> None:
+    def __init__(self, owner, balance=0.0):
+        self.owner = owner          # instance attribute
+        self.balance = balance      # instance attribute
+
+    def deposit(self, amount):
         if amount <= 0:
-            raise ValueError("Deposit must be positive")
+            raise ValueError("deposit must be positive")
         self.balance += amount
-        self.history.append(amount)
+        return self.balance
 
-ada = Wallet("Ada", 50.0)
-bob = Wallet("Bob")
-ada.deposit(25.0)
-assert ada.balance == 75.0
-assert bob.history == []
-assert ada.currency == bob.currency == "USD"
-print(ada.owner, ada.balance, bob.balance)
+
+print(type(Account))                 # <class 'type'> — the class is an object
+print(Account.__dict__["kind"])      # 'bank' — class body became a namespace
+ada = Account("Ada", 50)
+bob = Account("Bob")
+print(ada.__dict__)                  # {'owner': 'Ada', 'balance': 50}
+print(bob.__dict__)                  # {'owner': 'Bob', 'balance': 0.0}
+print(ada.kind, bob.kind)            # bank bank — found on the class, not the instance
+print("kind" in ada.__dict__)        # False — that is the point
 ```
 
-## Properties for validated access
+Two separate dictionaries, plus a pointer from each instance to its class. When you ask for
+`ada.kind`, Python looks in `ada.__dict__`, misses, then looks in `Account.__dict__` and
+finds it. When you ask for `ada.owner`, it hits on the first step.
 
-Instead of writing Java-style `get_x()` / `set_x()` methods up front, start with plain attributes. When you later need validation or computed values without breaking callers, wrap the attribute with `@property` (`B3` Item 44; `B5` Ch. 22).
+## `self` is just the first argument
 
-## Cross-library references
-- **`B1`** (*Python Crash Course*, 3rd ed.): Ch. 9 (*Classes*)
-- **`B3`** (*Effective Python*, 2nd ed.): Items 37–44 (*Classes and Interfaces*)
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 11 (*A Pythonic Object*)
-- **`B9`** (*Learning Python*, 5th ed.): Part VI (*Classes and OOP*)
+```python
+class Counter:
+    def __init__(self, start=0):
+        self.value = start
+
+    def bump(self, by=1):
+        self.value += by
+        return self.value
+
+
+c = Counter(10)
+print(c.bump())            # 11 — bound method: instance is filled in for you
+print(Counter.bump(c, 5))  # 16 — same function, instance passed explicitly
+print(c.bump.__self__ is c)  # True — a bound method remembers its instance
+```
+
+This is why `def bump(self)` has a `self` parameter that you never pass. It is also why
+forgetting `self` in the definition — `def bump():` — raises
+`TypeError: bump() takes 0 positional arguments but 1 was given` the moment you call
+`c.bump()`.
+
+## Class attributes vs instance attributes (the shared-list bug)
+
+```python
+class Wallet:
+    currency = "USD"              # fine: immutable, shared on purpose
+    history = []                  # BUG: one list shared by every wallet
+
+    def __init__(self, owner):
+        self.owner = owner
+
+    def add(self, amount):
+        self.history.append(amount)
+
+
+a, b = Wallet("Ada"), Wallet("Bob")
+a.add(10)
+print(b.history)          # [10] — Bob never spent anything
+print(a.history is b.history)  # True — the same object
+```
+
+`append` mutates the class attribute in place; no assignment happens, so no per-instance
+attribute is created and the shadowing never occurs. The fix is to create the list per
+instance inside `__init__`:
+
+```python
+class Wallet:
+    currency = "USD"
+
+    def __init__(self, owner):
+        self.owner = owner
+        self.history = []          # fresh list, created once per instance
+
+    def add(self, amount):
+        self.history.append(amount)
+
+
+a, b = Wallet("Ada"), Wallet("Bob")
+a.add(10)
+print(a.history, b.history)        # [10] []
+print(a.history is b.history)      # False
+```
+
+Rule of thumb: **class attributes for constants and defaults, instance attributes for
+state that can change.** If the value is mutable, it belongs in `__init__`.
+
+## Shadowing: the instance wins
+
+```python
+class Dog:
+    sound = "woof"
+
+    def __init__(self, name):
+        self.name = name
+
+
+rex = Dog("Rex")
+print(rex.sound)      # woof   (from the class)
+rex.sound = "grrr"    # creates an INSTANCE attribute that shadows the class one
+print(rex.sound)      # grrr
+print(Dog.sound)      # woof   (class attribute untouched)
+
+
+def noise():
+    print("still woof")
+
+
+del rex.sound         # removing the instance attribute reveals the class value again
+print(rex.sound)      # woof
+```
+
+`Dog.sound = "yip"` would change the value for every instance that has not shadowed it —
+the single most common source of "why did my other object change?" surprises.
+
+## Private-by-convention and name mangling
+
+```python
+class Base:
+    def __init__(self):
+        self.__secret = 42        # stored as _Base__secret
+
+    def reveal(self):
+        return self.__secret
+
+
+class Child(Base):
+    def peek(self):
+        try:
+            return self.__secret   # becomes self._Child__secret -> AttributeError
+        except AttributeError as err:
+            return f"blocked: {err}"
+
+
+b, c = Base(), Child()
+print(b.reveal())          # 42
+print(c.reveal())          # 42 — inherited method still sees its own mangled name
+print(c.peek())            # blocked: 'Child' object has no attribute '_Child__secret'
+print(b._Base__secret)     # 42 — mangling is a rename, not encryption
+```
+
+Python has no `private` keyword. A single underscore is a promise ("internal"), a double
+underscore triggers mangling so subclasses cannot collide with the parent's name
+(`B5` Ch. 15, PDF p. 361).
+
+## Validated writes with properties
+
+Direct attribute assignment cannot check anything. A property turns reads and writes into
+method calls without changing the calling syntax:
+
+```python
+class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius        # goes through the setter below
+
+    @property
+    def celsius(self):
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if not isinstance(value, (int, float)):
+            raise TypeError("celsius must be a number")
+        if value < -273.15:
+            raise ValueError("below absolute zero")
+        self._celsius = value
+
+
+t = Temperature(21.5)
+print(t.celsius)          # 21.5
+t.celsius = 30
+print(t.celsius)          # 30
+try:
+    t.celsius = -300
+except ValueError as err:
+    print("rejected:", err)
+```
+
+The `_celsius` attribute is the storage; `celsius` is the public interface. This is the
+idiomatic Python answer to "getters and setters": keep the attribute name, add behaviour
+only where validation is needed (`B2` Ch. 11 discusses properties in depth; `B4` recipe 8.6
+shows managed attributes).
+
+## Instances of what? `type` and `isinstance`
+
+```python
+class Animal:
+    pass
+
+
+class Dog(Animal):
+    pass
+
+
+d = Dog()
+print(type(d) is Dog)            # True — the exact class
+print(type(d) is Animal)         # False
+print(isinstance(d, Dog))        # True
+print(isinstance(d, Animal))     # True — walks the MRO
+print(Dog.__mro__)               # (<class 'Dog'>, <class 'Animal'>, <class 'object'>)
+```
+
+`type()` answers "what exactly is this?", `isinstance()` answers "can it be used as one of
+these?" — the second is the question you almost always want, and the one that keeps duck
+typing and subclassing working.
+
+## Counting instances with a class attribute
+
+```python
+class Ticket:
+    issued = 0
+
+    def __init__(self, seat):
+        self.seat = seat
+        type(self).issued += 1     # type(self), not Ticket: subclasses get their own count
+
+    @classmethod
+    def report(cls):
+        return f"{cls.__name__}: {cls.issued} issued"
+
+
+a = Ticket("A1")
+b = Ticket("A2")
+print(Ticket.report())     # Ticket: 2 issued
+print(a.issued, b.issued)  # 2 2 — class attribute read through instances
+```
+
+Writing `type(self).issued += 1` (or `self.__class__.issued`) instead of hard-coding the
+class name keeps subclasses correct — `B9` Ch. 29 and `B5` Ch. 15 both use this pattern.
+
+## Lab 9.1 — Model an account with class state and a property
+
+<CodeLab
+  id="lab-9-1-classes"
+  title="Classes, instances, class attributes and properties"
+  starterCode={`class Account:
+    total_accounts = 0
+
+    def __init__(self, owner, balance=0.0):
+        self.owner = owner
+        self.balance = balance
+        self.movements = []
+        type(self).total_accounts += 1
+
+    @property
+    def balance(self):
+        return self._balance
+
+    @balance.setter
+    def balance(self, value):
+        if value < 0:
+            raise ValueError("balance cannot be negative")
+        self._balance = float(value)
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("deposit must be positive")
+        self.balance = self.balance + amount
+        self.movements.append(("in", amount))
+        return self.balance
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise ValueError("insufficient funds")
+        self.balance = self.balance - amount
+        self.movements.append(("out", amount))
+        return self.balance
+
+ada = Account("Ada", 100)
+bob = Account("Bob")
+ada.deposit(50)
+ada.withdraw(30)
+print(ada.owner, ada.balance)
+print(bob.owner, bob.balance)
+print("movements:", ada.movements)
+print("accounts:", Account.total_accounts)
+print("own state only:", "movements" in bob.__dict__)`}
+/>
+
+## Debugging challenge
+
+The class below is meant to keep one shopping list per customer, but every customer sees
+the same items. Predict the output, then explain why `add()` alone is not enough.
+
+```python
+# expected-error — AttributeError: 'Cart' object has no attribute 'items'
+class Cart:
+    items = []
+
+    def __init__(self, customer):
+        self.customer = customer
+
+    def add(self, item):
+        self.items.append(item)
+
+
+a = Cart("Ada")
+b = Cart("Bob")
+a.add("pen")
+print("Bob's cart:", b.items)          # ['pen']  <- shared!
+print("same list?", a.items is b.items)  # True
+del Cart.items                          # now nothing defines items at all
+print(a.items)
+```
+
+Two lessons in one snippet: `append` never assigns, so no per-instance attribute is created;
+and once the class attribute is gone, the instances genuinely have no `items`.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: __init__() should return None` | You wrote `return self` or similar in `__init__` | Constructors return `None`; the class call returns the object |
+| Two objects share one list/dict | Mutable value created in the class body | Create it inside `__init__` |
+| `AttributeError: 'X' object has no attribute 'y'` | Attribute set only on *some* instances, or named differently | Set all attributes in `__init__` |
+| `TypeError: method() takes 0 positional arguments but 1 was given` | Forgot `self` in the method signature | `def method(self, ...)` |
+| Setting `self.x` works but `X.x` still shows the old value | You shadowed the class attribute | Use `type(self).x = …` to change shared state |
+| `isinstance` check fails unexpectedly | You used `type(obj) is X` and the object is a subclass | Use `isinstance(obj, X)` |
+
+## Sources & verification notes
+
+* Class/instance basics, `__init__` as constructor hook, dunder methods as operator
+  overloading: `B9` Ch. 26, PDF p. 843.
+* Class attributes shared, instance attributes shadowing, methods as functions:
+  `B9` Ch. 28, PDF p. 914.
+* Instance/class/superclass namespaces and name mangling with a runnable listing:
+  `B5` Ch. 15, PDF p. 361 (Listing 15.3).
+* First-class walkthrough of `__init__`, `self`, and a method reading `self.<attr>`:
+  `B1` Ch. 9, PDF pp. 200–206.
+* Every code block on this page is executed by `scripts/verify-lessons.py` against CPython
+  3.11; the browser lab runs Pyodide (CPython 3.13). Class semantics are identical in both.
