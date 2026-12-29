@@ -1,81 +1,356 @@
-# Custom exceptions, validation, and defensive design
+# Custom exceptions, validation, and the `raise`/`assert` boundary
 
-When your own functions encounter invalid state or bad inputs, raising a
-clear, descriptive exception is far safer than returning a magic number like
-`-1` or `None` that callers might forget to check.
+A custom exception is a **class**, and that is the whole trick: `class NetworkError(Exception):
+pass` gives you a name your callers can catch precisely, a place to hang data, and a hierarchy
+that documents the failure modes of your module (`B4` Recipe 14.8 "Creating Custom Exceptions",
+PDF pp. 596–598; `B9` Ch. 33/34 "User-Defined Exceptions", PDF pp. 1138–1190; `B5` Ch. 14,
+PDF pp. 313–338; `B3` Item 87 on `assert`).
 
 <BigIdea>
-  Validate inputs at **system boundaries** (user input, files, APIs). **Fail
-  fast** with an informative exception rather than letting corrupt data drift
-  deep into your program.
+Raise a **specific** exception for each failure mode; catch the **narrowest** class you can
+handle; never catch what you cannot handle. `assert` is for programmer errors and internal
+invariants — not for validating user input, because `python -O` deletes assertions.
 </BigIdea>
 
-## Raising exceptions and chaining (`raise ... from ...`)
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Custom exceptions are plain classes inheriting from `Exception` (or a more specific built-in) | `B4` Recipe 14.8, PDF p. 596 | No special machinery |
+| A locally defined base exception plus subclasses gives callers a single catch point: `class NetworkError(Exception)`, then `HostnameError`, `TimeoutError`, `ProtocolError` under it | `B4` Recipe 14.8, PDF p. 596 | `except NetworkError` catches the family |
+| Custom exceptions should almost always inherit from the built-in `Exception` class, not from `BaseException` | `B4` Recipe 14.8, PDF p. 596 | `BaseException` is for system-exit signals |
+| You can `raise` any exception class by name (`raise IndexError`) and it behaves exactly like an interpreter-raised one | `B9` Ch. 33, PDF p. 1138 | Raising is explicit, not magic |
+| An uncaught user-triggered exception propagates to the top-level handler and terminates the program with a traceback | `B9` Ch. 33, PDF p. 1138 | "Raise" is how a function refuses |
+| `assert` is a conditional raise meant mostly for debugging during development | `B9` Ch. 33, PDF p. 1138 | Not an input-validation tool |
+| If you must catch broadly, preserve diagnostics or re-raise so the cause is not lost | `B4` Recipe 14.7 discussion, PDF p. 596 | Broad catches destroy evidence |
+
+## A hierarchy you can actually catch
 
 ```python
-def set_age(age):
-    if not isinstance(age, int) or isinstance(age, bool):
-        raise TypeError(f"age must be an int, got {type(age).__name__}")
-    if age < 0 or age > 150:
-        raise ValueError(f"age must be 0..150, got {age}")
-    return age
+class AppError(Exception):
+    """Base class for every error this module raises."""
 
-print(set_age(25))
-```
 
-Notice the `isinstance(age, bool)` guard — remembering from Module 02 that
-`bool` is a subclass of `int`!
+class ValidationError(AppError):
+    def __init__(self, field, value, reason):
+        super().__init__(f"{field}={value!r}: {reason}")
+        self.field = field
+        self.value = value
+        self.reason = reason
 
-## Custom domain exceptions
 
-Inheriting from `Exception` creates meaningful error types callers can
-catch precisely:
-
-```python
-class InsufficientFundsError(Exception):
-    """Raised when a withdrawal exceeds the available balance."""
-
-def withdraw(balance, amount):
-    if amount <= 0:
-        raise ValueError("Withdrawal amount must be positive")
-    if amount > balance:
-        raise InsufficientFundsError(
-            f"Requested {amount}, but balance is only {balance}"
-        )
-    return balance - amount
-
-print(withdraw(100, 40))
-```
-
-## Lab 6.2 — Validate inputs and raise custom exceptions
-
-<CodeLab
-  id="lab-6-2-validation"
-  title="Input validation and custom domain exceptions"
-  starterCode={`class InvalidScoreError(ValueError):
+class NotFoundError(AppError):
     pass
 
-def grade_score(score):
-    if not (0 <= score <= 100):
-        raise InvalidScoreError(f"Score out of range: {score}")
-    if score >= 90:
-        return "A"
-    if score >= 80:
-        return "B"
-    return "C"
 
-for s in [95, 82, 120]:
+class NetworkError(AppError):
+    pass
+
+
+class TimeoutError_(NetworkError):      # 'TimeoutError' is a builtin: do not shadow it
+    pass
+
+
+try:
+    raise ValidationError("age", -1, "must be non-negative")
+except ValidationError as err:
+    print("message:", err)
+    print("field:", err.field, "| value:", err.value, "| reason:", err.reason)
+
+for exc in (NotFoundError("gone"), TimeoutError_("slow")):
     try:
-        print(s, "->", grade_score(s))
-    except InvalidScoreError as err:
-        print("Rejected:", err)`}
+        raise exc
+    except NetworkError as err:
+        print("network family:", type(err).__name__, err)
+    except AppError as err:
+        print("app family:", type(err).__name__, err)
+```
+
+Two design choices are visible: the base class gives callers one thing to catch, and
+`ValidationError.__init__` stores structured fields so the handler does not have to parse
+English out of a message.
+
+```python
+import builtins
+
+
+class ValidationError(Exception):
+    pass
+
+
+print("Exception subclass?", issubclass(ValidationError, Exception))
+print("BaseException subclass is a bad idea:", issubclass(SystemExit, BaseException))
+print("builtin TimeoutError still intact:", builtins.TimeoutError.__name__)
+```
+
+`SystemExit`, `KeyboardInterrupt` and `GeneratorExit` inherit from `BaseException` precisely so
+that `except Exception:` does not swallow Ctrl-C. Inherit from `Exception` and your errors stay
+in the catchable family.
+
+## Validation: one place, one message, one type
+
+```python
+class ValidationError(Exception):
+    def __init__(self, field, value, reason):
+        super().__init__(f"{field}={value!r}: {reason}")
+        self.field = field
+        self.value = value
+        self.reason = reason
+
+
+def make_user(name, age, email):
+    if not isinstance(name, str) or not name.strip():
+        raise ValidationError("name", name, "must be a non-empty string")
+    if not isinstance(age, int) or isinstance(age, bool) or not 0 < age < 150:
+        raise ValidationError("age", age, "must be an integer in 1..149")
+    if "@" not in email:
+        raise ValidationError("email", email, "must contain '@'")
+    return {"name": name.strip(), "age": age, "email": email}
+
+
+print(make_user("Ada", 36, "ada@example.com"))
+for args in (("", 36, "a@b"), ("Ada", -1, "a@b"), ("Ada", 36, "nope")):
+    try:
+        make_user(*args)
+    except ValidationError as err:
+        print("rejected:", err)
+```
+
+`isinstance(age, bool)` is not paranoia: `True` is an `int` in Python, so `age=True` would pass
+a naive `isinstance(age, int)` check.
+
+```python
+# Validate once at the boundary, then trust the data
+class ValidationError(Exception):
+    def __init__(self, field, value, reason):
+        super().__init__(f"{field}={value!r}: {reason}")
+        self.field = field
+
+
+def make_user(name, age, email):
+    if not isinstance(name, str) or not name.strip():
+        raise ValidationError("name", name, "must be a non-empty string")
+    if not isinstance(age, int) or isinstance(age, bool) or not 0 < age < 150:
+        raise ValidationError("age", age, "must be an integer in 1..149")
+    if "@" not in email:
+        raise ValidationError("email", email, "must contain '@'")
+    return {"name": name.strip(), "age": age, "email": email}
+
+
+def process(users):
+    for u in users:
+        # inside the core, no re-validation: the boundary already guaranteed the shape
+        print(f"{u['name']} ({u['age']})")
+
+
+process([make_user("Ada", 36, "ada@example.com")])
+```
+
+The pattern the books converge on: **parse, don't validate repeatedly**. Convert raw input into
+a trusted object once, raise on failure, and let the rest of the program assume the invariant.
+
+## Wrapping lower-level exceptions
+
+```python
+import json
+
+
+class AppError(Exception):
+    """Base class for this module's errors."""
+
+
+class ConfigError(AppError):
+    pass
+
+
+def load_config(text):
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as err:
+        raise ConfigError(f"config is not valid JSON at position {err.pos}") from err
+    if not isinstance(data, dict):
+        raise ConfigError(f"config must be an object, got {type(data).__name__}")
+    return data
+
+
+for raw in ('{"a": 1}', "{oops", "[1, 2]"):
+    try:
+        print("loaded:", load_config(raw))
+    except ConfigError as err:
+        print("ConfigError:", err, "| cause:", type(err.__cause__).__name__ if err.__cause__ else None)
+```
+
+`raise ... from err` keeps the original cause while giving your callers a single, meaningful
+class to catch. This is exactly `B4` Recipe 14.8's "wrap lower-level exceptions with custom ones
+that have more meaning in the context of your application".
+
+## `assert` is not validation
+
+```python
+def withdraw(balance, amount):
+    assert amount > 0, "amount must be positive"     # disappears under python -O
+    return balance - amount
+
+
+print(withdraw(50, 5))
+try:
+    withdraw(50, -5)
+except AssertionError as err:
+    print("AssertionError:", err)
+```
+
+Run the same code with `python -O` and the guard vanishes, leaving a silent negative
+withdrawal. Assertions document *internal invariants* ("this should never happen if the code is
+correct"); they are not a user-facing contract.
+
+```python
+def mean(values):
+    assert len(values) > 0, "mean() requires at least one value"
+    return sum(values) / len(values)
+
+
+print(mean([1, 2, 3]))
+try:
+    mean([])
+except AssertionError as err:
+    print("invariant violated:", err)
+```
+
+## Exception design checklist
+
+```python
+class AppError(Exception):
+    """Base class for this module's errors."""
+
+
+class ParseError(AppError):
+    """Raised when a record cannot be parsed. Carries the offending line number."""
+
+    def __init__(self, line_no, text, reason="unparseable"):
+        super().__init__(f"line {line_no}: {reason}: {text!r}")
+        self.line_no = line_no
+        self.text = text
+        self.reason = reason
+
+    def line(self):
+        return self.line_no
+
+
+try:
+    raise ParseError(3, "bad,row")
+except AppError as err:
+    print(type(err).__name__, "|", err)
+    print("structured:", err.line_no, err.text, err.reason)
+    print("still a normal exception:", isinstance(err, Exception))
+```
+
+Checklist from the sources: (1) inherit from `Exception` or a local base; (2) name the failure
+mode, not the layer; (3) put machine-readable data on attributes; (4) write the message for a
+human reading a log; (5) chain with `from` when wrapping.
+
+## Lab 6.2 — A validatable record with a family of errors
+
+<CodeLab
+  id="lab-6-2-custom-exceptions"
+  title="Custom exceptions, wrapping, assert vs raise"
+  starterCode={`class AppError(Exception):
+    pass
+
+class ValidationError(AppError):
+    def __init__(self, field, value, reason):
+        super().__init__(f"{field}={value!r}: {reason}")
+        self.field = field
+        self.value = value
+        self.reason = reason
+
+def make_user(name, age):
+    if not isinstance(name, str) or not name.strip():
+        raise ValidationError("name", name, "must be a non-empty string")
+    if not isinstance(age, int) or isinstance(age, bool) or not 0 < age < 150:
+        raise ValidationError("age", age, "must be 1..149")
+    return {"name": name.strip(), "age": age}
+
+print(make_user(" Ada ", 36))
+for bad in (("", 30), ("Bob", 0), ("Cy", True)):
+    try:
+        make_user(*bad)
+    except AppError as err:
+        print("rejected:", err, "| field:", getattr(err, "field", None))
+
+import json
+class ConfigError(AppError):
+    pass
+
+def load(text):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as err:
+        raise ConfigError("invalid JSON") from err
+
+try:
+    load("{oops")
+except ConfigError as err:
+    print("wrapped:", err, "| cause:", type(err.__cause__).__name__)
+
+def mean(values):
+    assert values, "mean() requires values"
+    return sum(values) / len(values)
+
+print(mean([1, 2, 3]))
+try:
+    mean([])
+except AssertionError as err:
+    print("assert:", err)
+
+print("family:", [c.__name__ for c in ValidationError.__mro__])`}
 />
+
+## Debugging challenge
+
+The handler below is supposed to catch only your validation errors, but it also swallows a
+typo. Predict the output, then fix the class hierarchy.
+
+```python
+# expected-error — NameError: name 'make_usr' is not defined
+class AppError(Exception):
+    pass
+
+
+def make_user(name):
+    if not name:
+        raise AppError("name required")
+    return {"name": name}
+
+
+try:
+    print(make_usr("Ada"))      # typo: NameError, not an AppError
+except AppError:
+    print("caught by the app handler")
+```
+
+`NameError` is not an `AppError`, so this specific handler does *not* catch it — the typo
+surfaces, which is the correct behaviour. The bug appears only if the handler is widened to
+`except Exception:`, at which point the typo is silently swallowed and the function "works" for
+the wrong reason. Narrow handlers are what keep typos visible.
 
 ## Common mistakes
 
-- Returning `False` or `-1` on error instead of raising an exception.
-- Raising bare `Exception("error")` with no context about *what* failed or *what value* caused it.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `except AppError` never triggers | Wrong base class, or a builtin raised instead | Inherit deliberately; wrap at the boundary |
+| Ctrl-C no longer stops the program | `except BaseException` / bare `except` | `except Exception` |
+| Assertions vanish in production | Ran with `-O` | Use `raise ValueError` for input checks |
+| Callers must parse error text | Data only in the message string | Store attributes on the exception |
+| Lost original error | `raise New(...)` without `from` | `raise New(...) from err` |
+| `TimeoutError` shadows a builtin | Named a class after a builtin | Prefix/suffix (`TimeoutError_`, `GatewayTimeout`) |
+| Deep inheritance with no catchers | Ten subclasses nobody catches | One base + few leaves |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.14, `B3` Ch.8, `B7` Ch.8, and Python 3.13 Tutorial §8.5–8.6 (`[LG]`).
+* Custom exception creation, local base class, inheritance from `Exception`, lowering-level
+  wrapping: `B4` Recipe 14.8, PDF pp. 596–598.
+* `raise` of built-ins and user-triggered propagation, `assert` as conditional raise:
+  `B9` Ch. 33, PDF p. 1138; built-in class hierarchy: `B9` Ch. 34, PDF p. 1183.
+* Exceptions as a general mechanism in application code: `B5` Ch. 14, PDF p. 313.
+* Verified by `scripts/verify-lessons.py` on CPython 3.11.2 (no `-O`), so assertions here do
+  run; the lesson states explicitly what happens under `-O`.

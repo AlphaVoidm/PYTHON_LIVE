@@ -1,90 +1,359 @@
-# Exceptions and `try`/`except`/`else`/`finally`
+# Exceptions: `try`/`except`/`else`/`finally` and what each clause is for
 
-Errors are not signs of failure — they are Python's structured way of
-reporting that a precondition or operation could not complete. Learning to
-handle exceptions deliberately separates fragile scripts from reliable
-production software.
+An exception is not an error message — it is **control flow**: a raised object that unwinds the
+stack until something catches it. Python has four clauses for that unwinding, and each answers
+a different question: `except` (what if it fails), `else` (what if it succeeds), `finally` (what
+always runs), and the bare `raise` (re-raise what I just caught)
+(`B9` Ch. 33 "Exception Coding Details" and Ch. 34 "Exception Objects", PDF pp. 1140–1210;
+`B5` Ch. 14 "Exceptions", PDF pp. 313–338; `B3` Item 80 on `else`; `B4` Ch. 14, PDF
+pp. 583–614).
 
 <BigIdea>
-  Catch only the **specific exception types** you actually know how to handle.
-  Never write bare `except:` or swallow errors silently with `pass`.
+`try` marks the code you are *guarding*, `except` matches by class (subclasses included),
+`else` runs only when nothing was raised, `finally` runs no matter what. Putting too much inside
+`try` is the most common bug: the handler then catches exceptions from code you never meant to
+guard.
 </BigIdea>
 
-## The exception hierarchy
+## Verified insights from the ten books
 
-Every built-in runtime error inherits from `Exception` (which inherits from
-`BaseException`). System-exiting signals like `KeyboardInterrupt` and
-`SystemExit` inherit directly from `BaseException` — another reason never
-to catch `BaseException` or bare `except:`.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `except` clauses are focused handlers: they catch only exceptions raised while the `try` block runs — but that block can call arbitrarily deep code | `B9` Ch. 33, PDF p. 1147 | "Catch too much" is a design decision, not an accident |
+| An empty `except:` matches all (or all remaining) exceptions | `B9` Ch. 33, PDF p. 1147 | Almost always wrong in library code |
+| Exceptions are matched to handlers by **superclass relationships** | `B9` Ch. 33, PDF p. 1147 | `except Exception` catches nearly everything, in order |
+| `else` exists so you can tell "no exception happened" without a flag; moving that code into `try` would guard it too | `B9` Ch. 33, PDF p. 1150 | The precise reason `else` is not cosmetic |
+| In 3.x the `except … as V` name is **deleted** at the end of the block (in 2.x it lingered) | `B9` Ch. 33, PDF p. 1150 | Why `err` is unbound afterwards |
+| `finally` runs on both paths; after an exception it runs, then the exception **propagates** — execution does not resume below the `try` | `B9` Ch. 33, PDF p. 1153 | Cleanup without swallowing |
+| Exceptions handle unusual circumstances generally, not just errors; user-defined exceptions are first class | `B5` Ch. 14, PDF p. 313 | Exceptions are an API, not a patch |
 
-Common everyday exceptions:
-- `ValueError`: right type, invalid value (`int("abc")`)
-- `TypeError`: wrong type (`"a" + 1`)
-- `KeyError` / `IndexError`: missing dict key or out-of-range index
-- `ZeroDivisionError`: division or modulo by zero
-- `FileNotFoundError`: missing file path
-
-## Full `try` / `except` / `else` / `finally` anatomy
-
-Each clause has one exact job:
+## The four clauses
 
 ```python
-def parse_ratio(num_text, den_text):
+def parse_pair(text):
     try:
-        ratio = int(num_text) / int(den_text)
-    except ValueError:
-        return "Invalid integer input"
-    except ZeroDivisionError:
-        return "Denominator cannot be zero"
+        a, b = text.split(",")          # guarded: may raise ValueError
+        total = int(a) + int(b)         # guarded too — that is the choice being made
+    except ValueError as err:
+        return f"bad input: {err}"
     else:
-        return f"Ratio = {ratio:.2f}"
+        return f"ok: {total}"
     finally:
-        pass  # Cleanup always runs (files, locks, connections)
+        print("(attempted)", repr(text))
 
-print(parse_ratio("10", "4"))
-print(parse_ratio("10", "0"))
-print(parse_ratio("ten", "2"))
+
+print(parse_pair("1,2"))
+print(parse_pair("1,x"))
+print(parse_pair("1"))
 ```
 
-**Why put the success code in `else`?** Only the line(s) that can actually
-raise the expected error sit inside `try`. That prevents accidentally
-catching an unrelated bug from later code.
+Trace the four runs and the clauses become obvious: success → `try` then `else` then `finally`;
+failure → `try` up to the raise, then `except`, then `finally`.
 
-## EAFP vs LBYL
+```python
+# Raise your own, catch your own
+def withdraw(balance, amount):
+    if amount <= 0:
+        raise ValueError("amount must be positive")
+    if amount > balance:
+        raise ValueError(f"insufficient funds: {amount} > {balance}")
+    return balance - amount
 
-- **LBYL (Look Before You Leap):** check preconditions first (`if key in d:`).
-- **EAFP (Easier to Ask for Forgiveness than Permission):** try the operation
-  and catch the exception (`try: return d[key] except KeyError: ...`).
 
-Python favors **EAFP** when the happy path is common and checks would be
-verbose or racy (like checking if a file exists before opening it).
+for amount in (5, 0, 100):
+    try:
+        print("new balance:", withdraw(50, amount))
+    except ValueError as err:
+        print("rejected:", err)
+```
 
-## Lab 6.1 — Handle specific exceptions cleanly
+## Catch precisely, not broadly
+
+```python
+def load(text):
+    try:
+        return int(text)
+    except ValueError:              # only conversion failures
+        return None
+
+
+def load_bad(text):
+    try:
+        return int(text)
+    except Exception:               # catches everything, including bugs you want to see
+        return None
+
+
+print(load("12"), load("x"), load(None) if False else "skipped")
+try:
+    print(load_bad(None))
+except Exception as err:
+    print("the broad handler could not help here either:", type(err).__name__)
+```
+
+`except Exception` in a narrow helper hides `TypeError`, `AttributeError` and every typo —
+including the bug you are trying to find.
+
+```python
+# Order matters: the first matching class wins
+class AppError(Exception):
+    pass
+
+
+class ConfigError(AppError):
+    pass
+
+
+for exc in (ConfigError("no config"), AppError("generic"), ValueError("x")):
+    try:
+        raise exc
+    except ConfigError as err:
+        print("config:", err)
+    except AppError as err:
+        print("app:", err)
+    except Exception as err:
+        print("other:", type(err).__name__)
+```
+
+Reversing the first two handlers would make the `ConfigError` branch unreachable — which is why
+"most specific first" is a rule, not a style preference.
+
+## `else` is not decoration
+
+```python
+def reciprocal(values):
+    results = []
+    for v in values:
+        try:
+            r = 1 / v
+        except ZeroDivisionError:
+            results.append(None)
+        else:
+            results.append(r)      # only when no exception occurred
+    return results
+
+
+print(reciprocal([2, 0, 4]))
+```
+
+The `else` block runs *outside* the guarded region, so an exception raised inside it is not
+caught by the `except` above. That is the whole point: `try` should contain the minimum code
+that can fail.
+
+## `finally`: cleanup that cannot be skipped
+
+```python
+def read_head(path, n=2):
+    handle = None
+    try:
+        handle = open(path, "w+")
+        handle.write("a\nb\nc\n")
+        handle.seek(0)
+        return [next(handle).strip() for _ in range(n)]
+    finally:
+        if handle is not None:
+            handle.close()
+        print("(closed)", handle.closed if handle else "no handle")
+
+
+import os
+
+path = os.path.join("/tmp", "demo_read_head.txt")
+print(read_head(path))
+```
+
+```python
+def return_from_try():
+    try:
+        return "from try"
+    finally:
+        print("finally still runs before the value is returned")
+
+
+print(return_from_try())
+
+
+def return_from_finally():
+    try:
+        raise ValueError("boom")
+    finally:
+        return "from finally"     # WARNING: swallows the exception
+
+
+print(return_from_finally())
+```
+
+`return` inside `finally` discards the in-flight exception. It is legal, and almost always a bug
+— `B9` p. 1153's rule is that `finally` runs and the exception continues to propagate; a
+`return` breaks that rule deliberately.
+
+## Re-raising and chaining
+
+```python
+def convert(value):
+    try:
+        return int(value)
+    except ValueError as err:
+        raise TypeError(f"expected an integer-ish string, got {value!r}") from err
+
+
+try:
+    convert("abc")
+except TypeError as err:
+    print("new type:", err)
+    print("cause kept:", type(err.__cause__).__name__, err.__cause__)
+```
+
+`raise ... from err` sets `__cause__`, so the traceback shows both the new message and the
+original — the "during handling of the above exception" chain. Without `from`, Python still
+attaches `__context__` implicitly; `from err` makes the relationship explicit and intentional.
+
+```python
+def bare_reraise():
+    try:
+        1 / 0
+    except ZeroDivisionError:
+        print("logging, then re-raising")
+        raise            # same exception, same traceback
+
+
+try:
+    bare_reraise()
+except ZeroDivisionError as err:
+    print("propagated:", err)
+```
+
+`raise` with no argument re-raises the current exception preserving its traceback; `raise err`
+raises it again from *here*, adding a frame.
+
+## When not to use exceptions
+
+```python
+# Fine: genuinely exceptional
+def parse_age(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+# Better without exceptions: a normal control-flow question
+data = {"a": 1}
+value = data.get("b", 0)          # not: try: data["b"] except KeyError
+print(value)
+
+# Better again: validate once, then proceed
+def load_config(cfg):
+    required = {"host", "port"}
+    missing = required - cfg.keys()
+    if missing:
+        raise ValueError(f"missing keys: {sorted(missing)}")
+    return cfg["host"], cfg["port"]
+
+
+print(load_config({"host": "h", "port": 80}))
+try:
+    load_config({"host": "h"})
+except ValueError as err:
+    print(err)
+```
+
+Rule of thumb from the books: exceptions are for **exceptional** conditions, `if` is for
+expected branches. If the "error" path is the common path (a missing dict key you check every
+time), use `get`/`in`.
+
+## Lab 6.1 — Guard narrowly, clean up always
 
 <CodeLab
   id="lab-6-1-exceptions"
-  title="try/except/else/finally and exception chaining"
-  starterCode={`def safe_divide(a, b):
+  title="try/except/else/finally, precise handlers, chaining"
+  starterCode={`def parse_pair(text):
     try:
-        result = a / b
-    except TypeError:
-        return "Operands must be numbers"
-    except ZeroDivisionError:
-        return "Cannot divide by zero"
+        left, right = text.split(",")
+    except ValueError:
+        return "expected exactly one comma"
     else:
-        return result
+        try:
+            return int(left) + int(right)
+        except ValueError as err:
+            return f"not integers: {err}"
+        finally:
+            print("inner cleanup for", text)
 
-for pair in [(10, 2), (10, 0), ("10", 2)]:
-    print(pair, "->", safe_divide(*pair))`}
+for sample in ("1,2", "1", "1,x"):
+    print(sample, "->", parse_pair(sample))
+
+class AppError(Exception):
+    pass
+
+class ConfigError(AppError):
+    pass
+
+def load(conf):
+    if "port" not in conf:
+        raise ConfigError("missing port")
+    return conf["port"]
+
+for conf in ({"port": 80}, {}):
+    try:
+        print("port:", load(conf))
+    except ConfigError as err:
+        print("config error:", err)
+
+def convert(value):
+    try:
+        return int(value)
+    except ValueError as err:
+        raise TypeError(f"bad value {value!r}") from err
+
+try:
+    convert("abc")
+except TypeError as err:
+    print("chained:", err, "| cause:", type(err.__cause__).__name__)
+
+print("get never raises:", {"a": 1}.get("b", 0))`}
 />
+
+## Debugging challenge
+
+This function is meant to fall back to a default when parsing fails, but it hides a typo for
+weeks. Predict the output.
+
+```python
+# expected-error — NameError: name 'parse' is not defined
+def read_number(text, default=0):
+    try:
+        return int(text)
+    except:                      # bare except catches EVERYTHING
+        return default
+
+
+print(read_number("12"))
+print(read_number("abc"))
+print(read_number("abc", parse))     # NameError is swallowed too -> returns default
+```
+
+The bare `except:` catches `NameError`, so a misspelled name silently degrades to the default.
+Replacing it with `except ValueError:` makes the `NameError` surface immediately — the failure
+becomes loud at the exact line that is wrong.
 
 ## Common mistakes
 
-- Bare `except:` swallowing `KeyboardInterrupt` and real bugs.
-- Wrapping 50 lines in one giant `try:` block.
-- Using `except Exception: pass` to hide failures instead of logging or re-raising.
+| Symptom | Cause | Fix |
+|---|---|---|
+| A bug is invisible until much later | Bare `except:` / `except Exception` around too much | Catch the narrowest class, keep `try` small |
+| `UnboundLocalError` on `err` after the block | 3.x deletes the `except … as` name | Copy what you need before the block ends |
+| Cleanup skipped | No `finally`/`with` | `finally` or a context manager |
+| Exception disappears | `return` inside `finally` | Never return from `finally` |
+| Handler never fires | A broader `except` earlier in the chain already matched | Order most-specific first |
+| Error message loses the cause | `raise NewError(...)` without `from` | `raise NewError(...) from err` |
+| `try` around 30 lines | Guard scope too wide | Guard only the statement that can fail |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.14, `B7` Ch.8/11, `B3` Ch.8, and Python 3.13 Tutorial §8 (`[LG]`).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Item 65 (`try/except/else/finally`, PDF p.322) & Item 87 (root exceptions, PDF p.431) · `B4` Ch.14 (*Testing, Debugging, and Exceptions*, PDF p.583) · `B8` Ch.7 (*Trivia Challenge*, PDF p.214) · `B9` Part VII (global PDF p.1131).
+* Clause-by-clause semantics, superclass matching, empty `except`, the `else` motivation, the
+  3.x deletion of `except … as` names, `finally` + propagation: `B9` Ch. 33, PDF pp. 1147–1153.
+* Exceptions as a language feature, user-defined exceptions: `B5` Ch. 14, PDF p. 313.
+* Testing/debugging exception behaviour: `B4` Ch. 14, PDF pp. 583–614.
+* Verified by `scripts/verify-lessons.py` on CPython 3.11.2; `raise ... from` (3.0+) and
+  `finally` semantics are identical in 3.13/Pyodide.

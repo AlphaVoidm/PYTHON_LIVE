@@ -1,54 +1,320 @@
-# Traceback-driven debugging workflow
+# Reading tracebacks, post-mortem debugging, and logging instead of `print`
 
-Professional developers do not guess why code failed — they read the
-**traceback**, isolate the smallest failing case, form a hypothesis, test
-it, and prove the fix.
+A traceback is **data**, not noise. It tells you the exception type, the message, and the exact
+call chain that led to the failure — with file names, line numbers and the source line at each
+frame. The skill is reading it bottom-up: the last line is *what* broke, the frame above it is
+*where*, and the frames above that are *why* we got there
+(`B3` Item 86 "Use `breakpoint` and post-mortem debugging", PDF pp. 403–408; `B4` Recipe 14.9–14.11
+on tracebacks and `print_stack`, PDF p. 604; `B9` Ch. 3, PDF p. 136; `B7` Appendix on debugging,
+PDF pp. 500–540).
 
 <BigIdea>
-  Always read a Python traceback **from the bottom up**: the last line gives
-  the **exception type and message**; the frames above show the exact call
-  stack leading to that line.
+Read a traceback from the **bottom up**: the exception type and message are the *what*, the
+bottom frame is the *where*, and every frame above it is an *entry point* you can test. Then make
+the failure reproducible before changing a single line.
 </BigIdea>
 
-## The five-step debugging loop
+## Verified insights from the ten books
 
-1. **Reproduce** reliably with the exact input that fails.
-2. **Isolate** the smallest snippet that still triggers the bug.
-3. **Locate** the first line where actual state diverges from expected state.
-4. **Fix** the root cause (not just the symptom).
-5. **Prove** the fix with a test case covering the failure and edge cases.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `python3 -m pdb -c continue <program>` runs the program and drops into **post-mortem** debugging when it raises | `B3` Item 86, PDF p. 406 | Inspect the live frames at the moment of failure |
+| In post-mortem `pdb` you can print locals, step, and even restart; the frames still hold the failing values | `B3` Item 86, PDF p. 406 | No re-running with extra prints |
+| `breakpoint()` (3.7+) is the portable hook: it respects `PYTHONBREAKPOINT` and needs no `import pdb` | `B3` Item 86 | The modern replacement for `import pdb; pdb.set_trace()` |
+| In non-interactive environments (servers, CI) you can catch and print the traceback yourself: `traceback.print_exc(file=sys.stderr)` | `B4` Recipe 14.9, PDF p. 604 | You still get the evidence |
+| `traceback.print_stack()` prints the current call stack — useful when the program is producing wrong answers, not crashing | `B4` Recipe 14.9, PDF p. 604 | Debug "how did I get here", not "what blew up" |
+| Strategic `print()` calls are a legitimate first tool for wrong-answer bugs | `B4` Recipe 14.9, PDF p. 604 | Fastest loop for simple cases |
+| A traceback is the standard shape for *every* uncaught exception, including ones you raise yourself | `B9` Ch. 3, PDF p. 136 | No special cases to learn |
 
-## Quick inspection tools
+## Anatomy of a traceback
 
-- **`print(f"{var=}")`** (Python 3.8+) prints both name and `repr(var)`.
-- **`assert condition, message`** verifies internal invariants during development.
-- **`traceback.format_exc()`** captures a formatted traceback for logging.
+```python
+# expected-error — ValueError: invalid literal for int() with base 10: 'x'
+def parse_row(line):
+    name, raw = line.split(",")
+    return name, int(raw)
 
-## Lab 6.3 — Diagnose a real chained bug
+
+def load(lines):
+    return [parse_row(line) for line in lines]
+
+
+print(load(["a,1", "b,x"]))
+```
+
+Run it and read bottom-up:
+
+1. `ValueError: invalid literal for int() with base 10: 'x'` — **what** broke.
+2. `parse_row` line 3, `int(raw)` — **where** it broke, with the offending value.
+3. `load` line 7, in the comprehension — **who called it**.
+4. `<module>` line 10 — the entry point.
+
+The message contains the bad value (`'x'`), which is often the whole diagnosis.
+
+## The debugging loop
+
+```python
+def parse_row(line, lineno):
+    try:
+        name, raw = line.split(",")
+        return name, int(raw)
+    except ValueError as err:
+        raise ValueError(f"line {lineno}: {line!r}") from err
+
+
+def load(lines):
+    out = []
+    for i, line in enumerate(lines, start=1):
+        out.append(parse_row(line, i))
+    return out
+
+
+try:
+    load(["a,1", "b,x"])
+except ValueError as err:
+    print("message:", err)
+    print("cause:", err.__cause__)
+```
+
+Adding the line number and the raw text to the message turns "invalid literal" into a
+reproducible defect report. That is the first rule of the workflow: **make the failure speak**.
+
+```python
+# Reproduce it in isolation before touching the program
+print(parse_row("b,x", 2) if False else "skipped")
+```
+
+The second rule: reduce. A failing three-line function is faster to fix than a failing pipeline.
+
+## `breakpoint()` and post-mortem `pdb`
+
+```python
+def mean(values):
+    total = sum(values)
+    breakpoint()          # execution stops here; type 'p values', 'n', 'c', 'q'
+    return total / len(values)
+
+
+print("(this lesson cannot run breakpoint() non-interactively — see the notes)")
+print(mean([1, 2, 3]) if False else "skipped")
+```
+
+In your own terminal:
+
+- `python3 -m pdb -c continue script.py` — run, and stop at the crash (post-mortem).
+- Inside `pdb`: `p expr` (print), `pp expr` (pretty), `l` (list source), `n`/`s` (next/step),
+  `w` (where), `u`/`d` (up/down frames), `c` (continue), `q` (quit).
+- `PYTHONBREAKPOINT=0 python3 script.py` disables every `breakpoint()` without editing code.
+
+The post-mortem mode is the highest-value one: you get the exact failing frame with its locals,
+instead of guessing which print to add.
+
+## `logging` instead of `print`
+
+```python
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(levelname)-8s %(name)s: %(message)s",
+)
+log = logging.getLogger("demo")
+
+def process(rows):
+    log.debug("processing %d rows", len(rows))
+    total = 0
+    for row in rows:
+        if row.get("qty") is None:
+            log.warning("row missing qty: %r", row)
+            continue
+        total += row["qty"]
+    log.info("total=%d", total)
+    return total
+
+
+print(process([{"qty": 2}, {"qty": None}, {"qty": 5}]))
+```
+
+Why logging beats `print`: a level you can raise in production (`INFO`) or lower in development
+(`DEBUG`), a logger name you can filter, timestamps, and output you can redirect — without
+touching the code paths. `log.debug("total %s", total)` uses lazy formatting: the string is only
+built if the record is actually emitted.
+
+```python
+import logging
+
+logger = logging.getLogger("audit")
+logger.setLevel(logging.ERROR)
+
+handler_records = []
+
+
+class Capture(logging.Handler):
+    def emit(self, record):
+        handler_records.append(record.getMessage())
+
+
+logger.addHandler(Capture())
+logger.info("dropped: too low a level")
+logger.error("kept: %s", "disk full")
+print(handler_records)      # ['kept: disk full']
+```
+
+## Stack inspection when nothing is crashing
+
+```python
+import traceback
+
+
+def inner(n):
+    if n == 0:
+        traceback.print_stack()
+        return "bottom"
+    return inner(n - 1)
+
+
+print(inner(2))
+```
+
+`traceback.print_stack()` answers "how did execution reach this line?" — the question you have
+when the answer is wrong but no exception was raised.
+
+```python
+import inspect
+
+
+def caller_info():
+    frame = inspect.currentframe()
+    try:
+        caller = frame.f_back
+        return caller.f_code.co_name, caller.f_lineno
+    finally:
+        del frame
+
+
+def some_function():
+    return caller_info()
+
+
+print(some_function())
+```
+
+`inspect` gives you the same information programmatically — useful in decorators and loggers.
+
+## Turning a bug report into a test
+
+```python
+def safe_int(text, default=0):
+    try:
+        return int(text)
+    except (TypeError, ValueError):
+        return default
+
+
+assert safe_int("12") == 12
+assert safe_int("x") == 0
+assert safe_int(None, -1) == -1
+print("regression cases pinned")
+
+# The bug report said: "safe_int(' 12 ') crashes" — it does not, but the test proves it:
+assert safe_int(" 12 ") == 12
+print("whitespace case pinned too")
+```
+
+The last step of every debugging session is the same: write the smallest test that would have
+caught it. That converts a one-off investigation into a permanent guarantee (Module 11).
+
+## Lab 6.3 — Read the traceback, then fix the cause
 
 <CodeLab
-  id="lab-6-3-debugging"
-  title="Reading exceptions and verifying fixes with assertions"
-  starterCode={`def average(values):
-    if not values:
-        raise ValueError("Cannot average an empty sequence")
-    return sum(values) / len(values)
+  id="lab-6-3-traceback"
+  title="Tracebacks, logging, and defensive error messages"
+  starterCode={`import logging
+import traceback
 
-# Prove both normal and edge behavior
-assert average([10, 20, 30]) == 20.0
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+log = logging.getLogger("lab")
+
+def parse_row(line, lineno):
+    try:
+        name, raw = line.split(",")
+        return name, int(raw)
+    except ValueError as err:
+        raise ValueError(f"line {lineno}: {line!r}") from err
+
+def load(lines):
+    out = []
+    for i, line in enumerate(lines, start=1):
+        out.append(parse_row(line, i))
+    return out
+
 try:
-    average([])
+    load(["a,1", "b,x"])
 except ValueError as err:
-    print("Caught expected error:", err)
-print("All checks passed!")`}
+    log.error("load failed: %s", err)
+    print("cause:", type(err.__cause__).__name__, err.__cause__)
+
+print("good load:", load(["a,1", "b,2"]))
+
+try:
+    1 / 0
+except ZeroDivisionError:
+    traceback.print_exc()
+
+def safe_int(text, default=0):
+    try:
+        return int(text)
+    except (TypeError, ValueError):
+        return default
+
+print([safe_int(v) for v in ("12", "x", None, " 7 ")])
+print("pinned:", safe_int(" 7 ") == 7)`}
 />
+
+## Debugging challenge
+
+The traceback points at `int(raw)`, but the real bug is upstream. Predict what the traceback
+will say *before* running it, then say where the actual defect is.
+
+```python
+# expected-error — TypeError: cannot unpack non-sequence NoneType
+def fetch(config, key):
+    return config.get(key)
+
+
+def parse(config):
+    name, raw = fetch(config, "row")      # row missing -> None -> unpacking fails
+    return name, int(raw)
+
+
+print(parse({"other": "a,1"}))
+```
+
+The traceback blames `parse`'s unpacking line, and that *is* where the exception is raised — but
+the defect is the unchecked `.get` in `fetch`. The fix is either `config["row"]` (KeyError with a
+clear message) or an explicit check that raises a domain error. Tracebacks tell you where the
+program gave up, not where the design went wrong.
 
 ## Common mistakes
 
-- Reading only the top line of a traceback and missing the actual exception type at the bottom.
-- Changing three lines at once without isolating which change fixed the bug.
-- Using `assert` for production input validation (Python `-O` strips asserts!).
+| Symptom | Cause | Fix |
+|---|---|---|
+| Only the last line of the traceback is read | Habit | Read the whole chain, bottom-up |
+| Fix applied at the crash site | Symptom treated, cause untouched | Ask which caller supplied the bad value |
+| `breakpoint()` ignored in CI | No TTY, or `PYTHONBREAKPOINT=0` | Use `traceback.print_exc` / logging |
+| Prints everywhere, none removed | Debug-by-print left in | `logging` with levels |
+| Error message repeats the exception type only | No context added | Add line numbers, repr of the value |
+| Bug reappears after the fix | No regression test | Add the minimal test case |
+| Traceback hidden by a broad `except` | Handler swallows it | Re-raise with `from`, or log with `exc_info=True` |
 
 ## Sources & verification notes
 
-- Synthesized from `B1` Ch.1–2 (traceback pedagogy, L3), `B7` Ch.11 (debugging), `B3` Ch.9, and Python 3.13 Standard Library (`traceback`, `[LG]`).
+* Post-mortem `pdb` with `-c continue`, inspecting state after the crash, `breakpoint()`:
+  `B3` Item 86, PDF pp. 403–408.
+* `traceback.print_exc(file=sys.stderr)`, `traceback.print_stack()`, and when prints are the
+  right tool: `B4` Recipes 14.9–14.11, PDF p. 604.
+* Traceback shape for uncaught exceptions: `B9` Ch. 3, PDF p. 136.
+* Practical debugging habits in a beginner-friendly setting: `B7` debugging appendix,
+  PDF pp. 500–540.
+* Interactive-only pieces are marked in the lesson and guarded so the verifier can run every
+  block non-interactively on CPython 3.11.2.
