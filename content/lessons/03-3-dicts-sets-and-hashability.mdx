@@ -1,120 +1,313 @@
-# Dictionaries, sets, and hashability: fast lookup by key
+# Dicts, sets, and the hash contract
 
-Lists and tuples look things up by **position** (`items[0]`). Dictionaries
-(**`dict`**) and sets (**`set`**) look things up by **key/value** in average
-**O(1)** time using a **hash table** — whether the collection has 10 items
-or 10,000,000. That speed comes with one strict contract: keys and set
-members must be **hashable**.
+A `dict` is a hash table: keys are hashed to a slot, lookups are O(1) on average, insertion
+order is preserved (3.7+), and the price of that speed is one rule — **a key must never
+change its hash while it is in the table**. A `set` is the same machinery without values.
+Every "unhashable type" error and every "my dict lost a key" mystery is that rule being
+broken (`B2` Ch. 3 "Dictionaries and Sets", PDF pp. 141–200; `B9` Ch. 8, PDF pp. 320–330;
+`B5` Ch. 7 "Dictionaries", PDF pp. 150–164; `B4` Ch. 1, PDF pp. 19–54).
 
 <BigIdea>
-  An object is **hashable** if it has a hash value that **never changes**
-  during its lifetime and can be compared for equality with other objects.
-  Equal objects **must** have equal hashes (`a == b` ⇒ `hash(a) == hash(b)`).
+`hash(obj)` must stay constant for the object's lifetime, and `a == b` must imply
+`hash(a) == hash(b)`. Mutable objects are excluded from keys and sets for exactly this
+reason — not because Python is being strict, but because a changing hash would make the
+stored entry unreachable.
 </BigIdea>
 
-## Choosing the right container: `dict` vs `set` vs `frozenset`
+## Verified insights from the ten books
 
-| Container | Stores | Mutable? | Ordered? | Common Use Case |
-|---|---|---|---|---|
-| `dict` | `key: value` pairs | Yes | Insertion-ordered (`[LG]` 3.7+) | Records, caches, counters, indexes |
-| `set` | Unique elements | Yes | Unordered | Deduplication, fast `x in s`, set algebra |
-| `frozenset` | Unique elements | **No** | Unordered | Set usable as a `dict` key or inside another `set` |
-
-## Dictionaries (`dict`): safe lookups and updates
-
-Since Python 3.7, dictionaries preserve **insertion order** as a language
-guarantee `[LG]`.
-
-```python
-scores = {"Aisha": 92, "Omar": 85}
-scores["Lina"] = 97
-print(scores.get("Zaid", 0))   # safe lookup with default: 0
-```
-
-**When to use `d[k]` vs `d.get(k, default)`:**
-- Use `d[k]` when a missing key is a **bug** you want to catch loudly with
-  `KeyError`.
-- Use `d.get(k, default)` when a missing key is a **normal case** with a
-  sensible fallback (like `0` for a counter).
-
-Iterating cleanly over pairs:
-
-```python
-scores = {"Aisha": 92, "Omar": 85, "Lina": 97}
-for name, score in scores.items():
-    print(f"{name}: {score}")
-```
-
-## Sets (`set`): unique membership and set algebra
-
-Sets eliminate duplicates automatically and turn slow linear scans
-(`x in huge_list` → O(n)) into instant hash lookups (`x in huge_set` → O(1)):
-
-| Operator | Method | Meaning |
+| Insight | Where it is stated | Why it matters |
 |---|---|---|
-| `a \| b` | `a.union(b)` | In `a`, `b`, or both |
-| `a & b` | `a.intersection(b)` | In **both** `a` and `b` |
-| `a - b` | `a.difference(b)` | In `a` but **not** `b` |
-| `a ^ b` | `a.symmetric_difference(b)` | In exactly one of `a` or `b` |
+| Hashable = has `__hash__` that never changes plus `__eq__`; equal objects must have equal hashes | `B2` Ch. 3, PDF p. 150 | The contract in one sentence |
+| Numbers, `str`, `bytes` and other flat immutable types are hashable; containers are hashable only if immutable **and** all elements are | `B2` Ch. 3, PDF p. 150 | `(1, 2)` yes, `(1, [2])` no |
+| A `frozenset` is always hashable because every element it contains must be hashable | `B2` Ch. 3, PDF p. 150 | Sets as dict keys |
+| Every standard mapping (including `collections.UserDict`) is built on a hash table, so all share the hashable-key limitation; **values** need not be hashable | `B2` Ch. 3, PDF p. 150 | Values can be lists, dicts, anything |
+| In 3.x, `keys()`, `values()` and `items()` return **views** that stay attached to the live dict — deleting a key is reflected in an existing view | `B9` Ch. 8, PDF p. 320 | No detached copies as in 2.x |
+| `keys()` and `items()` views are **set-like** (union, intersection, difference); `values()` views never are, because values can repeat and be unhashable | `B9` Ch. 8, PDF p. 320 | `D.keys() | {'x'}` works, `D.values() | …` does not |
+| Because views are not lists, `D.keys().sort()` raises `AttributeError`; use `sorted(D)` | `B9` Ch. 8, PDF p. 321 | The Python-3 migration trap |
+| Counting words with `d[k] = d.get(k, 0) + 1` is fast enough to be standardised as `collections.Counter` | `B5` Ch. 7, PDF p. 157 | Reach for `Counter` first |
+| Any immutable, hashable object can be a key — not just strings | `B5` Ch. 7, PDF p. 157 | Tuples, numbers, frozensets, enums |
 
-**Classic trap:** `{}` creates an **empty `dict`**, never an empty `set`.
-Always write `set()` for an empty set.
+## Lookup without exceptions, and the `get`/`setdefault` pair
 
-## Why mutable objects cannot be hashable
+```python
+inventory = {"pen": 3, "book": 1}
 
-Think of a hash table as a row of numbered lockers:
-1. When you insert `key`, Python computes `bucket = hash(key) % num_buckets`
-   and places the key in that locker.
-2. When you look up `key` later, Python recomputes `hash(key) % num_buckets`
-   and checks **only that one locker**.
-3. If a mutable `list` were allowed as a key and later mutated (`k.append(9)`),
-   its hash would change — Python would look in the **wrong locker** and lose
-   the key forever.
+print(inventory["pen"])            # 3
+print(inventory.get("lamp"))       # None  — no KeyError
+print(inventory.get("lamp", 0))    # 0
+print(inventory.get("pen", 0))     # 3
 
-Therefore:
-- **Hashable:** `int`, `float`, `str`, `bytes`, `bool`, `None`, `frozenset`,
-  and a `tuple` **only if every element inside it is also hashable**.
-- **Unhashable (raises `TypeError`):** `list`, `dict`, `set`, and any
-  `tuple` containing one (for example, `([1, 2], "a")`).
+inventory.setdefault("lamp", 5)    # inserts only if absent, returns the value
+inventory.setdefault("pen", 99)    # already there: returns 3, changes nothing
+print(inventory)                   # {'pen': 3, 'book': 1, 'lamp': 5}
 
-## Lab 3.3 — Dicts, sets, and hashability errors
+try:
+    inventory["stapler"]
+except KeyError as err:
+    print("KeyError:", err)
+```
+
+```python
+from collections import defaultdict, Counter
+
+counts = {}
+for word in "a b a c b a".split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)                        # {'a': 3, 'b': 2, 'c': 1}
+
+same = defaultdict(int)
+for word in "a b a c b a".split():
+    same[word] += 1                  # missing key -> default from the factory
+print(dict(same))
+
+print(Counter("a b a c b a".split()))    # Counter({'a': 3, 'b': 2, 'c': 1})
+print(Counter("a b a c b a".split()).most_common(2))
+```
+
+`defaultdict` and `Counter` are the two specialised mappings worth knowing by name: the
+first removes the "have I seen this key?" branch, the second is the counting pattern from
+`B5` p. 157 already written for you.
+
+## Views are live, and two of them are set-like
+
+```python
+scores = {"a": 1, "b": 2, "c": 3}
+keys = scores.keys()
+values = scores.values()
+items = scores.items()
+
+print(list(keys), list(values))          # ['a', 'b', 'c'] [1, 2, 3]
+del scores["b"]
+print(list(keys))                        # ['a', 'c'] — the view followed the dict
+print(list(items))                       # [('a', 1), ('c', 3)]
+
+print(keys | {"d"})                      # {'a', 'c', 'd'}  — union on a keys view
+print(keys & {"a", "z"})                 # {'a'}
+print(items | {("z", 9)})                # {('a', 1), ('c', 3), ('z', 9)}
+
+try:
+    values | {9}
+except TypeError as err:
+    print("values view is not set-like:", str(err)[:60])
+
+print(list(scores))                      # ['a', 'c'] — iterating a dict yields keys
+print(sorted(scores))                    # ['a', 'c'] — the 3.x replacement for D.keys().sort()
+```
+
+The view is not a snapshot. If you need one, wrap it: `list(scores.items())`.
+
+## Hashability, demonstrated
+
+```python
+d = {}
+d[(1, 2)] = "tuple key"
+d["text"] = "string key"
+d[3.5] = "float key"
+d[frozenset({"x", "y"})] = "frozenset key"
+print(sorted(d, key=repr))
+
+for bad in ([1, 2], {"a": 1}, {1, 2}, (1, [2])):
+    try:
+        d[bad] = "nope"
+    except TypeError as err:
+        print(f"{type(bad).__name__} rejected: {err}")
+```
+
+```python
+class MutablePoint:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+
+class FrozenPoint:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __hash__(self):
+        return hash((self.x, self.y))
+
+    def __eq__(self, other):
+        return isinstance(other, FrozenPoint) and (self.x, self.y) == (other.x, other.y)
+
+
+try:
+    {MutablePoint(1, 2)}
+except TypeError as err:
+    print("default hash is removed when __eq__ is defined:", err)
+
+print(len({FrozenPoint(1, 2), FrozenPoint(1, 2)}))   # 1 — equal and same hash
+print({FrozenPoint(1, 2): "origin-ish"}[FrozenPoint(1, 2)])
+```
+
+Defining `__eq__` sets `__hash__` to `None` on purpose: if equality changed but the hash did
+not, two "equal" objects could sit in different buckets. Restoring `__hash__` is a promise
+that the object never mutates in a hash-relevant way.
+
+## Sets: uniqueness as a data structure
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+
+print(a | b, a & b, a - b, a ^ b)      # union, intersection, difference, symmetric diff
+print(a <= {1, 2, 3, 4, 5})            # True (subset)
+print(a.isdisjoint({7, 8}))            # True
+print(len({1, 1, 2, 2, 3}))            # 3 — duplicates vanish on construction
+
+seen = set()
+for word in ["spam", "eggs", "spam"]:
+    seen.add(word)
+print(seen)                            # {'spam', 'eggs'}
+
+print(list(dict.fromkeys(["b", "a", "b", "c"])))   # order-preserving dedupe
+```
+
+Two idioms worth memorising: `set(...)` for membership and algebra, and
+`dict.fromkeys(seq)` when you need to remove duplicates **and keep the original order**
+(after 3.7, dicts preserve insertion order).
+
+```python
+try:
+    {[1, 2]}          # a list cannot be an element
+except TypeError as err:
+    print("unhashable element:", err)
+
+print(len({frozenset({1, 2}), frozenset({1, 2})}))   # 1 — frozensets are hashable
+```
+
+## Merging and updating
+
+```python
+base = {"a": 1, "b": 2}
+override = {"b": 20, "c": 30}
+
+print({**base, **override})      # {'a': 1, 'b': 20, 'c': 30}
+print(base | override)           # 3.9+: same result
+print(base)                      # unchanged
+
+merged = dict(base)
+merged.update(override)          # in-place
+print(merged)
+
+base |= {"d": 4}                 # 3.9+ in-place union
+print(base)
+```
+
+## Cost model and pitfalls
+
+```python
+import sys
+
+small = {i: i for i in range(10)}
+print("membership is O(1) on average:", 9 in small)
+
+# Keys must be unique — the last assignment wins
+weird = {"a": 1, "a": 2}
+print(weird)                      # {'a': 2}
+
+# Iterating and mutating a dict raises RuntimeError
+d = {"a": 1, "b": 2, "c": 3}
+try:
+    for k in d:
+        if k != "a":
+            del d[k]
+except RuntimeError as err:
+    print("changed size during iteration:", err)
+
+for k in list(d):                 # iterate a snapshot of the keys
+    if k != "a":
+        del d[k]
+print(d)
+
+# 1 and True are the same key, because hash(1) == hash(True) and 1 == True
+mixed = {1: "int", True: "bool", 1.0: "float"}
+print(mixed, len(mixed))          # {1: 'float'} 1
+```
+
+That last one is the hash contract in the wild: if `a == b`, they are the same key,
+regardless of type.
+
+## Lab 3.3 — Build an index, then break it on purpose
 
 <CodeLab
-  id="lab-3-3-dicts-sets"
-  title="Safe dict lookups, set algebra, and hashability"
-  starterCode={`inventory = {"apples": 5, "pears": 2}
-print("apples:", inventory["apples"])
-print("mangoes:", inventory.get("mangoes", 0))
+  id="lab-3-3-dicts"
+  title="Dicts, sets, views and hashability"
+  starterCode={`from collections import Counter, defaultdict
 
-print("type({}):   ", type({}).__name__)
-print("type(set()):", type(set()).__name__)
+words = "the quick brown fox jumps over the lazy dog the fox".split()
+freq = Counter(words)
+print("top 3:", freq.most_common(3))
 
-team_a = {"Aisha", "Omar", "Lina"}
-team_b = {"Omar", "Zaid", "Lina"}
-print("both: ", team_a & team_b)
-print("all:  ", team_a | team_b)
-print("onlyA:", team_a - team_b)
-print("sym:  ", team_a ^ team_b)
+by_first = defaultdict(list)
+for w in words:
+    by_first[w[0]].append(w)
+print("index:", {k: v[:3] for k, v in sorted(by_first.items())})
 
-# Valid tuple key (all elements hashable)
-grid = {(0, 1): "start"}
-print("tuple key:", grid[(0, 1)])
+d = {"a": 1, "b": 2}
+views = d.keys()
+d["c"] = 3
+print("live view:", sorted(views))
+print("set algebra:", sorted(views | {"z"}))
+print("sorted keys:", sorted(d))
 
-# Invalid tuple key (contains a list)
+pairs = [(1, "one"), (2, "two")]
+print("from tuples:", dict(pairs))
+print("invert:", {v: k for k, v in pairs})
+
 try:
-    bad = {([0, 1],): "nope"}
+    d[[1, 2]] = "bad"
 except TypeError as err:
-    print("unhashable:", err)`}
+    print("unhashable key:", err)
+
+print("frozenset key ok:", {frozenset({1, 2}): "pair"}[frozenset({2, 1})])
+print("1 and True collide:", {1: "a", True: "b"})`}
 />
+
+## Debugging challenge
+
+This cache is meant to remember results, but it starts returning stale answers. Predict the
+failure, then fix it.
+
+```python
+# expected-error — TypeError: unhashable type: 'list'
+cache = {}
+
+
+def total(values):
+    if values in cache:              # a list cannot be hashed
+        return cache[values]
+    result = sum(values)
+    cache[values] = result
+    return result
+
+
+print(total([1, 2, 3]))
+```
+
+Converting the key to `tuple(values)` fixes it. And if you instead made the key a custom
+mutable object, the cache would silently grow without ever hitting — the same rule with a
+quieter symptom.
 
 ## Common mistakes
 
-- Writing `empty = {}` thinking it creates a `set` (it creates a `dict`).
-- Trying to use a `list` or a `tuple` containing a `list` as a dict key or set member.
-- Using `d[key]` without handling missing keys when absence is expected.
-- Using `list` instead of `set` for repeated membership checks (`if x in seen:`) inside large loops.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `KeyError: 'x'` | Key missing and you used `[]` | `d.get("x", default)` or `try/except` |
+| `TypeError: unhashable type: 'list'` | List used as key/set element | Convert to `tuple`, or to `frozenset` |
+| `RuntimeError: dictionary changed size during iteration` | Mutating a dict while looping over it | Iterate `list(d)` or build a new dict |
+| Missing key silently created | `defaultdict` used where absence mattered | Plain `dict` + `get` |
+| `AttributeError: 'dict_keys' object has no attribute 'sort'` | Views are not lists | `sorted(d.keys())` |
+| `1` and `True` collide | `hash(1) == hash(True)` and `1 == True` | Use distinct key types deliberately |
+| Another dict's values changed | `dict2 = dict1` without copying | `dict(dict1)` or `dict1.copy()` |
 
 ## Sources & verification notes
 
-- Synthesized from `B2` Ch.3 (*What is Hashable*, L2 skim) & Ch.6 (L3), `B5` §5.6–5.8 / Ch.7 (candidate owner), and Python 3.13 Data Model (`__hash__`, `__eq__`, `[LG]`).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Items 15–18 (dict insertion order, `get`, `defaultdict`, `__missing__`, PDF pp.81–99) · `B4` Ch.1 (PDF p.19) · `B8` Ch.5 (PDF p.146) · `B9` Part II (global PDF p.143).
+* Hashability definition, containers, `frozenset`, mappings built on hash tables, ABC advice:
+  `B2` Ch. 3, PDF p. 150.
+* Live views, set-like `keys()`/`items()`, non-set-like `values()`, 3.x sorting:
+  `B9` Ch. 8, PDF pp. 320–321.
+* Word counting with `get`, `Counter` standardisation, key eligibility: `B5` Ch. 7,
+  PDF p. 157.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11; the hash contract
+  and view semantics are identical in 3.13/Pyodide.

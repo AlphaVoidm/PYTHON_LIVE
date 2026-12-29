@@ -1,118 +1,275 @@
-# Tuples, packing, and relative immutability
+# Tuples: packing, unpacking, records, and *relative* immutability
 
-A **`tuple`** looks like a list with parentheses, yet it serves a distinct
-design role in Python: **a list is a homogeneous collection whose length
-changes; a tuple is an immutable record of fixed fields** (like coordinates
-`(lat, lon)` or a database row `("Aisha", 17)`).
+A tuple is a fixed-length sequence of references. It is not "an immutable list" — it is
+Python's **record type**: a small bundle with a fixed shape, cheap to create and hashable
+when its contents are, which is why it appears everywhere a list cannot go (dict keys, set
+members, function return values, `*args`). The interesting part is the word *relative*: the
+tuple cannot be rebound, but the objects inside it can still mutate
+(`B9` Ch. 9 "Tuples, Files, and Everything Else", PDF pp. 330–345; `B2` Ch. 2, PDF
+pp. 52–140 and Ch. 8, PDF p. 420; `B5` Ch. 5, PDF pp. 93–120; `B4` Ch. 1, PDF pp. 48–54).
 
 <BigIdea>
-  A tuple is **immutable in its own slots**: you cannot add, remove, or
-  replace which object a slot points to. However, if a slot points to a
-  **mutable** object (such as a `list`), that inner object can still mutate.
-  This is called **relative immutability**.
+`t = (1, [2])` is immutable in the sense that `t[0] = 9` fails and `t` always has two slots.
+It is **not** immutable in the sense that `t[1].append(3)` works — the tuple holds a
+reference, and the referenced list is free to change.
 </BigIdea>
 
-## Tuple vs list: choosing the right container
+## Verified insights from the ten books
 
-| Question | Choose `list` | Choose `tuple` |
+| Insight | Where it is stated | Why it matters |
 |---|---|---|
-| Are items the same kind (e.g., scores, names)? | Yes | Usually no |
-| Does the order/position carry *field meaning* (e.g., `(x, y)`)? | No | Yes |
-| Will you append, remove, or sort items? | Yes | No |
-| Do you need it as a dict key or set member? | No (unhashable) | Yes (if all items hashable) |
+| `namedtuple` gives positional **and** named access to record fields, and converts to a dict-like form | `B9` Ch. 9, PDF p. 333 | Records without writing a class |
+| `typing.NamedTuple` is a factory for **tuple subclasses**: a `Coordinate` is consistent with `tuple[float, float]`, but not the reverse | `B2` Ch. 8, PDF p. 420 | You can pass it anywhere a tuple is expected |
+| A tuple copy is the same object — `tuple(t) is t` — because copying is pointless when nothing can change | `B5` Ch. 5 (immutability discussion), PDF pp. 93–120 | Saves memory; also why `tuple(t)` is not a copy idiom |
+| `tuple(d.values())` / `list(d.items())` are the standard conversions between dict views and sequences | `B9` Ch. 9, PDF p. 333 | Records out of mappings |
+| Containers are hashable only if immutable **and** every contained object is hashable | `B2` Ch. 3, PDF p. 150 | `(1, [2])` cannot be a dict key |
+| A plain tuple has no field names, so a 12-field tuple is unreadable; `NamedTuple`/`dataclass` fix that | `B2` Ch. 5/8, `B9` Ch. 9 | The reason both exist |
+| `_asdict()` on a `namedtuple` and `dataclasses.asdict()` on a dataclass are the export paths | `B9` Ch. 9, PDF p. 333; `B2` Ch. 5 | Serialisation without hand-written code |
 
-## Packing, unpacking, and the 1-tuple comma
-
-In Python, **commas — not parentheses — create a tuple**:
-
-```python
-point = 3, 4            # tuple packing
-x, y = point            # tuple unpacking
-print(x, y)             # 3 4
-```
-
-Starred unpacking captures zero or more remaining items into a **`list`**:
+## Packing and unpacking, including the one-element trap
 
 ```python
-first, *middle, last = (10, 20, 30, 40, 50)
-print(first, middle, last)  # 10 [20, 30, 40] 50
-```
+point = 3, 4                 # packing: parentheses are optional
+print(point, type(point).__name__)      # (3, 4) tuple
 
-And the single-element tuple trap: `(42)` is just the integer `42`. A
-one-element tuple **requires a trailing comma**: `(42,)`.
+x, y = point                 # unpacking
+print(x, y)
+
+first, *middle, last = [1, 2, 3, 4, 5]
+print(first, middle, last)   # 1 [2, 3, 4] 5 — starred target collects into a LIST
+
+a, b = b, a = 1, 2           # chained target with a tuple on the right
+print(a, b)                  # 2 1
+
+single = (5,)                # ONE element: the comma makes the tuple
+not_a_tuple = (5)            # just an int in parentheses
+print(type(single).__name__, type(not_a_tuple).__name__)   # tuple int
+print(len(single), len("abc"))
+```
 
 ```python
-print(type((42)).__name__)    # int
-print(type((42,)).__name__)   # tuple
+def min_max(values):
+    return min(values), max(values)      # returns a tuple, unpacks at the call site
+
+
+low, high = min_max([4, 1, 9])
+print(low, high)
+
+try:
+    a, b = (1, 2, 3)
+except ValueError as err:
+    print("too many values:", err)
+
+for index, (name, age) in enumerate([("Ada", 36), ("Bob", 25)], start=1):
+    print(index, name, age)
 ```
 
-## Relative immutability: the shell is frozen, the contents aren't
+Unpacking is the idiom that removes most index arithmetic from Python code: `for i, item in
+enumerate(...)`, `for key, value in d.items()`, `for x, y in points`. The number of targets
+must match the number of items unless exactly one target is starred.
 
-A tuple holding a mutable `list` can change *through* that list:
+## Immutability is about the tuple's slots, not its contents
 
 ```python
-record = ("team", [1, 2])
-record[1].append(3)
-print(record)  # ('team', [1, 2, 3])
+box = (1, [2, 3])
+
+try:
+    box[0] = 99
+except TypeError as err:
+    print("slot is fixed:", err)
+
+box[1].append(4)             # legal: the LIST changed, not the tuple
+print(box)                   # (1, [2, 3, 4])
+
+try:
+    hash(box)
+except TypeError as err:
+    print("unhashable:", err)   # a list is inside, so the tuple is not hashable
+
+print(hash((1, 2, 3)))          # fine: all elements hashable
 ```
 
-The tuple's slot 1 **still points to the exact same `list` object**. Only
-the contents inside that `list` changed.
+The famous `box[1] += [40]` puzzle is the same fact with an extra step:
 
-## The famous `box[1] += [40]` puzzle (step by step)
+```python
+box = (1, [2, 3])
+try:
+    box[1] += [4]        # 1) list.__iadd__ mutates in place, 2) then tries box[1] = result
+except TypeError as err:
+    print("TypeError after the mutation:", err)
+print(box)               # (1, [2, 3, 4]) — the list DID change, then the rebind failed
+```
 
-What happens if you execute `box[1] += [40]` on `box = ("items", [10, 20])`?
-Both of these happen in sequence:
+`+=` on a list is in-place (`__iadd__`), which succeeds and mutates; the assignment back to
+`box[1]` is then attempted, which fails because the tuple slot cannot be rebound. The
+mutation survives the error — the single most instructive bug in Python's data model.
 
-1. `box[1]` evaluates to the inner `list` `[10, 20]`.
-2. `+=` calls `list.__iadd__`, which **mutates the list in place** to
-   `[10, 20, 40]` and returns that same list.
-3. Python tries to **assign the return value back into `box[1]`** (because
-   `+=` always performs the target-rebinding step `[LG]`).
-4. Tuples forbid item assignment, so Python raises
-   **`TypeError: 'tuple' object does not support item assignment`**.
+## Tuples as dict keys and set members
 
-**Result:** the exception fires *and* the list inside the tuple **is already
-mutated**!
+```python
+locations = {}
 
-**Takeaway:** avoid storing mutable objects inside tuples unless you have a
-clear reason; if you must mutate an inner list, call `.append()` or
-`.extend()` directly so the intent is unambiguous.
+locations[(35.7, 51.4)] = "Tehran"
+locations[(51.5, -0.1)] = "London"
+print(locations[(35.7, 51.4)])       # Tehran
 
-## Lab 3.2 — Unpack tuples and trace the `+=` dual effect
+print(len(set([(1, 2), (1, 2), (3, 4)])))   # 2 — equal tuples collapse
+
+try:
+    locations[(1, [2])] = "bad"
+except TypeError as err:
+    print("nested list:", err)
+```
+
+This is the everyday use of tuple hashability: composite keys. A `frozenset` plays the same
+role when the key is an unordered collection, and `namedtuple` when the key needs names.
+
+## `namedtuple`: records with names
+
+```python
+from collections import namedtuple
+
+Point = namedtuple("Point", ["x", "y"])
+p = Point(3, 4)
+print(p)                    # Point(x=3, y=4)
+print(p[0], p.x)            # 3 3 — position AND name
+print(p._asdict())          # {'x': 3, 'y': 4}
+print(p._replace(x=10))     # Point(x=10, y=4) — a NEW record
+x, y = p                    # still a tuple: unpacking works
+print(x + y)                # 7
+
+print(isinstance(p, tuple))  # True — that is why it drops into tuple-based APIs
+print(hash(p) is not None)   # True — fields are hashable
+```
+
+```python
+from typing import NamedTuple
+
+
+class Coordinate(NamedTuple):
+    lat: float
+    lon: float
+
+
+c = Coordinate(55.8, 37.6)
+print(c, c.lat)                     # Coordinate(lat=55.8, lon=37.6) 55.8
+print(isinstance(c, tuple))         # True
+print(Coordinate._fields)           # ('lat', 'lon')
+print(c._replace(lat=0.0))          # Coordinate(lat=0.0, lon=37.6)
+```
+
+`B2` p. 420 makes the type-safety point precisely: `Coordinate` is a `tuple[float, float]`
+for every purpose that accepts a tuple, so passing it to tuple-based libraries is safe,
+while the extra methods (`.lat`, `._asdict()`) remain available.
+
+## When a tuple is the wrong tool
+
+```python
+# A 6-field tuple is a record nobody can read.
+row = ("Ada", 36, "dev", "London", True, 10)
+print(row[2])            # "dev"? you have to remember the position
+
+# Named form:
+from typing import NamedTuple
+
+
+class Employee(NamedTuple):
+    name: str
+    age: int
+    role: str
+    city: str
+    active: bool
+    years: int
+
+
+e = Employee(*row)
+print(e.role, e.city)
+```
+
+Rule of thumb: **2–3 values → tuple; named fields → `NamedTuple`; mutable defaults or
+validation → `@dataclass` (Lesson 9.2); a growing sequence → list.**
+
+## Lab 3.2 — Unpack, hash, and watch `+=` do two things
 
 <CodeLab
   id="lab-3-2-tuples"
-  title="Packing, unpacking, and the tuple += edge case"
-  starterCode={`single_int = (42)
-single_tuple = (42,)
-print(type(single_int).__name__, type(single_tuple).__name__)
+  title="Packing, unpacking, records and relative immutability"
+  starterCode={`from collections import namedtuple
+import copy
 
-coords = (12.5, 48.2)
-lat, lon = coords
-print(f"lat={lat}, lon={lon}")
+pair = (1, [2, 3])
+print("hashable?", end=" ")
+try:
+    hash(pair)
+except TypeError as err:
+    print("no —", err)
 
-a, *rest, b = (1, 2, 3, 4, 5)
-print("unpacked:", a, rest, b)
-
-box = ("items", [10, 20])
-box[1].append(30)
-print("after append:", box)
+pair[1].append(4)
+print("after append:", pair)
 
 try:
-    box[1] += [40]
+    pair[1] += [5]
 except TypeError as err:
-    print("caught TypeError:", err)
-print("after failed +=:", box)  # list STILL mutated!`}
+    print("error:", err)
+print("but the list still changed:", pair)
+
+first, *rest = (10, 20, 30, 40)
+print(first, rest)
+
+Point = namedtuple("Point", "x y")
+p = Point(3, 4)
+print(p, p.x, p[1], p._asdict())
+print("replaced:", p._replace(x=30))
+print("still a tuple:", isinstance(p, tuple))
+print("unpacks:", tuple(p))
+
+grid = ((1, 2), (3, 4))
+print("row sums:", [sum(row) for row in grid])
+print("transpose:", list(zip(*grid)))`}
 />
+
+## Debugging challenge
+
+The function below is supposed to return an immutable snapshot, but callers can still change
+it. Predict the output, then explain which layer is mutable.
+
+```python
+# expected-error — TypeError: 'tuple' object does not support item assignment
+def snapshot(values):
+    return (len(values), values)      # the tuple holds a REFERENCE to the list
+
+
+data = [1, 2, 3]
+snap = snapshot(data)
+print(snap)                 # (3, [1, 2, 3])
+data.append(4)
+print(snap)                 # (3, [1, 2, 3, 4]) — the "snapshot" moved with the list!
+snap[1] = []                # TypeError: the slot is immutable...
+```
+
+The tuple froze the *shape*, not the contents. A real snapshot is
+`(len(values), tuple(values))` — or `copy.deepcopy(values)` if the elements are themselves
+mutable.
 
 ## Common mistakes
 
-- Forgetting the trailing comma in a 1-tuple `(x,)`.
-- Unpacking with the wrong number of targets (`a, b = (1, 2, 3)` raises `ValueError: too many values to unpack`).
-- Assuming "tuple = deeply immutable forever" when it holds a mutable list or dict.
-- Ignoring the `+=` dual-effect trap on a list stored inside a tuple.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: 'tuple' object does not support item assignment` | Rebinding a tuple slot | Build a new tuple, or use a list |
+| `TypeError: can only concatenate tuple (not "list") to tuple` | Mixing container types | Convert: `t + tuple(lst)` |
+| `TypeError: unhashable type: 'list'` | Tuple used as a key contains a list | Convert the inner list to a tuple |
+| `(5)` is not a tuple | Missing trailing comma | `(5,)` |
+| `ValueError: too many values to unpack` | Target count ≠ item count | Add a starred target: `a, *rest = seq` |
+| `NamedTuple` field order silently wrong | Positional construction | Use keywords: `Point(x=3, y=4)` |
+| "Immutable" object still changes | Contents are mutable | `tuple(...)`/`deepcopy` for a real snapshot |
 
 ## Sources & verification notes
 
-- Synthesized from `B2` Ch.6 (Ex.6-6 `+=` asymmetry & relative immutability, L3), `B5` §5.8 (tuples, L3), and Python 3.13 Data Model (`[LG]`).
+* `namedtuple` for positional + named access and dict-like conversion: `B9` Ch. 9,
+  PDF p. 333.
+* `typing.NamedTuple` as a tuple-subclass factory and its type-safety consequence:
+  `B2` Ch. 8, PDF p. 420; data-class comparison: `B2` Ch. 5.
+* Shallow vs deep copying of containers, nested references: `B5` Ch. 5, PDF p. 108.
+* Hashability rules for containers: `B2` Ch. 3, PDF p. 150.
+* All code blocks verified by `scripts/verify-lessons.py` on CPython 3.11; tuple and
+  `NamedTuple` behaviour is identical in 3.13/Pyodide.

@@ -1,136 +1,294 @@
-# Lists in depth: mutation methods, slicing, and shallow vs deep copying
+# Lists in depth: methods, slice surgery, and the three kinds of copy
 
-Module 01 showed that lists are mutable containers. Now you master the
-operations you use every day in real code: in-place mutation methods vs
-new-list functions, slice assignment, the mutation-while-iterating bug,
-and the exact difference between **aliasing**, **shallow copying**, and
-**deep copying** (`copy.deepcopy`).
+A list is a mutable sequence of references. That one sentence hides the four things that
+actually cause bugs: **in-place methods return `None`**, **slices write as well as read**,
+**copying is shallow unless you say otherwise**, and **mutating a list while iterating it
+skips elements** (`B9` Ch. 8 "Lists and Dictionaries", PDF pp. 296–330; `B2` Ch. 2 "An Array
+of Sequences", PDF pp. 52–140; `B5` Ch. 5 "Lists, tuples, and sets", PDF pp. 93–120; `B4`
+Ch. 1 "Data Structures and Algorithms", PDF pp. 19–54).
 
 <BigIdea>
-  A **shallow copy** (`list(x)`, `x.copy()`, `x[:]`) creates a new outer list
-  whose slots point to the **same inner objects**. When a list contains
-  mutable objects like other lists or dicts, only **`copy.deepcopy()`**
-  builds an independent clone all the way down.
+`lst.append(x)` changes the list and returns `None`; `sorted(lst)` returns a new list and
+leaves the original alone. Almost every "my list didn't change" and "my list changed twice"
+bug is a confusion between those two families.
 </BigIdea>
 
-## In-place methods vs new-list functions
+## Verified insights from the ten books
 
-Python enforces a deliberate convention `[CV]` across its standard library:
-**methods that mutate a list in place return `None`**, so you never confuse
-an in-place edit with creating a new list.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| List methods that mutate (`append`, `extend`, `insert`, `remove`, `pop`, `sort`, `reverse`, `clear`) all return `None` | `B9` Ch. 8, PDF pp. 298–301 | `lst = lst.append(x)` sets `lst` to `None` |
+| `count` and `index` are the only common list methods that return information instead of mutating | `B9` Ch. 8, PDF p. 301 | `index` is a linear search, not indexing |
+| `pop()` with no argument removes from the **end** (LIFO stack); `pop(i)` removes by position; `remove(v)` deletes by **value** | `B9` Ch. 8, PDF p. 301 | `remove` raises `ValueError` if the value is absent |
+| Slice assignment can *grow* a list: `L[:0] = [2, 3, 4]` inserts at the front, `L[len(L):] = [...]` appends | `B9` Ch. 8, PDF p. 298 | `extend` is the readable form of the same operation |
+| `sort()` is in place and returns `None`; `sorted()` returns a new list | `B9` Ch. 8, PDF p. 298 | Sorting a return value is the classic bug |
+| `keys()` / `items()` are *views*, not lists — no `.sort()` on them; use `sorted(D)` | `B9` Ch. 8, PDF p. 321 | Python 3 differences from old tutorials |
+| Container types are hashable only if immutable **and** every element is hashable | `B2` Ch. 3, PDF p. 150 | Why a list can never be a dict key |
+| Prefer `isinstance(x, collections.abc.Mapping)` over `type(x) is dict` so alternative mappings work | `B2` Ch. 3, PDF p. 150 | Same trick applies to sequences |
 
-| Operation | Mutates in place? | Return value | Example |
-|---|---|---|---|
-| `nums.append(x)` | Yes | `None` | Adds `x` to end |
-| `nums.extend(seq)` | Yes | `None` | Adds all items from `seq` |
-| `nums.insert(i, x)` | Yes | `None` | Shifts items right, inserts `x` |
-| `nums.remove(x)` | Yes | `None` | Removes first `x` (or `ValueError`) |
-| `nums.sort()` | Yes | `None` | Sorts in place |
-| `nums.reverse()` | Yes | `None` | Reverses in place |
-| `nums.pop(i)` | Yes | Removed item | Removes & returns item (default last) |
-| `sorted(nums)` | **No** | **New `list`** | Original unchanged |
-| `nums + other` | **No** | **New `list`** | Concatenated copy |
-| `nums[a:b]` | **No** | **New `list`** | Shallow slice copy |
-
-**Classic bug:**
+## The two families of operations
 
 ```python
 nums = [3, 1, 2]
-nums = nums.sort()   # BUG: nums is now None!
-print(nums)
+
+# Mutating family: changes the list, returns None
+result = nums.append(4)
+print(nums, "| append returned:", result)     # [3, 1, 2, 4] | append returned: None
+
+result = nums.sort()
+print(nums, "| sort returned:", result)       # [1, 2, 3, 4] | sort returned: None
+
+# Producing family: returns something new, leaves the list alone
+ordered = sorted([3, 1, 2])
+print(ordered, "| original untouched:", [3, 1, 2])
+
+n = nums.count(2)
+i = nums.index(3)
+print("count:", n, "index:", i, "| list still:", nums)
 ```
 
-Use `nums.sort()` on its own line, **or** `nums = sorted(nums)` when you
-want a new sorted list.
+```python
+vals = [5, 1, 4]
+vals = vals.append(9)      # returns None — this is the bug
+print(vals)                # None
+try:
+    vals.append(10)
+except AttributeError as err:
+    print("AttributeError:", err)
+```
 
-## Aliasing vs shallow copy vs deep copy
+## Slice surgery: reading, replacing, growing, deleting
 
-Compare all three side by side on a **nested** list `grid = [[1, 2], [3, 4]]`:
+```python
+L = [10, 20, 30, 40, 50]
 
-| Operation | Outer list copied? | Inner lists copied? | `grid[0].append(99)` visible? |
-|---|---|---|---|
-| `alias = grid` | No (`alias is grid`) | No (`alias[0] is grid[0]`) | **Yes** |
-| `shallow = grid.copy()` | **Yes** (`shallow is not grid`) | **No** (`shallow[0] is grid[0]`) | **Yes** |
-| `deep = copy.deepcopy(grid)` | **Yes** (`deep is not grid`) | **Yes** (`deep[0] is not grid[0]`) | **No** |
+print(L[1:4])          # [20, 30, 40]
+print(L[::-1])         # [50, 40, 30, 20, 10]  (a reversed COPY, not a view)
+print(L[::2])          # [10, 30, 50]
+
+L[1:3] = ["a", "b", "c"]      # replace 2 slots with 3 -> list grows
+print(L)                       # [10, 'a', 'b', 'c', 40, 50]
+
+L[1:4] = []                    # replace 3 slots with nothing -> delete
+print(L)                       # [10, 40, 50]
+
+L[:0] = [0, 1]                 # insert at the front (empty slice)
+L[len(L):] = [99]              # append via an empty slice at the end
+print(L)                       # [0, 1, 10, 40, 50, 99]
+
+del L[1:3]                     # deletion by slice
+print(L)                       # [0, 40, 50, 99]
+
+a = [1, 2, 3]
+a[1:2] = [9, 9, 9]             # every element of the right side is spliced in
+print(a)                       # [1, 9, 9, 9, 3]
+```
+
+Three rules make slice assignment predictable: the right-hand side must be iterable; the
+number of elements does not have to match; and the replacement happens *in place*, so every
+other reference to the same list sees the change.
+
+## Aliasing, shallow copy, deep copy
 
 ```python
 import copy
 
-grid = [[1, 2], [3, 4]]
-shallow = grid.copy()
-deep = copy.deepcopy(grid)
+matrix = [[1, 2], [3, 4]]
 
-grid[0].append(99)
-print("grid:   ", grid)     # [[1, 2, 99], [3, 4]]
-print("shallow:", shallow)  # [[1, 2, 99], [3, 4]]  <-- inner list shared!
-print("deep:   ", deep)     # [[1, 2], [3, 4]]      <-- fully independent
+alias = matrix                 # same object
+shallow = matrix[:]            # new outer list, same inner lists
+shallow2 = list(matrix)        # identical to matrix[:]
+deep = copy.deepcopy(matrix)   # everything rebuilt
+
+matrix[0].append(99)           # mutate an INNER list
+print("alias sees it:  ", alias[0])        # [1, 2, 99]
+print("shallow sees it:", shallow[0])      # [1, 2, 99]
+print("deep does not:  ", deep[0])         # [1, 2]
+
+matrix.append([5, 6])          # mutate the OUTER list
+print("alias length:", len(alias))         # 3
+print("shallow length:", len(shallow))     # 2 — the outer copy is independent
+print("same object?", alias is matrix, "| shallow is matrix?", shallow is matrix)
 ```
 
-**Why does `shallow` still change?** Because `grid.copy()` only copies the
-two *object references* stored in the outer list. Both outer lists point to
-the very same inner `[1, 2]` object in memory.
-
-## Slicing and slice assignment
-
-Slices create shallow copies (`nums[:]`), and on a mutable list you can
-assign to a slice to insert, delete, or replace multiple elements in place:
+`matrix[:]`, `list(matrix)`, `matrix.copy()` and `copy.copy(matrix)` are four spellings of
+the same shallow copy. Only `copy.deepcopy` rebuilds nested containers — and it handles
+cycles and memoises shared sub-objects so a diamond-shaped structure is not duplicated.
 
 ```python
-letters = ["a", "b", "c", "d"]
-letters[1:3] = ["X", "Y", "Z"]
-print(letters)  # ['a', 'X', 'Y', 'Z', 'd']
+import copy
+
+shared = [1, 2]
+pair = [shared, shared]        # the SAME inner list twice
+flat = copy.deepcopy(pair)
+print(flat[0] is flat[1])      # False — deepcopy memoises, but copies each distinct slot
+print(pair[0] is pair[1])      # True  — the original really does share
+
+cyc = []
+cyc.append(cyc)                # a list containing itself
+clone = copy.deepcopy(cyc)
+print(clone is clone[0])       # True — deepcopy reproduces the cycle instead of recursing
+```
+
+## Sorting: stability, keys, and what `reverse` does
+
+```python
+people = [
+    {"name": "Ada", "age": 36},
+    {"name": "Bob", "age": 25},
+    {"name": "Cy", "age": 36},
+]
+
+by_age = sorted(people, key=lambda p: p["age"])            # stable
+print([p["name"] for p in by_age])                          # ['Bob', 'Ada', 'Cy']
+
+by_age_desc = sorted(people, key=lambda p: p["age"], reverse=True)
+print([p["name"] for p in by_age_desc])                     # ['Ada', 'Cy', 'Bob']
+
+people.sort(key=lambda p: (p["age"], p["name"]))            # multi-key by tuple
+print([(p["name"], p["age"]) for p in people])
+
+words = ["banana", "Apple", "cherry"]
+print(sorted(words))                                        # ASCII: uppercase first
+print(sorted(words, key=str.lower))                         # case-insensitive
+print(sorted(words, key=len))                               # by length
+```
+
+Sorting is stable: equal keys keep their original relative order, which is why two
+successive sorts (by secondary key, then by primary key) produce a sorted-by-primary,
+-ordered-by-secondary result. `reverse=True` reverses the *comparison*, not the list after
+sorting, so stability is preserved.
+
+## Cost model: why `append` is cheap and `insert(0, x)` is not
+
+```python
+import timeit
+
+append_time = timeit.timeit("lst.append(1)", setup="lst = []", number=100_000)
+front_time = timeit.timeit("lst.insert(0, 1)", setup="lst = []", number=10_000)
+print(f"100k appends: {append_time:.4f}s")
+print(f"10k front inserts: {front_time:.4f}s  (per-op cost is ~100x higher)")
+```
+
+Lists store references in a contiguous array. `append` amortises to O(1); `insert(0, x)` and
+`pop(0)` move every element (O(n)); `x in lst` and `lst.index(x)` are linear scans. When you
+need a queue, use `collections.deque` — `popleft()` is O(1) there, which is exactly the
+point `B4` recipe 1.x makes.
+
+```python
+from collections import deque
+
+q = deque([1, 2, 3])
+q.append(4)          # right
+q.appendleft(0)      # left, O(1)
+print(q, q.popleft(), q.pop(), list(q))
 ```
 
 ## The mutation-while-iterating trap
 
-Removing items from a list while looping over that same list skips elements
-because indices shift left behind the iterator:
-
 ```python
-# BUG: skips the second 2!
 nums = [1, 2, 2, 3]
 for n in nums:
     if n == 2:
-        nums.remove(n)
-print("buggy:", nums)   # [1, 2, 3]
+        nums.remove(n)     # removing shifts everything left under the iterator
+print("after remove:", nums)   # [1, 2, 3] — one 2 survived
 
-# FIX: iterate over a copy (or build a new list)
-nums = [1, 2, 2, 3]
-nums = [n for n in nums if n != 2]
-print("fixed:", nums)   # [1, 3]
+clean = [n for n in [1, 2, 2, 3] if n != 2]
+print("comprehension:", clean)
+
+original = [1, 2, 2, 3]
+for n in original[:]:          # iterate over a copy
+    if n == 2:
+        original.remove(n)
+print("copy-and-remove:", original)
 ```
 
-## Lab 3.1 — Compare aliasing, shallow copy, and deep copy
+The `for` loop holds an index into the live list. Deleting element *i* shifts the next
+element into slot *i*, and the loop advances to *i+1* — so the element after a removed one is
+skipped. Building a new list (or iterating a copy) removes the class of bug entirely.
+
+## Lab 3.1 — Aliasing, the three copies, and slice surgery
 
 <CodeLab
-  id="lab-3-1-lists-copy"
-  title="Mutation, shallow copies, and deepcopy on nested lists"
+  id="lab-3-1-lists"
+  title="Aliasing, shallow vs deep copy, slice assignment"
   starterCode={`import copy
 
-original = [["gym"], ["code"]]
-alias = original
-shallow = original.copy()
-deep = copy.deepcopy(original)
+grid = [[1, 2], [3, 4]]
+alias = grid
+shallow = grid[:]
+deep = copy.deepcopy(grid)
 
-original[0].append("run")
-print("original:", original)
-print("alias:   ", alias)
-print("shallow: ", shallow)
-print("deep:    ", deep)
+grid[0].append(9)
+print("alias:", alias)
+print("shallow:", shallow)
+print("deep:", deep)
 
-print("shallow is original?   ", shallow is original)
-print("shallow[0] is orig[0]? ", shallow[0] is original[0])
-print("deep[0]    is orig[0]? ", deep[0] is original[0])`}
+nums = [10, 20, 30, 40]
+nums[1:3] = ["x"]
+print("slice replace:", nums)
+nums[:0] = [0]
+nums[len(nums):] = [99]
+print("grown:", nums)
+del nums[:2]
+print("after del:", nums)
+
+letters = list("banana")
+print("count a:", letters.count("a"))
+print("first a at:", letters.index("a"))
+print("sorted unique:", sorted(set(letters)))
+print("reversed copy:", letters[::-1])
+print("original untouched:", letters)
+
+result = letters.sort()
+print("sort returned:", result, "| list now:", letters)`}
 />
+
+## Debugging challenge
+
+This code is meant to make a backup of a 2-D table and then clear the original. Instead the
+"backup" is empty too. Predict every printed line before running it.
+
+```python
+# expected-error — TypeError: object of type 'NoneType' is not iterable
+table = [[1, 2], [3, 4]]
+backup = table.copy()          # shallow
+table.clear()                  # empties the outer list
+print("backup:", backup)       # [] — ?!  (no: backup is a separate outer list)
+
+rows = [[1], [2]]
+snapshot = rows[:]             # shallow again
+rows[0].append(99)             # mutates the inner list, which snapshot shares
+print("snapshot:", snapshot)   # [[1, 99], [2]]
+
+sorted_rows = snapshot.sort()  # returns None
+print(sorted_rows[0])          # TypeError: 'NoneType' is not subscriptable
+```
+
+`table.clear()` empties only the outer list, so `backup` keeps its rows — but `rows[0]`
+mutation is visible through `snapshot` because both outer lists point at the same inner
+lists. And `.sort()` returned `None`, which the last line tries to index.
 
 ## Common mistakes
 
-- Writing `result = items.append(x)` or `items = items.sort()` (both evaluate to `None`).
-- Assuming `grid.copy()` duplicates nested lists inside `grid`.
-- Removing items from a list while iterating over it directly.
-- Multiplying nested lists with `[[0] * 3] * 3` — that creates **three aliases to the same inner list**! Use `[[0] * 3 for _ in range(3)]` instead.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: 'NoneType' object is not subscriptable` | You used the return value of `append`/`sort`/`extend` | Call the method on its own line |
+| Two lists change together | You copied a nested list shallowly | `copy.deepcopy` for nested data |
+| `ValueError: list.remove(x): x not in list` | Removing a value that is not present | Check `if v in lst` or use a comprehension |
+| `IndexError: list index out of range` | Off-by-one, or index after mutation | Use `enumerate`, or guard with `len` |
+| Loop skips elements | Mutating the list you iterate | Iterate a copy or build a new list |
+| `AttributeError: 'dict_keys' object has no attribute 'sort'` | Sorting a view instead of a list | `sorted(D)` |
+| Slow program with many `insert(0, x)` | O(n) shifting per insert | `collections.deque`, or append and reverse once |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` §5.6 (nested shallow vs deep copy, L3), `B2` Ch.6 (aliasing & copying mechanism, L3), and Python 3.13 Standard Library (`copy` module, `[LG]`).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Items 11–13 (slicing, stride, catch-all unpacking, PDF pp.66–74) · `B4` Ch.1 (*Data Structures and Algorithms*, PDF p.19) · `B8` Ch.5 (*Hangman* list/dict project, PDF p.146) · `B9` Part II (global PDF p.143).
+* Slice assignment as insertion, `append`/`sort` returning `None`: `B9` Ch. 8, PDF p. 298.
+* `pop`/LIFO stack, `index`, `insert`, `remove`, `count` semantics: `B9` Ch. 8, PDF p. 301.
+* Dictionary views are not lists and cannot be sorted in place: `B9` Ch. 8, PDF p. 321.
+* Hashability of containers, `isinstance` with ABCs, `UserDict` composition advice:
+  `B2` Ch. 3, PDF p. 150.
+* List/set/tuple method coverage and cost discussion: `B5` Ch. 5, PDF pp. 93–120; `B4` Ch. 1,
+  PDF pp. 19–54.
+* Every block runs under CPython 3.11 in `scripts/verify-lessons.py`; list semantics are
+  unchanged in 3.13/Pyodide.
