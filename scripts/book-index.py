@@ -152,6 +152,15 @@ TOPICS: dict[str, tuple[str, list[tuple[str, float]]]] = {
     "m12-l3c": ("Web, automation & data formats", [
         ("requests", 3), ("http", 3), ("flask", 4), ("django", 4), ("selenium", 4),
         ("beautifulsoup", 4), ("scraping", 4), ("smtplib", 3), ("sqlite", 4)]),
+    "m15-l1": ("HTTP, requests & the stdlib server", [
+        ("http", 4), ("status code", 4), ("header", 3), ("url", 3), ("urllib", 4),
+        ("http.server", 5), ("cookie", 4), ("json", 2), ("requests", 3)]),
+    "m15-l2": ("WSGI, Flask & Django", [
+        ("wsgi", 5), ("flask", 4), ("django", 5), ("view", 3), ("urls.py", 5),
+        ("template", 3), ("jinja", 4), ("gunicorn", 5), ("middleware", 3)]),
+    "m15-l3": ("ASGI, asyncio & async frameworks", [
+        ("asgi", 5), ("asyncio", 4), ("await", 3), ("coroutine", 3), ("uvicorn", 5),
+        ("starlette", 5), ("fastapi", 5), ("websocket", 4), ("event loop", 3)]),
     "m14-l1": ("Style, linters & static checks", [
         ("pep 8", 5), ("style guide", 3), ("flake8", 5), ("pylint", 5), ("linter", 4),
         ("static analys", 4), ("type hint", 3), ("annotation", 2), ("mypy", 4), ("docstring", 2)]),

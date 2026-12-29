@@ -82,6 +82,7 @@ const MODULE_ORDER: Record<string, number> = {
   capstone: 12,
   algorithms: 13,
   tooling: 14,
+  web: 15,
 };
 
 export function moduleSlugToNumber(slug: string): number | undefined {

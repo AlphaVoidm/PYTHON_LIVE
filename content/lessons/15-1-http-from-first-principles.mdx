@@ -1,0 +1,523 @@
+# HTTP from first principles
+
+Every Python web framework — Flask, Django, FastAPI — is a thin layer over one thing: bytes arriving on
+a socket, parsed into a request, handed to a function you wrote, and the return value formatted back
+into bytes. `http.server` in the standard library is that same pipeline with nothing hidden, so it is the
+right place to learn what your framework is doing for you. And because `http.server` gained a threaded
+variant in Python 3.7 (`B2` §21, PDF p. 1081), it is even usable for local experiments.
+
+<BigIdea>
+HTTP is text: a request line, headers, a blank line, a body. A framework is a router over that text
+plus an encoder back to bytes. Once you can print the request, no framework is magic.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| "WSGI — the Web Server Gateway Interface — is a standard API for a Python framework or application to receive requests from a HTTP server and send responses to it" | `B2` §20, PDF p. 1061 | The seam Lesson 15.2 builds on |
+| Application servers "manage one or more Python processes running your application, maximizing the use of the available CPUs"; the best-known are mod_wsgi, uWSGI, gunicorn, NGINX Unit | `B2` pp. 1061–1063 | Your app is a library; something else is the server |
+| Python 3.7 added a **multi-threaded** server to `http.server`; before that only the single-threaded one existed, which was unusable for concurrent-client experiments | `B2` p. 1081 | Why benchmarking one client proves nothing |
+| `requests` exposes `res.status_code`, and the check is `res.status_code == requests.codes.ok` — 200 means OK | `B7` Ch. 12, PDF p. 313 | The first thing to assert about any API call |
+| An API response is JSON you parse: `"total_count"`, `"incomplete_results"`, `"items"` — an incomplete result is signalled *inside* a 200 body | `B1` Ch. 17, PDF p. 412 | 200 does not mean "your data is fine" |
+| In Django "your views should output Unicode `str`; Django itself takes care of encoding the response to bytes, using UTF-8 by default" | `B2` p. 221 | Where the str/bytes boundary belongs |
+| A REST interface can be built with no framework at all, on the WSGI standard from PEP 3333, dispatching on `(method, path)` | `B4` Recipe 11.5, PDF pp. 467–468 | Proof the framework is replaceable |
+
+## The wire format, printed
+
+Start a server on an ephemeral port, connect with a raw socket, and send the exact bytes a browser
+sends. The response is text until the body, which is whatever `Content-Type` says.
+
+```python
+import socket
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Minimal(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = b"hello from a socket\n"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Minimal)
+host, port = server.server_address
+thread = threading.Thread(target=server.serve_forever, daemon=True)
+thread.start()
+
+try:
+    with socket.create_connection((host, port), timeout=5) as sock:
+        request = f"GET /greeting?name=ada HTTP/1.1\r\nHost: {host}:{port}\r\nConnection: close\r\n\r\n"
+        sock.sendall(request.encode("ascii"))
+        chunks = []
+        while True:
+            data = sock.recv(4096)
+            if not data:
+                break
+            chunks.append(data)
+    raw = b"".join(chunks)
+    head, _, body = raw.partition(b"\r\n\r\n")
+    print("--- request we sent ---")
+    print(request.rstrip())
+    print("--- response head ---")
+    print(head.decode("latin-1"))
+    print("--- body ---")
+    print(body.decode("utf-8"))
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+Everything after that blank line (`\r\n\r\n`) is the body, and the body's length is *not* implied by the
+connection — it is declared by `Content-Length`, chunked, or the connection close. That single fact
+explains most of the bugs in hand-written HTTP code.
+
+## Parsing a request is string work
+
+A request is three pieces: the request line (`METHOD target VERSION`), the header block, and the body.
+The server above also hands you a parsed version — `self.path`, `self.headers`, `self.command` — which is
+why handlers look so simple.
+
+```python
+import json
+import threading
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Echo(BaseHTTPRequestHandler):
+    def do_GET(self):
+        from urllib.parse import urlsplit, parse_qs
+
+        parts = urlsplit(self.path)
+        payload = {
+            "method": self.command,
+            "client": self.client_address[0],
+            "path": parts.path,
+            "query": parse_qs(parts.query),
+            "headers": {k.lower(): v for k, v in self.headers.items()},
+        }
+        body = json.dumps(payload, indent=2, sort_keys=True).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Echo)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    request = urllib.request.Request(
+        f"http://{host}:{port}/search?q=python&page=2",
+        headers={"User-Agent": "python-live/1.0", "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=5) as response:
+        parsed = json.loads(response.read())
+    print("status:", response.status, response.reason)
+    print("method:", parsed["method"])
+    print("path  :", parsed["path"])
+    print("query :", parsed["query"])
+    print("ua    :", parsed["headers"]["user-agent"])
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+`parse_qs` returns **lists** (`{'q': ['python']}`) because `?q=a&q=b` is legal. Code that assumes a
+string works until the day somebody sends the parameter twice.
+
+## Status codes are the API's type system
+
+The status line is the part of the response a client can branch on **before** parsing anything. The
+`http.HTTPStatus` enum makes the semantics explicit instead of leaving `418` as folklore.
+
+```python
+from http import HTTPStatus
+
+for code in (200, 201, 204, 301, 304, 400, 401, 403, 404, 409, 418, 422, 429, 500, 503):
+    status = HTTPStatus(code)
+    print(f"{code} {status.phrase:24} client-error={status.value >= 400} "
+          f"server-error={status.value >= 500}")
+```
+
+```python
+import json
+import threading
+import urllib.error
+import urllib.request
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+ROUTES = {
+    "/items/1": (HTTPStatus.OK, {"id": 1, "name": "widget"}),
+    "/items/2": (HTTPStatus.OK, {"id": 2, "name": "gadget"}),
+    "/broken": (HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "handler raised"}),
+    "/teapot": (HTTPStatus.IM_A_TEAPOT, {"error": "short and stout"}),
+}
+
+
+class Api(BaseHTTPRequestHandler):
+    def do_GET(self):
+        status, payload = ROUTES.get(self.path, (HTTPStatus.NOT_FOUND, {"error": "no such item"}))
+        body = json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Api)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for path in ("/items/1", "/items/99", "/broken", "/teapot"):
+        try:
+            with urllib.request.urlopen(f"http://{host}:{port}{path}", timeout=5) as response:
+                print(f"{path:12} {response.status} {response.reason:22} {response.read()}")
+        except urllib.error.HTTPError as err:
+            print(f"{path:12} {err.code} {err.reason:22} {err.read()}")
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+`urllib` **raises** on 4xx/5xx by design — a non-2xx response is an `HTTPError` that is also a
+response, so you can still read the body. That is why `B7` p. 313 has to compare `status_code` instead:
+`requests` returns every response rather than raising, and the comparison makes the success test explicit.
+
+## Bodies, JSON and the str/bytes boundary
+
+A response body is **bytes**. Text is an encoding decision you make once, at the boundary — exactly the
+job Django does for you, per `B2` p. 221. Accepting a JSON body means reading `Content-Length` first,
+because the socket does not know where your message ends.
+
+```python
+import json
+import threading
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Collector(BaseHTTPRequestHandler):
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        try:
+            data = json.loads(raw.decode("utf-8"))
+        except json.JSONDecodeError as err:
+            body = json.dumps({"error": f"invalid json: {err.msg}"}).encode()
+            self.send_response(400)
+        else:
+            body = json.dumps({"received": data, "bytes": len(raw)}).encode()
+            self.send_response(201)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Collector)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    good = urllib.request.Request(
+        f"http://{host}:{port}/collect",
+        data=json.dumps({"name": "ada", "score": 91}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(good, timeout=5) as response:
+        print("valid json :", response.status, response.read().decode())
+
+    bad = urllib.request.Request(
+        f"http://{host}:{port}/collect",
+        data=b'{"name": "ada",}',
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        urllib.request.urlopen(bad, timeout=5)
+    except urllib.error.HTTPError as err:
+        print("broken json:", err.code, err.read().decode())
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+`len(raw)` versus `len(text)` is the whole point: `"ada"` is three characters and three bytes, but
+`"日本"` is two characters and six bytes. A length computed on `str` truncates the body of every
+non-ASCII payload — a classic bug that only appears with real user data.
+
+```python
+text = "日本語"
+raw = text.encode("utf-8")
+print("chars:", len(text), "bytes:", len(raw))
+print("latin-1 length differs:", len(text.encode("utf-16")))
+print("declared wrong, client sees:", raw[:2].decode("utf-8", errors="replace"))
+```
+
+## HTTP is stateless; cookies are the patch
+
+Nothing in the protocol remembers you between requests. Session behaviour is a header the server sets and
+the client echoes. `http.cookies` is the standard-library half of that mechanism.
+
+```python
+from http.cookies import SimpleCookie
+
+response = SimpleCookie()
+response["session"] = "abc123"
+response["session"]["path"] = "/"
+response["session"]["httponly"] = True
+header_value = response.output(header="Set-Cookie").strip()
+print("server sends:", header_value)
+
+incoming = SimpleCookie()
+incoming.load("session=abc123; theme=dark")
+print("client echoes:", {k: v.value for k, v in incoming.items()})
+
+# A cookie that was not set cannot be read back: statelessness in one line.
+empty = SimpleCookie()
+empty.load("")
+print("new request, no cookie:", dict(empty))
+```
+
+`HttpOnly` is the flag that keeps JavaScript from reading the value — the reason session cookies survive
+XSS where localStorage tokens do not. And because the client can send *any* cookie value, a session id is
+a bearer token: it must be unguessable and revocable.
+
+## What the framework adds: a routing table
+
+`B4` Recipe 11.5 (pp. 467–468) builds a REST interface on **no framework at all** — a `PathDispatcher`
+holding a `(method, path)` map. That is the entire idea a router implements; everything else in Flask or
+Django is ergonomics.
+
+```python
+import json
+import threading
+import urllib.error
+import urllib.request
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Dispatcher:
+    def __init__(self):
+        self.routes = {}
+
+    def route(self, method, path):
+        def register(view):
+            self.routes[(method.upper(), path)] = view
+            return view
+
+        return register
+
+    def resolve(self, method, path):
+        return self.routes.get((method.upper(), path))
+
+
+dispatcher = Dispatcher()
+
+ITEMS = {1: {"id": 1, "name": "widget"}}
+
+
+@dispatcher.route("GET", "/items")
+def list_items(request):
+    return HTTPStatus.OK, {"items": list(ITEMS.values())}
+
+
+@dispatcher.route("GET", "/items/1")
+def one_item(request):
+    return HTTPStatus.OK, ITEMS[1]
+
+
+def not_found(request):
+    return HTTPStatus.NOT_FOUND, {"error": f"no route for {request['method']} {request['path']}"}
+
+
+class App(BaseHTTPRequestHandler):
+    def do_GET(self):
+        request = {"method": self.command, "path": self.path, "headers": dict(self.headers)}
+        view = dispatcher.resolve(self.command, self.path) or not_found
+        status, payload = view(request)
+        body = json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), App)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for path in ("/items", "/items/1", "/nope"):
+        try:
+            with urllib.request.urlopen(f"http://{host}:{port}{path}", timeout=5) as response:
+                print(path, "->", response.status, response.read().decode())
+        except urllib.error.HTTPError as err:
+            print(path, "->", err.code, err.read().decode())
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+Forty lines gets you decorator registration, a method+path table, a 404 fallback and JSON encoding. What
+you are missing — path parameters, request bodies in a typed object, template rendering, auth, database
+sessions, graceful restarts — is what the next two lessons buy.
+
+## Lab 15.1 — a JSON API on the stdlib
+
+<CodeLab
+  id="lab-15-1-http"
+  title="Route, parse, and answer with status codes"
+  starterCode={`import json, threading, urllib.request, urllib.error
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+BOOKS = {1: "Fluent Python", 2: "Effective Python"}
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/books":
+            status, payload = HTTPStatus.OK, {"books": BOOKS}
+        elif self.path.startswith("/books/"):
+            try:
+                ident = int(self.path.rsplit("/", 1)[1])
+            except ValueError:
+                status, payload = HTTPStatus.BAD_REQUEST, {"error": "id must be an int"}
+            else:
+                if ident in BOOKS:
+                    status, payload = HTTPStatus.OK, {"id": ident, "title": BOOKS[ident]}
+                else:
+                    status, payload = HTTPStatus.NOT_FOUND, {"error": "no such book"}
+        else:
+            status, payload = HTTPStatus.NOT_FOUND, {"error": "unknown path"}
+
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+
+def fetch(path):
+    try:
+        with urllib.request.urlopen(f"http://{host}:{port}{path}", timeout=5) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as err:
+        return err.code, json.loads(err.read())
+
+try:
+    for path in ("/books", "/books/1", "/books/9", "/books/abc", "/nope"):
+        code, payload = fetch(path)
+        print(f"{path:12} {code} {HTTPStatus(code).phrase:20} {payload}")
+finally:
+    server.shutdown()
+    server.server_close()
+
+print("bytes versus chars:", len("日本"), len("日本".encode()))`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — KeyError
+raw_request = (
+    "POST /upload HTTP/1.1\r\n"
+    "Host: localhost\r\n"
+    "Content-Type: application/json\r\n"
+    "\r\n"
+    '{"name": "ada"}'
+)
+head, _, body = raw_request.partition("\r\n\r\n")
+lines = head.split("\r\n")
+headers = dict(line.split(": ", 1) for line in lines[1:])
+length = int(headers["Content-Length"])
+```
+
+`KeyError: 'Content-Length'` — and the interesting part is that this is a *protocol* failure, not a
+Python one. Without `Content-Length` (or `Transfer-Encoding: chunked`) the receiver cannot know whether
+the body is complete, so the message is unframeable and the only correct answer is 400. Frameworks reject
+it before your view function is called; hand-written code crashes with a `KeyError`.
+
+```python
+raw_request = (
+    "POST /upload HTTP/1.1\r\n"
+    "Host: localhost\r\n"
+    "Content-Type: application/json\r\n"
+    "\r\n"
+    '{"name": "ada"}'
+)
+head, _, body = raw_request.partition("\r\n\r\n")
+lines = head.split("\r\n")
+headers = dict(line.split(": ", 1) for line in lines[1:])
+
+length = int(headers.get("Content-Length", "0"))
+print("declared length:", length)
+print("body bytes     :", len(body.encode()))
+print("framing valid? :", length == len(body.encode()))
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Response truncated for non-ASCII text | `Content-Length` from `len(str)` | Encode first, then `len(bytes)` |
+| Client hangs forever | Header promises more bytes than exist | Always set `Content-Length` |
+| `KeyError: 'Content-Length'` | Unframeable request | Reject with 400 before reading |
+| `HTTPError` on a 404 you expected | `urllib` raises on 4xx/5xx | Catch `HTTPError`, read its body |
+| 200 means "success", so parse anyway | Error signalled inside the body | Check documented envelope fields |
+| `?q=a&q=b` returns a string | Query parsing assumed single value | `parse_qs` lists |
+| Every request "logged in" | Session state kept in a module global | Cookie/header or server-side store |
+| Local benchmark looks great | Single client, single thread | Threaded server + concurrent clients |
+
+## Sources & verification notes
+
+* WSGI as the standard API between an HTTP server and a Python application, and application servers
+  (mod_wsgi, uWSGI, gunicorn, NGINX Unit) managing worker processes: `B2` §20, PDF pp. 1061–1063.
+* `http.server` gaining a multi-threaded server in 3.7, making concurrent-client experiments possible:
+  `B2` §21, p. 1081.
+* `requests` and `res.status_code == requests.codes.ok`: `B7` Ch. 12, p. 313. JSON API payloads with
+  `total_count`/`incomplete_results`: `B1` Ch. 17, p. 412.
+* Django encoding `str` views to UTF-8 bytes at the framework boundary: `B2` p. 221.
+* A framework-free REST interface over WSGI, dispatching on `(method, path)` and tested with `urllib`:
+  `B4` Recipe 11.5, PDF pp. 467–468.
+* The raw-socket transcript, `http.HTTPStatus`, `SimpleCookie`, `Content-Length` framing and the
+  dispatcher are standard-library behaviour demonstrated by the running blocks. Every server in this
+  lesson binds `127.0.0.1:0` (an ephemeral port), so no fixed port is ever occupied and nothing leaves
+  the machine.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block raises
+  `KeyError` by design.

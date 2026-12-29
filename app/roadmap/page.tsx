@@ -77,7 +77,7 @@ export default function RoadmapPage() {
             </div>
             <div className="pixel-inset px-4 py-3">
               <p className="font-display text-2xl font-black text-muted">{t.planned}</p>
-              <p className="text-sm text-muted">planned in Module 15</p>
+              <p className="text-sm text-muted">not yet written</p>
             </div>
           </div>
           <div>
@@ -150,27 +150,42 @@ export default function RoadmapPage() {
 
       <section aria-label="What is still missing" className="pixel-panel mt-8 p-5">
         <h2 className="font-display text-xl font-bold">What remains, concretely</h2>
-        <ol className="mt-3 space-y-2.5 text-[15px] leading-relaxed list-decimal pl-6 marker:text-accent marker:font-bold">
+        <p className="mt-2 text-[15px] leading-relaxed">
+          Every roadmap node now has a lesson behind it: <strong>{t.covered} of {t.nodes}</strong> are
+          taught end to end, and the remaining <strong>{t.partial}</strong> are topics a lesson touches
+          without finishing. Nothing is marked done on the strength of a mention — a row moves to{" "}
+          <strong>Taught</strong> only when the lesson exists and its code blocks pass{" "}
+          <code className="font-mono">scripts/verify-lessons.py</code>.
+        </p>
+        <h3 className="mt-5 font-display text-[15px] font-bold">The five partially-covered rows</h3>
+        <ol className="mt-2 space-y-2.5 text-[15px] leading-relaxed list-decimal pl-6 marker:text-accent marker:font-bold">
           <li>
-            <strong>Module 13 — data structures &amp; algorithms: shipped.</strong> Arrays vs deques,
-            heaps, stacks/queues as ADTs, hand-built linked lists, hash-table internals, binary search
-            trees, recursion and its limits, sorting algorithms and their complexity.
+            <strong>Linked-list standalone implementations</strong> — the singly linked list and the
+            tail-pointer queue are built in 13.1; a doubly linked list with delete-by-node is not.
           </li>
           <li>
-            <strong>Module 14 — tooling and delivery: shipped.</strong> PEP 8 as a runnable check,
-            tokenize/ast linters, annotation traps, docstrings as data, doctest, pydoc and Sphinx,
-            environments and pyvenv.cfg, dependency conflicts, sdist contents and a CI matrix.
+            <strong>Paradigms</strong> — functional, procedural and OO styles appear throughout
+            Modules 05–09 but there is no side-by-side comparative lesson.
           </li>
           <li>
-            <strong>Module 15 — frameworks.</strong> A stdlib HTTP server first, then the sync
-            (WSGI) vs async (ASGI) split, Flask/Django/FastAPI shapes, and what a deployment runs.
+            <strong>Type checkers beyond mypy</strong> — pyright and pyre are named in 11.2, and
+            pydantic's runtime role is shown in 15.3, but neither is exercised.
+          </li>
+          <li>
+            <strong>Common packages</strong> — csv/json/pathlib/itertools/collections are taught, with
+            NumPy/pandas pointers; requests, httpx, click and rich are only mentioned.
+          </li>
+          <li>
+            <strong>Dashboards</strong> — Dash and Pyramid sit in the framework comparison table in
+            15.3; no dashboard is built.
           </li>
         </ol>
-        <p className="mt-3 text-sm text-muted">
-          Rows above move to <strong>Taught</strong> only when the lesson exists and its code blocks
-          pass <code className="font-mono">scripts/verify-lessons.py</code>. Nothing is marked done
-          on the strength of a mention.
-        </p>
+        <h3 className="mt-5 font-display text-[15px] font-bold">Where the modules landed</h3>
+        <ul className="mt-2 space-y-1.5 text-sm text-muted">
+          <li><strong className="text-text">Module 13 — data structures &amp; algorithms</strong>: arrays vs deques, heaps, linked lists, hash-table internals, BSTs, recursion, sorting and complexity.</li>
+          <li><strong className="text-text">Module 14 — tooling and delivery</strong>: PEP 8 as a runnable check, ast/tokenize linters, docstrings, doctest, pydoc, Sphinx, environments, sdists and a CI matrix.</li>
+          <li><strong className="text-text">Module 15 — frameworks</strong>: raw HTTP on a socket, the WSGI contract, the ASGI protocol, and the sync-vs-async concurrency argument measured.</li>
+        </ul>
       </section>
     </div>
   );

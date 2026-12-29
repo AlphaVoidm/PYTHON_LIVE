@@ -137,3 +137,23 @@ zero findings, `tsc` clean, vitest 9/9 (registry now 14 modules / 42 lessons).
 
 Roadmap status after Module 14: **40 covered / 4 partial / 3 planned (47 nodes)** — remaining planned
 clusters are the three framework rows of Module 15; the DevOps row moved to partial.
+
+## Module 15 — web frameworks
+
+| Lesson | File | Book loci verified by page grep |
+|---|---|---|
+| 15.1 HTTP from first principles | `content/lessons/15-1-http-from-first-principles.mdx` | `B2` §20 p. 1061 (WSGI API, application servers), pp. 1061–1063 (mod_wsgi/uWSGI/gunicorn/NGINX Unit), p. 1081 (`http.server` threaded since 3.7), p. 221 (Django encodes str→bytes); `B7` Ch. 12 p. 313 (`status_code == requests.codes.ok`); `B1` Ch. 17 p. 412 (JSON API payloads); `B4` Recipe 11.5 pp. 467–468 (framework-free REST) |
+| 15.2 WSGI & sync frameworks | `content/lessons/15-2-wsgi-and-sync-frameworks.mdx` | `B2` §20 pp. 1061–1063; `B4` Recipe 11.5 pp. 467–468 (`start_response`, `PathDispatcher`, `wsgiref`, `urllib` test); `B1` Ch. 18 pp. 433–437 (`urls.py`, `wsgi.py`, `startproject`/`migrate`/`startapp`); `B3` p. 414 (Flask's dependency set) |
+| 15.3 ASGI & async frameworks | `content/lessons/15-3-asgi-and-async-frameworks.mdx` | `B2` §20 p. 1064 (ASGI as WSGI's successor, WebSockets/long polling limitation); Example 22-12 p. 1165 (`asyncio.start_server`); p. 1160 (`uvicorn pkg:app --reload`); p. 1162 (422, `response_model`, Starlette layer, plain-function views, proxy/CDN for static); p. 442 (runtime annotations) |
+
+Every server block binds `127.0.0.1:0`, so the suite opens ephemeral ports and nothing leaves the
+machine. The sync-vs-async timing block prints a measurement instead of asserting one (≈ N:1 for N
+concurrent 0.15 s waits), which keeps it honest on a slow CI box.
+
+Scan wiring: topics `m15-l1`/`m15-l2`/`m15-l3` added, corpus re-scored (7,128 pages, 6,685 tagged),
+atlas regenerated (**48 topics, none empty**). Verification: **505/505** blocks pass, citation audit
+zero findings after fixing one label (`B7` p. 313 is Chapter 12 "Web Scraping", not Chapter 14), `tsc`
+clean, vitest 9/9 (registry now 15 modules / 45 lessons).
+
+Roadmap status after Module 15: **42 covered / 5 partial / 0 planned (47 nodes)** — the five partial
+rows are listed explicitly on `/roadmap` with what is missing from each.

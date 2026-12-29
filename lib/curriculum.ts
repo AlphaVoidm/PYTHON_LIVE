@@ -513,6 +513,40 @@ export const MODULES: ModuleMeta[] = [
       ),
     ],
   },
+  {
+    slug: "web",
+    order: 15,
+    title: "Web frameworks",
+    tagline: "HTTP, WSGI & ASGI",
+    description:
+      "From bytes on a socket to a deployed API: the HTTP wire format, status codes and framing, WSGI apps/middleware, and the ASGI contract with the async frameworks built on it.",
+    lessons: [
+      lesson(
+        "web",
+        1,
+        "http-from-first-principles",
+        "HTTP from scratch",
+        "HTTP from first principles",
+        "Raw request transcripts, status codes as a type system, Content-Length framing, cookies, and a router on http.server.",
+      ),
+      lesson(
+        "web",
+        2,
+        "wsgi-and-sync-frameworks",
+        "WSGI & Flask/Django",
+        "WSGI and the synchronous frameworks",
+        "The WSGI contract, middleware as composition, typed routing, template escaping, and what gunicorn actually runs.",
+      ),
+      lesson(
+        "web",
+        3,
+        "asgi-and-async-frameworks",
+        "ASGI & async apps",
+        "ASGI and the asynchronous frameworks",
+        "scope/receive/send driven by hand, one worker overlapping many waits, blocking-in-coroutine hazards, and 422 from signatures.",
+      ),
+    ],
+  },
 ];
 
 export const ALL_LESSONS: LessonMeta[] = MODULES.flatMap((m) => m.lessons);

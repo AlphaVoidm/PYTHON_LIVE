@@ -75,6 +75,9 @@ const L = {
   style: "/learn/tooling/style-and-static-checks",
   docs: "/learn/tooling/docs-doctest-and-sphinx",
   delivery: "/learn/tooling/packaging-environments-and-ci",
+  http: "/learn/web/http-from-first-principles",
+  wsgi: "/learn/web/wsgi-and-sync-frameworks",
+  asgi: "/learn/web/asgi-and-async-frameworks",
 } as const;
 
 export const ROADMAP_GROUPS: RoadmapGroup[] = [
@@ -233,24 +236,27 @@ export const ROADMAP_GROUPS: RoadmapGroup[] = [
     nodes: [
       {
         label: "Web frameworks — Flask / Django / FastAPI",
-        status: "planned",
-        note: "Module 15: request/response fundamentals, the sync (WSGI) vs async (ASGI) split, and a runnable stdlib server first so the framework is not magic.",
+        status: "covered",
+        lessons: [L.http, L.wsgi, L.asgi],
+        note: "Raw HTTP on a socket, status codes and Content-Length framing, the WSGI contract with middleware and routing, and the ASGI scope/receive/send protocol both FastAPI and Django's async mode ride on.",
       },
       {
         label: "Async frameworks — aiohttp / Sanic / Tornado / gevent",
-        status: "planned",
-        note: "Module 15: what each one optimises for, with the asyncio client/server knowledge from Module 12 as the base.",
+        status: "covered",
+        lessons: [L.asgi],
+        note: "asyncio.start_server as the transport, the ASGI contract driven by hand, one worker overlapping many waits, blocking-call hazards, and how aiohttp/Sanic/FastAPI differ (B2 p. 1064).",
       },
       {
         label: "Dashboards — Plotly Dash, Pyramid",
-        status: "planned",
-        note: "Module 15: elective pointers once the web basics land.",
+        status: "partial",
+        lessons: [L.asgi],
+        note: "Placed in the framework comparison table (Dash is a Flask app with callbacks; Pyramid is a WSGI framework); no dashboard built, so the topic is pointed at rather than taught.",
       },
       {
         label: "DevOps",
         status: "partial",
         lessons: [L.delivery],
-        note: "CI matrices, locked dependency sets, sdist artifacts and the interpreter/packages split are taught and run; containers, deployment targets and observability are Module 15/16 material.",
+        note: "CI matrices, locked dependency sets, sdist artifacts and the interpreter/packages split are taught and run; containers, deployment targets and observability are not taught anywhere in Modules 01–15.",
       },
     ],
   },

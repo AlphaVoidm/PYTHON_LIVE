@@ -1,0 +1,493 @@
+# WSGI and the synchronous frameworks
+
+WSGI is the contract that made Python web development modular: a server (gunicorn, uWSGI, `wsgiref`)
+calls your **application object**, which is nothing more than `callable(environ, start_response)`
+returning an iterable of `bytes`. Because the contract is that small, Django, Flask and a forty-line
+script are interchangeable from the server's point of view — which is exactly why `B4` Recipe 11.5 can
+build a REST API with no framework and `B2` p. 1061 can describe "application servers" as a separate
+product category.
+
+<BigIdea>
+A WSGI app is a function, not a class, a process, or a port. <code>environ</code> is the request as a
+dict, <code>start_response</code> is how you write the status line and headers, and the return value is
+the body. Everything else — routing, templates, ORMs — is a library you or your framework layers on top.
+</BigIdea>
+
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| WSGI is "a standard API for a Python framework or application to receive requests from a HTTP server and send responses to it" | `B2` §20, PDF p. 1061 | The seam between server and app |
+| An application server manages worker processes "maximizing the use of the available CPUs"; gunicorn and uWSGI are the common choices, usually behind NGINX; mod_wsgi is the Apache option | `B2` pp. 1061–1063 | Why you never deploy `python app.py` |
+| A minimal REST interface can be written on PEP 3333: `start_response('404 Not Found', [('Content-type','text/plain')])` then return `[b'Not Found']` | `B4` Recipe 11.5, PDF p. 467 | The whole protocol in one line |
+| The dispatcher maps `(method, path)` to handlers, and `wsgiref.simple_server.make_server` runs it | `B4` pp. 467–468 | How routing looks without a framework |
+| Handlers are tested by hitting them with `urllib`: `urlopen('http://localhost:8080/hello?name=Guido')` | `B4` p. 468 | The client is the test |
+| Django's project skeleton contains `urls.py` ("tells Django which pages to build in response to browser requests") and `wsgi.py`, whose name expands to **web server gateway interface** | `B1` Ch. 18, PDF pp. 433–434 | Every Django app is a WSGI app |
+| `django-admin.py startproject`, then `manage.py migrate`, then `startapp` producing `admin.py`, `models.py`, `views.py`, `tests.py`, `migrations/` | `B1` pp. 433–437 | The anatomy you will actually meet |
+| Flask is a thin layer: `pip show flask` reports it requires `itsdangerous`, `click`, `Jinja2`, `Werkzeug` | `B3` Item 83, PDF p. 414 | Even "micro" frameworks are a stack |
+
+## The protocol in twenty lines
+
+`wsgiref.simple_server` is a development server. It exists to prove the contract, not to serve traffic.
+
+```python
+import threading
+import urllib.request
+from wsgiref.simple_server import make_server
+
+
+def app(environ, start_response):
+    path = environ["PATH_INFO"]
+    method = environ["REQUEST_METHOD"]
+    if path == "/":
+        body = f"hello from {method} {path}\n".encode()
+        status = "200 OK"
+        headers = [("Content-Type", "text/plain; charset=utf-8")]
+    else:
+        body = b"not found\n"
+        status = "404 Not Found"
+        headers = [("Content-Type", "text/plain; charset=utf-8")]
+    headers.append(("Content-Length", str(len(body))))
+    start_response(status, headers)
+    return [body]
+
+
+server = make_server("127.0.0.1", 0, app)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for path in ("/", "/missing"):
+        try:
+            with urllib.request.urlopen(f"http://{host}:{port}{path}", timeout=5) as response:
+                print(path, "->", response.status, response.headers["Content-Type"],
+                      response.read().decode().strip())
+        except urllib.error.HTTPError as err:
+            print(path, "->", err.code, err.read().decode().strip())
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+Three details are the entire specification in practice:
+
+* the return value is an **iterable of bytes**, not a string (a string raises `TypeError` at the server);
+* `start_response` is called **once** with a status string and a list of header pairs;
+* `environ` is a plain dict with CGI-style keys — `REQUEST_METHOD`, `PATH_INFO`, `QUERY_STRING`,
+  `wsgi.input`, and `wsgi.errors` for logging.
+
+```python
+import threading
+import urllib.error
+import urllib.request
+from wsgiref.simple_server import make_server
+
+CAPTURED = {}
+
+
+def app(environ, start_response):
+    keys = sorted(k for k in environ if not k.startswith("wsgi.file"))
+    CAPTURED.update({k: environ[k] for k in keys if isinstance(environ[k], (str, int, type(None)))})
+    body = b"ok\n"
+    start_response("200 OK", [("Content-Type", "text/plain"), ("Content-Length", str(len(body)))])
+    return [body]
+
+
+server = make_server("127.0.0.1", 0, app)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    with urllib.request.urlopen(
+        f"http://{host}:{port}/items?tag=python&page=2",
+        timeout=5,
+    ) as response:
+        response.read()
+    interesting = {k: v for k, v in CAPTURED.items()
+                   if k in {"REQUEST_METHOD", "PATH_INFO", "QUERY_STRING", "SERVER_PROTOCOL",
+                            "CONTENT_TYPE", "CONTENT_LENGTH", "SERVER_NAME", "REMOTE_ADDR"}}
+    print("environ keys total:", len(CAPTURED))
+    for key in sorted(interesting):
+        print(f"  {key:18} {interesting[key]!r}")
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+`environ` contains **every** header twice: once as `HTTP_*` and, for the body headers, as
+`CONTENT_TYPE`/`CONTENT_LENGTH` without the prefix. That inconsistency is not a bug you can fix — it is
+CGI heritage, frozen by PEP 3333 for compatibility.
+
+## Middleware is function composition
+
+Because an app is a function from `(environ, start_response)` to a body, a "middleware" is a function that
+wraps an app: it can inspect the request, call the inner app, and rewrite the response. Logging, CORS,
+timing, authentication — all the same shape, no framework needed.
+
+```python
+import threading
+import time
+import urllib.request
+from wsgiref.simple_server import make_server
+
+LOG = []
+
+
+def inner_app(environ, start_response):
+    body = b"content\n"
+    start_response("200 OK", [("Content-Type", "text/plain"), ("Content-Length", str(len(body)))])
+    return [body]
+
+
+def timing_middleware(app):
+    def wrapped(environ, start_response):
+        started = time.perf_counter()
+
+        def observed_start(status, headers, exc_info=None):
+            elapsed_ms = (time.perf_counter() - started) * 1000
+            headers = list(headers) + [("X-Elapsed-Ms", f"{elapsed_ms:.2f}")]
+            LOG.append((environ["PATH_INFO"], status, f"{elapsed_ms:.2f}ms"))
+            return start_response(status, headers, exc_info)
+
+        return app(environ, observed_start)
+
+    return wrapped
+
+
+def auth_middleware(app, token="secret"):
+    def wrapped(environ, start_response):
+        if environ.get("HTTP_X_TOKEN") != token:
+            body = b"forbidden\n"
+            start_response("403 Forbidden", [("Content-Type", "text/plain"),
+                                             ("Content-Length", str(len(body)))])
+            return [body]
+        return app(environ, start_response)
+
+    return wrapped
+
+
+app = timing_middleware(auth_middleware(inner_app))
+server = make_server("127.0.0.1", 0, app)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for headers in ({}, {"X-Token": "secret"}):
+        request = urllib.request.Request(f"http://{host}:{port}/status", headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                print(headers or "(no token)", "->", response.status,
+                      response.headers.get("X-Elapsed-Ms"), response.read().decode().strip())
+        except urllib.error.HTTPError as err:
+            print(headers or "(no token)", "->", err.code, err.read().decode().strip())
+    print("log:", LOG)
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+Order matters and reads inside-out: `timing(auth(inner))` means timing wraps auth, so a 403 is still
+timed. That is why "middleware order" is a real debugging topic in every framework.
+
+## Typed routing on top of WSGI
+
+A framework's router is a table plus a way to turn `PATH_INFO` into arguments. Here is that, including a
+path parameter and a JSON response — still no dependencies.
+
+```python
+import json
+import re
+import threading
+import urllib.error
+import urllib.request
+from wsgiref.simple_server import make_server
+
+ROUTES = []
+
+
+def route(method, pattern):
+    compiled = re.compile(f"^{pattern}$")
+
+    def register(view):
+        ROUTES.append((method, compiled, view))
+        return view
+
+    return register
+
+
+@route("GET", r"/books")
+def list_books(req):
+    return 200, {"books": [{"id": 1, "title": "Fluent Python"}]}
+
+
+@route("GET", r"/books/(?P<ident>\d+)")
+def book_detail(req):
+    ident = int(req["params"]["ident"])
+    if ident != 1:
+        return 404, {"error": "no such book"}
+    return 200, {"id": 1, "title": "Fluent Python"}
+
+
+def application(environ, start_response):
+    method = environ["REQUEST_METHOD"]
+    path = environ["PATH_INFO"]
+    for route_method, pattern, view in ROUTES:
+        match = pattern.match(path)
+        if route_method == method and match:
+            status, payload = view({"method": method, "path": path, "params": match.groupdict()})
+            break
+    else:
+        status, payload = 404, {"error": "no route"}
+    body = json.dumps(payload).encode()
+    start_response(f"{status} {'OK' if status == 200 else 'Error'}",
+                   [("Content-Type", "application/json"), ("Content-Length", str(len(body)))])
+    return [body]
+
+
+server = make_server("127.0.0.1", 0, application)
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for path in ("/books", "/books/1", "/books/2"):
+        try:
+            with urllib.request.urlopen(f"http://{host}:{port}{path}", timeout=5) as response:
+                print(f"{path:10} {response.status} {response.read().decode()}")
+        except urllib.error.HTTPError as err:
+            print(f"{path:10} {err.code} {err.read().decode()}")
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+Compare that with the Flask version of the same thing — the difference is decoration, not architecture:
+
+```text
+# app.py - the same routes, in Flask (not installed in this sandbox)
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.get("/books")
+def list_books():
+    return jsonify(books=[{"id": 1, "title": "Fluent Python"}])
+
+@app.get("/books/<int:ident>")
+def book_detail(ident):
+    if ident != 1:
+        return jsonify(error="no such book"), 404
+    return jsonify(id=1, title="Fluent Python")
+```
+
+`@app.get` registers into a router; the return value is converted to a WSGI response; the `404` tuple is
+the status code. Werkzeug does the `environ` parsing, Jinja2 does the templating — the two dependencies
+`B3` p. 414 shows in `pip show flask`.
+
+## Django's anatomy is the same seam
+
+`B1` Ch. 18 (pp. 433–437) walks the skeleton: `django-admin.py startproject` creates a project with
+`urls.py` (routing) and `wsgi.py` (the entry point whose name *is* the specification), `manage.py migrate`
+builds the database, and `startapp` creates `models.py`, `views.py`, `admin.py`, `tests.py`.
+
+```text
+learning_log/            # project package
+    urls.py              # URL pattern -> view function
+    wsgi.py              # WSGI callable: `application`
+    settings.py          # installed apps, database, static files
+    manage.py            # migrate / runserver / shell
+learning_logs/           # an app
+    models.py            # database schema as classes
+    views.py             # request -> response functions
+    admin.py             # free CRUD UI for those models
+    migrations/          # versioned schema changes
+    templates/           # HTML with the Django template language
+```
+
+Two frameworks, one contract: Flask maps a decorator to a view; Django maps a URL pattern in `urls.py` to
+a view. Both end up as `application(environ, start_response)` for gunicorn.
+
+## Templates: server-side rendering is string formatting with guarding
+
+A template engine exists because HTML escaping is a security boundary, not a formatting preference. The
+standard library has the escaping primitive: `html.escape`.
+
+```python
+import html
+
+user_input = '<script>alert("xss")</script>'
+
+print("naive f-string :", f"<p>{user_input}</p>")
+print("escaped        :", f"<p>{html.escape(user_input)}</p>")
+print("escaped once   :", html.escape("&"))
+print("double-escape  :", html.escape(html.escape("<b>")), "(the classic bug)")
+```
+
+Jinja2 and the Django template language autoescape by default for exactly this reason, and the classic
+vulnerability is the `|safe` filter (Jinja) or `mark_safe` (Django) applied to user data. The rule: escape
+at render, never trust stored data.
+
+```python
+import html
+from string import Template
+
+PAGE = Template("""<ul>
+$items</ul>""")
+
+
+def render(items):
+    rendered = "".join(f"  <li>{html.escape(item)}</li>\n" for item in items)
+    return PAGE.substitute(items=rendered)
+
+
+print(render(["plain", "<b>bold</b>", 'quote " and & amp']))
+```
+
+## Deployment: what actually runs
+
+`B2` pp. 1061–1063 separates the pieces: an **application server** (gunicorn/uWSGI) imports your WSGI
+callable and runs several worker processes; an **HTTP server/reverse proxy** (NGINX) terminates TLS and
+serves static files; your code never opens a listening socket in production.
+
+```text
+# development
+python manage.py runserver            # Django: dev server, one process, auto-reload
+flask --app app run --debug           # Flask: dev server, auto-reload
+
+# production (two gunicorn workers per CPU core is the usual starting point)
+gunicorn --workers 4 --bind 0.0.0.0:8000 learning_log.wsgi:application
+uwsgi --http 0.0.0.0:8000 --module learning_log.wsgi:application --processes 4
+
+# behind NGINX: proxy_pass http://127.0.0.1:8000; and let NGINX serve /static/
+```
+
+The worker count matters because WSGI is synchronous: each worker handles one request at a time, so a slow
+database query stalls that worker. That is the constraint ASGI was invented to relax — Lesson 15.3.
+
+## Lab 15.2 — middleware, routing and rendering on WSGI
+
+<CodeLab
+  id="lab-15-2-wsgi"
+  title="A WSGI app with middleware"
+  starterCode={`import html, json, threading, time, urllib.request, urllib.error
+from wsgiref.simple_server import make_server
+
+def auth(app):
+    def wrapped(environ, start_response):
+        if environ.get("HTTP_X_TOKEN") != "t0ken":
+            body = b"forbidden"
+            start_response("403 Forbidden", [("Content-Type", "text/plain"),
+                                            ("Content-Length", str(len(body)))])
+            return [body]
+        return app(environ, start_response)
+    return wrapped
+
+def app(environ, start_response):
+    path = environ["PATH_INFO"]
+    if path == "/":
+        body = html.escape("<h1>hi & welcome</h1>").encode()
+        status = "200 OK"
+    else:
+        body = json.dumps({"error": "missing"}).encode()
+        status = "404 Not Found"
+    start_response(status, [("Content-Type", "text/plain; charset=utf-8"),
+                            ("Content-Length", str(len(body)))])
+    return [body]
+
+server = make_server("127.0.0.1", 0, auth(app))
+host, port = server.server_address
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for headers in ({}, {"X-Token": "t0ken"}):
+        req = urllib.request.Request(f"http://{host}:{port}/", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=5) as r:
+                print("token" if headers else "none", "->", r.status, r.read().decode())
+        except urllib.error.HTTPError as err:
+            print("token" if headers else "none", "->", err.code, err.read().decode())
+finally:
+    server.shutdown(); server.server_close()
+
+print("environ keys are CGI-style:", "PATH_INFO", "QUERY_STRING", "wsgi.input")`}
+/>
+
+## Debugging challenge
+
+Predict the exact error.
+
+```python
+# expected-error — TypeError
+from wsgiref.simple_server import make_server
+
+
+def app(environ, start_response):
+    start_response("200 OK", [("Content-Type", "text/plain")])
+    return ["this is a str, not bytes\n"]
+
+
+server = make_server("127.0.0.1", 0, app)
+import threading
+import urllib.request
+
+threading.Thread(target=server.serve_forever, daemon=True).start()
+host, port = server.server_address
+try:
+    with urllib.request.urlopen(f"http://{host}:{port}/", timeout=5) as response:
+        print(response.read())
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+`TypeError: sequence item 0: expected a bytes-like object, str found` — the WSGI spec says the iterable
+yields bytes, because the server writes them straight to a socket. The fix is one `.encode()` (with an
+explicit encoding, since the header already declares one):
+
+```python
+import threading
+import urllib.request
+from wsgiref.simple_server import make_server
+
+
+def app(environ, start_response):
+    body = "this is text, encoded at the boundary\n".encode("utf-8")
+    start_response("200 OK", [("Content-Type", "text/plain; charset=utf-8"),
+                              ("Content-Length", str(len(body)))])
+    return [body]
+
+
+server = make_server("127.0.0.1", 0, app)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+host, port = server.server_address
+try:
+    with urllib.request.urlopen(f"http://{host}:{port}/", timeout=5) as response:
+        print(response.status, response.read().decode("utf-8").strip())
+finally:
+    server.shutdown()
+    server.server_close()
+```
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: expected bytes-like object` | Returning `str` from a WSGI app | `.encode()` with a declared charset |
+| Client sees a truncated body | `Content-Length` missing/wrong | `str(len(body))` on the encoded bytes |
+| Headers appear in the body | Calling `start_response` after yielding | Call it first, once |
+| `TypeError: start_response called twice` | Both middleware and view call it | Middleware must pass the inner callable through |
+| 403 for every request behind a proxy | Header renamed by the proxy | Read `HTTP_X_*` keys, configure `proxy_set_header` |
+| Dev server "works", production times out | Sync worker blocked on I/O | More workers, or ASGI (15.3) |
+| Escaped text shows `&amp;lt;` | Double escaping | Escape once at render |
+| XSS through a `|safe`/`mark_safe` field | Autoescape bypassed | Never mark user data safe |
+
+## Sources & verification notes
+
+* WSGI as a standard API between server and application, and application servers with worker processes
+  (mod_wsgi, uWSGI, gunicorn, NGINX Unit): `B2` §20, PDF pp. 1061–1063.
+* A framework-free REST interface over PEP 3333 with `start_response`, `PathDispatcher` and
+  `wsgiref.simple_server`: `B4` Recipe 11.5, PDF pp. 467–468, including the `urllib` client test on
+  p. 468.
+* Django's project skeleton — `urls.py` for routing, `wsgi.py` as the WSGI entry point, `startproject`,
+  `migrate`, `startapp` file list: `B1` Ch. 18, PDF pp. 433–437.
+* Flask's dependency set (`itsdangerous`, `click`, `Jinja2`, `Werkzeug`): `B3` Item 83, PDF p. 414.
+* Flask and Django code shapes are shown as `text` blocks because neither framework is installed in this
+  sandbox; the routing/middleware/rendering blocks implement the same behaviour on `wsgiref` and are
+  executed by the verifier. gunicorn/uWSGI/NGINX command lines are labelled as deployment practice, not
+  book quotations.
+* Every block is executed by `scripts/verify-lessons.py` on CPython 3.11.2; the challenge block raises
+  `TypeError` by design, and every server binds `127.0.0.1:0`.
