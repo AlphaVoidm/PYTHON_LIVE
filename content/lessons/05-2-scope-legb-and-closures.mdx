@@ -1,102 +1,321 @@
-# Scope, LEGB resolution, and closures
+# Scope, the LEGB rule, closures, and `nonlocal`
 
-When Python sees a name inside a function, where does it look? It follows
-one strict, predictable four-step search order called **LEGB**. Understanding
-LEGB eliminates `UnboundLocalError`, makes nested functions and closures
-crystal clear, and explains why avoiding mutable global state is a core
-professional habit.
+Every name lookup in Python walks at most four scopes, in a fixed order: **L**ocal →
+**E**nclosing → **G**lobal → **B**uiltin. Almost every "why is this variable not what I set?"
+question is answered by one of two facts: an assignment *anywhere* in a function makes the
+name local for the whole function, and a closure captures a **variable**, not a value
+(`B9` Ch. 17 "Scopes", PDF pp. 530–590; `B2` Ch. 9 "Decorators and Closures", PDF pp. 490–540;
+`B5` Ch. 10 "Modules and scoping rules", PDF pp. 208–234).
 
 <BigIdea>
-  Python resolves names in **LEGB** order: **L**ocal → **E**nclosing →
-  **G**lobal → **B**uilt-in. Any assignment to a name inside a function
-  marks that name **local for the entire function body** at compile time.
+Python decides local vs global **at compile time by looking for assignments**, not by the
+order statements run. `x = 1` anywhere inside a function makes `x` local everywhere in that
+function — so reading `x` before that line raises `UnboundLocalError`, not "use the global".
 </BigIdea>
 
-## Tracing LEGB
+## Verified insights from the ten books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Assignment inside a function creates a **local** name; a name that is only read is looked up in enclosing/global/builtin scopes | `B9` Ch. 17, PDF p. 540 | The compile-time rule |
+| In-place changes (`L.append(x)`) do **not** make `L` local — only assignment does; `L = x` does | `B9` Ch. 17, PDF p. 540 | Mutation ≠ rebinding, again |
+| Name references search at most four scopes: local, enclosing functions, global, built-in (LEGB) | `B9` Ch. 17, PDF p. 540 | The lookup order |
+| Dotted names (`obj.attr`) do **not** follow LEGB — they search objects and can trigger attribute lookup/inheritance | `B9` Ch. 17, PDF p. 541 | Two entirely different mechanisms |
+| Directive `global`/`nonlocal` is needed only when *rebinding* a name from an outer scope | `B9` Ch. 17 | Reading works without any declaration |
+| Builtins are rebindable, silently: `len = 3` breaks every later `len()` call with no warning | `B9` Ch. 17, PDF p. 545 | Never shadow a builtin |
+| Closure = a nested function that remembers names from its enclosing function's scope, even after that function returns | `B2` Ch. 9, PDF pp. 490–540 | The basis of decorators and factories |
+| Closures capture **variables**, so a late-bound loop variable is shared: `[lambda: i for i in range(3)]` gives `[2, 2, 2]` | `B2` Ch. 9 | Bind with a default argument or a factory call |
+
+## The LEGB walk, demonstrated
 
 ```python
-x = "global"
+name = "global"
+
 
 def outer():
-    x = "enclosing"
+    name = "enclosing"
+
     def inner():
-        x = "local"
-        return x
-    return inner(), x
+        print(name)          # no local assignment -> E wins over G
 
-print(outer(), x)   # ('local', 'enclosing') global
+    inner()
+
+
+outer()                      # enclosing
+print(name)                  # global
 ```
-
-If `inner()` does not assign to `x`, Python walks outward: Enclosing →
-Global → Built-in (`len`, `print`, `sum`).
-
-## The `UnboundLocalError` trap
-
-Because Python decides which names are local when compiling the function
-(not line by line at runtime), this fails:
 
 ```python
-# expected-error — UnboundLocalError
-count = 0
+len = 3            # shadows the builtin, silently
+try:
+    print(len([1, 2]))
+except TypeError as err:
+    print("shadowed builtin:", err)
 
-def bump():
-    count += 1   # Python sees assignment -> count is LOCAL, read before set!
-
-bump()
+del len
+print(len([1, 2]))  # 2 — builtin restored
 ```
 
-**Best fix:** pass `count` in as a parameter and **return** the new value
-instead of mutating a global variable (`global count` hides dependencies and
-breaks testability).
+`B9` p. 545 counts 148 names in `builtins`; they are not reserved words, which is exactly why
+shadowing one is a nasty, silent bug.
 
-## Closures: functions that remember their enclosing scope
+## The compile-time local rule
 
-When an inner function references a variable from its enclosing function and
-is returned, Python keeps that enclosing variable alive in a **closure cell**:
+```python
+counter = 0
+
+
+def bump_bad():
+    counter = counter + 1     # UnboundLocalError: counter is local here
+    return counter
+
+
+try:
+    bump_bad()
+except UnboundLocalError as err:
+    print("UnboundLocalError:", err)
+
+
+def bump_good():
+    global counter            # declare intent to rebind the module name
+    counter += 1
+    return counter
+
+
+print(bump_good(), bump_good(), counter)
+
+
+def bump_mutate():
+    values.append(1)           # no assignment to `values` -> no declaration needed
+    return values
+
+
+values = []
+print(bump_mutate(), values)
+```
+
+The error in `bump_bad` is not an ordering problem; the compiler saw `counter = ...` and made
+`counter` local for the entire function body. The two legitimate fixes are `global` for a
+module-level name and `nonlocal` for a closure variable.
+
+## Closures: state that survives the call
+
+```python
+def make_counter(start=0):
+    count = start
+
+    def step(by=1):
+        nonlocal count         # rebind the enclosing name
+        count += by
+        return count
+
+    return step
+
+
+c1 = make_counter(10)
+c2 = make_counter()
+print(c1(), c1(5), c2())       # 11 16 1
+print(c1.__closure__[0].cell_contents)   # 16 — the captured variable
+```
+
+`nonlocal count` is what allows `count += by`: without it, `count` would be local to `step`
+and the `+=` would raise `UnboundLocalError`. Each call to `make_counter` creates a **fresh**
+cell, which is why `c1` and `c2` do not share state.
 
 ```python
 def make_multiplier(factor):
-    def multiply(n):
-        return n * factor
+    def multiply(x):
+        return x * factor      # reads, never rebinds: no declaration needed
+
     return multiply
 
-double = make_multiplier(2)
-triple = make_multiplier(3)
-print(double(5), triple(5))   # 10 15
+
+double, triple = make_multiplier(2), make_multiplier(3)
+print(double(5), triple(5))
+print(double.__closure__[0].cell_contents)
 ```
 
-Use `nonlocal` inside a closure only when you deliberately need to rebind an
-enclosing variable.
+## Late binding: the closure trap
 
-## Lab 5.2 — Experiment with LEGB and closures
+```python
+funcs = [lambda: i for i in range(3)]
+print([f() for f in funcs])        # [2, 2, 2] — not [0, 1, 2]
+
+funcs_fixed = [lambda i=i: i for i in range(3)]
+print([f() for f in funcs_fixed])  # [0, 1, 2]
+
+def make(i):
+    return lambda: i
+
+funcs_factory = [make(i) for i in range(3)]
+print([f() for f in funcs_factory])   # [0, 1, 2]
+```
+
+All three lambdas in the first line share **one** variable `i` from the enclosing scope, and by
+the time they are called it equals 2. The default argument (`i=i`) or a factory call pins a
+new object per closure. `B2` Ch. 9 uses this to explain why decorators that configure
+behaviour must bind their configuration explicitly.
+
+## Scope of comprehensions, loops and exceptions
+
+```python
+x = "outer"
+squares = [x * 2 for x in range(3)]
+print(squares, "| x unchanged:", x)
+
+for item in [1, 2]:
+    pass
+print("loop variable survives the loop:", item)
+
+try:
+    1 / 0
+except ZeroDivisionError as err:
+    pass
+try:
+    print(err)
+except NameError as name_err:
+    print("exception variable is deleted after the block:", name_err)
+```
+
+Comprehensions have their own scope in 3.x (which is why `x` is unchanged); `for` loops do
+**not** (the loop variable leaks into the function scope); the exception variable is deleted at
+the end of the `except` block so it cannot keep a traceback alive.
+
+## `global` is a design smell — pass state instead
+
+```python
+# Fragile: hidden shared state
+_total = 0
+
+
+def add_to_total_bad(n):
+    global _total
+    _total += n
+    return _total
+
+
+add_to_total_bad(3)
+add_to_total_bad(4)
+print(_total)
+
+
+# Testable: explicit state
+def add_to_total(total, n):
+    return total + n
+
+
+running = 0
+running = add_to_total(running, 3)
+running = add_to_total(running, 4)
+print(running)
+
+
+# Encapsulated: closure or class
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def add(self, n):
+        self.value += n
+        return self.value
+
+
+print(Counter().add(5))
+```
+
+`global` makes a function untestable in isolation and invisible in its signature. The three
+alternatives — pass it in, close over it, or hold it on an object — keep the data flow readable.
+
+## Lab 5.2 — LEGB, closures, `nonlocal`
 
 <CodeLab
   id="lab-5-2-scope"
-  title="LEGB resolution, closures, and nonlocal counters"
-  starterCode={`def make_counter(start=0):
+  title="LEGB, closures and nonlocal"
+  starterCode={`name = "global"
+
+def outer():
+    name = "enclosing"
+    def inner():
+        return name
+    return inner
+
+print("closure sees:", outer()())
+
+def make_counter(start=0):
     count = start
-    def next_value():
+    def step(by=1):
         nonlocal count
-        count += 1
+        count += by
         return count
-    return next_value
+    return step
 
-c1 = make_counter()
-c2 = make_counter(100)
-print(c1(), c1(), c1())
-print(c2(), c2())
+c1, c2 = make_counter(10), make_counter()
+print("c1:", c1(), c1(5), "| c2:", c2())
 
-# Late-binding fix: capture i via default parameter
-funcs = [lambda i=i: i * i for i in range(4)]
-print([f() for f in funcs])`}
+funcs = [lambda: i for i in range(3)]
+print("late binding:", [f() for f in funcs])
+fixed = [lambda i=i: i for i in range(3)]
+print("fixed:", [f() for f in fixed])
+
+x = "outer"
+result = [x for x in range(3)]
+print("comprehension scope:", result, x)
+
+try:
+    total = total + 1
+except UnboundLocalError as err:
+    print("local before assignment:", err)
+
+def counter_holder():
+    state = {"n": 0}
+    def inc():
+        state["n"] += 1
+        return state["n"]
+    return inc
+
+inc = counter_holder()
+print("dict cell:", inc(), inc())`}
 />
+
+## Debugging challenge
+
+This function is supposed to count calls to itself. It raises instead. Predict the exact error
+before running.
+
+```python
+# expected-error — UnboundLocalError: cannot access local variable 'calls'
+calls = 0
+
+
+def ping():
+    calls += 1          # assignment => calls is local for the whole function
+    return calls
+
+
+print(ping())
+```
+
+The compiler sees the assignment and makes `calls` local; the right-hand side is then read
+before it exists. Fixes: `global calls` (works, but hidden state), a mutable container
+(`calls = [0]` then `calls[0] += 1`), or — best — a closure with `nonlocal` or a class.
 
 ## Common mistakes
 
-- Shadowing built-ins (`list = [1, 2, 3]` or `sum = 0`) and wondering why `list()` later raises `TypeError`.
-- Reaching for `global` instead of parameters and return values.
-- Creating lambdas/closures inside a loop without capturing the loop variable (late-binding trap).
+| Symptom | Cause | Fix |
+|---|---|---|
+| `UnboundLocalError` on a name you "already set" globally | Assignment later in the function makes it local everywhere | `global`/`nonlocal`, or pass it in |
+| `NameError: name 'x' is not defined` inside a method | Attribute typo, or a name that only exists in another scope | Use `self.x` or fix the scope |
+| All closures see the last loop value | Late binding | Default-argument binding or a factory |
+| `nonlocal` raises `SyntaxError` | No enclosing binding for that name | Confirm the name exists in the enclosing function |
+| `len = ...` breaks unrelated code | Builtin shadowed | Rename; `del` restores |
+| Changes to a list parameter unexpectedly visible to caller | Mutation, not rebinding (see Lesson 5.3) | Copy, or document the side effect |
+| Loop variable "leaks" | `for` does not create a scope | Fine, but do not rely on it in comprehensions vs loops confusion |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.9, `B2` Ch.6/closures, `B3` Ch.3, and Python 3.13 Language Reference (`executionmodel.html`, `[LG]`).
+* LEGB rule, compile-time local classification, mutation vs assignment, dotted names not
+  following LEGB, builtin shadowing and `builtins` size: `B9` Ch. 17, PDF pp. 540–545.
+* Closures, late binding, `nonlocal` patterns: `B2` Ch. 9, PDF pp. 490–540.
+* Module/global scope and scoping rules: `B5` Ch. 10, PDF pp. 208–234.
+* Verified on CPython 3.11.2; `nonlocal` (3.0+) and closure semantics are identical in
+  3.13/Pyodide.

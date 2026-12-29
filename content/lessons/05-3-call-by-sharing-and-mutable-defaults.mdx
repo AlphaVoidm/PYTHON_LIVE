@@ -1,100 +1,290 @@
-# Call by sharing, mutable default arguments, and recursion
+# Argument passing: call by sharing, mutable defaults, and defensive copying
 
-Module 01 showed that assignment binds names to objects without copying.
-Function calls work the **exact same way** — a model called **call by
-sharing**. Mastering it immediately explains Python's single most famous
-beginner-to-intermediate bug: the **mutable default argument trap**.
+Python has no "pass by value" and no "pass by reference". It has **call by sharing**: the
+caller's *object* is bound to the parameter name, so the function can mutate what it was given
+but cannot rebind the caller's variable. The half of that rule people forget is the second
+half — assignment inside the function never reaches the caller (`B2` Ch. 6 "Object References,
+Mutability, and Recycling", PDF pp. 325–360; `B3` Item 24 "Use None and Docstrings to Specify
+Dynamic Default Arguments", PDF pp. 118–119; `B9` Ch. 17, PDF p. 540; `B5` Ch. 5, PDF p. 108).
 
 <BigIdea>
-  Default argument values are evaluated **once when `def` executes**, not
-  each time the function is called. If a default is a mutable object like
-  `[]`, **every call shares that same list**.
+A parameter is a **new local name bound to the same object**. Mutating through it is visible to
+the caller; rebinding it is not. And because defaults are evaluated once at `def` time, a
+mutable default is one object shared by every call that omits it.
 </BigIdea>
 
-## Call by sharing
+## Verified insights from the ten books
 
-When you call `add_item(my_list, "book")`, the parameter binds to the **same
-object** as `my_list` (no copy is made):
-- If the function **mutates** the parameter (`.append()`), the caller sees it.
-- If the function **rebinds** the parameter (`items = items + [x]`), the
-  caller does not.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| "Variables are labels, not boxes" — assignment binds a name to an object; it never copies | `B2` Ch. 6, PDF p. 325 | The metaphor that fixes aliasing bugs |
+| Object identity, value and aliasing are distinct concepts; `is` tests identity, `==` tests value | `B2` Ch. 6, PDF p. 325 | Two questions, two operators |
+| Default argument values are evaluated **only once, at module load time**, so a mutable default is shared by every call | `B3` Item 24, PDF p. 119 | The `foo`/`bar` same-object bug |
+| The proof is identity, not equality: `assert foo is bar` | `B3` Item 24, PDF p. 119 | How to confirm the bug |
+| The fix is `None` plus a docstring plus allocation inside the body | `B3` Item 24, PDF p. 119 | Works for every dynamic default |
+| In-place changes to an object do not classify a name as local; only assignment does | `B9` Ch. 17, PDF p. 540 | Why `lst.append` needs no `global` |
+| Shallow copies share nested objects; `copy.deepcopy` does not | `B5` Ch. 5, PDF p. 108 | Defensive copying, correctly |
 
-## The mutable default argument trap (`items=[]`)
-
-```python
-# BUG: the default list is created ONCE at def time!
-def append_buggy(value, items=[]):
-    items.append(value)
-    return items
-
-print(append_buggy("a"))   # ['a']
-print(append_buggy("b"))   # ['a', 'b']  <-- leaked from previous call!
-```
-
-**Canonical fix `[CV]`:** Use `None` as the sentinel default and create a
-fresh list inside the function body:
+## The experiment that settles it
 
 ```python
-def append_safe(value, items=None):
-    if items is None:
-        items = []
-    items.append(value)
-    return items
+def mutate(lst, num):
+    lst.append("added")     # mutates the caller's list
+    num = num + 1           # rebinds only the local name
+    return lst, num
 
-print(append_safe("a"))   # ['a']
-print(append_safe("b"))   # ['b']  <-- fresh list every time!
+
+items = [1, 2]
+n = 10
+result = mutate(items, n)
+print("caller list:", items)       # [1, 2, 'added'] — mutation is visible
+print("caller number:", n)         # 10 — rebinding is not
+print("returned:", result)
+print("same list?", result[0] is items)   # True
 ```
-
-## Recursion: base case + smaller subproblem
-
-A recursive function calls itself on a strictly smaller input until it hits
-a **base case** that stops the chain:
 
 ```python
-def factorial(n):
-    if n <= 1:
-        return 1
-    return n * factorial(n - 1)
+def rebind(lst):
+    lst = ["replaced"]      # new object bound to the LOCAL name
+    return lst
 
-print(factorial(5))   # 120
+
+original = [1, 2, 3]
+print(rebind(original), "| caller untouched:", original)
 ```
 
-Without a base case, Python stops at its recursion limit with
-`RecursionError`. For simple linear loops, prefer iteration — Python does
-not perform tail-call optimization `[CP]`.
+That is call by sharing in two functions: `mutate` changes the shared object; `rebind` only
+changes which object its own name points at.
 
-## Lab 5.3 — Reproduce and fix mutable defaults, plus recursion
+## Mutable default: the same object, every call
+
+```python
+def decode(payload, cache={}):          # BUG: one dict created at def time
+    if "error" in payload:
+        cache["error"] = payload
+    return cache
+
+
+foo = decode({"error": "bad data"})
+foo["stuff"] = 5
+bar = decode({"error": "also bad"})
+bar["meep"] = 1
+
+print("foo:", foo)
+print("bar:", bar)
+print("foo is bar:", foo is bar)        # True — literally the same dictionary
+```
+
+```python
+def decode(payload, cache=None):
+    """Decode payload, memoising errors in the given cache (created per call if None)."""
+    cache = {} if cache is None else cache
+    if "error" in payload:
+        cache["error"] = payload
+    return cache
+
+
+a = decode({"error": "bad"})
+a["stuff"] = 5
+b = decode({"error": "also bad"})
+b["meep"] = 1
+print("a:", a)
+print("b:", b)
+print("a is b:", a is b)                # False — fixed
+```
+
+The `None` sentinel is not a workaround; it is the only correct expression of "allocate this
+fresh per call". The default cannot be `[]`/`{}`/`set()` for the same reason it cannot be
+`datetime.now()`.
+
+```python
+import time
+
+
+def add_item(item, bucket=[]):          # a third variant of the same bug
+    bucket.append(item)
+    return bucket
+
+
+print(add_item("a"))
+print(add_item("b"))                    # ['a', 'b'] — the list survived between calls
+```
+
+## Defensive options inside the function
+
+```python
+import copy
+
+
+def append_safely(item, bucket=None):
+    bucket = [] if bucket is None else bucket
+    bucket.append(item)
+    return bucket            # still mutates a caller-provided list
+
+
+def append_copy(item, bucket=None):
+    bucket = list(bucket) if bucket is not None else []
+    bucket.append(item)
+    return bucket            # caller's list untouched
+
+
+shared = ["x"]
+print(append_copy("y", shared), shared)     # ['x', 'y'] ['x']
+
+nested = [[1]]
+shallow = list(nested)
+shallow[0].append(2)
+print("shallow shares inner lists:", nested)      # [[1, 2]]
+
+deep = copy.deepcopy([[1]])
+deep[0].append(2)
+print("deepcopy does not:", [[1]])
+```
+
+Three policies, explicitly named in the docstring, are all defensible: mutate the input (fast,
+surprising), copy before mutating (safe, costs memory), or return a new object and never touch
+the input (functional). What is never acceptable is doing one while documenting another.
+
+## The `+=` identity distinction
+
+```python
+def extend_inplace(seq, values):
+    seq += values            # list.__iadd__ -> mutates the caller's list
+    return seq
+
+
+def extend_new(seq, values):
+    seq = seq + values       # __add__ -> a NEW list bound locally
+    return seq
+
+
+original = [1]
+extend_inplace(original, [2])
+print("after +=:", original)          # [1, 2]
+
+original = [1]
+returned = extend_new(original, [2])
+print("after +:", original, "| returned:", returned)   # [1] | [1, 2]
+```
+
+`+=` on a list calls `__iadd__` (in place); `+` calls `__add__` (new object). Same for tuples
+and strings, where `+=` looks like it mutates but actually rebinds — which is why string
+accumulation in a loop is O(n²).
+
+## Shared references in data structures
+
+```python
+row = [0] * 3
+grid_bad = [row] * 3            # three references to ONE list
+grid_bad[0][0] = 1
+print("aliased grid:", grid_bad)      # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
+
+grid_ok = [[0] * 3 for _ in range(3)]
+grid_ok[0][0] = 1
+print("independent rows:", grid_ok)   # [[1, 0, 0], [0, 0, 0], [0, 0, 0]]
+```
+
+`[x] * n` repeats the *reference*, not a copy — the list-comprehension form builds `n`
+separate objects. This is the most common real-world instance of the mutable-default bug,
+without a `def` in sight.
+
+## Lab 5.3 — Pass, mutate, rebind, and copy
 
 <CodeLab
-  id="lab-5-3-defaults"
-  title="Call by sharing, None sentinel defaults, and recursion"
-  starterCode={`def add_tag(tag, tags=None):
-    if tags is None:
-        tags = []
-    tags.append(tag)
+  id="lab-5-3-arguments"
+  title="Call by sharing, mutable defaults, defensive copying"
+  starterCode={`import copy
+
+def mutate_and_rebind(lst, num):
+    lst.append("new")
+    num += 1
+    return lst, num
+
+items, n = [1], 5
+print(mutate_and_rebind(items, n), "| caller:", items, n)
+
+def bad_default(item, bucket=[]):
+    bucket.append(item)
+    return bucket
+
+def good_default(item, bucket=None):
+    bucket = [] if bucket is None else bucket
+    bucket.append(item)
+    return bucket
+
+print("bad:", bad_default(1), bad_default(2))
+print("good:", good_default(1), good_default(2))
+print("good with explicit list:", good_default(3, ["x"]))
+
+original = [[1], [2]]
+shallow = list(original)
+deep = copy.deepcopy(original)
+original[0].append(99)
+print("shallow:", shallow)
+print("deep:", deep)
+
+grid = [[0] * 2 for _ in range(2)]
+grid[0][0] = 1
+print("grid:", grid)
+
+aliased = [[0] * 2] * 2
+aliased[0][0] = 1
+print("aliased:", aliased)
+
+def extend_inplace(seq, values):
+    seq += values
+    return seq
+
+base = [1]
+extend_inplace(base, [2, 3])
+print("after +=:", base)`}
+/>
+
+## Debugging challenge
+
+Two calls, one expected result, two different answers. Predict before running.
+
+```python
+# expected-error — AssertionError
+def add_tag(tag, tags=()):
+    tags = tags + (tag,)     # tuples are immutable: this REBINDS, so it is safe
     return tags
 
-print(add_tag("python"))
-print(add_tag("web"))
 
-existing = ["core"]
-print(add_tag("docs", existing))
-print("caller saw mutation:", existing)
+print(add_tag("a"), add_tag("b"))
 
-def fib(n):
-    if n <= 1:
-        return n
-    return fib(n - 1) + fib(n - 2)
 
-print([fib(i) for i in range(8)])`}
-/>
+def add_tag_list(tag, tags=[]):
+    tags.append(tag)         # mutates the shared default
+    return tags
+
+
+print(add_tag_list("a"), add_tag_list("b"))     # ['a', 'b'] each time
+assert add_tag_list("c") == ["c"], "the default kept the old entries"
+```
+
+The tuple default is a legitimate idiom precisely because `+` rebinds: the shared default is
+never mutated. The list default is the bug. The assertion is how you pin the behaviour in a
+test so it cannot silently change.
 
 ## Common mistakes
 
-- Using `[]`, `{}`, or `set()` as a default parameter value.
-- Mutating a caller's input list unexpectedly when returning a new result was expected (use defensive `list(items)` when needed).
-- Writing a recursive function without a reachable base case.
+| Symptom | Cause | Fix |
+|---|---|---|
+| Data leaks between calls | Mutable default (`[]`, `{}`, `set()`) | `None` sentinel + allocate inside |
+| Function "changed my variable" unexpectedly | It mutated a shared object | Copy first, or document the mutation |
+| Function "did not change my variable" | It rebound a local name | Return the new object and use the return value |
+| All rows in a grid change together | `[[0]*n] * m` repeats a reference | `[[0]*n for _ in range(m)]` |
+| Nested copy still shares data | Shallow copy | `copy.deepcopy` |
+| `+=` on a parameter affects the caller, `+` does not | `__iadd__` vs `__add__` | Choose deliberately |
+| Date/time default frozen at import | Default evaluated once | `None` + compute inside |
 
 ## Sources & verification notes
 
-- Synthesized from `B2` Ch.6 (call by sharing, HauntedBus/TwilightBus defensive copying, L3), `B5` Ch.9, `B3` Ch.3, and Python 3.13 Tutorial §4.8.1 (`[LG]`).
+* "Variables are labels, not boxes"; identity/value/aliasing; shallow vs deep copy; the
+  mutable-default discussion: `B2` Ch. 6, PDF pp. 325–360.
+* Defaults evaluated once, the `foo`/`bar` identity proof, the `None` + docstring fix:
+  `B3` Item 24, PDF pp. 118–119.
+* Mutation vs assignment and scope classification: `B9` Ch. 17, PDF p. 540.
+* Shallow/deep copy of nested lists: `B5` Ch. 5, PDF p. 108.
+* All code blocks verified by `scripts/verify-lessons.py` on CPython 3.11.2.

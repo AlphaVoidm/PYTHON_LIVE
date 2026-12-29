@@ -1,91 +1,303 @@
-# Defining and calling functions: signatures, arguments, and contracts
+# Defining and calling: parameters, returns, and the calling contract
 
-Functions are the fundamental unit of abstraction in Python. A well-designed
-function lets a reader understand *what* it does from its name, signature,
-and docstring — without reading every line inside.
+A `def` binds a name to a **function object** — nothing runs. The body runs only when the
+object is *called*, and the call is where Python decides how your arguments map onto
+parameters: positionally, by name, or by unpacking. Getting that mapping right is what makes a
+function usable by someone else (`B9` Ch. 16 "Function Basics", PDF pp. 500–560; `B3` Items
+23–26 on keyword-only arguments; `B5` Ch. 9 "Functions", PDF pp. 185–207; `B4` Ch. 7
+"Functions", PDF pp. 235–260).
 
 <BigIdea>
-  Every function call creates a **fresh local namespace**, binds parameter
-  names to the passed argument objects, runs the body, and returns a single
-  object (implicitly **`None`** if no `return` runs).
+`def f(x, y=2)` creates a function object with defaults stored **once**, on the function.
+Calling it binds arguments to names for that call only. Whatever the function `return`s is the
+call's value; if there is no `return`, the value is `None`.
 </BigIdea>
 
-## Parameters vs arguments, positional vs keyword
+## Verified insights from the ten books
 
-- **Parameters** are the names in the `def` header.
-- **Arguments** are the actual objects passed at the call site.
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Optional parameters with default values make an argument skippable: `flow_rate(weight_diff, time_diff, period=1)` | `B3` Item 23, PDF p. 116 | Defaults are part of the API |
+| Adding a new **optional** parameter extends a function without migrating existing callers | `B3` Item 23, PDF p. 116 | Backwards compatibility for free |
+| Optional keyword arguments should be passed **by keyword** even when position works, because `safe_division(1.0, 1e500, True, False)` is unreadable | `B3` Item 23, PDF p. 117 | Booleans in position are a bug farm |
+| A `*` in the signature ends positional parameters: everything after it is keyword-only | `B3` Item 25, PDF p. 122 | The tool that enforces clarity |
+| Default values are evaluated **once**, when the `def` runs (at import), not on every call | `B3` Item 24, PDF p. 118 | `def log(when=datetime.now())` freezes the import time forever |
+| The convention for dynamic defaults is `None` + a docstring + allocate inside the body | `B3` Item 24, PDF p. 118 | Works for time, "today", empty containers |
+| `zip` is the standard way to walk two sequences in one loop, and it truncates to the shortest | `B9` Ch. 13, PDF p. 460 | Pairs without index arithmetic |
+| In-place mutation inside a function does **not** make a name local; only assignment does | `B9` Ch. 17, PDF p. 540 | The rule behind the next lesson's surprises |
 
-```python
-def greet(name, greeting="Hello"):
-    """Return a formatted greeting for name."""
-    return f"{greeting}, {name}!"
-
-print(greet("Aisha"))                       # positional + default
-print(greet("Omar", greeting="Welcome"))    # keyword argument
-```
-
-## Flexible signatures: `*args` and `**kwargs`
-
-- `*args` collects extra **positional** arguments into a **`tuple`**.
-- `**kwargs` collects extra **keyword** arguments into a **`dict`**.
+## The signature is a contract
 
 ```python
-def log(level, *messages, **meta):
-    joined = " ".join(messages)
-    return f"[{level}] {joined} | meta={meta}"
+def flow_rate(weight_diff, time_diff, period=1, units_per_kg=1):
+    return ((weight_diff * units_per_kg) / time_diff) * period
 
-print(log("INFO", "server", "started", port=8000))
+
+print(flow_rate(10, 2))                                  # 5.0
+print(flow_rate(10, 2, 3600))                            # 18000.0
+print(flow_rate(10, 2, period=3600))                     # readable
+print(flow_rate(weight_diff=10, time_diff=2, period=60))  # fully explicit
 ```
-
-## Explicit API contracts: `/` and `*`
-
-In production libraries, you can lock down how callers pass arguments:
-- Parameters **before `/`** are **positional-only**.
-- Parameters **after `*`** are **keyword-only** (great for boolean flags so
-  callers cannot write mysterious `send(msg, True, False)`!).
 
 ```python
-def send_email(recipient, /, *, urgent=False):
-    tag = "[URGENT] " if urgent else ""
-    return f"{tag}To {recipient}"
+def safe_divide(number, divisor, *, ignore_zero=False, ignore_overflow=False):
+    try:
+        return number / divisor
+    except ZeroDivisionError:
+        if ignore_zero:
+            return float("inf")
+        raise
+    except OverflowError:
+        if ignore_overflow:
+            return 0.0
+        raise
 
-print(send_email("aisha@example.com", urgent=True))
+
+print(safe_divide(1, 4), safe_divide(1, 0, ignore_zero=True))
+try:
+    safe_divide(1, 0, True)        # keyword-only: positional is rejected
+except TypeError as err:
+    print("TypeError:", err)
 ```
 
-## Return values and implicit `None`
+The `*` is the whole point of `B3` Item 25: two booleans in positional slots are
+indistinguishable at the call site, and swapping them silently changes behaviour.
 
-A function without a `return` statement — or with a bare `return` — always
-returns **`None`**. Returning multiple values (`return lat, lon`) actually
-returns a single **`tuple`** that callers unpack.
+```python
+def area(width, height, /, scale=1.0, *, unit="m"):
+    """width, height positional-only; scale positional-or-keyword; unit keyword-only."""
+    return f"{width * height * scale:.2f} {unit}²"
 
-## Lab 5.1 — Build clean function signatures
+
+print(area(2, 3))                        # 6.00 m²
+print(area(2, 3, 2.0))                   # 12.00 m²
+print(area(2, 3, scale=2.0, unit="cm"))  # 12.00 cm²
+try:
+    area(width=2, height=3)              # positional-only names cannot be keywords
+except TypeError as err:
+    print("TypeError:", err)
+```
+
+`/` marks positional-only parameters (3.8+). It exists so library authors can rename a
+parameter later without breaking callers who used it by keyword.
+
+## Defaults are stored once — the real reason for `None`
+
+```python
+from datetime import datetime
+import time
+
+
+def log_bad(message, when=datetime.now()):
+    print(f"{when:%H:%M:%S.%f}: {message}")
+
+
+time.sleep(0.05)
+log_bad("first")
+time.sleep(0.05)
+log_bad("second")        # identical timestamp: the default was computed at def time
+
+
+def log(message, when=None):
+    """Log a message; timestamp defaults to 'now' at call time."""
+    when = datetime.now() if when is None else when
+    print(f"{when:%H:%M:%S.%f}: {message}")
+
+
+time.sleep(0.05)
+log("first")
+time.sleep(0.05)
+log("second")            # different timestamps
+```
+
+This is the same mechanism that makes mutable defaults dangerous (Lesson 5.3): the default
+object is created once, stored on the function, and shared by every call that omits the
+argument.
+
+## Arguments: positional, keyword, `*args`, `**kwargs`
+
+```python
+def show(a, b, *args, **kwargs):
+    print("a,b:", a, b)
+    print("args:", args, type(args).__name__)
+    print("kwargs:", kwargs)
+
+
+show(1, 2, 3, 4, colour="red", size=3)
+show(*[10, 20], **{"colour": "blue"})
+```
+
+`*args` collects extra positionals into a **tuple**; `**kwargs` collects extra keywords into a
+**dict**. The same stars unpack at the call site. That symmetry is what lets a wrapper forward
+arguments without knowing the signature:
+
+```python
+import functools
+
+
+def trace(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        print(f"calling {fn.__name__} with {args} {kwargs}")
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+
+@trace
+def add3(a, b, c=0):
+    return a + b + c
+
+
+print(add3(1, 2, c=3))
+```
+
+## Return values
+
+```python
+def nothing():
+    pass
+
+
+def implicit_none():
+    x = 1 + 1
+    # no return
+
+
+def one_value():
+    return 42
+
+
+def many_values():
+    return 1, "two", [3]        # actually ONE tuple
+
+
+print(nothing(), implicit_none(), one_value(), many_values())
+print(type(many_values()).__name__)
+
+a, b, c = many_values()          # unpacking the returned tuple
+print(a, b, c)
+```
+
+Returning a tuple to signal success/failure is idiomatic; Python has no multiple return
+values. For failure, prefer exceptions — `None` for "no result" and exceptions for "could not
+compute" is the convention the rest of this course follows.
+
+```python
+def parse_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None          # "no result" — the caller must check
+    # alternatives: raise, or return (ok, value-or-error)
+
+
+print(parse_int("12"), parse_int("x"))
+```
+
+## Functions are objects
+
+```python
+def greet(name):
+    return f"hello {name}"
+
+
+alias = greet
+print(alias("Ada"), alias is greet)
+print(greet.__name__, greet.__doc__)
+
+handlers = {"up": lambda n: n + 1, "down": lambda n: n - 1}
+print(handlers["up"](4), handlers["down"](4))
+
+print(sorted(["bbb", "a", "cc"], key=len))
+print(list(map(str.upper, ["a", "b"])))
+```
+
+Because a function is a value, it can be stored in a dict, passed to `sorted(key=...)`, and
+returned from another function — the basis of decorators (Lesson 10.3) and callbacks.
+
+## Lab 5.1 — Design a signature you cannot misuse
 
 <CodeLab
   id="lab-5-1-functions"
-  title="Positional/keyword arguments, *args/**kwargs, and keyword-only flags"
-  starterCode={`def format_report(title, /, *items, uppercase=False):
-    header = title.upper() if uppercase else title
-    lines = [f"=== {header} ==="]
-    for i, item in enumerate(items, start=1):
-        lines.append(f"{i}. {item}")
-    return "\n".join(lines)
+  title="Defaults, keyword-only arguments, *args/**kwargs"
+  starterCode={`def flow_rate(weight_diff, time_diff, period=1, units_per_kg=1):
+    return ((weight_diff * units_per_kg) / time_diff) * period
 
-print(format_report("tasks", "read", "code", "test", uppercase=True))
+print(flow_rate(10, 2))
+print(flow_rate(10, 2, period=3600))
+print(flow_rate(weight_diff=10, time_diff=2, units_per_kg=2.2))
 
-def stats(numbers):
-    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+def safe_divide(number, divisor, *, ignore_zero=False):
+    if divisor == 0:
+        if ignore_zero:
+            return float("inf")
+        raise ZeroDivisionError("divisor is zero")
+    return number / divisor
 
-lo, hi, avg = stats([10, 20, 30])
-print(f"min={lo}, max={hi}, avg={avg}")`}
+print(safe_divide(10, 4))
+print(safe_divide(10, 0, ignore_zero=True))
+try:
+    safe_divide(10, 0, True)
+except TypeError as err:
+    print("keyword-only:", err)
+
+def collect(first, *rest, **extra):
+    return first, rest, extra
+
+print(collect(1, 2, 3, label="x"))
+print(collect(*[1, 2, 3], **{"label": "y"}))
+
+def make_counter(start=0):
+    def step(by=1):
+        return start + by
+    return step
+
+print(make_counter(10)(5), make_counter().__name__)`}
 />
+
+## Debugging challenge
+
+Both calls look right and one is silently wrong. Predict which.
+
+```python
+# expected-error — TypeError: safe_divide() takes 2 positional arguments but 3 were given
+def safe_divide(number, divisor, *, ignore_zero=False):
+    if divisor == 0:
+        if ignore_zero:
+            return float("inf")
+        raise ZeroDivisionError
+    return number / divisor
+
+
+print(safe_divide(1, 2))
+print(safe_divide(1, 0, ignore_zero=True))
+print(safe_divide(1, 0, True))     # TypeError: the third positional is rejected
+```
+
+The keyword-only `*` turned a silent `True`-in-the-wrong-slot bug into an immediate error at
+the call site — exactly what `B3` Item 25 argues for.
 
 ## Common mistakes
 
-- Forgetting `return` (so the caller receives `None`).
-- Putting `print()` inside a computation function instead of returning the value (makes it impossible to reuse or test).
-- Accepting confusing positional boolean flags instead of keyword-only parameters after `*`.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `TypeError: f() takes 2 positional arguments but 3 were given` | Extra positional, or keyword-only parameter passed positionally | Pass by keyword, or loosen the signature |
+| `TypeError: f() missing 1 required positional argument` | Default missing where a caller omits it | Provide a default or fix the caller |
+| Timestamp/"today"/empty list identical across calls | Default evaluated once at `def` time | `None` sentinel, allocate inside |
+| `None` where a value was expected | Function has no `return` | Return explicitly |
+| Mutating `args` fails | `*args` is a tuple | Build a `list(args)` |
+| Same function behaves differently after a call | Default object mutated by an earlier call | See Lesson 5.3 |
+| `def f(a, b=1, c):` is a `SyntaxError` | Non-default after default | Reorder, or make `c` keyword-only: `def f(a, b=1, *, c)` |
 
 ## Sources & verification notes
 
-- Synthesized from `B5` Ch.9, `B7` Ch.3, `B3` Ch.3 (functions), and Python 3.13 Tutorial §4.8 (`[LG]`, `[VD]` positional-only `/` 3.8+).
-- **Cross-library chapter map (L1-indexed for follow-up deepening):** `B3` Items 19–25 (unpack limit, raise vs `None`, `*args`, kwargs, `/` & `*`, PDF pp.100–124) · `B4` Ch.7 (*Functions*, PDF p.235) · `B8` Ch.6 (*Tic-Tac-Toe*, PDF p.182) · `B9` Part IV (*Functions and Generators*, global PDF p.523).
+* Optional parameters, backwards-compatible extension, pass optionals by keyword:
+  `B3` Item 23, PDF pp. 116–117.
+* Keyword-only arguments with the `*` separator: `B3` Item 25, PDF p. 122.
+* Dynamic defaults evaluated once, `None` + docstring convention: `B3` Item 24, PDF p. 118.
+* Argument/return mechanics and `zip` in loops: `B9` Ch. 13, PDF p. 460; `B9` Ch. 17,
+  PDF p. 540.
+* Function design and reuse: `B5` Ch. 9, PDF pp. 185–207; `B4` Ch. 7, PDF pp. 235–260.
+* Every block runs on CPython 3.11.2 via `scripts/verify-lessons.py`; positional-only `/`
+  (3.8+) and keyword-only `*` behave identically in 3.13/Pyodide.
