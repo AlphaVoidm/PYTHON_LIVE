@@ -1,23 +1,365 @@
-# Composing pipelines with `itertools`
+# `itertools` and lazy pipelines
 
-The standard library's `itertools` module provides fast, C-implemented building blocks for lazy iteration (`B3` Item 36; `B4` Ch. 4.7–4.12): `islice`, `chain`, `groupby`, `zip_longest`, `pairwise`, and `batched` (added in Python 3.12 — note our local CPython 3.11.2 check keeps examples 3.11+ compatible).
+`itertools` is the standard library's toolkit of *iterator adapters*: functions that take an
+iterable and return an iterable, without touching the data. Because both sides are lazy, you can
+chain them into pipelines that read one item at a time and never build an intermediate list.
+`B2` Ch. 17 (PDF pp. 876–895) catalogues them with the table that matters; `B3` Item 36
+(PDF pp. 141–167) frames them as "consider `itertools`" and `B4` Ch. 4 (PDF pp. 694+) shows them
+inside recipes.
 
 <BigIdea>
-  Compose small lazy stages (`chain`, `islice`, generator expressions) instead of allocating intermediate lists at every step.
+Every <code>itertools</code> call takes an iterator and returns an iterator. Compose them like
+Unix pipes: <code>islice(dropwhile(...), n)</code> — the data flows through one element at a time,
+and memory stays flat no matter how big the source is.
 </BigIdea>
 
-```python
-# check: m10-2-itertools
-from itertools import chain, islice
+## Verified insights from the ten books
 
-a = [1, 2, 3]
-b = [4, 5, 6]
-combined = list(islice(chain(a, b), 4))
-assert combined == [1, 2, 3, 4]
-print(combined)
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Three families: **filtering** (`filterfalse`, `dropwhile`, `takewhile`, `compress`, `islice`), **mapping** (`map`, `starmap`), **merging** (`chain`, `zip`, `zip_longest`, `product`) | `B2` Ch. 17, PDF pp. 876–883 | The mental index |
+| Mapping generators yield one result per input item; with several inputs they stop at the **first exhausted** iterable | `B2` p. 876 | Silent truncation |
+| `zip` stops at the shortest input; `zip_longest` stops at the longest and fills with `fillvalue` | `B2` p. 883 | Choose deliberately |
+| `chain.from_iterable(it)` takes an *iterable of iterables* — the flattening idiom | `B2` p. 883 | Flatten a list of lists |
+| Infinite generators (`count`, `cycle`, `repeat`) must be bounded by `islice` or `takewhile` before `list()` | `B2` p. 889 | The classic hang |
+| `tee` gives independent generators from one source, but buffers what the slow consumer lags on | `B2` p. 895 | Memory trade-off |
+| `yield from` composes a subgenerator into a parent, and the parent's `send()`/`throw()` reach the child | `B2` p. 895 | Pipelines that can be driven |
+| `product`/`permutations`/`combinations` replace deeply nested loops and comprehensions | `B3` Item 36, PDF pp. 141–165 | Readability + correctness |
+| `accumulate` folds with a running value; the result is yielded per input | `B3` p. 141 | Running totals without a loop |
+| `filterfalse` is the complement of `filter` — no `not` needed | `B3` p. 141 | Clearer intent |
+
+## Filtering adapters
+
+```python
+import itertools
+
+vowel = lambda c: c.lower() in 'aeiou'
+
+print(list(filter(vowel, 'Aardvark')))
+print(list(itertools.filterfalse(vowel, 'Aardvark')))
+print(list(itertools.dropwhile(vowel, 'Aardvark')))   # only while the test is true
+print(list(itertools.takewhile(vowel, 'Aardvark')))
+print(list(itertools.compress('Aardvark', (1, 0, 1, 1, 0, 1))))
+print(list(itertools.islice('Aardvark', 4)))
+print(list(itertools.islice('Aardvark', 4, 7)))
+print(list(itertools.islice('Aardvark', 1, 7, 2)))
 ```
 
-## Cross-library references
-- **`B3`** (*Effective Python*, 2nd ed.): Item 36 (*Consider `itertools` for Working with Iterators and Generators*)
-- **`B4`** (*Python Cookbook*, 3rd ed.): Ch. 4 (*Iterators and Generators*)
-- **`B5`** (*Fluent Python*, 2nd ed.): Ch. 17 (*Iterators & Generators*)
+The contrast between `dropwhile`/`takewhile` and `filter` is the one people get wrong: `while`
+variants stop **at the first failure** and never resume, because they are meant for *prefixes*
+(sorted logs, headers, padding).
+
+```python
+import itertools
+
+log = ["# comment", "# another", "data 1", "# late comment", "data 2"]
+print(list(itertools.dropwhile(lambda line: line.startswith('#'), log)))
+print([line for line in log if not line.startswith('#')])
+```
+
+## Merging adapters
+
+```python
+import itertools
+
+print(list(itertools.chain('ABC', range(2))))
+print(list(itertools.chain.from_iterable([[1, 2], [3], [], [4, 5]])))
+print(list(zip('ABC', range(10))))
+print(list(itertools.zip_longest('ABC', range(5), fillvalue='?')))
+print(list(itertools.product([1, 2], ['a', 'b'])))
+print(list(itertools.product([1, 2], repeat=2)))
+```
+
+```python
+import itertools
+
+rows = [("widget", 3), ("gadget", 1), ("widget", 2)]
+items, qtys = zip(*rows)
+print(items, qtys)
+print(list(itertools.accumulate(qtys)))
+print(list(itertools.accumulate(qtys, initial=0)))
+print(list(itertools.pairwise([1, 2, 3, 4])))       # Python 3.10+
+print(list(itertools.batched('ABCDEFG', 3))) if hasattr(itertools, 'batched') else print("batched needs 3.12")
+```
+
+`pairwise` and `batched` show the direction of travel: the stdlib keeps absorbing patterns that
+used to require hand-written generator functions. Where they are missing, write the four-line
+generator instead of importing a third-party library.
+
+```python
+def batched(iterable, n):
+    """Backport of itertools.batched (Python 3.12)."""
+    from itertools import islice
+    it = iter(iterable)
+    while chunk := tuple(islice(it, n)):
+        yield chunk
+
+
+print(list(batched('ABCDEFG', 3)))
+print(list(batched(range(7), 2)))
+```
+
+## Infinite sources, bounded
+
+```python
+import itertools
+
+ct = itertools.count()
+print(next(ct), next(ct), next(ct))
+print(list(itertools.islice(itertools.count(1, 0.3), 3)))
+
+cy = itertools.cycle('ABC')
+print(next(cy), list(itertools.islice(cy, 7)))
+
+rp = itertools.repeat(7)
+print(next(rp), next(rp), list(itertools.repeat(8, 4)))
+
+import operator
+print(list(map(operator.mul, range(11), itertools.repeat(5))))
+```
+
+`repeat(x, n)` is finite; `repeat(x)` is infinite. Combining an infinite `repeat` with `map` is
+the idiom for broadcasting one value across a range — `B2` p. 889's own example.
+
+## `groupby`: sort first, or you get fragments
+
+```python
+import itertools
+
+data = ["apple", "avocado", "banana", "blueberry", "cherry", "apricot"]
+messy = sorted(data, key=lambda w: w[0])
+print([w[0] for w in data])
+for letter, group in itertools.groupby(messy, key=lambda w: w[0]):
+    print(letter, list(group))
+
+# Unsorted input: the same key appears in more than one group.
+for letter, group in itertools.groupby(data, key=lambda w: w[0]):
+    print("fragment:", letter, list(group))
+```
+
+`groupby` only compares **adjacent** items — it is a streaming version of "runs", not a
+`dict.setdefault` bucket. Sorting first costs O(n log n) and buys correct grouping; if the input
+cannot be sorted, use a dict of lists instead.
+
+```python
+from collections import defaultdict
+
+data = ["apple", "avocado", "banana", "apricot"]
+buckets: dict[str, list[str]] = defaultdict(list)
+for word in data:
+    buckets[word[0]].append(word)
+print(dict(buckets))
+```
+
+## `tee` and `yield from`
+
+```python
+import itertools
+
+g1, g2 = itertools.tee(iter('ABC'))
+print(next(g1), next(g2), next(g2), list(g1), list(g2))
+
+# tee on an already-consumed generator loses the consumed part:
+src = iter('XY')
+print(next(src))
+h1, h2 = itertools.tee(src)
+print(list(h1), list(h2))
+```
+
+```python
+def sub_gen():
+    yield 1.1
+    yield 1.2
+
+
+def gen():
+    yield 1
+    yield from sub_gen()
+    yield 2
+
+
+print(list(gen()))
+
+# yield from also forwards send() into the subgenerator:
+def echo():
+    while True:
+        received = yield
+        if received is None:
+            return
+        print("echo got:", received)
+
+
+def wrapper():
+    yield 'start'
+    yield from echo()          # send() lands inside echo()
+    yield 'stop'
+
+
+w = wrapper()
+print(next(w))                 # 'start'
+print("send returned:", w.send('hello'))
+print(next(w))                 # echo() ended when it received None -> 'stop'
+```
+
+## Building a pipeline
+
+```python
+import itertools
+import io
+
+RAW = io.StringIO("""\
+id,temp
+1,21.5
+2,22.0
+3,
+4,25.5
+5,oops
+6,19.0
+""")
+
+
+def records(stream):
+    header = stream.readline().strip().split(',')
+    for line in stream:
+        parts = line.strip().split(',')
+        if len(parts) != len(header):
+            continue
+        yield dict(zip(header, parts))
+
+
+def numbers(rows):
+    from itertools import filterfalse
+    def bad(row):
+        try:
+            float(row['temp'])
+            return False
+        except (TypeError, ValueError):
+            return True
+    return filterfalse(bad, rows)
+
+
+def stream_pipeline(stream):
+    return (
+        (row['id'], float(row['temp']))
+        for row in numbers(records(stream))
+    )
+
+
+pairs = stream_pipeline(RAW)
+print(list(pairs))
+
+# islice for a preview of a huge source, accumulate for running totals:
+src = iter(range(1, 1000))
+preview = list(itertools.islice(src, 5))
+print("preview:", preview, "| next item:", next(src))
+print("running:", list(itertools.accumulate(range(1, 6))))
+```
+
+Each stage pulls exactly one element per request, so the pipeline works unchanged on a 10-line
+`StringIO` and on a 10 GB file handle. That is the composition argument `B2` p. 895 makes:
+"because they take generators as arguments and return generators, they can be combined in many
+different ways".
+
+## Lab 10.2 — a five-stage lazy pipeline
+
+<CodeLab
+  id="lab-10-2-itertools"
+  title="chain → filterfalse → islice → accumulate → groupby"
+  starterCode={`import itertools, csv, io
+
+RAW = io.StringIO(
+    "item,qty\\n"
+    "widget,3\\n"
+    "gadget,1\\n"
+    "widget,2\\n"
+    "bad,x\\n"
+    "gadget,4\\n"
+    "widget,1\\n"
+)
+
+def parse(stream):
+    for row in csv.DictReader(stream):
+        try:
+            yield (row["item"], int(row["qty"]))
+        except (TypeError, ValueError):
+            yield (row["item"], None)
+
+stage1 = parse(RAW)
+# drop the failed parses
+clean = itertools.filterfalse(lambda pair: pair[1] is None, stage1)
+
+# only the widget quantities, first three
+widgets = itertools.islice(
+    (qty for name, qty in clean if name == "widget"), 3)
+qtys = list(widgets)
+print("widget qtys:", qtys)
+print("running total:", list(itertools.accumulate(qtys, initial=0)))
+
+# flatten two streams, then group runs of equal first letters
+letters = list(itertools.chain("abc", "bcd", "ef"))
+for letter, group in itertools.groupby(letters):
+    print(letter, len(list(group)))
+
+# combinations: every pair of the three widgets
+print("pairs:", list(itertools.combinations(qtys, 2)))
+print("product:", list(itertools.product([1, 2], "ab")))
+
+# a preview of an infinite counter
+print("first squares:", [x * x for x in itertools.islice(itertools.count(1), 5)])`}
+/>
+
+## Debugging challenge
+
+The pipeline below hangs and is killed after ten seconds. Predict the exact error.
+
+```python
+# expected-error — TypeError
+import itertools
+
+infinite = itertools.cycle("AB")
+
+# 1. The hang: list() cannot terminate on an infinite generator.
+#    (Bounded with islice in the fixed version below.)
+#    list(infinite)
+
+# 2. What we actually hit first: groupby groups disappear once you advance.
+groups = [(k, list(g)) for k, g in itertools.groupby("aabbbc")]
+print(groups)
+
+# 3. The real error: tee() on a non-iterable, and re-using an exhausted iterator.
+a, b = itertools.tee(5)      # TypeError: 'int' object is not iterable
+```
+
+Three separate lessons are packed in: `list()` on `count`/`cycle`/`repeat` never returns; a
+`groupby` group is invalidated as soon as you advance the outer loop (materialise it with
+`list(g)` inside the loop, as above); and every `itertools` function needs an iterable, not a
+scalar.
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Program never finishes | `list()` over `count`/`cycle`/`repeat` | `islice(..., n)` or `takewhile` |
+| `groupby` yields duplicate keys | Input not sorted by that key | Sort first, or use a dict of lists |
+| Group contents empty | Group iterator consumed after advancing | `list(g)` inside the loop |
+| `zip` output too short | Mismatched lengths | `zip_longest(..., fillvalue=...)` |
+| `tee` blows memory | Consumers at very different rates | Materialise, or read twice |
+| Second pass yields nothing | Iterator already exhausted | `list(...)` once, or `tee` |
+| `product(repeat=2)` surprising | `repeat` applies to **all** inputs | Pass inputs explicitly |
+| `chain([1,2],[3])` vs `chain.from_iterable` | One takes separate iterables, the other an iterable of them | Use `from_iterable` to flatten |
+
+## Sources & verification notes
+
+* Filtering adapters with their exact outputs (`filterfalse`, `dropwhile`, `takewhile`,
+  `compress`, `islice` with start/stop/step), and the mapping-generator rule that multiple inputs
+  stop at the first exhausted iterable: `B2` Ch. 17, PDF pp. 876–883.
+* `chain` / `chain.from_iterable` / `zip` / `zip_longest` / `product` table entries and
+  Example 17-17: `B2` p. 883.
+* `count` / `cycle` / `repeat`, the "cannot build a list from an infinite generator" warning, and
+  `map(operator.mul, range(11), repeat(5))`: `B2` p. 889.
+* `tee` semantics and `yield from` subgenerators: `B2` p. 895.
+* `filterfalse`, `accumulate`, `product`, `permutations`, `combinations` as replacements for
+  nested loops/comprehensions: `B3` Item 36, PDF pp. 141–167.
+* `itertools` API index entries used for cross-checking names: `B3` index, PDF p. 463.
+* `pairwise` requires 3.10+, `batched` requires 3.12 — the lesson ships a 3.11-compatible backport
+  so every block also runs in the browser runtime. All blocks verified on CPython 3.11.2.
