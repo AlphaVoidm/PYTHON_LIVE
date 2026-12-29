@@ -3,7 +3,7 @@
 `if` is not a comparison machine; it is a **truth test on whatever object you hand it**, and
 `match` is not a switch — it is *structural* pattern matching that can destructure sequences,
 mappings and class instances, bind names, and add guards (`B5` §8.1–8.2 "Control flow",
-PDF pp. 165–175; `B9` Ch. 12 "if Tests and Syntax Rules", PDF pp. 380–410; `B7` Ch. 2
+PDF pp. 165–175; `B9` Ch. 12 "if Tests and Syntax Rules" (PDF pp. 423–438) and Ch. 10 "Introducing Python Statements" (PDF pp. 371–390); `B7` Ch. 2
 "Flow Control", PDF pp. 45–90; `B2` Ch. 2 for sequence pattern matching in practice).
 
 <BigIdea>
@@ -16,7 +16,7 @@ match — `_` is the catch-all, and a case with a guard only matches when the gu
 
 | Insight | Where it is stated | Why it matters |
 |---|---|---|
-| The condition is any object; Python applies the truth test rather than requiring a real `bool` | `B9` Ch. 10, PDF pp. 380–410 | `if items:` is idiomatic and safe |
+| The condition is any object; Python applies the truth test rather than requiring a real `bool` | `B9` Ch. 12 "Truth Values and Boolean Tests" and Ch. 10 "Introducing Python Statements" (PDF pp. 423–438, 371–390) | `if items:` is idiomatic and safe |
 | `match` performs **structural** matching: it can match by value, by type, and by *shape* (sequence length, mapping keys, class attributes) | `B5` §8.2, PDF p. 167 | Not a switch statement |
 | `case` patterns may combine alternatives with `|`, and `case _` is the optional catch-all; if nothing matches, **no branch runs** (no exception) | `B5` §8.2, PDF p. 167 | Silent no-op is legal and often a bug |
 | The feature shipped in **Python 3.10** (PEP 634). `B5` §8.2 words its introduction as 3.11 — the 3.10 date is the correct one, and every 3.10+ interpreter here supports it | `B5` §8.2, PDF p. 167 (worded "3.11"); PEP 634 | Version claims must be checked, not copied |
@@ -382,7 +382,8 @@ wildcard (raising `ValueError`) would have made loud.
 
 ## Sources & verification notes
 
-* Truth tests and `if` syntax rules: `B9` Ch. 10, PDF pp. 380–410.
+* Truth tests and `if` syntax rules: `B9` Ch. 12 "if Tests and Syntax Rules", PDF pp. 423–438;
+  statement forms in Ch. 10 "Introducing Python Statements", PDF pp. 371–390.
 * `while`/`else`, `break`/`continue` semantics: `B5` §8.3, PDF p. 168; loop-counting with
   generator expressions: `B5` §8.6, PDF p. 183.
 * Structural pattern matching, `|` alternatives, `case _`, "no case runs" behaviour:

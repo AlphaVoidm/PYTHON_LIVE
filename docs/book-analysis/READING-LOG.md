@@ -74,3 +74,23 @@ Verification state after the sweep: **406/406 executable blocks** pass on CPytho
 installed in the sandbox (its standard-library twin runs), `tsc --noEmit` is clean,
 vitest 9/9, and `npm run build` compiles all routes. Every lesson's challenge block
 is asserted to raise the exception named in its `# expected-error` marker.
+
+## Citation audit (machine-checked)
+
+`scripts/audit-citations.py` re-checks every lesson against the scanned outlines:
+
+* each `B<n> Ch. N … p. PAGE` citation must fall inside the chapter it names;
+* each quoted chapter title (`Ch. 9 "Reading and Writing Files"`) must match the real
+  title for that chapter number.
+
+Both checks are derived from `content/atlas/books.json`, i.e. from the structure the
+scanner measured, not from memory. The pass found and fixed **35 wrong chapter labels**
+(mostly a one-chapter drift where printed chapter numbers differ from the PDF offsets
+used for the page numbers — the pages were right, the chapter attribution was not),
+plus two range citations that spanned several chapters (`B9 Ch. 22 pp. 730–760` and
+`B9 Ch. 15 "Function Basics" pp. 500–560`). Current state: zero findings.
+
+```console
+$ python3 scripts/audit-citations.py
+All chapter/page citations agree with the scanned outlines.
+```
