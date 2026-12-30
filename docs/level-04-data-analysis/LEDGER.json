@@ -3595,10 +3595,10 @@
   "L30": {
    "title": "Moving windows: rolling, expanding, exponentially weighted",
    "unit": "9 · Time series",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L30-moving-windows.md",
+   "status": "References verified",
+   "citations_verified": 16,
    "sections": [
     {
      "book": "PDA",

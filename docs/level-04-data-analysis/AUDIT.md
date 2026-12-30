@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 29
-- Citations verified across written lessons: 514
+- Lessons written: 30
+- Citations verified across written lessons: 530
 
 ## Coverage by lesson
 
@@ -58,7 +58,7 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L27 | Date ranges, frequencies and shifting | yes | References verified | 17 | 23 | 7 |
 | L28 | Time zones and period arithmetic | yes | References verified | 14 | 24 | 3 |
 | L29 | Resampling and frequency conversion | yes | References verified | 18 | 17 | 23 |
-| L30 | Moving windows: rolling, expanding, exponentially weighted | no | planned | 0 | 13 | 0 |
+| L30 | Moving windows: rolling, expanding, exponentially weighted | yes | References verified | 16 | 13 | 0 |
 | L31 | The matplotlib object model | no | planned | 0 | 31 | 4 |
 | L32 | Plotting from pandas and seaborn | no | planned | 0 | 41 | 11 |
 | L33 | Exploring data visually: distributions, scatter, categories | no | planned | 0 | 0 | 44 |

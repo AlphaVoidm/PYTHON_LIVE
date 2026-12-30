@@ -40,4 +40,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L27: () => import("@/docs/level-04-data-analysis/lessons/L27-date-ranges-frequencies-and-shifting.md"),
   L28: () => import("@/docs/level-04-data-analysis/lessons/L28-time-zones-and-period-arithmetic.md"),
   L29: () => import("@/docs/level-04-data-analysis/lessons/L29-resampling-and-frequency-conversion.md"),
+  L30: () => import("@/docs/level-04-data-analysis/lessons/L30-moving-windows.md"),
 };

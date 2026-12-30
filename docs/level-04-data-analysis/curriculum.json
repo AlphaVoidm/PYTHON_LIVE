@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 29,
+  "written": 30,
   "units": 12
  },
  "units": [
@@ -1477,7 +1477,7 @@
   {
    "id": "L30",
    "slug": "moving-windows-rolling-expanding-exponentially",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L30-moving-windows.md",
    "title": "Moving windows: rolling, expanding, exponentially weighted",
    "unit": "9 · Time series",
    "optional": false,
@@ -1505,7 +1505,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L31",

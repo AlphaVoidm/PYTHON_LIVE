@@ -1011,5 +1011,39 @@
       "Table 11-5 is summarised in prose and by example rather than reproduced row by row; axis= and the deprecated fill_method row are named as removed/rarely needed.",
       "No figure or chart is generated for the OHLC or weekly partial-bin examples."
     ]
+  },
+  "L30": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 396-403: the definition of moving window functions, rolling(250) as a groupby over a sliding window, the non-NA default and the short start of the series, expanding, column-wise application on a DataFrame, time-offset windows and their resample-equivalent strings, ewm with span/com/halflife/alpha and the adjust flag, binary window functions (corr/cov against an index), user-defined apply windows with the percentile-rank example, and the 11.8 conclusion",
+      "PCB has no moving-window chapter; its temporal chapter ends with resampling and sensor recipes, which was re-checked page by page and the absence is recorded as a gap rather than papered over"
+    ],
+    "figures": [
+      "Figures 11-4 to 11-10 (250-day moving average, 250-day return standard deviation, 60-day moving average on a log axis, EWMA versus moving average, rolling correlation to the S&P 500, percentile rank) are on the assigned pages and were looked at; each is reproduced numerically from constructed series because the book's price data and matplotlib/scipy are not both available."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: rolling(3) with and without min_periods, expanding() with min_periods, a centred window printed beside its inputs to show which future row it consumes, rolling('3D') versus rolling(2) on irregular timestamps, ewm with span/com/halflife/alpha and adjust both ways plus the span=3 == alpha=0.5 equality check, rolling corr/cov/apply/quantile/agg on two arithmetic series, rolling std with ddof=1 versus an agg lambda with ddof=0, a DataFrame rolling mean applied per column, NaN behaviour under rolling versus ewm, and the rolling(ddof=0) TypeError and win_type ImportError.",
+      "Measured: rolling(3) on a 0-4 ramp gives [nan, nan, 1, 2, 3]; the centred window at 01-02 averages rows 01-01..01-03; span=3 and alpha=0.5 are identical while com=2 and halflife=2 are not; sample versus population std on three points is 1.0 versus 0.8165."
+    ],
+    "omissions": [
+      "scipy is not installed, so win_type='triang' raises ImportError instead of producing a weighted window; the failure is shown and the missing dependency named.",
+      "The book's Apple price data (stock_px.csv) and matplotlib figures are not reproduced; the window mechanics are demonstrated on constructed series and no chart is generated in this lesson.",
+      "The percentile-rank example needs scipy.stats.percentileofscore, which is unavailable; an equivalent rank computed with a plain lambda is described rather than executed.",
+      "rolling(...).std(ddof=0) is no longer accepted as a keyword; the population figure is obtained through agg and the removal is recorded instead of silently corrected."
+    ]
   }
 }
