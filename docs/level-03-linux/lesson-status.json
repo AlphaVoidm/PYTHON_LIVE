@@ -38,5 +38,69 @@
    "HLW 2.2.3 continues on PDF p. 26 (standard error); that material belongs to L07 by the inventory.",
    "The shell's expansion rules are named here and taught in L09; the process model is named and taught in L16."
   ]
+ },
+ "L02": {
+  "status": "References verified",
+  "sources_read": [
+   "HLW PDF pp. 10-21 (chapter 1, sections 1.1-1.6)",
+   "TLC printed p. xxix (PDF 31)"
+  ],
+  "figures": [
+   "HLW Figure 1-1 (PDF 12) — the three-level diagram, looked at, not restated",
+   "HLW Figure 1-2 (PDF 18) — fork/exec flow, reproduced as a runnable C program instead of copied",
+   "HLW Figure 1-3 (PDF 19) — user-space service levels, left to lesson 21"
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 35,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "Figure 1-3's six-component service-level diagram is described only as far as it bears on this lesson; the concrete services are lesson 21's material.",
+   "HLW 1.3.1's seven-step context-switch walk-through is compressed to the two facts a user needs: the timer interrupt and the saved CPU state.",
+   "TLC p. xxix is cited as corroboration outside the section span the inventory assigns to this lesson (the Introduction belongs to L01).",
+   "Namespaces and containers are named as a limit, not taught: they are not in either book at this level of detail."
+  ]
+ },
+ "L03": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 7-12 (PDF 39-44)",
+   "HLW PDF pp. 28-30 (2.4)",
+   "HLW PDF pp. 59-62 (2.19)"
+  ],
+  "figures": [
+   "TLC Figure 2-1 (p. 10) — the GUI tree view, described, not copied",
+   "HLW Figure 2-2 (PDF 60) — the hierarchy overview, looked at and cross-checked against ls -ld /bin"
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 48,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "HLW 2.4's pwd/du/df neighbours belong to other lessons; only cd, mkdir, rmdir and globbing are taken from 2.4.",
+   "TLC Table 2-1's cd ~user shortcut is named but not exercised, because no other account is reachable from this sandbox.",
+   "The usrmerge exception and the missing /vmlinuz are this machine's facts, not the books', and are labelled as such.",
+   "Filename punctuation advice in TLC p. 11 is summarised; the full bullet list is not reproduced."
+  ]
  }
 }

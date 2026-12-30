@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 1,
+  "written": 3,
   "units": 6
  },
  "units": [
@@ -208,7 +208,7 @@
   {
    "id": "L02",
    "slug": "the-machine-under-the-prompt-kernel-user-space-users",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L02-the-machine-under-the-prompt-kernel-user-space-users.md",
    "title": "The machine under the prompt: kernel, user space, users",
    "unit": "1 · Foundations",
    "optional": false,
@@ -261,12 +261,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L03",
    "slug": "navigation-and-the-filesystem-tree",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L03-navigation-and-the-filesystem-tree.md",
    "title": "Navigation and the filesystem tree",
    "unit": "1 · Foundations",
    "optional": false,
@@ -320,7 +320,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L04",

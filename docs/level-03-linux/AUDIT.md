@@ -23,16 +23,16 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 1
-- Citations verified across written lessons: 25
+- Lessons written: 3
+- Citations verified across written lessons: 108
 
 ## Coverage by lesson
 
 | Lesson | Title | Written | Status | Citations | TLC pages | HLW pages |
 | --- | --- | --- | --- | --- | --- | --- |
 | L01 | What a shell is, and what a terminal is not | yes | References verified | 25 | 15 | 7 |
-| L02 | The machine under the prompt: kernel, user space, users | no | planned | 0 | 0 | 18 |
-| L03 | Navigation and the filesystem tree | no | planned | 0 | 11 | 14 |
+| L02 | The machine under the prompt: kernel, user space, users | yes | References verified | 35 | 0 | 18 |
+| L03 | Navigation and the filesystem tree | yes | References verified | 48 | 11 | 14 |
 | L04 | What a file is: ls in long format, file, less, links | no | planned | 0 | 13 | 8 |
 | L05 | Manipulating files: wildcards, mkdir, cp, mv, rm, ln | no | planned | 0 | 28 | 11 |
 | L06 | Commands are programs: types, help, aliases, history, editing | no | planned | 0 | 33 | 7 |

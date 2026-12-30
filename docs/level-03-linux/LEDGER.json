@@ -4269,10 +4269,10 @@
   "L02": {
    "title": "The machine under the prompt: kernel, user space, users",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L02-the-machine-under-the-prompt-kernel-user-space-users.md",
+   "status": "References verified",
+   "citations_verified": 35,
    "sections": [
     {
      "book": "HLW",
@@ -4342,10 +4342,10 @@
   "L03": {
    "title": "Navigation and the filesystem tree",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L03-navigation-and-the-filesystem-tree.md",
+   "status": "References verified",
+   "citations_verified": 48,
    "sections": [
     {
      "book": "HLW",
