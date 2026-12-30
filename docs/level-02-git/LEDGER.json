@@ -1207,8 +1207,8 @@
    "id": "L37",
    "unit": "7 · Internals",
    "title": "References, the refspec, and transfer protocols",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 56,
    "sources": {
     "PG": [
      "Git References",

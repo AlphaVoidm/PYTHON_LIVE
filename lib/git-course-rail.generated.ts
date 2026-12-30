@@ -95,7 +95,7 @@ export const GIT_RAIL: RailUnit[] = [
     short: "Internals",
     lessons: [
       { id: "L36", title: "Plumbing and porcelain: the object database by hand", written: true, optional: false },
-      { id: "L37", title: "References, the refspec, and transfer protocols", written: false, optional: false },
+      { id: "L37", title: "References, the refspec, and transfer protocols", written: true, optional: false },
       { id: "L38", title: "Maintenance, data recovery and environment variables", written: false, optional: false },
     ],
   },

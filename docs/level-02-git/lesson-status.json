@@ -1206,5 +1206,44 @@
    "The SHA-256 object format is mentioned only as a difference that changes the numbers.",
    "Pack delta-chain depth limits and bitmaps are outside the lesson's scope."
   ]
+ },
+ "L37": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 425-440 (PDF 431-446)"
+  ],
+  "figures": [
+   "PG's refs section reproduced: the refs tree, a branch ref written by hand, the same branch created with update-ref, and git show-ref listing all three",
+   "PG's HEAD section reproduced including detached HEAD holding a raw hash and the exact refusal 'fatal: Refusing to point HEAD outside of refs/'",
+   "PG's tag section reproduced: a lightweight tag as a ref to a commit and an annotated tag whose ref points at a tag object that points at the commit",
+   "PG's remote-reference claim reproduced: refs/remotes/origin/master on disk and all three spellings expanding to the same full ref",
+   "PG's default fetch refspec read out of .git/config, then a one-off refspec, then two refspecs where one is rejected as non-fast-forward and the same pair accepted with a leading +",
+   "PG's wildcard namespace refspec reproduced with qa/* on both sides, landing qa/one and qa/two under refs/remotes/origin/qa/",
+   "PG's push refspec, push config value and both deletion forms reproduced against a bare repository",
+   "PG's dumb protocol reproduced with python -m http.server and git update-server-info: a successful clone and the server log showing info/refs, HEAD and sixteen object GETs",
+   "PG's smart protocol reproduced with git daemon: a traced push showing the all-zeros old SHA for a new branch, report-status capabilities and unpack ok, and a traced fetch showing want, have, done and ACK common",
+   "The capability line of PG's upload-pack transcript reproduced exactly by forcing protocol.version=0, and contrasted with the version 2 exchange modern Git negotiates by default"
+  ],
+  "figure_method": "refs and refspec work ran in /tmp/vc/refs (repo, origin.git, dumbclone2, pushover, tracetest); the dumb server was python3 -m http.server on 8082 and the smart server git daemon --enable=receive-pack on 9418, both stopped after capture",
+  "citations_verified": 56,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L37 no LG pages. LG covers remotes operationally but has no protocol chapter.",
+  "omissions": [
+   "packed-refs is an observation added for modern Git; PG does not discuss it.",
+   "Protocol version 2 is described from the traced exchange rather than from PG's text, which predates it.",
+   "ssh:// transport is traced only indirectly, through git:// and file://; no sshd is available here.",
+   "Alternates (objects/info/alternates) are named in passing but not demonstrated."
+  ]
  }
 }
