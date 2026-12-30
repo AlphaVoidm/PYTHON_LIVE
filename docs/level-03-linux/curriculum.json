@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 17,
+  "written": 18,
   "units": 6
  },
  "units": [
@@ -1149,7 +1149,7 @@
   {
    "id": "L18",
    "slug": "devices-and-mounts-dev-sys-dd-and-what-attaches",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L18-devices-and-mounts.md",
    "title": "Devices and mounts: /dev, /sys, dd, and what attaches where",
    "unit": "3 · The machine",
    "optional": false,
@@ -1223,7 +1223,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L19",

@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 17
-- Citations verified across written lessons: 644
+- Lessons written: 18
+- Citations verified across written lessons: 700
 
 ## Coverage by lesson
 
@@ -47,7 +47,7 @@ its PDF page is the citation.
 | L15 | Users, groups and becoming root | yes | References verified | 51 | 12 | 40 |
 | L16 | Processes: what runs, what ps shows, and signals | yes | References verified | 41 | 24 | 9 |
 | L17 | Resource use: CPU time, load, memory, I/O, priorities | yes | References verified | 58 | 0 | 39 |
-| L18 | Devices and mounts: /dev, /sys, dd, and what attaches where | no | planned | 0 | 23 | 46 |
+| L18 | Devices and mounts: /dev, /sys, dd, and what attaches where | yes | References verified | 56 | 23 | 46 |
 | L19 | Disks and filesystems: partitions, inodes, swap | no | planned | 0 | 7 | 65 |
 | L20 | How the machine boots | no | planned | 0 | 0 | 38 |
 | L21 | init, systemd and what a service is | no | planned | 0 | 0 | 99 |
