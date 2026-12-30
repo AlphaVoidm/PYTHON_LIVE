@@ -1112,5 +1112,39 @@
       "No figures are committed to the repository; the lesson reports artist counts, file byte sizes and structure instead of images.",
       "The Cookbook's movie-ratings dataset and its cleansing steps are summarised rather than reproduced, since the parquet source file is not available."
     ]
+  },
+  "L33": {
+    "status": "References verified",
+    "sources_read": [
+      "PCB printed pp. 164-211: the chapter plan, charts from aggregated data including bar/barh/grouped/stacked and the title/colour/label arguments, plotting distributions of non-aggregated data including the 10,000-point histogram and alpha overlap fix, exploring scatter plots with c= and colormap and reading a scatter matrix, exploring categorical data including the cardinality table and the choice of low-cardinality columns, and exploring continuous data including raising the histogram bin count to expose skew",
+      "PDA chapter 9 was re-checked for overlap; its plotting coverage is assigned to lessons 31 and 32 and is not duplicated here"
+    ],
+    "figures": [
+      "Every chart on pp. 164-211 is the artefact being taught, so each was looked at and then rebuilt under the Agg backend, with artist fingerprints (patches, lines, collections), axis limits and panel counts reported as the evidence instead of images."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only; each chart family was constructed and its artists counted",
+    "citations_verified": 13,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: bar versus line y-limits on identical values (0-105 versus 96.85-100.15), grouped and stacked bars with equal patch counts, barh patch count, histograms at 10/30/100 bins, two alpha-blended distributions, the pandas-versus-seaborn artist fingerprint for box/violin/strip, scatter offsets and hexbin collections, the c= colormap warning with four categorical colours versus one for a Series, jointplot as a JointGrid, pairplot and scatter_matrix panel counts, countplot and catplot count panels, lineplot/relplot/kdeplot artist counts, and the axes-reuse artefact where a 30-bin histogram reported 36 patches.",
+      "Measured: stacked and grouped bars both give 6 patches for a 3x2 frame; a two-variable pairplot gives 4 axes; seaborn's box plot gives 2 patches and 12 lines where pandas' gives 0 patches and 7 lines."
+    ],
+    "omissions": [
+      "The Cookbook's vehicles and book-sales datasets are not present in the repository, so the recipes are reproduced on synthetic frames with the same shapes; the differences are stated rather than implied.",
+      "No images are committed; the lesson reports artist counts, limits and panel counts as verifiable evidence.",
+      "The pie-chart recipe is covered in lesson 31's patch discussion and is only summarised here.",
+      "Interactive/continuous canvases and the chapter's seaborn advanced-plot section are deferred to lesson 32's seaborn coverage."
+    ]
   }
 }

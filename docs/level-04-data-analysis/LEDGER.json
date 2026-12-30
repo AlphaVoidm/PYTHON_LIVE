@@ -3697,10 +3697,10 @@
   "L33": {
    "title": "Exploring data visually: distributions, scatter, categories",
    "unit": "10 · Visualisation",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L33-exploring-data-visually.md",
+   "status": "References verified",
+   "citations_verified": 13,
    "sections": [
     {
      "book": "PCB",

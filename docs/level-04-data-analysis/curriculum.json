@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 32,
+  "written": 33,
   "units": 12
  },
  "units": [
@@ -1588,7 +1588,7 @@
   {
    "id": "L33",
    "slug": "exploring-data-visually-distributions-scatter",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L33-exploring-data-visually.md",
    "title": "Exploring data visually: distributions, scatter, categories",
    "unit": "10 · Visualisation",
    "optional": false,
@@ -1631,7 +1631,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L34",
