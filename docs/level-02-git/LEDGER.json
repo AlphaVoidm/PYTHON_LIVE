@@ -14,7 +14,8 @@
    "id": "L01",
    "unit": "1 · Foundations",
    "title": "What version control is, and why distributed won",
-   "status": "Not examined",
+   "status": "References verified",
+   "citations_verified": 25,
    "sources": {
     "PG": [
      "About Version Control",
@@ -43,6 +44,7 @@
    "unit": "1 · Foundations",
    "title": "Git's model: snapshots, integrity, append-only history",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Getting Started",
@@ -73,6 +75,7 @@
    "unit": "1 · Foundations",
    "title": "The command line, installation, configuration and help",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "The Command Line",
@@ -115,6 +118,7 @@
    "unit": "1 · Foundations",
    "title": "First repository: init, the first commit, reading the log",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "First-Time Git Setup",
@@ -156,6 +160,7 @@
    "unit": "2 · The local repository",
    "title": "The three areas and what the index really is",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Recording Changes to the Repository",
@@ -187,6 +192,7 @@
    "unit": "2 · The local repository",
    "title": "Recording changes: status, diff, staging, interactive staging",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Viewing Your Staged and Unstaged Changes",
@@ -215,6 +221,7 @@
    "unit": "2 · The local repository",
    "title": "Commits in depth: what is written, amend, messages",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Committing Your Changes",
@@ -241,6 +248,7 @@
    "unit": "2 · The local repository",
    "title": "Reading history: log, formats, filters, ranges",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Viewing the Commit History",
@@ -265,6 +273,7 @@
    "unit": "2 · The local repository",
    "title": "Undoing things locally: restore, reset, checkout, rm",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Removing Files",
@@ -293,6 +302,7 @@
    "unit": "2 · The local repository",
    "title": "Remotes, tags and aliases: the rest of the day-to-day",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git Basics",
@@ -333,6 +343,7 @@
    "unit": "3 · Branching and merging",
    "title": "Branches are pointers, and HEAD is where you are",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Branches in a Nutshell",
@@ -371,6 +382,7 @@
    "unit": "3 · Branching and merging",
    "title": "Fast-forward merges: when history does not diverge",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Basic Branching and Merging",
@@ -399,6 +411,7 @@
    "unit": "3 · Branching and merging",
    "title": "Three-way merges: the common ancestor decides",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Basic Merging"
@@ -432,6 +445,7 @@
    "unit": "3 · Branching and merging",
    "title": "Conflicts: markers, resolution strategy, abort, rerere",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Basic Merge Conflicts",
@@ -465,6 +479,7 @@
    "unit": "3 · Branching and merging",
    "title": "Branch management, long-running branches, workflow shapes",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Branch Management",
@@ -494,6 +509,7 @@
    "unit": "3 · Branching and merging",
    "title": "Remote-tracking branches: see what the server knows",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Remote Branches",
@@ -533,6 +549,7 @@
    "unit": "4 · Rewriting history",
    "title": "Rebase: replays, new hashes, the golden rule",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git Branching",
@@ -575,6 +592,7 @@
    "unit": "4 · Rewriting history",
    "title": "Interactive rebase: squash, reword, drop, split, edit",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Rewriting History",
@@ -604,6 +622,7 @@
    "unit": "4 · Rewriting history",
    "title": "Cherry-pick, patch application and range-based work",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Applying Patches from Email",
@@ -628,6 +647,7 @@
    "unit": "4 · Rewriting history",
    "title": "Reset demystified: the three trees",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Reset Demystified",
@@ -657,6 +677,7 @@
    "unit": "4 · Rewriting history",
    "title": "Advanced merging: strategies, diff3, ours/theirs, subtrees",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Advanced Merging",
@@ -683,6 +704,7 @@
    "unit": "4 · Rewriting history",
    "title": "Debugging: bisect, blame, pickaxe, line history",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Searching",
@@ -711,6 +733,7 @@
    "unit": "5 · Collaboration",
    "title": "Protocols and servers: how a clone actually gets its data",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git on the Server",
@@ -746,6 +769,7 @@
    "unit": "5 · Collaboration",
    "title": "Distributed workflows: centralised, integration-manager, dictator",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Distributed Workflows",
@@ -774,6 +798,7 @@
    "unit": "5 · Collaboration",
    "title": "Contributing to projects and pull requests",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Contributing to a Project",
@@ -813,6 +838,7 @@
    "unit": "5 · Collaboration",
    "title": "Maintaining projects and managing contributions",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Distributed Git",
@@ -848,6 +874,7 @@
    "unit": "5 · Collaboration",
    "title": "GitHub as a platform: accounts, forks, organisations, API",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "GitHub",
@@ -907,6 +934,7 @@
    "unit": "5 · Collaboration",
    "title": "Keeping clones in sync: fetch, pull, push under real load",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [],
     "LG": [
@@ -934,6 +962,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Revision selection: the language of commit names",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Revision Selection",
@@ -963,6 +992,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Stash and clean: work in progress without fake commits",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Stashing and Cleaning",
@@ -990,6 +1020,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Signing: keys, signed commits, signed tags, verification",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Signing Your Work",
@@ -1018,6 +1049,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Submodules, bundles, replace and archives",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git Tools",
@@ -1049,6 +1081,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Attributes, filters and configuration in depth",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Customizing Git",
@@ -1083,6 +1116,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Hooks: client, server, and enforcing policy",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git Hooks",
@@ -1112,6 +1146,7 @@
    "unit": "6 · Tools and customisation",
    "title": "Credentials, hosting and self-hosted options",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "GitWeb",
@@ -1144,6 +1179,7 @@
    "unit": "7 · Internals",
    "title": "Plumbing and porcelain: the object database by hand",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Plumbing and Porcelain",
@@ -1172,6 +1208,7 @@
    "unit": "7 · Internals",
    "title": "References, the refspec, and transfer protocols",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git References",
@@ -1205,6 +1242,7 @@
    "unit": "7 · Internals",
    "title": "Maintenance, data recovery and environment variables",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git Internals",
@@ -1245,6 +1283,7 @@
    "unit": "Appendix A · Optional",
    "title": "Git in other environments: bridges, migration and GUIs",
    "status": "Not examined",
+   "citations_verified": 0,
    "sources": {
     "PG": [
      "Git and Other Systems",

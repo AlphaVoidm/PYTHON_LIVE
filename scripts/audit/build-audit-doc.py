@@ -65,6 +65,10 @@ def lesson_pages(rows: list[dict], book: str) -> list[tuple[int, int]]:
 
 def main() -> None:
     inv = json.loads((DOCS / "inventory.json").read_text())
+    status_file = DOCS / "lesson-status.json"
+    lesson_status = json.loads(status_file.read_text()) if status_file.exists() else {}
+    lesson_status.pop("_note", None)
+    lesson_status.pop("_vocabulary", None)
     ver = json.loads((DOCS / "verification.json").read_text())
     rows = inv["rows"]
     books = inv["books"]
@@ -104,7 +108,9 @@ def main() -> None:
     add("| Depth verified | The lesson that uses it has passed the nine-point quality gate. |")
     add("| References verified | Every page citation in the lesson was re-checked against the PDF. |")
     add("| Intentionally excluded | Not taught, with a stated reason. |\n")
-    add("Today every assigned section sits at **Not examined**, and every excluded section at "
+    done = [l for l in lessons if lesson_status.get(l["id"], {}).get("status") not in (None, "Not examined")]
+    add(f"Today **{len(done)} of {len(lessons)} lessons have moved past Not examined** "
+        f"({', '.join(l['id'] for l in done) if done else 'none'}); every excluded section sits at "
         "**Intentionally excluded**. I am not going to move a row up this table because a lesson "
         "was drafted; only reading and the gate move it.\n")
 
@@ -258,10 +264,14 @@ def main() -> None:
             pg_rows = [r for r in own if r["book"] == "PG"]
             lg_rows = [r for r in own if r["book"] == "LG"]
             v = lesson["volume"]
+            st = lesson_status.get(lesson["id"], {})
+            status = st.get("status", "Not examined")
             add(f"*Measured volume:* {v['pages_pg']} PG + {v['pages_lg']} LG pages, {v['chars']:,} "
                 f"characters, {v['commands']} `$ git` command lines, {v['figrefs']} figure references, "
                 f"{v['images']} embedded images; {len(pg_rows)} PG / {len(lg_rows)} LG sections. "
-                f"*Ledger:* Not examined.\n")
+                f"*Ledger:* {status}"
+                + (f" · {st['citations_verified']} citations machine-verified" if st.get("citations_verified") else "")
+                + ".\n")
             add(f"*How the sources combine:* {lesson.get('note') or '—'}\n")
             if pg_rows:
                 add("| PG section | Printed pages | Volume of the section and its subsections |\n"
@@ -322,14 +332,14 @@ def main() -> None:
     add("A percentage is the fair disclosure here, and it is a low one.\n")
     add("- Structure: **100%** of both books — 555 heading rows re-verified, "
         f"{total_pages} pages fully accounted for.")
-    add(f"- Content read for teaching: **0 of {len(lessons)} lessons**.")
+    done = [l for l in lessons if lesson_status.get(l["id"], {}).get("status") not in (None, "Not examined")]
+    add(f"- Content written and verified for teaching: **{len(done)} of {len(lessons)} lessons**"
+        + (f" ({', '.join(l['id'] for l in done)})" if done else "") + ".")
     sampled = ("PG printed pp. 21–28, 33–35, 38–39, 425–431, 436–440, 443, 446–447; "
                "LG PDF pp. 127–131, 442–447, 453–454")
     sampled_pages = 8 + 3 + 2 + 7 + 5 + 1 + 2 + 5 + 6 + 2
-    add(f"- Content actually read so far, from earlier rounds and citation checks: {sampled}. That is "
-        f"about {sampled_pages} pages, roughly {round(100 * sampled_pages / assigned_pages)}% of the "
-        f"{assigned_pages} assigned pages, and it was read to answer specific questions — sampling, not "
-        "coverage.")
+    add(f"- Earlier sampling, from citation checks in previous sessions: {sampled} — about "
+        f"{sampled_pages} pages read to answer specific questions, not as coverage.")
     add("- Everything else in the inventory has been measured, not read. I will not upgrade a row to "
         "\"examined\" because I extracted its page range.\n")
     add("The plan below is designed so that the claim \"read\" becomes true lesson by lesson, and so that "
@@ -376,7 +386,8 @@ def main() -> None:
         "status_vocabulary": STATUS_ORDER,
         "lessons": [
             {"id": l["id"], "unit": l["unit"], "title": l["title"],
-             "status": "Not examined",
+             "status": lesson_status.get(l["id"], {}).get("status", "Not examined"),
+             "citations_verified": lesson_status.get(l["id"], {}).get("citations_verified", 0),
              "sources": {"PG": [r["title"] for r in by_lesson[l["id"]] if r["book"] == "PG"],
                          "LG": [r["title"] for r in by_lesson[l["id"]] if r["book"] == "LG"]},
              "gate": {"sources_examined": False, "concepts_found": False, "explained_not_mentioned": False,

@@ -17,8 +17,14 @@ breaking a URL.
 
 ## What a lesson file contains
 
-Plain Markdown, with the site's MDX components available when prose is not enough
-(`<BigIdea>`, tables rendered as `LessonTable`, code fences). No front matter:
+Plain Markdown — and **only** Markdown. The files are `.md`, so the site's MDX
+pipeline parses them in markdown mode: raw HTML and JSX (`<details>`, `<div>`,
+callout components) are *stripped*, leaving their text inline. Use headings,
+paragraphs, lists, block quotes, tables and fenced code. This keeps a lesson
+readable on GitHub and in any editor, and it removes a class of "renders here,
+not there" bugs. Tables are wrapped by the site automatically.
+
+No front matter:
 titles, units, source sections and status come from `docs/level-02-git/curriculum.json`,
 which is generated from the audit inventory — one place to correct, not two.
 
@@ -40,6 +46,26 @@ Every lesson follows the same shape, because that is what "depth" was defined to
 * Claims are labelled **PG**, **LG**, **synthesis** (both books merged) or **own
   knowledge** (neither book states it). No page number is ever invented; if a claim
   is not on the cited page, the citation is wrong and gets fixed.
+
+## Checks a lesson must pass
+
+    python3 scripts/git/verify-lesson-citations.py <file>     # quotes + page numbers
+    npx tsc --noEmit && npm run build && npm test             # site still builds
+    python3 scripts/git/build-curriculum.py                   # written: true
+
+The citation checker reads the lesson's final **claims table** (a row per claim,
+naming `PG p. N` or `LG PDF p. N` and quoting the page), normalises typography,
+and fails if a quote is not on the page it names, if the prose cites a page with
+no evidence row, or if an evidence row is never cited. It caught two wrong page
+numbers in L01 — both quotes were on printed page 12, not 13 — which is the
+reason it exists.
+
+Depth is not machine-checkable, so each lesson also has an entry in
+`docs/level-02-git/lesson-status.json`: the nine-point gate (sources examined,
+concepts found, explained not mentioned, details preserved, both books used,
+commands explained, citations verified, omissions listed, standalone) plus the
+omissions that were deliberate. `scripts/audit/build-audit-doc.py` merges that
+file into `LEDGER.json` and `AUDIT.md`; nothing infers a status on its own.
 
 ## Status
 
