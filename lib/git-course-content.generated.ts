@@ -28,4 +28,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L15: () => import("@/docs/level-02-git/lessons/L15-branch-management-long-running-branches-and-workflow-shapes.md"),
   L16: () => import("@/docs/level-02-git/lessons/L16-remote-tracking-branches-see-what-the-server-knows.md"),
   L17: () => import("@/docs/level-02-git/lessons/L17-rebase-replays-new-hashes-the-golden-rule.md"),
+  L18: () => import("@/docs/level-02-git/lessons/L18-interactive-rebase-squash-reword-drop-split.md"),
+  L19: () => import("@/docs/level-02-git/lessons/L19-cherry-pick-patch-application-and-range-based-work.md"),
 };

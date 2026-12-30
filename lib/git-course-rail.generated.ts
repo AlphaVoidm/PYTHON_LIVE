@@ -58,8 +58,8 @@ export const GIT_RAIL: RailUnit[] = [
     short: "Rewriting history",
     lessons: [
       { id: "L17", title: "Rebase: replays, new hashes, the golden rule", written: true, optional: false },
-      { id: "L18", title: "Interactive rebase: squash, reword, drop, split, edit", written: false, optional: false },
-      { id: "L19", title: "Cherry-pick, patch application and range-based work", written: false, optional: false },
+      { id: "L18", title: "Interactive rebase: squash, reword, drop, split, edit", written: true, optional: false },
+      { id: "L19", title: "Cherry-pick, patch application and range-based work", written: true, optional: false },
       { id: "L20", title: "Reset demystified: the three trees", written: false, optional: false },
       { id: "L21", title: "Advanced merging: strategies, diff3, ours/theirs, subtrees", written: false, optional: false },
       { id: "L22", title: "Debugging: bisect, blame, pickaxe, line history", written: false, optional: false },

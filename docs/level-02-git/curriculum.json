@@ -4,7 +4,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 17,
+  "written": 19,
   "units": 7
  },
  "units": [
@@ -1630,7 +1630,7 @@
   {
    "id": "L18",
    "slug": "interactive-rebase-squash-reword-drop-split-edit",
-   "file": "docs/level-02-git/lessons/L18-interactive-rebase-squash-reword-drop-split-edit.md",
+   "file": "docs/level-02-git/lessons/L18-interactive-rebase-squash-reword-drop-split.md",
    "title": "Interactive rebase: squash, reword, drop, split, edit",
    "unit": "4 · Rewriting history",
    "optional": false,
@@ -1697,7 +1697,7 @@
     ],
     "LG": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L19",
@@ -1734,7 +1734,7 @@
     ],
     "LG": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L20",

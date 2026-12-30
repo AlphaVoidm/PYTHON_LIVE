@@ -591,8 +591,8 @@
    "id": "L18",
    "unit": "4 · Rewriting history",
    "title": "Interactive rebase: squash, reword, drop, split, edit",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 37,
    "sources": {
     "PG": [
      "Rewriting History",
@@ -621,8 +621,8 @@
    "id": "L19",
    "unit": "4 · Rewriting history",
    "title": "Cherry-pick, patch application and range-based work",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 31,
    "sources": {
     "PG": [
      "Applying Patches from Email",

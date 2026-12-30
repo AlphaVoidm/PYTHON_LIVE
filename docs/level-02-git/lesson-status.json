@@ -532,5 +532,65 @@
       "git rebase --exec and autosquash are not covered; L18 covers the todo list they belong to.",
       "Force-push safety (--force-with-lease) is named and deferred to L28."
     ]
+  },
+  "L18": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 243-250 (PDF 249-256)"
+    ],
+    "figures": [
+      "PG has no figures in this range; the todo list and its comment block are reproduced as text"
+    ],
+    "figure_method": "no figure needed; every instruction in the todo list (reword, edit, squash, drop) was executed on /tmp/vc/i18 copies, with GIT_SEQUENCE_EDITOR used to edit the list deterministically",
+    "citations_verified": 37,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": false,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "gate_note": "both_books_used is false by assignment: the inventory assigns L18 no LG pages. LG covers only non-interactive rebase (L17); the interactive todo list appears in PG alone.",
+    "omissions": [
+      "exec, break, label, reset and merge todo commands are listed from PG's comment block but not exercised.",
+      "git commit --fixup and rebase --autosquash are named as the modern workflow for fixup, not demonstrated.",
+      "filter-repo is named as the maintained replacement for filter-branch without a demonstration.",
+      "Rewriting already-pushed history safely (--force-with-lease) is deferred to L28."
+    ]
+  },
+  "L19": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 151-161 (PDF 157-167)"
+    ],
+    "figures": [
+      "PG Figures 72-80 (topic-branch merges, the two-phase cycle, the Git project's four branches, history before and after a cherry-pick) read as rendered diagrams and described; the commands they illustrate were run"
+    ],
+    "figure_method": "no figure needed for the mechanics: format-patch, am (success and failure), apply --check, cherry-pick and triple-dot diff were all run in /tmp/vc/patch and /tmp/vc/pick",
+    "citations_verified": 31,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": false,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "gate_note": "both_books_used is false by assignment: the inventory assigns L19 no LG pages. LG's chapter 6 treats hosting/services, not patch application or cherry-pick.",
+    "omissions": [
+      "git am --resolved is shown only as PG's older spelling of --continue.",
+      "The interactive -i mailbox mode is quoted but not driven end to end.",
+      "Cherry-pick ranges and -n are named in one sentence, not demonstrated.",
+      "Signed patches and GPG verification of am input are deferred to L31."
+    ]
   }
 }
