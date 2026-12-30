@@ -7192,10 +7192,10 @@
   "L36": {
    "title": "Archiving and compression: tar, gzip, xz, zip",
    "unit": "6 · Network and operations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L36-archiving-and-compression-tar-gzip-xz-zip.md",
+   "status": "References verified",
+   "citations_verified": 39,
    "sections": [
     {
      "book": "HLW",

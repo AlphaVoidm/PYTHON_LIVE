@@ -88,7 +88,7 @@ export const LINUX_RAIL: RailUnit[] = [
       { id: "L33", title: "Networking: addresses, routes, DNS and diagnostics", written: true, optional: false },
       { id: "L34", title: "SSH: keys, agents, tunnels and remote commands", written: true, optional: false },
       { id: "L35", title: "Moving files: scp, rsync, NFS and Samba", written: true, optional: false },
-      { id: "L36", title: "Archiving and compression: tar, gzip, xz, zip", written: false, optional: false },
+      { id: "L36", title: "Archiving and compression: tar, gzip, xz, zip", written: true, optional: false },
       { id: "L37", title: "Packages and building from source", written: false, optional: false },
       { id: "L38", title: "The deploy script: provision, run, roll back", written: false, optional: false },
     ],

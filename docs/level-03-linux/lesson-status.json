@@ -1131,5 +1131,40 @@
       "HLW's Samba printer-sharing and password-database subsections are summarised rather than configured, since neither Samba nor CUPS administration is available here.",
       "RPC is mentioned only for its role in NFS and in explaining rpcbind on port 111; the mechanism itself is out of scope for a file-moving lesson."
     ]
+  },
+  "L36": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 210-212: compressing files, the nature of compression, gzip and its options, standard input/output use, gunzip, zcat and zless",
+      "TLC printed pp. 213-218: bzip2, the double-compression warning, archiving with tar (modes, listing, pathname handling, partial extraction, wildcards, find integration, z and j options, network transfer) and zip",
+      "TLC printed pp. 219-224: zip standard input and the unzip limitation, rsync (remote-update protocol, invocation, trailing slash, network use, rsync:// URIs) and the chapter summary",
+      "HLW PDF pp. 55-59: archiving and compressing files (gzip, tar create/extract/table-of-contents modes, compressed archives, zcat, and other compression utilities including bzip2, xz, zip and .Z files)"
+    ],
+    "figures": [
+      "The assigned pages carry no figures; the size-comparison table is the lesson's own measurement."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 39,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "rsync remains uninstalled (see L35), so TLC's rsync section is explained and cross-referenced rather than demonstrated; the size comparisons and archive transcripts in this lesson are all real.",
+      "TLC's playground is 100 directories by 26 files; here it is three directories by three files, which keeps the transcripts readable and the archive listing verifiable (13 entries).",
+      "zless and the pager-based viewing habits are named only, since a pager cannot be shown meaningfully in a captured transcript.",
+      "7z and zstd are absent from this image, so HLW's passing mention of other compressors is confined to bzip2 and xz, both of which were exercised.",
+      "The corrupt-archive test flips one byte with dd; no attempt was made to demonstrate bzip2recover or xz recovery, as those tools are unavailable or out of scope.",
+      "tar's --null/-print0 handling of filenames containing newlines is described as a caveat but not demonstrated.",
+      "HLW's older table-of-contents commentary about archives that lack a single top-level directory is summarised in the listing advice rather than shown as a separate mistake."
+    ]
   }
 }
