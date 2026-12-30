@@ -174,6 +174,20 @@ there are no study-time estimates anywhere.
 | 03 · Branching, merging and rewriting | branches are pointers · merges and conflicts · rebase and cherry-pick |
 | 04 · Working with other people | remotes and sync · pull requests · recovery and hygiene |
 
+Two scripts keep this honest, and both are runnable:
+
+- `python3 scripts/audit/check-citations.py content/git` — every claims-table row is tested against
+  the page it cites (distinctive-word weighting), and failures are reported with the page that does
+  carry the claim.
+- `python3 scripts/audit/coverage-report.py` — writes
+  [`docs/book-coverage/level-02-git.md`](docs/book-coverage/level-02-git.md): all 497 headings in both
+  books, each with the lesson that teaches it or the reason it is left out, plus a citation-review
+  appendix quoting the supporting sentence for every row the checker could not confirm automatically.
+
+That report is the answer to "was the whole book used?": 291 headings taught outright, 96 inside a
+stated partial scope, 41 deliberately excluded (server setup, email/patch workflow, other VCSs,
+appendices).
+
 Sources: `PG` = *Pro Git* 2nd ed (Chacon & Straub, Apress 2014, 501 PDF pages) and `LG` = *Learning Git*
 (Skoulikari, O'Reilly 2023, 633 PDF pages), both in the repository. Every lesson opens with a paragraph
 naming its pages, keeps a "verified insights" table with a page per row, and ends with a quiz and

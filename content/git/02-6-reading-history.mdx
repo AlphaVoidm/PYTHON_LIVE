@@ -68,6 +68,26 @@ git rev-parse HEAD@{1}        # where HEAD was one move ago (reflog)
 `HEAD~2` walks first parents (the main line); `HEAD^2` takes a merge's second parent (the branch that was
 merged in). Confusing the two is the classic way to look at the wrong side of a merge.
 
+## More ways to name a commit
+
+`Pro Git` ch. 7 (PDF pp. 224–235) turns revision naming into a small language. The parts worth
+memorising beyond `HEAD~n` and `A..B`:
+
+| Syntax | Means | Where |
+|---|---|---|
+| `HEAD^2` | second parent of a merge (the branch that was merged in) | PG p. 228 |
+| `HEAD^@` / `HEAD^!` | all parents / "this commit, not its parents" | PG p. 229 |
+| `:/fix parser` | the most recent commit whose message matches the text | PG p. 230 |
+| `main@{yesterday}` | where `main` pointed then (reflog, lesson 12) | PG p. 227 |
+| `main@{u}` / `@{upstream}` | the upstream branch of the current branch | PG p. 231 |
+| `v1.0.0^{}` | peel a tag to the object it points at | PG p. 229 |
+
+```bash
+git log --oneline ':/token refresh'      # find by message text
+git log --oneline @{u}..HEAD             # what I have that upstream does not
+git rev-parse 'HEAD^!'                   # just this commit, excluding parents
+```
+
 ## Blame, and how not to use it
 
 ```bash

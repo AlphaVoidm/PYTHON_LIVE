@@ -97,6 +97,27 @@ git merge --continue      # if you resolved and left the index staged
 The books show the same sequence twice (PG pp. 279–280; LG pp. 368–369) because the step people skip is
 `git add`: a conflict is not resolved until the index holds the resolution.
 
+## The mechanics you need on a real conflict
+
+`Pro Git` ch. 7 (PDF pp. 283–287) shows the four tools that make a hard conflict tractable:
+
+```bash
+git config --global merge.conflictstyle diff3   # show the BASE as well as both sides
+git diff --base hello.rb                        # what each side changed from the base
+git checkout --ours  hello.rb                   # take one side whole
+git checkout --theirs hello.rb                  # or the other
+git log --merge -p -- hello.rb                  # the commits that touched the conflicted file
+```
+
+`diff3` adds a third block to the markers — the common ancestor — and that block is usually the
+answer to "what did each of us actually change?" (PG p. 285). `git log --merge` filters the log to
+the commits involved in the current conflict (PG p. 286), which beats guessing at intent from the
+two final versions.
+
+Merging by mistake is recoverable two ways (PG p. 288): `git reset --hard ORIG_HEAD` if the merge
+was never pushed, or `git revert -m 1 <merge>` if it was. That distinction — local rewrite versus
+public undo — is the same one lesson 12 draws for every command.
+
 ## Let Git remember resolutions
 
 ```bash

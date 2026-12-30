@@ -64,6 +64,19 @@ p. 344's rule — short subject, detailed body — is the same idea at commit sc
 Whatever the button, the local equivalent is `merge --no-ff`, `merge --squash` plus commit, or `rebase`
 then fast-forward. Deciding this per team, once, prevents a history with all three shapes in it.
 
+## The account mechanics that change what a PR means
+
+Three settings decide whether a review is evidence of anything (PG ch. 6, pp. 172–223):
+
+- **Two-factor authentication and SSH access** (pp. 173–176). A shared password is not identity; an
+  SSH key plus 2FA is. Commit *authorship* still comes from `user.email`, which is why the same
+  review loop can be spoofed locally.
+- **Collaborators vs organisations** (pp. 198–211). A collaborator has push access to one repository;
+  an organisation is how teams, permissions and repositories are grouped. Fork-based contribution
+  exists precisely so that strangers need neither.
+- **The API** (p. 218). Every button in the web UI has an API equivalent, which is how CI reports
+  status — and why "the check is green" is a machine opinion, not a human one.
+
 ## Protection rules that make PRs mean something
 
 - Require the branch to be up to date before merging (prevents "green on a stale base").

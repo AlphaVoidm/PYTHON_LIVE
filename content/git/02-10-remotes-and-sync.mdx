@@ -18,7 +18,7 @@ last fetch. They move only when you fetch — which is why <code>fetch</code> is
 
 | Insight | Where it is stated | Why it matters |
 |---|---|---|
-| `git clone` creates the repository, checks out the default branch and records the remote as `origin` | PG pp. 35–36 | Tracking is set up for you from the first moment |
+| `git clone` creates the repository, checks out the default branch and records the remote as `origin` | PG pp. 34–35 | Tracking is set up for you from the first moment |
 | `git fetch` downloads data and updates remote-tracking refs, but **does not merge or change your work** | PG p. 59 | The safe operation: inspect before integrating |
 | `git pull` fetches **and then merges** the tracked remote branch into your current one | PG p. 59 | The operation that creates surprise merge commits |
 | From Git 2.27 onward, `pull` warns until you set `pull.rebase` explicitly | PG p. 59 | You must choose a policy: merge or rebase on pull |
@@ -73,13 +73,54 @@ branch, `--force-with-lease` is the safe form: it refuses when the remote moved 
 That flag is not in either book, but it is the modern replacement for the pattern described on PG
 pp. 104–107.
 
-## Tags travel separately
+## Protocols, keys and credentials
+
+A remote URL is one of four transports, and they differ in what they require of you (PG pp. 111–117):
+
+| Protocol | URL shape | Trade-off |
+|---|---|---|
+| local | `/srv/git/repo.git` | fastest, no auth — for a shared disk |
+| `ssh://` (or `user@host:path`) | `git@github.com:org/repo.git` | authenticated over your existing SSH key; the default for work |
+| `https://` | `https://github.com/org/repo.git` | passes firewalls, needs a token or credential helper |
+| `git://` | `git://host/repo.git` | read-only, no auth, unencrypted — legacy |
+
+SSH is the one to understand, because it is how most machines authenticate:
 
 ```bash
-git tag -a v1.0.0 -m "release"    # annotated tag object
-git push origin v1.0.0            # tags are not pushed by a normal push
-git push --tags                   # or push them all at once
+ls ~/.ssh                     # id_ed25519 and id_ed25519.pub (or id_rsa pair)
+ssh-keygen -t ed25519 -C "you@example.com"   # generate if absent; add the .pub to the host
+ssh -T git@github.com         # test: a greeting means the key is accepted
 ```
+
+`Pro Git` p. 118 covers generating the public key and adding it to a server. Over HTTPS you need a
+credential helper instead, so the token is not retyped or pasted into a URL:
+
+```bash
+git config --global credential.helper cache          # in-memory, minutes
+git config --global credential.helper store          # plaintext file — only on a machine you trust
+```
+
+PG p. 336 documents both helpers and their security trade-offs. The habit that matters: never put a
+token in a remote URL, because URLs end up in shell history, CI logs and `.git/config`.
+
+## Tags travel separately
+
+Two kinds exist (PG pp. 61–63): an **annotated** tag is a real object with a tagger, date and message;
+a **lightweight** tag is just a ref holding a commit hash and no metadata.
+
+```bash
+git tag -a v1.0.0 -m "release 1.0"     # annotated: has a message, author, date
+git tag v1.0.0-rc1                     # lightweight: a bare pointer
+git tag -a v0.9.0 9fceb02              # tag a commit from months ago
+git show v1.0.0                        # annotated tags show their own metadata
+git push origin v1.0.0                 # a normal push does NOT send tags
+git push --tags                        # or send them all at once
+```
+
+Release tags are the anchor for everything downstream: `git describe --tags` names a commit relative
+to the nearest tag, and level 18's pipelines and lesson 12's bisect both take a tag as a known-good
+point. A lightweight tag is fine for a local bookmark; anything a release depends on should be
+annotated and pushed deliberately.
 
 ## Keep the bookmarks honest
 
@@ -91,6 +132,9 @@ git remote set-url origin <url>   # move to a new host without touching history
 
 ## Where people get hurt
 
+- **A token pasted into a remote URL.** It leaks through `git remote -v`, shell history and logs.
+- **Lightweight tags as releases.** No tagger, no message, nothing to verify.
+- **Assuming `git push` sends tags.** It does not, and the release quietly is not on the server.
 - **`git pull` with uncommitted changes.** It either refuses or mixes your edits into a merge; commit or
   stash first.
 - **Assuming `origin/main` is current.** It is a bookmark from your last fetch (LG p. 204).

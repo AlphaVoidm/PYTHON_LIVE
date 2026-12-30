@@ -45,6 +45,22 @@ The reflog is local and expires (90 days by default for reachable entries, 30 fo
 is why "I deleted the branch last week" is usually still fixable and "I deleted it last quarter" usually
 is not.
 
+## Reset, demystified: it moves three things
+
+`Pro Git` ch. 7 (PDF pp. 257–265) reduces `reset` to one idea: it moves the branch that HEAD points
+at, and optionally the index and the working tree. The three flags are just which of those it touches.
+
+| Command | Branch | Index | Working tree | Use for |
+|---|---|---|---|---|
+| `git reset --soft HEAD~1` | moves | keeps | keeps | "uncommit, keep everything staged" |
+| `git reset --mixed HEAD~1` (default) | moves | resets | keeps | "uncommit and unstage, keep the edits" |
+| `git reset --hard HEAD~1` | moves | resets | **discards** | throw the work away (local only) |
+| `git reset -- file` | — | resets that path | keeps | unstage one file (lesson 02) |
+
+`ORIG_HEAD` is written before any of these moves, so `git reset --hard ORIG_HEAD` is the one-step
+undo (PG p. 288). None of this is available to other people: a reset is your branch moving, not a
+change they can see.
+
 ## Bisect: find the breaking commit
 
 ```bash
@@ -78,6 +94,61 @@ does not force a rewrite on everyone else — including for a bad merge:
 git revert -m 1 <merge-commit>   # undo a merge, keeping parent 1's line
 ```
 
+## Signing: proving who wrote a commit
+
+A hash proves the content is intact; it proves nothing about *who* created it, because anyone can set
+`user.name` and `user.email` (PG p. 242). Signing closes that gap.
+
+```bash
+gpg --list-keys                      # or use an SSH signing key with modern Git
+git config --global user.signingkey <KEY_ID>
+git commit -S -m "signed commit"     # sign this commit
+git tag -s v1.0.0 -m "signed tag"    # sign this tag
+git log --show-signature -1          # verify
+git merge --verify-signatures signed-branch
+```
+
+`Pro Git` covers signing tags (p. 242), commits (p. 244) and verifying both. Two practical notes:
+signed tags are what a release should carry, and `git merge --verify-signatures` refuses to merge
+unsigned work — the closest thing Git has to a supply-chain check at this level (level 51 does the
+AI-specific version of the same argument).
+
+## Submodules, bundles and what belongs in a repository
+
+```bash
+git submodule add https://github.com/org/lib.git vendor/lib   # a pin, not a copy
+cat .gitmodules                                               # where the pin is configured
+git clone --recurse-submodules <url>                          # clone including submodules
+git submodule update --remote                                  # move the pin forward deliberately
+```
+
+A submodule entry is a commit hash in the parent repository, which is why submodules do not follow
+upstream automatically and confuse people who expect them to (PG pp. 304–323). If the dependency is
+rarely changed, a submodule is honest; if it changes often, a package manager is better.
+
+```bash
+git bundle create repo.bundle --all    # the whole repository in one file
+git clone repo.bundle clone/           # clone from it, offline
+git archive -o release.zip HEAD        # a snapshot as an archive, no history
+```
+
+Bundling (PG p. 324) is the offline transfer and backup format; `git archive` is how you ship source
+without shipping history.
+
+## Attributes: the rules that travel with the repo
+
+```bash
+# .gitattributes — committed, so everyone gets the same behaviour
+* text=auto                    # normalise line endings
+*.png binary                   # never diff or merge as text
+*.md diff=word                 # word-level diffs for prose
+docs/ export-ignore            # keep docs out of git archive
+```
+
+`Pro Git` ch. 8 (pp. 352–357) covers attributes for binary detection, diff drivers, merge drivers and
+`export-ignore`. Line endings belong here rather than in each developer's config — this is the file
+that makes "the whole file changed" stop happening across platforms.
+
 ## Prevention: hooks and the lease
 
 ```bash
@@ -88,8 +159,16 @@ SH
 chmod +x .git/hooks/pre-commit
 ```
 
-Local hooks are fast feedback; they are not enforcement, because they are not cloned (PG p. 361). Real
-enforcement lives in CI (level 18). For the one dangerous flag:
+The hook catalogue worth knowing (PG pp. 360–372): **client-side** — `pre-commit` (inspect the
+snapshot, run fast checks), `prepare-commit-msg` / `commit-msg` (rewrite or reject the message),
+`post-commit` (notify), `pre-push` (run the test suite before publishing), `post-checkout`,
+`post-merge`, `pre-rebase`. **Server-side** — `pre-receive` (reject pushes outright), `update` (per
+ref), `post-receive` (deploy, notify, run CI). Server-side hooks are the only ones that enforce
+anything, because a client can always pass `--no-verify` and a fresh clone has no hooks at all
+(PG p. 361).
+
+Local hooks are fast feedback; they are not enforcement. Real enforcement lives in CI (level 18). For
+the one dangerous flag:
 
 ```bash
 git push --force-with-lease origin feature   # refuses if the remote moved since your fetch
@@ -108,6 +187,17 @@ git gc --prune=now                 # repack and drop unreachable objects
 Large binaries belong outside history (Git LFS, or not in Git at all): once committed, a 200 MB file is
 in every clone forever unless history is rewritten. That is the one case where rewriting is the right
 answer — and it is a team decision, not a local chore.
+
+```bash
+git fsck --lost-found          # dangling commits, unreachable objects
+git count-objects -vH          # what the object database costs
+git gc                         # pack, prune, and clean up
+git prune --expire=now          # drop unreachable objects now (irreversible)
+```
+
+`Pro Git` ch. 10 (pp. 446–452) covers maintenance and data recovery, including removing an object
+that should never have been committed (p. 449) — which, for a secret, is rotate-first, rewrite
+second, because rewriting history does not un-leak anything.
 
 ## Where people get hurt
 

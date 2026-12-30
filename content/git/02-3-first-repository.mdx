@@ -17,12 +17,12 @@ you commit.
 
 | Insight | Where it is stated | Why it matters |
 |---|---|---|
-| Git reads settings from **system → global → local**, with later levels winning | PG pp. 27–29 | Machine-wide defaults, per-user habits, per-repo overrides |
-| `git config --list --show-origin` prints **which file** each value came from | PG p. 30 | Ends "why is this setting on?" forever |
-| Author name and email are required and are stored *inside* the commit | PG p. 29 | Wrong identity is burned into history |
+| Git reads settings from **system → global → local**, with later levels winning | PG p. 28 | Machine-wide defaults, per-user habits, per-repo overrides |
+| `git config --list --show-origin` prints **which file** each value came from | PG p. 28 | Ends "why is this setting on?" forever |
+| Author name and email are required and are stored *inside* the commit | PG p. 28 | Wrong identity is burned into history |
 | `core.autocrlf` converts line endings on checkout/commit (Windows concern, not macOS/Linux) | PG p. 350 | Otherwise every file looks rewritten across platforms |
-| `git init` creates `.git`; `git clone` does the same plus a checkout and a remote | PG p. 36 | Two ways to start, one internal result |
-| `.gitignore` patterns are matched against paths, and **ordering and negation** matter | PG pp. 44–45 | Wrong patterns silently ignore the wrong things |
+| `git init` creates `.git`; `git clone` does the same plus a checkout and a remote | PG pp. 33–35 | Two ways to start, one internal result |
+| `.gitignore` patterns are matched against paths, and **ordering and negation** matter | PG pp. 38–39 | Wrong patterns silently ignore the wrong things |
 | `git rm --cached` untracks a file while keeping it on disk | PG p. 45 | The fix for committing a huge or secret file |
 | `git log` is the default history reader; `--stat`, `-p` and `--oneline` change the view | PG pp. 47–48 | History you can read is history you can use |
 | Practice the command line first: every exercise in the book is done there | LG pp. 21–40 | GUIs hide the area a file is in |
@@ -80,6 +80,19 @@ git log --oneline --graph --decorate   # one line per commit, branch labels, sha
 git log -p -- README.md        # the patches that touched one path
 git show HEAD                  # the whole commit: metadata + diff
 ```
+
+## Aliases: shorten what you type most
+
+```bash
+git config --global alias.st  "status --short --branch"
+git config --global alias.lg  "log --oneline --graph --decorate --all"
+git config --global alias.undo "reset --soft HEAD~1"
+git st                      # now means the long form
+```
+
+Aliases are pure configuration (PG p. 66) — they cannot change what a command does, only what you
+have to type. `git undo` is a *policy* though: `reset --soft` (lesson 12) keeps the changes staged, so
+it is a genuinely safe "uncommit" rather than a destructive one.
 
 ## Read before you act
 
