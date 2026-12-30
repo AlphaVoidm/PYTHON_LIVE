@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 20
-- Citations verified across written lessons: 376
+- Lessons written: 23
+- Citations verified across written lessons: 423
 
 ## Coverage by lesson
 
@@ -49,9 +49,9 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L18 | Web APIs and SQL databases | yes | References verified | 14 | 6 | 6 |
 | L19 | Transforming columns: map, replace, binning, dummies | yes | References verified | 18 | 30 | 28 |
 | L20 | String manipulation with .str | yes | References verified | 16 | 18 | 0 |
-| L21 | Hierarchical indexing: MultiIndex | no | planned | 0 | 12 | 5 |
-| L22 | Merging and joining datasets | no | planned | 0 | 33 | 11 |
-| L23 | Concat, stack, melt, pivot and explode | no | planned | 0 | 17 | 26 |
+| L21 | Hierarchical indexing: MultiIndex | yes | References verified | 13 | 12 | 5 |
+| L22 | Merging and joining datasets | yes | References verified | 16 | 33 | 11 |
+| L23 | Concat, stack, melt, pivot and explode | yes | References verified | 18 | 17 | 26 |
 | L24 | GroupBy mechanics and aggregation | no | planned | 0 | 26 | 9 |
 | L25 | apply, transform and window operations | no | planned | 0 | 27 | 11 |
 | L26 | Pivot tables and cross-tabulation | no | planned | 0 | 7 | 0 |

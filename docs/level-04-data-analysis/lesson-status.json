@@ -705,5 +705,107 @@
       "Unicode normalisation, locale-aware case folding and Unicode property classes are described as limits, not exercised.",
       "Regex performance is described qualitatively; no timing of a pathological pattern is included."
     ]
+  },
+  "L21": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 247-252: the definition of hierarchical indexing, the list-of-lists construction, the prettified view and what gaps mean, partial indexing on a Series and a DataFrame, stack/unstack as the inverse pair, MultiIndex column names and nlevels, partial column selection, swaplevel, sort_index(level=) and the sorted-index performance note",
+      "PCB printed pp. 33-37: selection with a MultiIndex at a single level, at multiple levels and on a DataFrame, which is the cookbook's version of partial indexing"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the constructor comparison is written for this lesson."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 13,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: a two-level Series from a list of lists with levels and codes, from_arrays/from_tuples/from_product/from_frame, label/slice/list partial indexing, DataFrame partial selection with loc and xs, pd.IndexSlice on an inner level, swaplevel plus sort_index(level=0), droplevel, groupby(level=), a MultiIndex on the columns with partial column selection and stack of one column level, and the unstack/stack round trip showing 9 -> 12 rows and the dropna ValueError."
+    ],
+    "omissions": [
+      "The book's claim that stack is the inverse of unstack no longer holds by default in pandas 3; the lesson demonstrates the 12-row result and the removed dropna= argument instead of reproducing the book's round trip.",
+      "The round trip is not purely about NaN: index order and level metadata differ, so equality needs sort_index first; stated, with the measurements.",
+      "No performance benchmark of sorted versus unsorted selection is measured; the book's claim is quoted and the mechanism explained.",
+      "The MovieLens and macrodata multi-level examples from later sections are not used here.",
+      "Categorical index levels (a categorical level in a MultiIndex) are not exercised."
+    ]
+  },
+  "L22": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 253-263: set_index/reset_index with multiple keys, the definition of merge, implicit key selection, on versus left_on/right_on, the four how values and Table 8-1, Table 8-2 argument reference, the many-to-many row explosion, suffixes for overlapping columns, index-on-index merges with join, and joining a list of frames",
+      "PCB printed pp. 229-231, 235, 238: merge versus concat, the inner-by-default behaviour, the suffix-heavy outer merge, multi-key merges with differently named keys, and the validate=many_to_one error"
+    ],
+    "figures": [
+      "PCB Figure 7.3 (the merge diagram) is on p. 229 and was looked at; it is described in prose rather than reproduced."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: implicit and explicit merges, all four how values with row counts 6/7/7/8, left_on/right_on outer merge with unmatched rows, a two-key merge, the overlapping-column suffixes, indicator=_merge counts, validate one_to_one and the MergeError text, a many-to-many row count, an int-versus-str key ValueError and its cast fix, join on indexes with floats appearing, a cross merge, combine_first, and merge_asof in both directions."
+    ],
+    "omissions": [
+      "merge_asof is not covered by either book; it is demonstrated and labelled as outside the assigned pages.",
+      "The book's printouts are sorted by key while pandas 3 preserves left order, so the transcripts differ from the book's output; the ordering difference is stated rather than hidden.",
+      "Table 8-1 and Table 8-2 are summarised as markdown tables rather than reproduced row by row.",
+      "The Cookbook's ticker/quarter sales example is not reconstructed; the row explosion is shown on a smaller frame.",
+      "No join of datetime columns with differing time zones or units is exercised; only the int/str mismatch is demonstrated."
+    ]
+  },
+  "L23": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 264-278: the three questions concat raises, union versus intersection, keys and the dictionary form, ignore_index, Table 8-3, combine_first versus np.where, stack and unstack including the missing-data note, unstacking a named level, the macrodata PeriodIndex pipeline, pivot, pivot as set_index plus unstack, and melt with value_vars",
+      "PCB printed pp. 254-257: pivot_table aggregation output, and the explode recipe built on a REST API payload with list-valued direct_reports columns"
+    ],
+    "figures": [
+      "PCB Figure 7.3's reshape context was reviewed alongside the merge lesson; no figure is reproduced."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 18,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: concat along rows and columns with union padding, join=inner emptiness, keys and dict-key equivalence, ignore_index, verify_integrity ValueError, combine_first on Series and DataFrame, stack/unstack on the Ohio/Colorado frame, unstack of a named level showing the lowest-level header, melt with and without value_vars, pivot round trip on macrodata (609 long rows to 203 wide), the pivot duplicate ValueError versus pivot_table, wide_to_long with numeric and word suffixes including the empty-frame trap, explode with an empty list, and T."
+    ],
+    "omissions": [
+      "PeriodIndex(year=..., quarter=...) is removed in pandas 3; the lesson shows the TypeError and the from_fields replacement.",
+      "stack's dropna= argument is rejected in pandas 3; the round-trip discussion points at lesson 21 rather than re-deriving it.",
+      "Table 8-3 (concat arguments) is summarised in the tool table, not reproduced.",
+      "wide_to_long's suffix default is demonstrated by its failure rather than by reading the docstring.",
+      "No figure or large-scale reshape performance comparison is measured."
+    ]
   }
 }

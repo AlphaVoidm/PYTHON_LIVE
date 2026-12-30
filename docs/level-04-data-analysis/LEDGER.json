@@ -3163,10 +3163,10 @@
   "L21": {
    "title": "Hierarchical indexing: MultiIndex",
    "unit": "7 · Wrangling",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L21-hierarchical-indexing-multiindex.md",
+   "status": "References verified",
+   "citations_verified": 13,
    "sections": [
     {
      "book": "PCB",
@@ -3209,10 +3209,10 @@
   "L22": {
    "title": "Merging and joining datasets",
    "unit": "7 · Wrangling",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L22-merging-and-joining-datasets.md",
+   "status": "References verified",
+   "citations_verified": 16,
    "sections": [
     {
      "book": "PCB",
@@ -3246,10 +3246,10 @@
   "L23": {
    "title": "Concat, stack, melt, pivot and explode",
    "unit": "7 · Wrangling",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L23-concat-stack-melt-pivot-explode.md",
+   "status": "References verified",
+   "citations_verified": 18,
    "sections": [
     {
      "book": "PCB",

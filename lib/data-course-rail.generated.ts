@@ -79,9 +79,9 @@ export const DATA_RAIL: RailUnit[] = [
     title: "7 · Wrangling",
     short: "Wrangling",
     lessons: [
-      { id: "L21", title: "Hierarchical indexing: MultiIndex", written: false, optional: false },
-      { id: "L22", title: "Merging and joining datasets", written: false, optional: false },
-      { id: "L23", title: "Concat, stack, melt, pivot and explode", written: false, optional: false },
+      { id: "L21", title: "Hierarchical indexing: MultiIndex", written: true, optional: false },
+      { id: "L22", title: "Merging and joining datasets", written: true, optional: false },
+      { id: "L23", title: "Concat, stack, melt, pivot and explode", written: true, optional: false },
     ],
   },
   {

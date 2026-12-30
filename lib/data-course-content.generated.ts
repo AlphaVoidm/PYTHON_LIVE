@@ -31,4 +31,7 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L18: () => import("@/docs/level-04-data-analysis/lessons/L18-databases-and-the-web-where-the-schema-lives.md"),
   L19: () => import("@/docs/level-04-data-analysis/lessons/L19-transforming-columns-map-replace-binning-dummies.md"),
   L20: () => import("@/docs/level-04-data-analysis/lessons/L20-string-manipulation-with-str.md"),
+  L21: () => import("@/docs/level-04-data-analysis/lessons/L21-hierarchical-indexing-multiindex.md"),
+  L22: () => import("@/docs/level-04-data-analysis/lessons/L22-merging-and-joining-datasets.md"),
+  L23: () => import("@/docs/level-04-data-analysis/lessons/L23-concat-stack-melt-pivot-explode.md"),
 };

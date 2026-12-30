@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 20,
+  "written": 23,
   "units": 12
  },
  "units": [
@@ -1072,7 +1072,7 @@
   {
    "id": "L21",
    "slug": "hierarchical-indexing-multiindex",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L21-hierarchical-indexing-multiindex.md",
    "title": "Hierarchical indexing: MultiIndex",
    "unit": "7 · Wrangling",
    "optional": false,
@@ -1111,12 +1111,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L22",
    "slug": "merging-and-joining-datasets",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L22-merging-and-joining-datasets.md",
    "title": "Merging and joining datasets",
    "unit": "7 · Wrangling",
    "optional": false,
@@ -1150,12 +1150,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L23",
    "slug": "concat-stack-melt-pivot-and-explode",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L23-concat-stack-melt-pivot-explode.md",
    "title": "Concat, stack, melt, pivot and explode",
    "unit": "7 · Wrangling",
    "optional": false,
@@ -1219,7 +1219,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L24",
