@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 11,
+  "written": 12,
   "units": 6
  },
  "units": [
@@ -803,7 +803,7 @@
   {
    "id": "L12",
    "slug": "editing-on-the-fly-sed-awk-and-formatted-output",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L12-editing-on-the-fly-sed-awk-formatting.md",
    "title": "Editing on the fly: sed, awk and formatted output",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -841,7 +841,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L13",

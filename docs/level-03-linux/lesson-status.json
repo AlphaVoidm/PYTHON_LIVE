@@ -349,5 +349,36 @@
    "diff -r, diff on directories, and patch --dry-run are described but only the single-file round trip is demonstrated.",
    "HLW's `tail +n` form is shown to work but the deprecated status is stated; both forms produce identical output here."
   ]
+ },
+ "L12": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 266-297 (PDF 298-329): 20 Editing on the fly, 21 Formatting Output"
+  ],
+  "figures": [
+   "Tables 20-7 (sed addresses), 20-8 (sed commands), 21-1/21-2 (nl), 21-3 (fmt), 21-4/21-5/21-6 (printf) are text tables; each is summarised in prose and the interesting rows are executed."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 40,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "HLW has no chapter on sed/awk; its 2.5 tool list is already consumed by L11, so this lesson is TLC-only and says so rather than forcing a second voice.",
+   "awk is given one sourced paragraph (TLC p. 275) and then an explicitly labelled machine demonstration; the book states awk is out of scope, and the curriculum's title promises more than the book delivers.",
+   "aspell is not installed, so the chapter's interactive spellchecking is described from the book only; the -i.bak convention it shares with sed is demonstrated instead.",
+   "groff/troff/nroff/tbl/eqn are absent and the man tree is empty, so the zcat man-page -> groff demonstration stays book-derived (as established in L06).",
+   "The book's full distros.sed / distros-nl.sed scripts are described and their effect reproduced by command-line -e forms; writing the multi-line i\\ script is left as an exercise because backslash-continuation transcription is fragile.",
+   "printf's Table 21-6 row for %5s is a typo in the book (abcedfghijk); the real output is shown and the discrepancy is called out."
+  ]
  }
 }

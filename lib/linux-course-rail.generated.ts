@@ -40,7 +40,7 @@ export const LINUX_RAIL: RailUnit[] = [
       { id: "L09", title: "Expansion and quoting: what the shell does before the command runs", written: true, optional: false },
       { id: "L10", title: "Regular expressions and grep", written: true, optional: false },
       { id: "L11", title: "Text processing: sorting, slicing, joining, comparing", written: true, optional: false },
-      { id: "L12", title: "Editing on the fly: sed, awk and formatted output", written: false, optional: false },
+      { id: "L12", title: "Editing on the fly: sed, awk and formatted output", written: true, optional: false },
       { id: "L13", title: "Finding files: locate, find and the paths they search", written: false, optional: false },
     ],
   },

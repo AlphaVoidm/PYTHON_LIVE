@@ -5017,10 +5017,10 @@
   "L12": {
    "title": "Editing on the fly: sed, awk and formatted output",
    "unit": "2 · Streams and text",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L12-editing-on-the-fly-sed-awk-formatting.md",
+   "status": "References verified",
+   "citations_verified": 40,
    "sections": [
     {
      "book": "TLC",
