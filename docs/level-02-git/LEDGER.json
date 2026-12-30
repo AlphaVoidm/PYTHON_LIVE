@@ -1145,8 +1145,8 @@
    "id": "L35",
    "unit": "6 · Tools and customisation",
    "title": "Credentials, hosting and self-hosted options",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 64,
    "sources": {
     "PG": [
      "GitWeb",

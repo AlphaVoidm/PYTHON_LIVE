@@ -45,4 +45,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L32: () => import("@/docs/level-02-git/lessons/L32-submodules-bundles-replace-and-archives.md"),
   L33: () => import("@/docs/level-02-git/lessons/L33-attributes-filters-and-configuration-in-depth.md"),
   L34: () => import("@/docs/level-02-git/lessons/L34-hooks-client-server-and-enforcing-policy.md"),
+  L35: () => import("@/docs/level-02-git/lessons/L35-credentials-hosting-and-self-hosted-options.md"),
 };

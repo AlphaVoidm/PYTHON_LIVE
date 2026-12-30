@@ -87,7 +87,7 @@ export const GIT_RAIL: RailUnit[] = [
       { id: "L32", title: "Submodules, bundles, replace and archives", written: true, optional: false },
       { id: "L33", title: "Attributes, filters and configuration in depth", written: true, optional: false },
       { id: "L34", title: "Hooks: client, server, and enforcing policy", written: true, optional: false },
-      { id: "L35", title: "Credentials, hosting and self-hosted options", written: false, optional: false },
+      { id: "L35", title: "Credentials, hosting and self-hosted options", written: true, optional: false },
     ],
   },
   {

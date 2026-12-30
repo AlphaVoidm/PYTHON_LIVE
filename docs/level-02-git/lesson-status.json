@@ -1129,5 +1129,45 @@
    "post-checkout and post-merge are named but not demonstrated.",
    "core.hooksPath is mentioned as the modern way to distribute hooks; it is not in PG's pages."
   ]
+ },
+ "L35": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 119-124 (PDF 125-130)",
+   "PG printed pp. 330-334 (PDF 336-340)"
+  ],
+  "figures": [
+   "PG's claim that git-http-backend does no authentication reproduced end to end: a WSGI wrapper with HTTP Basic auth serving a bare repository, showing 401 without credentials, 403 with a wrong password, and a successful ls-remote when a helper answers",
+   "The same server used for a full smart-HTTP round trip: clone over http:// with http.receivepack enabled, then a push that lands on the server",
+   "PG's instaweb section reproduced as its two failure modes in this environment (lighttpd not installed, ruby missing for webrick), quoted verbatim",
+   "PG's credential store transcript reproduced: git credential approve writes https://bob:s3cre7@mygithost, fill returns it, reject erases it",
+   "PG's under-the-hood fill protocol reproduced with protocol and host on stdin, a blank line, and username plus password on stdout",
+   "PG's no-credentials fallback reproduced as the non-interactive failure 'could not read Username ... terminal prompts disabled' instead of an interactive prompt",
+   "PG's two-helper configuration reproduced with --add twice, showing lookup order and the store helper receiving the save",
+   "PG's cache helper exercised directly: get returns the cached pair while a credential-cache--daemon runs, erase empties it",
+   "PG's inline !f() helper form reproduced from the configuration table",
+   "PG's custom helper reproduced in Python (Ruby is unavailable) as git-credential-read-only, run directly and through the short credential.helper form"
+  ],
+  "figure_method": "credential work ran in /tmp/vc/cred with separate store files; the HTTP reproduction is a ~40 line wsgiref wrapper around git http-backend. GitWeb and GitLab could not be installed, and the lesson says so where those sections appear",
+  "citations_verified": 64,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L35 no LG pages. LG has no hosting or credential chapter.",
+  "omissions": [
+   "GitWeb is described from PG's instructions but not installed; only the instaweb launcher's failure modes are shown.",
+   "GitLab installation, administration screens and merge requests are quoted from PG and not exercised, since no GitLab instance can run here.",
+   "Apache, nginx and sshd configuration for hosting are out of scope; the lesson points at the web server as the authentication layer.",
+   "osxkeychain and Git Credential Manager are quoted but cannot be run on this platform."
+  ]
  }
 }
