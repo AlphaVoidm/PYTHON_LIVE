@@ -32,4 +32,7 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L19: () => import("@/docs/level-02-git/lessons/L19-cherry-pick-patch-application-and-range-based-work.md"),
   L20: () => import("@/docs/level-02-git/lessons/L20-reset-demystified-the-three-trees.md"),
   L21: () => import("@/docs/level-02-git/lessons/L21-advanced-merging-strategies-conflict-tools-and-reverting-merges.md"),
+  L22: () => import("@/docs/level-02-git/lessons/L22-debugging-bisect-blame-pickaxe-line-history.md"),
+  L23: () => import("@/docs/level-02-git/lessons/L23-protocols-and-servers-how-a-clone-actually-gets-its.md"),
+  L24: () => import("@/docs/level-02-git/lessons/L24-distributed-workflows-centralised-integration.md"),
 };

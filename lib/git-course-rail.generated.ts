@@ -62,15 +62,15 @@ export const GIT_RAIL: RailUnit[] = [
       { id: "L19", title: "Cherry-pick, patch application and range-based work", written: true, optional: false },
       { id: "L20", title: "Reset demystified: the three trees", written: true, optional: false },
       { id: "L21", title: "Advanced merging: strategies, diff3, ours/theirs, subtrees", written: true, optional: false },
-      { id: "L22", title: "Debugging: bisect, blame, pickaxe, line history", written: false, optional: false },
+      { id: "L22", title: "Debugging: bisect, blame, pickaxe, line history", written: true, optional: false },
     ],
   },
   {
     title: "5 · Collaboration",
     short: "Collaboration",
     lessons: [
-      { id: "L23", title: "Protocols and servers: how a clone actually gets its data", written: false, optional: false },
-      { id: "L24", title: "Distributed workflows: centralised, integration-manager, dictator", written: false, optional: false },
+      { id: "L23", title: "Protocols and servers: how a clone actually gets its data", written: true, optional: false },
+      { id: "L24", title: "Distributed workflows: centralised, integration-manager, dictator", written: true, optional: false },
       { id: "L25", title: "Contributing to projects and pull requests", written: false, optional: false },
       { id: "L26", title: "Maintaining projects and managing contributions", written: false, optional: false },
       { id: "L27", title: "GitHub as a platform: accounts, forks, organisations, API", written: false, optional: false },

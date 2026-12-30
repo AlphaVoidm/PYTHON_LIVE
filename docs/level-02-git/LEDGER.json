@@ -703,8 +703,8 @@
    "id": "L22",
    "unit": "4 · Rewriting history",
    "title": "Debugging: bisect, blame, pickaxe, line history",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 32,
    "sources": {
     "PG": [
      "Searching",
@@ -732,8 +732,8 @@
    "id": "L23",
    "unit": "5 · Collaboration",
    "title": "Protocols and servers: how a clone actually gets its data",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 66,
    "sources": {
     "PG": [
      "Git on the Server",
@@ -768,8 +768,8 @@
    "id": "L24",
    "unit": "5 · Collaboration",
    "title": "Distributed workflows: centralised, integration-manager, dictator",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 42,
    "sources": {
     "PG": [
      "Distributed Workflows",

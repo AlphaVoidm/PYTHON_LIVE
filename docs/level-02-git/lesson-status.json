@@ -1,657 +1,758 @@
 {
-  "_note": "Honest per-lesson status. Written by hand only after the lesson passes its checks; scripts/audit/build-audit-doc.py merges this into LEDGER.json and AUDIT.md and never infers a status on its own.",
-  "_vocabulary": [
-    "Not examined",
-    "Partially examined",
-    "Examined",
-    "Integrated",
-    "Depth verified",
-    "References verified",
-    "Intentionally excluded"
+ "_note": "Honest per-lesson status. Written by hand only after the lesson passes its checks; scripts/audit/build-audit-doc.py merges this into LEDGER.json and AUDIT.md and never infers a status on its own.",
+ "_vocabulary": [
+  "Not examined",
+  "Partially examined",
+  "Examined",
+  "Integrated",
+  "Depth verified",
+  "References verified",
+  "Intentionally excluded"
+ ],
+ "L01": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 10-13 (PDF 16-19)",
+   "LG PDF pp. 22-23"
   ],
-  "L01": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 10-13 (PDF 16-19)",
-      "LG PDF pp. 22-23"
-    ],
-    "figures": [
-      "PG Figure 1 (p. 11)",
-      "PG Figure 2 (p. 12)",
-      "PG Figure 3 (p. 13)"
-    ],
-    "figure_method": "page rendered and looked at, not caption-only",
-    "citations_verified": 25,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "PG's chapter-opening paragraph (p. 10) is orientation only and is not restated.",
-      "LG chapter 1 continues into terminal mechanics (PDF pp. 24-54), which belong to L03 by the inventory.",
-      "PG §1.3 (snapshots, integrity, append-only) is L02's material and is referenced, not summarised here."
-    ]
+  "figures": [
+   "PG Figure 1 (p. 11)",
+   "PG Figure 2 (p. 12)",
+   "PG Figure 3 (p. 13)"
+  ],
+  "figure_method": "page rendered and looked at, not caption-only",
+  "citations_verified": 25,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L02": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 14-17 (PDF 20-23)"
-    ],
-    "figures": [
-      "PG Figure 4 (p. 15)",
-      "PG Figure 5 (p. 15)",
-      "PG Figure 6 (p. 17)"
-    ],
-    "figure_method": "page rendered and looked at, not caption-only",
-    "citations_verified": 34,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment, not by omission: the inventory gives L02 no LG pages (LG's version of this model is used in L01 and L05).",
-    "omissions": [
-      "PG's chapter-2 material on inspecting a repository (status/diff/log mechanics) belongs to L05-L08.",
-      "SHA-1 collision hardening and SHA-256 transitions are mentioned in one sentence and left to L36/L38; PG 1.3 predates them.",
-      "The three trees behind reset (PG ch. 7) are named in the connections and taught in L20."
-    ]
+  "omissions": [
+   "PG's chapter-opening paragraph (p. 10) is orientation only and is not restated.",
+   "LG chapter 1 continues into terminal mechanics (PDF pp. 24-54), which belong to L03 by the inventory.",
+   "PG §1.3 (snapshots, integrity, append-only) is L02's material and is referenced, not summarised here."
+  ]
+ },
+ "L02": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 14-17 (PDF 20-23)"
+  ],
+  "figures": [
+   "PG Figure 4 (p. 15)",
+   "PG Figure 5 (p. 15)",
+   "PG Figure 6 (p. 17)"
+  ],
+  "figure_method": "page rendered and looked at, not caption-only",
+  "citations_verified": 34,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L03": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 18-20, 24 (PDF 24-26, 30)",
-      "LG PDF pp. 24-53"
-    ],
-    "figures": [
-      "LG Figure 1-1 (PDF 26, prompt)",
-      "LG Figure 1-2 (PDF 29, executing a command)",
-      "LG Figure 1-3 (PDF 33, option and argument)",
-      "LG Figure 1-4 (PDF 46, desktop before/after)"
-    ],
-    "figure_method": "figure captions and surrounding text read; the four LG figures are screenshots whose point is made in the prose",
-    "citations_verified": 43,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "PG 1.5 First-Time Git Setup (pp. 21-23) is L04: configuration precedence, editor choice, default branch, and --show-origin's place in checking settings.",
-      "LG's Follow Alongs are converted into the reader's own exercises rather than reproduced step by step; their commands and expected output appear inline.",
-      "The macOS and Windows installers' screenshots (PG Figure 7, p. 19) are named but not described: they show installer dialogs, not behaviour."
-    ]
+  "gate_note": "both_books_used is false by assignment, not by omission: the inventory gives L02 no LG pages (LG's version of this model is used in L01 and L05).",
+  "omissions": [
+   "PG's chapter-2 material on inspecting a repository (status/diff/log mechanics) belongs to L05-L08.",
+   "SHA-1 collision hardening and SHA-256 transitions are mentioned in one sentence and left to L36/L38; PG 1.3 predates them.",
+   "The three trees behind reset (PG ch. 7) are named in the connections and taught in L20."
+  ]
+ },
+ "L03": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 18-20, 24 (PDF 24-26, 30)",
+   "LG PDF pp. 24-53"
+  ],
+  "figures": [
+   "LG Figure 1-1 (PDF 26, prompt)",
+   "LG Figure 1-2 (PDF 29, executing a command)",
+   "LG Figure 1-3 (PDF 33, option and argument)",
+   "LG Figure 1-4 (PDF 46, desktop before/after)"
+  ],
+  "figure_method": "figure captions and surrounding text read; the four LG figures are screenshots whose point is made in the prose",
+  "citations_verified": 43,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L04": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 21-23, 26-27 (PDF 27-29, 32-33)",
-      "LG PDF pp. 55-63, 71-73, 75-90"
-    ],
-    "figures": [
-      "PG Figure 7 (p. 19, installer, named only)",
-      "LG Figure 2-1 (PDF 63, .git contents)"
-    ],
-    "figure_method": "LG figure caption and surrounding text read; the .git contents are reproduced as a real ls transcript instead of the screenshot",
-    "citations_verified": 53,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "PG chapter 2's routine commands (status/diff detail, .gitignore, mv/rm) are L05, L06 and L10; this lesson uses only what the first commit needs.",
-      "Cloning is one paragraph with PG's 'full copy' point; the protocol and depth material is L28.",
-      "LG's Visualize It diagrams are described as state changes rather than reproduced; their informational content is in the status transcripts.",
-      "Windows-specific config paths (PG p. 21) are summarised as 'needs admin rights' rather than listed, because they change between Windows versions."
-    ]
+  "omissions": [
+   "PG 1.5 First-Time Git Setup (pp. 21-23) is L04: configuration precedence, editor choice, default branch, and --show-origin's place in checking settings.",
+   "LG's Follow Alongs are converted into the reader's own exercises rather than reproduced step by step; their commands and expected output appear inline.",
+   "The macOS and Windows installers' screenshots (PG Figure 7, p. 19) are named but not described: they show installer dialogs, not behaviour."
+  ]
+ },
+ "L04": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 21-23, 26-27 (PDF 27-29, 32-33)",
+   "LG PDF pp. 55-63, 71-73, 75-90"
+  ],
+  "figures": [
+   "PG Figure 7 (p. 19, installer, named only)",
+   "LG Figure 2-1 (PDF 63, .git contents)"
+  ],
+  "figure_method": "LG figure caption and surrounding text read; the .git contents are reproduced as a real ls transcript instead of the screenshot",
+  "citations_verified": 53,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L05": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 28-32 (PDF 34-38)",
-      "LG PDF pp. 64-70, 102-104"
-    ],
-    "figures": [
-      "PG Figure 8 (p. 28, file lifecycle)",
-      "LG Visualize It 2-3 to 2-5 (PDF 66-71, described in prose)"
-    ],
-    "figure_method": "PG Figure 8 rendered and read arrow by arrow, including which transitions skip states; LG diagram pages read for their labels only",
-    "citations_verified": 38,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "PG's diff material (pp. 33-35) and commit-without-staging (commit -a) are L06 and L07 by the inventory.",
-      "git status --ignored and git check-ignore are demonstrated but are not in either book's cited pages; they are labelled as Git behaviour rather than sourced.",
-      "Advanced .gitignore topics (negation examples, core.excludesFile, per-directory ignore files) are not covered here."
-    ]
+  "omissions": [
+   "PG chapter 2's routine commands (status/diff detail, .gitignore, mv/rm) are L05, L06 and L10; this lesson uses only what the first commit needs.",
+   "Cloning is one paragraph with PG's 'full copy' point; the protocol and depth material is L28.",
+   "LG's Visualize It diagrams are described as state changes rather than reproduced; their informational content is in the status transcripts.",
+   "Windows-specific config paths (PG p. 21) are summarised as 'needs admin rights' rather than listed, because they change between Windows versions."
+  ]
+ },
+ "L05": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 28-32 (PDF 34-38)",
+   "LG PDF pp. 64-70, 102-104"
+  ],
+  "figures": [
+   "PG Figure 8 (p. 28, file lifecycle)",
+   "LG Visualize It 2-3 to 2-5 (PDF 66-71, described in prose)"
+  ],
+  "figure_method": "PG Figure 8 rendered and read arrow by arrow, including which transitions skip states; LG diagram pages read for their labels only",
+  "citations_verified": 38,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L06": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 33-35, 226-229 (PDF 39-41, 232-235)",
-      "LG PDF pp. 407-425"
-    ],
-    "figures": [
-      "PG Figure 56 is on p. 130 (L07), not here; no figures in this range"
-    ],
-    "figure_method": "no figure needed; every claim is a command whose output was reproduced in a real repository",
-    "citations_verified": 30,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "git restore without --staged (discarding working-tree changes) is deliberately left to L09.",
-      "git difftool is a note on PG p. 36, which belongs to L07's range, and is listed there.",
-      "Binary diffs and rename detection are mentioned as limits but taught in L32 and L21.",
-      "PG's interactive-mode 'add untracked' (menu item 4) is described only in passing: it stages untracked files, which L05 already covers."
-    ]
+  "omissions": [
+   "PG's diff material (pp. 33-35) and commit-without-staging (commit -a) are L06 and L07 by the inventory.",
+   "git status --ignored and git check-ignore are demonstrated but are not in either book's cited pages; they are labelled as Git behaviour rather than sourced.",
+   "Advanced .gitignore topics (negation examples, core.excludesFile, per-directory ignore files) are not covered here."
+  ]
+ },
+ "L06": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 33-35, 226-229 (PDF 39-41, 232-235)",
+   "LG PDF pp. 407-425"
+  ],
+  "figures": [
+   "PG Figure 56 is on p. 130 (L07), not here; no figures in this range"
+  ],
+  "figure_method": "no figure needed; every claim is a command whose output was reproduced in a real repository",
+  "citations_verified": 30,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L07": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 36-37, 130, 243 (PDF 42-43, 136, 249)"
-    ],
-    "figures": [
-      "PG Figure 56 (p. 130, git diff --check output) reproduced as a real transcript instead"
-    ],
-    "figure_method": "figure caption read; the output it shows was regenerated on this machine rather than described",
-    "citations_verified": 22,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: the inventory gives L07 no LG pages (its two-step commit model is used in L04).",
-    "omissions": [
-      "PG's seven rules for a good commit message (p. 131 onward) are outside this lesson's assigned page; only the standard they serve is stated.",
-      "git difftool (PG p. 36 note) is not taught here: it is a viewing tool that belongs with the tooling unit.",
-      "The content half of --amend (staging a forgotten file then amending) is described but demonstrated only for the message, to keep the transcript short; L18 demonstrates the content case.",
-      "PG p. 244's mechanics of amend (and its warning not to amend pushed commits beyond p. 243's box) are left to L17."
-    ]
+  "omissions": [
+   "git restore without --staged (discarding working-tree changes) is deliberately left to L09.",
+   "git difftool is a note on PG p. 36, which belongs to L07's range, and is listed there.",
+   "Binary diffs and rename detection are mentioned as limits but taught in L32 and L21.",
+   "PG's interactive-mode 'add untracked' (menu item 4) is described only in passing: it stages untracked files, which L05 already covers."
+  ]
+ },
+ "L07": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 36-37, 130, 243 (PDF 42-43, 136, 249)"
+  ],
+  "figures": [
+   "PG Figure 56 (p. 130, git diff --check output) reproduced as a real transcript instead"
+  ],
+  "figure_method": "figure caption read; the output it shows was regenerated on this machine rather than described",
+  "citations_verified": 22,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L08": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 40-46 (PDF 46-52)"
-    ],
-    "figures": [
-      "none: PG 2.3 has no figures in this range"
-    ],
-    "figure_method": "no figure needed; every option was run on a purpose-built repository with two authors and set commit dates",
-    "citations_verified": 28,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: LG has no log-format pages in the inventory (its 'Viewing a List of Commits', p. 88, is used in L04).",
-    "omissions": [
-      "PG p. 44's full Table 2 is summarised to the six options this course uses rather than reproduced.",
-      "Revision ranges (A..B, --all, HEAD~n) are used but not taught; L29 owns revision syntax.",
-      "--decorate, --date-order, --topo-order, --follow and merge-diff flags are labelled as own knowledge and left to L11-L16, L21 and L29.",
-      "PG's example repository (simplegit-progit) is not cloned; equivalent transcripts were generated locally, and the lesson says so."
-    ]
+  "gate_note": "both_books_used is false by assignment: the inventory gives L07 no LG pages (its two-step commit model is used in L04).",
+  "omissions": [
+   "PG's seven rules for a good commit message (p. 131 onward) are outside this lesson's assigned page; only the standard they serve is stated.",
+   "git difftool (PG p. 36 note) is not taught here: it is a viewing tool that belongs with the tooling unit.",
+   "The content half of --amend (staging a forgotten file then amending) is described but demonstrated only for the message, to keep the transcript short; L18 demonstrates the content case.",
+   "PG p. 244's mechanics of amend (and its warning not to amend pushed commits beyond p. 243's box) are left to L17."
+  ]
+ },
+ "L08": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 40-46 (PDF 46-52)"
+  ],
+  "figures": [
+   "none: PG 2.3 has no figures in this range"
+  ],
+  "figure_method": "no figure needed; every option was run on a purpose-built repository with two authors and set commit dates",
+  "citations_verified": 28,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L09": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 38-40, 46-49 (PDF 44-46, 52-55)"
-    ],
-    "figures": [
-      "none in this range"
-    ],
-    "figure_method": "no figure needed; each command's effect was reproduced, including the git rm refusal message",
-    "citations_verified": 33,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: the inventory assigns L09 no LG pages; LG's unstaging story is used in L06.",
-    "omissions": [
-      "git reset without a path (including --hard) is deliberately excluded: L20 teaches it.",
-      "PG p. 46's amend mechanics are covered here as undo, which completes L07's listed omission.",
-      "Stashing is named and deferred to L30, as PG p. 49 does.",
-      "Recovery of amended or deleted commits (reflog, fsck) is named and deferred to L38."
-    ]
+  "gate_note": "both_books_used is false by assignment: LG has no log-format pages in the inventory (its 'Viewing a List of Commits', p. 88, is used in L04).",
+  "omissions": [
+   "PG p. 44's full Table 2 is summarised to the six options this course uses rather than reproduced.",
+   "Revision ranges (A..B, --all, HEAD~n) are used but not taught; L29 owns revision syntax.",
+   "--decorate, --date-order, --topo-order, --follow and merge-diff flags are labelled as own knowledge and left to L11-L16, L21 and L29.",
+   "PG's example repository (simplegit-progit) is not cloned; equivalent transcripts were generated locally, and the lesson says so."
+  ]
+ },
+ "L09": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 38-40, 46-49 (PDF 44-46, 52-55)"
+  ],
+  "figures": [
+   "none in this range"
+  ],
+  "figure_method": "no figure needed; each command's effect was reproduced, including the git rm refusal message",
+  "citations_verified": 33,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L10": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 50-61 (PDF 56-67)",
-      "LG PDF pp. 171-172 (the remote/hosting-orientation pages assigned by the inventory)"
-    ],
-    "figures": [
-      "none in PG's range",
-      "no LG figure in range: p. 171 is a note defining local vs remote repositories, used for its definitions (p. 172 names the three hosting services)"
-    ],
-    "figure_method": "no figure needed; every remote, tag and alias command was run against two bare repositories in /tmp/vc/rem so the outputs are transcripts, not descriptions",
-    "citations_verified": 43,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "git remote prune and refspecs are named only; L23/L28 cover protocol-level fetching.",
-      "git pull's merge/rebase choice is described and deferred to L17 (rebasing).",
-      "Signed tags are named and deferred to L31.",
-      "Git hooks and scripted aliases are deferred to L34.",
-      "PG p. 50's git restore note is folded in here to complete L09's topic; the bulk of restore is in L09."
-    ]
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L09 no LG pages; LG's unstaging story is used in L06.",
+  "omissions": [
+   "git reset without a path (including --hard) is deliberately excluded: L20 teaches it.",
+   "PG p. 46's amend mechanics are covered here as undo, which completes L07's listed omission.",
+   "Stashing is named and deferred to L30, as PG p. 49 does.",
+   "Recovery of amended or deleted commits (reflog, fsck) is named and deferred to L38."
+  ]
+ },
+ "L10": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 50-61 (PDF 56-67)",
+   "LG PDF pp. 171-172 (the remote/hosting-orientation pages assigned by the inventory)"
+  ],
+  "figures": [
+   "none in PG's range",
+   "no LG figure in range: p. 171 is a note defining local vs remote repositories, used for its definitions (p. 172 names the three hosting services)"
+  ],
+  "figure_method": "no figure needed; every remote, tag and alias command was run against two bare repositories in /tmp/vc/rem so the outputs are transcripts, not descriptions",
+  "citations_verified": 43,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L11": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 63-69 (PDF 69-75)",
-      "LG PDF pp. 92-94, 95-101, 105-109, 110-113, 114-116, 117-121, 122-124, 126, 159-167, 168"
-    ],
-    "figures": [
-      "LG chapter 4 is almost entirely figures: Visualize it 4-1 to 4-8, Figure 4-2 (the HEAD file before and after a switch), and the chapter 5 detached-HEAD diagrams (Visualize it 5-7, 5-8)",
-      "PG Figures 9-17 (commit and tree, parents, branch and history, HEAD pointing at a branch, divergence) are reproduced as real commands: cat .git/HEAD, cat .git/refs/heads/*, git log --oneline --decorate --graph --all"
-    ],
-    "figure_method": "every LG figure in range was read as rendered page content and then reproduced on this machine: the HEAD file was cat'ed in both states, the refs/heads files were read, and the detached-HEAD walkthrough was re-run",
-    "citations_verified": 44,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Merging (LG ch. 5's fast-forward and three-way merges, PG ch. 3.2) is deferred to L12 and L13; only LG's detached-HEAD pages of chapter 5 are used here.",
-      "Deleting branches (LG ch. 8) is deferred to L14.",
-      "Rebasing is named and deferred to L17.",
-      "Remote-tracking branches (LG pp. 100, ch. 6) are deferred to L16.",
-      "Branch naming conventions beyond 'no spaces' are deferred to L20/L21."
-    ]
+  "omissions": [
+   "git remote prune and refspecs are named only; L23/L28 cover protocol-level fetching.",
+   "git pull's merge/rebase choice is described and deferred to L17 (rebasing).",
+   "Signed tags are named and deferred to L31.",
+   "Git hooks and scripted aliases are deferred to L34.",
+   "PG p. 50's git restore note is folded in here to complete L09's topic; the bulk of restore is in L09."
+  ]
+ },
+ "L11": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 63-69 (PDF 69-75)",
+   "LG PDF pp. 92-94, 95-101, 105-109, 110-113, 114-116, 117-121, 122-124, 126, 159-167, 168"
+  ],
+  "figures": [
+   "LG chapter 4 is almost entirely figures: Visualize it 4-1 to 4-8, Figure 4-2 (the HEAD file before and after a switch), and the chapter 5 detached-HEAD diagrams (Visualize it 5-7, 5-8)",
+   "PG Figures 9-17 (commit and tree, parents, branch and history, HEAD pointing at a branch, divergence) are reproduced as real commands: cat .git/HEAD, cat .git/refs/heads/*, git log --oneline --decorate --graph --all"
+  ],
+  "figure_method": "every LG figure in range was read as rendered page content and then reproduced on this machine: the HEAD file was cat'ed in both states, the refs/heads files were read, and the detached-HEAD walkthrough was re-run",
+  "citations_verified": 44,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L12": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 70-78 (PDF 76-84)",
-      "LG PDF pp. 127-158"
-    ],
-    "figures": [
-      "PG Figures 18-23 (simple history, new branch pointer, branch moved forward, hotfix branch, master fast-forwarded, work continues on iss53) reproduced with real commits rather than described",
-      "LG Figure 5-1 to 5-6 (the Book-project fast-forward and three-way examples) and Visualize it 5-1 to 5-6 read as rendered diagrams, then re-run as commands (refs/heads files, merge output, log --graph)"
-    ],
-    "figure_method": "every figure in range was read as rendered page content and then reproduced on this machine: a branch was created, committed on, merged, and the resulting refs/heads files were cat'ed to prove the pointer move",
-    "citations_verified": 30,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Three-way merges are named and handed to L13; conflicts to L14.",
-      "git merge --no-ff and strategy selection are deferred to L19 (the --ff-only refusal is shown as the limit of this case).",
-      "Stashing, PG's alternative to committing before a switch, is deferred to L30.",
-      "Branch deletion refusal for unmerged branches is shown as an exercise only; L14 prints the message."
-    ]
+  "omissions": [
+   "Merging (LG ch. 5's fast-forward and three-way merges, PG ch. 3.2) is deferred to L12 and L13; only LG's detached-HEAD pages of chapter 5 are used here.",
+   "Deleting branches (LG ch. 8) is deferred to L14.",
+   "Rebasing is named and deferred to L17.",
+   "Remote-tracking branches (LG pp. 100, ch. 6) are deferred to L16.",
+   "Branch naming conventions beyond 'no spaces' are deferred to L20/L21."
+  ]
+ },
+ "L12": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 70-78 (PDF 76-84)",
+   "LG PDF pp. 127-158"
+  ],
+  "figures": [
+   "PG Figures 18-23 (simple history, new branch pointer, branch moved forward, hotfix branch, master fast-forwarded, work continues on iss53) reproduced with real commits rather than described",
+   "LG Figure 5-1 to 5-6 (the Book-project fast-forward and three-way examples) and Visualize it 5-1 to 5-6 read as rendered diagrams, then re-run as commands (refs/heads files, merge output, log --graph)"
+  ],
+  "figure_method": "every figure in range was read as rendered page content and then reproduced on this machine: a branch was created, committed on, merged, and the resulting refs/heads files were cat'ed to prove the pointer move",
+  "citations_verified": 30,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L13": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed p. 75 (PDF 81)",
-      "LG PDF pp. 267-326, 335-337, and pp. 129-139 re-read for the three-way naming"
-    ],
-    "figures": [
-      "PG Figures 24-25 (the three snapshots of a merge, and the merge commit) reproduced with cat-file -p showing two parent lines",
-      "LG Figures 9-1 to 9-6 and Visualize it 9-1 to 9-13, 9-15 (the collaboration simulation and the M1 merge commit) read as rendered diagrams and re-run against two clones of a bare repository"
-    ],
-    "figure_method": "diagrams read as rendered pages; the mechanics were then reproduced: merge-base computed before the merge, the merge commit's parents read with cat-file -p and rev-list --parents, and a diverged pull re-run to capture the modern 'divergent branches' hint",
-    "citations_verified": 28,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Conflict resolution is deferred to L14, which owns markers, abort and rerere.",
-      "Upstream branches are shown only as the precondition for divergence; L16 owns remote-tracking refs in full.",
-      "The pull.rebase decision is named and deferred to L17.",
-      "Fast-forward merges are not re-taught; L12 owns them."
-    ]
+  "omissions": [
+   "Three-way merges are named and handed to L13; conflicts to L14.",
+   "git merge --no-ff and strategy selection are deferred to L19 (the --ff-only refusal is shown as the limit of this case).",
+   "Stashing, PG's alternative to committing before a switch, is deferred to L30.",
+   "Branch deletion refusal for unmerged branches is shown as an exercise only; L14 prints the message."
+  ]
+ },
+ "L13": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed p. 75 (PDF 81)",
+   "LG PDF pp. 267-326, 335-337, and pp. 129-139 re-read for the three-way naming"
+  ],
+  "figures": [
+   "PG Figures 24-25 (the three snapshots of a merge, and the merge commit) reproduced with cat-file -p showing two parent lines",
+   "LG Figures 9-1 to 9-6 and Visualize it 9-1 to 9-13, 9-15 (the collaboration simulation and the M1 merge commit) read as rendered diagrams and re-run against two clones of a bare repository"
+  ],
+  "figure_method": "diagrams read as rendered pages; the mechanics were then reproduced: merge-base computed before the merge, the merge commit's parents read with cat-file -p and rev-list --parents, and a diverged pull re-run to capture the modern 'divergent branches' hint",
+  "citations_verified": 28,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L14": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 76-78 and 288-294 (PDF 82-84, 294-300)",
-      "LG PDF pp. 340-382"
-    ],
-    "figures": [
-      "PG Figures 160-162 (two branches changing the same part of the file, recorded resolution, automatic re-resolution) reproduced with real conflicts and real rerere output",
-      "LG Figures 10-2 to 10-4 (the file before/after editing, before/after removing markers, the merge commit) and Visualize it 10-3 to 10-8 read as rendered diagrams, then re-run as commands"
-    ],
-    "figure_method": "diagrams read as rendered pages; the conflict, the marker block, the three index stages, the abort and the rerere replay were all produced on /tmp/vc/conflict so every transcript is real",
-    "citations_verified": 35,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Advanced merging (rename/delete conflicts, -Xours/-Xtheirs, subtree merges) is deferred to L19.",
-      "git rerere's gc and rr-cache housekeeping is not exercised; only the record/replay cycle is shown.",
-      "mergetool is described in one paragraph because 'merge.tool' must be configured per machine.",
-      "Undoing a merge that already completed is deferred to L20/L21."
-    ]
+  "omissions": [
+   "Conflict resolution is deferred to L14, which owns markers, abort and rerere.",
+   "Upstream branches are shown only as the precondition for divergence; L16 owns remote-tracking refs in full.",
+   "The pull.rebase decision is named and deferred to L17.",
+   "Fast-forward merges are not re-taught; L12 owns them."
+  ]
+ },
+ "L14": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 76-78 and 288-294 (PDF 82-84, 294-300)",
+   "LG PDF pp. 340-382"
+  ],
+  "figures": [
+   "PG Figures 160-162 (two branches changing the same part of the file, recorded resolution, automatic re-resolution) reproduced with real conflicts and real rerere output",
+   "LG Figures 10-2 to 10-4 (the file before/after editing, before/after removing markers, the merge commit) and Visualize it 10-3 to 10-8 read as rendered diagrams, then re-run as commands"
+  ],
+  "figure_method": "diagrams read as rendered pages; the conflict, the marker block, the three index stages, the abort and the rerere replay were all produced on /tmp/vc/conflict so every transcript is real",
+  "citations_verified": 35,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L15": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 79-84 (PDF 85-90)",
-      "LG PDF pp. 242-252"
-    ],
-    "figures": [
-      "PG Figures 26-28 (linear view of progressive-stability branching, the silo view, multiple topic branches) read as rendered diagrams and described in words rather than reproduced, since they are shapes not commands",
-      "LG Visualize it 8-5 and 8-6 (the green commit before and after the push) reproduced with a bare origin and a clone"
-    ],
-    "figure_method": "the shape diagrams were read as rendered pages; the management commands (branch -v, --merged, --no-merged, -d refusal, -D, -m plus remote delete, branch -vv) were run in /tmp/vc/bm",
-    "citations_verified": 39,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Named workflows (Git Flow, GitHub Flow, trunk-based) are named and deferred to L20/L21.",
-      "The full master-to-main migration is summarised as PG's checklist; the commands are shown but not rehearsed.",
-      "Remote branch deletion is shown only in its local-consequence sense; L16 owns remote-tracking branches."
-    ]
+  "omissions": [
+   "Advanced merging (rename/delete conflicts, -Xours/-Xtheirs, subtree merges) is deferred to L19.",
+   "git rerere's gc and rr-cache housekeeping is not exercised; only the record/replay cycle is shown.",
+   "mergetool is described in one paragraph because 'merge.tool' must be configured per machine.",
+   "Undoing a merge that already completed is deferred to L20/L21."
+  ]
+ },
+ "L15": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 79-84 (PDF 85-90)",
+   "LG PDF pp. 242-252"
+  ],
+  "figures": [
+   "PG Figures 26-28 (linear view of progressive-stability branching, the silo view, multiple topic branches) read as rendered diagrams and described in words rather than reproduced, since they are shapes not commands",
+   "LG Visualize it 8-5 and 8-6 (the green commit before and after the push) reproduced with a bare origin and a clone"
+  ],
+  "figure_method": "the shape diagrams were read as rendered pages; the management commands (branch -v, --merged, --no-merged, -d refusal, -D, -m plus remote delete, branch -vv) were run in /tmp/vc/bm",
+  "citations_verified": 39,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L16": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 85-94 (PDF 91-100)",
-      "LG PDF pp. 178-186, 217, 220-224, 228-241"
-    ],
-    "figures": [
-      "PG Figures 29-34 (history after merging topic branches, server and local after cloning, divergence, fetch moving the pointer, a second remote, teamone/master) reproduced with real clones and real refs",
-      "LG Visualize it 8-1 to 8-4 (clone, the feature switch, deleting remote and local branches) read as rendered diagrams and re-run against a bare origin"
-    ],
-    "figure_method": "diagrams read as rendered pages; then show-ref, branch -r, branch -vv, ls-remote, fetch and fetch --prune were run in /tmp/vc/rt so the ref namespaces and stale-ref behaviour are transcripts",
-    "citations_verified": 35,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Hosting-service account and authentication setup (LG ch. 6-7) is out of scope; only the ref model is taught.",
-      "Refspecs are introduced only in their colon form; L28 owns the full syntax.",
-      "Multiple-remote synchronisation strategies are deferred to L24/L25.",
-      "git clone's --depth/--single-branch are not covered."
-    ]
+  "omissions": [
+   "Named workflows (Git Flow, GitHub Flow, trunk-based) are named and deferred to L20/L21.",
+   "The full master-to-main migration is summarised as PG's checklist; the commands are shown but not rehearsed.",
+   "Remote branch deletion is shown only in its local-consequence sense; L16 owns remote-tracking branches."
+  ]
+ },
+ "L16": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 85-94 (PDF 91-100)",
+   "LG PDF pp. 178-186, 217, 220-224, 228-241"
+  ],
+  "figures": [
+   "PG Figures 29-34 (history after merging topic branches, server and local after cloning, divergence, fetch moving the pointer, a second remote, teamone/master) reproduced with real clones and real refs",
+   "LG Visualize it 8-1 to 8-4 (clone, the feature switch, deleting remote and local branches) read as rendered diagrams and re-run against a bare origin"
+  ],
+  "figure_method": "diagrams read as rendered pages; then show-ref, branch -r, branch -vv, ls-remote, fetch and fetch --prune were run in /tmp/vc/rt so the ref namespaces and stale-ref behaviour are transcripts",
+  "citations_verified": 35,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L17": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 95-103 (PDF 101-109)",
-      "LG PDF pp. 384-406, 426-448, 453-458"
-    ],
-    "figures": [
-      "PG Figures 35-48 (divergent history, merging, rebasing C4 onto C3, the fast-forward, nested topic branches, --onto, the perils sequence with force-push and duplicate commits) read as rendered diagrams and reproduced as graph output",
-      "LG Figures 11-1 to 11-6 and Visualize it 11-10 to 11-15 (the five stages of a rebase) read as rendered pages; stage 3's detached HEAD was confirmed with cat .git/HEAD"
-    ],
-    "figure_method": "the diagrams were read and then reproduced: two divergent trees, git log --graph before and after, a clean rebase with new hashes, and a conflicting rebase taken through status, resolution, --continue and --abort",
-    "citations_verified": 41,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": true,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "omissions": [
-      "Interactive rebase (todo list, squash, reword, drop, edit) is deferred to L18.",
-      "The patch-id mechanics of pull --rebase are described from PG; the duplicate-commit scenario was not re-enacted with two authors.",
-      "git rebase --exec and autosquash are not covered; L18 covers the todo list they belong to.",
-      "Force-push safety (--force-with-lease) is named and deferred to L28."
-    ]
+  "omissions": [
+   "Hosting-service account and authentication setup (LG ch. 6-7) is out of scope; only the ref model is taught.",
+   "Refspecs are introduced only in their colon form; L28 owns the full syntax.",
+   "Multiple-remote synchronisation strategies are deferred to L24/L25.",
+   "git clone's --depth/--single-branch are not covered."
+  ]
+ },
+ "L17": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 95-103 (PDF 101-109)",
+   "LG PDF pp. 384-406, 426-448, 453-458"
+  ],
+  "figures": [
+   "PG Figures 35-48 (divergent history, merging, rebasing C4 onto C3, the fast-forward, nested topic branches, --onto, the perils sequence with force-push and duplicate commits) read as rendered diagrams and reproduced as graph output",
+   "LG Figures 11-1 to 11-6 and Visualize it 11-10 to 11-15 (the five stages of a rebase) read as rendered pages; stage 3's detached HEAD was confirmed with cat .git/HEAD"
+  ],
+  "figure_method": "the diagrams were read and then reproduced: two divergent trees, git log --graph before and after, a clean rebase with new hashes, and a conflicting rebase taken through status, resolution, --continue and --abort",
+  "citations_verified": 41,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L18": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 243-250 (PDF 249-256)"
-    ],
-    "figures": [
-      "PG has no figures in this range; the todo list and its comment block are reproduced as text"
-    ],
-    "figure_method": "no figure needed; every instruction in the todo list (reword, edit, squash, drop) was executed on /tmp/vc/i18 copies, with GIT_SEQUENCE_EDITOR used to edit the list deterministically",
-    "citations_verified": 37,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: the inventory assigns L18 no LG pages. LG covers only non-interactive rebase (L17); the interactive todo list appears in PG alone.",
-    "omissions": [
-      "exec, break, label, reset and merge todo commands are listed from PG's comment block but not exercised.",
-      "git commit --fixup and rebase --autosquash are named as the modern workflow for fixup, not demonstrated.",
-      "filter-repo is named as the maintained replacement for filter-branch without a demonstration.",
-      "Rewriting already-pushed history safely (--force-with-lease) is deferred to L28."
-    ]
+  "omissions": [
+   "Interactive rebase (todo list, squash, reword, drop, edit) is deferred to L18.",
+   "The patch-id mechanics of pull --rebase are described from PG; the duplicate-commit scenario was not re-enacted with two authors.",
+   "git rebase --exec and autosquash are not covered; L18 covers the todo list they belong to.",
+   "Force-push safety (--force-with-lease) is named and deferred to L28."
+  ]
+ },
+ "L18": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 243-250 (PDF 249-256)"
+  ],
+  "figures": [
+   "PG has no figures in this range; the todo list and its comment block are reproduced as text"
+  ],
+  "figure_method": "no figure needed; every instruction in the todo list (reword, edit, squash, drop) was executed on /tmp/vc/i18 copies, with GIT_SEQUENCE_EDITOR used to edit the list deterministically",
+  "citations_verified": 37,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L19": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 151-161 (PDF 157-167)"
-    ],
-    "figures": [
-      "PG Figures 72-80 (topic-branch merges, the two-phase cycle, the Git project's four branches, history before and after a cherry-pick) read as rendered diagrams and described; the commands they illustrate were run"
-    ],
-    "figure_method": "no figure needed for the mechanics: format-patch, am (success and failure), apply --check, cherry-pick and triple-dot diff were all run in /tmp/vc/patch and /tmp/vc/pick",
-    "citations_verified": 31,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: the inventory assigns L19 no LG pages. LG's chapter 6 treats hosting/services, not patch application or cherry-pick.",
-    "omissions": [
-      "git am --resolved is shown only as PG's older spelling of --continue.",
-      "The interactive -i mailbox mode is quoted but not driven end to end.",
-      "Cherry-pick ranges and -n are named in one sentence, not demonstrated.",
-      "Signed patches and GPG verification of am input are deferred to L31."
-    ]
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L18 no LG pages. LG covers only non-interactive rebase (L17); the interactive todo list appears in PG alone.",
+  "omissions": [
+   "exec, break, label, reset and merge todo commands are listed from PG's comment block but not exercised.",
+   "git commit --fixup and rebase --autosquash are named as the modern workflow for fixup, not demonstrated.",
+   "filter-repo is named as the maintained replacement for filter-branch without a demonstration.",
+   "Rewriting already-pushed history safely (--force-with-lease) is deferred to L28."
+  ]
+ },
+ "L19": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 151-161 (PDF 157-167)"
+  ],
+  "figures": [
+   "PG Figures 72-80 (topic-branch merges, the two-phase cycle, the Git project's four branches, history before and after a cherry-pick) read as rendered diagrams and described; the commands they illustrate were run"
+  ],
+  "figure_method": "no figure needed for the mechanics: format-patch, am (success and failure), apply --check, cherry-pick and triple-dot diff were all run in /tmp/vc/patch and /tmp/vc/pick",
+  "citations_verified": 31,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L20": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 251-271 (PDF 257-277)"
-    ],
-    "figures": [
-      "PG Figures 137-156 (the workflow pictures, soft/mixed/hard reset, mixed reset with a path, the squash sequence, the accidental-merge and reset diagrams) read as rendered pages and reduced to ls-tree / ls-files / status / branch -v transcripts"
-    ],
-    "figure_method": "the three trees were printed directly (ls-tree -r HEAD, ls-files -s) and each reset mode was run against git status --short so the diagrams correspond to real states; checkout-vs-reset HEAD movement was confirmed with cat .git/HEAD",
-    "citations_verified": 45,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: the inventory assigns L20 no LG pages. LG treats the three areas (ch. 2) but never reset; PG's Reset Demystified is the only source.",
-    "omissions": [
-      "git checkout with a path (PG p. 271) is summarised in the checkout-versus-reset comparison rather than demonstrated; L09 owns file-level checkout.",
-      "reset --patch is named and left to L06's interactive staging.",
-      "reset --merge and reset --keep are not covered; they are not in the assigned range.",
-      "Recovery of a reset-away commit is deferred to L38 (reflog)."
-    ]
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L19 no LG pages. LG's chapter 6 treats hosting/services, not patch application or cherry-pick.",
+  "omissions": [
+   "git am --resolved is shown only as PG's older spelling of --continue.",
+   "The interactive -i mailbox mode is quoted but not driven end to end.",
+   "Cherry-pick ranges and -n are named in one sentence, not demonstrated.",
+   "Signed patches and GPG verification of am input are deferred to L31."
+  ]
+ },
+ "L20": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 251-271 (PDF 257-277)"
+  ],
+  "figures": [
+   "PG Figures 137-156 (the workflow pictures, soft/mixed/hard reset, mixed reset with a path, the squash sequence, the accidental-merge and reset diagrams) read as rendered pages and reduced to ls-tree / ls-files / status / branch -v transcripts"
+  ],
+  "figure_method": "the three trees were printed directly (ls-tree -r HEAD, ls-files -s) and each reset mode was run against git status --short so the diagrams correspond to real states; checkout-vs-reset HEAD movement was confirmed with cat .git/HEAD",
+  "citations_verified": 45,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
   },
-  "L21": {
-    "status": "References verified",
-    "sources_read": [
-      "PG printed pp. 272-288 (PDF 278-294)"
-    ],
-    "figures": [
-      "PG Figures 155-159 (accidental merge, after reset --hard HEAD~, after revert -m 1, the bad-merge state, re-merging a reverted merge) reproduced as git log --graph output",
-      "PG Figures 160-162 (the rerere sequence) are L14's; this lesson reuses the same machinery without re-rendering"
-    ],
-    "figure_method": "every diagram in range was reproduced: -Xours and -s ours were run and compared, the three stages extracted with git show :1:/:2:/:3:, diff3 markers produced, the combined diff read during and after the merge, and both undo routes taken (reset --hard HEAD~ and revert -m 1 with the re-merge trap)",
-    "citations_verified": 44,
-    "verifier": "scripts/git/verify-lesson-citations.py",
-    "gate": {
-      "sources_examined": true,
-      "concepts_found": true,
-      "explained_not_mentioned": true,
-      "details_preserved": true,
-      "both_books_used": false,
-      "commands_explained": true,
-      "citations_verified": true,
-      "omissions_listed": true,
-      "standalone": true
-    },
-    "gate_note": "both_books_used is false by assignment: the inventory assigns L21 no LG pages. LG's chapter 10 covers conflict resolution basics (used in L14) but not strategies, diff3, stages or reverting merges.",
-    "omissions": [
-      "Subtree merges (PG pp. 287-288) are summarised in one sentence and deferred to L26.",
-      "git merge-file is named as the tool for merging the extracted stage files, not demonstrated.",
-      "mergetool configuration is deferred to L14 where it is described.",
-      "Rerere's interaction with these conflicts is L14's territory and is only referenced."
-    ]
-  }
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L20 no LG pages. LG treats the three areas (ch. 2) but never reset; PG's Reset Demystified is the only source.",
+  "omissions": [
+   "git checkout with a path (PG p. 271) is summarised in the checkout-versus-reset comparison rather than demonstrated; L09 owns file-level checkout.",
+   "reset --patch is named and left to L06's interactive staging.",
+   "reset --merge and reset --keep are not covered; they are not in the assigned range.",
+   "Recovery of a reset-away commit is deferred to L38 (reflog)."
+  ]
+ },
+ "L21": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 272-288 (PDF 278-294)"
+  ],
+  "figures": [
+   "PG Figures 155-159 (accidental merge, after reset --hard HEAD~, after revert -m 1, the bad-merge state, re-merging a reverted merge) reproduced as git log --graph output",
+   "PG Figures 160-162 (the rerere sequence) are L14's; this lesson reuses the same machinery without re-rendering"
+  ],
+  "figure_method": "every diagram in range was reproduced: -Xours and -s ours were run and compared, the three stages extracted with git show :1:/:2:/:3:, diff3 markers produced, the combined diff read during and after the merge, and both undo routes taken (reset --hard HEAD~ and revert -m 1 with the re-merge trap)",
+  "citations_verified": 44,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L21 no LG pages. LG's chapter 10 covers conflict resolution basics (used in L14) but not strategies, diff3, stages or reverting merges.",
+  "omissions": [
+   "Subtree merges (PG pp. 287-288) are summarised in one sentence and deferred to L26.",
+   "git merge-file is named as the tool for merging the extracted stage files, not demonstrated.",
+   "mergetool configuration is deferred to L14 where it is described.",
+   "Rerere's interaction with these conflicts is L14's territory and is only referenced."
+  ]
+ },
+ "L22": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 239-242 (PDF 245-248)",
+   "PG printed pp. 295-298 (PDF 301-304)"
+  ],
+  "figures": [
+   "PG's pickaxe example (introduction ef49a7a and modification e01503b of one constant) reproduced as -S returning one commit and -G returning two",
+   "PG's blame boundary illustration reproduced: the ^ prefix in git blame -L 1,3 app.py",
+   "PG's -C illustration (attribution jumping to GITServerHandler.m) reproduced three ways: plain blame, -C -C, -C -C -C",
+   "PG's bisect transcript reproduced end to end: 3 revisions left, 1, 0, then the first bad commit with its diffstat",
+   "PG's bisect run automation reproduced with a one-line test.sh"
+  ],
+  "figure_method": "every claim about what a command prints was produced in /tmp/vc/dbg (12 commits, tag v1.0, bug introduced by af96c36) and /tmp/vc/blame (rename plus copy); the -C demonstration needed three -C flags because the source file had also been renamed, and that limit is written into the lesson rather than hidden",
+  "citations_verified": 32,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L22 no LG pages. LG discusses log filtering but not grep, pickaxe, blame or bisect.",
+  "omissions": [
+   "git grep --cached / --no-index and the -w/-i flags beyond -n are not shown; PG only prints -n, --and, --break, --heading.",
+   "git bisect skip (exit 125) is stated as the interface but not demonstrated, because the demo history has no unbuildable commit.",
+   "git blame --ignore-rev / blame.ignoreRevsFile came after these editions and is mentioned only as a modern caveat.",
+   "PG's three-carets section is deferred to L29, which collects every meaning of ^ and ~."
+  ]
+ },
+ "L23": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 105-118 (PDF 111-124)"
+  ],
+  "figures": [
+   "PG's protocol comparison (four protocols, four URLs) rebuilt as a table with auth, encryption, push and port columns",
+   "PG's local-protocol argument that a path clone uses hardlinks proved with stat inode and link counts",
+   "PG's dumb-HTTP setup (bare repo plus post-update hook plus git update-server-info) reproduced over python -m http.server, with the request log showing one GET per object",
+   "PG's Smart HTTP (git-http-backend CGI) reproduced by running the CGI by hand and reading the application/x-git-upload-pack-advertisement response",
+   "PG's git-daemon-export-ok gate reproduced: access denied or repository not exported, then a successful clone after touch"
+  ],
+  "figure_method": "the four protocols were exercised rather than described: hardlink inodes for local, a real static server for dumb HTTP, git http-backend for smart HTTP, and git daemon on a high port for git://, including the refusal without the export marker",
+  "citations_verified": 66,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L23 no LG pages. LG covers remotes and the collaboration branch picture, not transports or server setup.",
+  "omissions": [
+   "Hosting options (PG p. 125) are summarised in one clause and deferred to L35.",
+   "The full Apache Auth block and .htpasswd recipe (PG p. 118) are quoted only in part; the lesson cites GIT_HTTP_EXPORT_ALL and the authentication requirement.",
+   "The systemd unit file for git-daemon (PG pp. 116-117) is described, not reproduced.",
+   "ssh-copy-id and ssh-agent are named as conveniences, not taught."
+  ]
+ },
+ "L24": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 126-129 (PDF 132-135)"
+  ],
+  "figures": [
+   "PG Figure 53 (centralized workflow) reproduced as the graph left by a rejected push, a fetch, a merge and a second push",
+   "PG Figure 54 (integration-manager workflow) reproduced end to end with three local bare repositories: fork, push to the fork, maintainer adds the remote, fetches, reviews with HEAD..branch and HEAD...branch, merges, pushes",
+   "PG Figure 55 (benevolent dictator workflow) is described step by step but not rendered as a graph, since it is the same merge move applied one level up"
+  ],
+  "figure_method": "the two local topologies were built in /tmp/vc/dist (hub.git, john, jess, jess-public.git, maint) so every numbered step in PG's lists corresponds to a command whose output is quoted",
+  "citations_verified": 42,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L24 no LG pages. LG's collaboration chapter is used in L25, where the integration-manager model meets pull requests.",
+  "omissions": [
+   "Commit guidelines and git diff --check (PG p. 130 onward) belong to L25's contributing guidance and are not covered here.",
+   "git request-pull is not demonstrated; PG's step 4 is an email in this range.",
+   "Martin Fowler's branching-patterns guide is cited by PG as further reading and only referenced.",
+   "The lightweight/annotated tag and release side of the maintainer role is L26's."
+  ]
+ }
 }
