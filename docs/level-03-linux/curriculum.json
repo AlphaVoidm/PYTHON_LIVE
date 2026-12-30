@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 30,
+  "written": 31,
   "units": 6
  },
  "units": [
@@ -2002,7 +2002,7 @@
   {
    "id": "L31",
    "slug": "strings-numbers-arithmetic-and-arrays",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L31-string-arithmetic-and-array-expansion.md",
    "title": "Strings, numbers, arithmetic and arrays",
    "unit": "5 · Scripting",
    "optional": false,
@@ -2080,7 +2080,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L32",

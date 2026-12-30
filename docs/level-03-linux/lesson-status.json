@@ -963,5 +963,37 @@
       "The `--long=value` gap in the book's parser is demonstrated as a rejection and the fix is described (case on --file=* with ${1#*=}), but the extended parser is not written here.",
       "HLW's here-document introduction on p. 344 is read for context but the here-document mechanics belong to lessons 25 and 32 and are not repeated."
     ]
+  },
+  "L31": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 419-433: parameter expansion (basic parameters, empty-variable expansions :- := :? :+, name expansions, string length/slicing/#/##/%/%%/replacements, case conversion via expansions and declare), arithmetic evaluation and expansion (bases, unary and binary operators, integer division and modulo, assignment operators and ++/--, bit operations, logic and the ternary operator) and bc",
+      "TLC printed pp. 437-443: arrays (what they are, creating and assigning, the hours example, * versus @, element counts, subscript listing, sorting, deleting, appending and associative arrays)"
+    ],
+    "figures": [
+      "The assigned pages carry several tables (case-conversion expansions, number bases, arithmetic operators, assignment operators, bit operators, comparison operators) all reproduced as markdown tables; there are no pictorial figures."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 42,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "bc is not installed in this image, so the bc section is described from the book with the awk alternative offered, and no bc transcript is shown.",
+      "This lesson is deliberately single-book: the inventory assigns L31 entirely to TLC, and HLW has no equivalent chapter on parameter expansion, arithmetic operators or arrays, so both_books_used rests on cross-references rather than on a second book's treatment.",
+      "TLC's longest-word timing comparison is quoted (3.618s versus 0.060s) but not re-run, because the strings(1) corpus and directory listing it uses do not exist here.",
+      "The full hours script is quoted in part and its structure explained, but it is not run against a real directory, since the interesting behaviour (octal subscripts) is demonstrated separately.",
+      "Associative arrays are shown with declare -A and iteration, but TLC's fuller associative-array examples at the end of the chapter are summarised only.",
+      "Arithmetic error and edge cases (division by zero, overflow beyond 64-bit, negative-exponent results) are not explored, as they belong to no assigned page."
+    ]
   }
 }

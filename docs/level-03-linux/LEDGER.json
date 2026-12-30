@@ -6557,10 +6557,10 @@
   "L31": {
    "title": "Strings, numbers, arithmetic and arrays",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L31-string-arithmetic-and-array-expansion.md",
+   "status": "References verified",
+   "citations_verified": 42,
    "sections": [
     {
      "book": "TLC",
