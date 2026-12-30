@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 31,
+  "written": 32,
   "units": 6
  },
  "units": [
@@ -2085,7 +2085,7 @@
   {
    "id": "L32",
    "slug": "troubleshooting-syntax-logic-set-x-traps",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L32-debugging-groups-traps-and-pipes.md",
    "title": "Troubleshooting: syntax, logic, set -x, traps",
    "unit": "5 · Scripting",
    "optional": false,
@@ -2153,7 +2153,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L33",

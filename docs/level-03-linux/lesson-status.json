@@ -995,5 +995,37 @@
       "Associative arrays are shown with declare -A and iteration, but TLC's fuller associative-array examples at the end of the chapter are summarised only.",
       "Arithmetic error and edge cases (division by zero, overflow beyond 64-bit, negative-exponent results) are not explored, as they belong to no assigned page."
     ]
+  },
+  "L32": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 383-394: troubleshooting (syntactic errors, missing quotes, missing/unexpected tokens, unanticipated expansions, logical errors, defensive programming, portability, filenames, testing, test cases and debugging aids)",
+      "TLC printed pp. 447-458: exotica (group commands and subshells, process substitution, traps, temporary files, asynchronous execution with wait, and named pipes)"
+    ],
+    "figures": [
+      "The assigned pages carry no pictorial figures; the tables in this lesson (group versus subshell, and the use-what table) are the lesson's own synthesis."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 37,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "This lesson is TLC-only by inventory assignment; HLW has no chapter on bash debugging, process substitution, traps or named pipes, so both_books_used rests on cross-references to earlier HLW-sourced lessons (signals, /dev/fd, process model).",
+      "The book's ctrl-C demonstrations cannot be reproduced faithfully in a non-interactive shell, so the trap demos use kill -TERM $$ against a script instead of a keyboard interrupt, and that substitution is stated in the text.",
+      "The named-pipe demo uses a backgrounded writer plus a reader in one shell rather than two terminal windows; the resulting blocking behaviour is described from the book and the transcript shows the working direction.",
+      "bash -x transcripts are shown for a three-line script only; the deeper tracing options (PS4, BASH_XTRACEFD, xtrace through functions) are named but not demonstrated at length.",
+      "TLC's full dir-delete script and its commented-out test scaffolding are reproduced in the improved form only; the intermediate test version is described, not shown in full.",
+      "No editor is available here, so the syntax-highlighting advice is quoted rather than exercised."
+    ]
   }
 }
