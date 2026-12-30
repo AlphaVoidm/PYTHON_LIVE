@@ -4706,10 +4706,10 @@
   "L07": {
    "title": "Redirection: three streams, files, and /dev/null",
    "unit": "2 · Streams and text",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L07-redirection-three-streams-files-and-dev-null.md",
+   "status": "References verified",
+   "citations_verified": 33,
    "sections": [
     {
      "book": "HLW",
@@ -4770,10 +4770,10 @@
   "L08": {
    "title": "Pipes and filters: a command line is a pipeline",
    "unit": "2 · Streams and text",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L08-pipes-and-filters-a-command-line-is-a-pipeline.md",
+   "status": "References verified",
+   "citations_verified": 23,
    "sections": [
     {
      "book": "TLC",

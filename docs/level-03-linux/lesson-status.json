@@ -195,5 +195,65 @@
    "Programmable completion is named but not explored; it is implemented with shell functions (L26).",
    "HLW 2.10's full special-character table is not repeated: quoting is L09's subject."
   ]
+ },
+ "L07": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 50-55 (PDF 82-87)",
+   "HLW PDF pp. 43-47 (2.14-2.15.2)"
+  ],
+  "figures": [
+   "No figures on the assigned pages."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 33,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "TLC's keyboard/ctrl-D demonstration of cat is shown via a pipe, because this session has no terminal; the code path is identical and the lesson says which form was run.",
+   "HLW 2.15.2's error list is summarised to the five strings that recur, not transcribed whole.",
+   "Warnings-vs-errors is quoted but not demonstrated: the sandbox has no program handy that emits a warning and continues.",
+   "File-descriptor arithmetic beyond 0-3 (exec 4..9, process substitution) is deferred to L32."
+  ]
+ },
+ "L08": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 55-60 (PDF 87-92)",
+   "HLW PDF p. 43 (2.14)"
+  ],
+  "figures": [
+   "No figures on the assigned pages."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 23,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "tail -f is quoted from both books but not demonstrated: following a live file needs a second writer and a long-running process, so the demonstration is deferred to L22 where a log is written.",
+   "The reader's `ls > less` disaster is reproduced safely on a scratch file; the lesson says so and does not pretend to have rerun it in /usr/bin.",
+   "Regular expressions inside grep are explicitly deferred to L10; only literal matching and -i/-v appear here.",
+   "HLW 2.14's pipe example is quoted (head | tr) but the tr lesson belongs to L11, so tr itself is not taught here."
+  ]
  }
 }

@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 6,
+  "written": 8,
   "units": 6
  },
  "units": [
@@ -541,7 +541,7 @@
   {
    "id": "L07",
    "slug": "redirection-three-streams-files-and-dev-null",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L07-redirection-three-streams-files-and-dev-null.md",
    "title": "Redirection: three streams, files, and /dev/null",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -590,12 +590,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L08",
    "slug": "pipes-and-filters-a-command-line-is-a-pipeline",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L08-pipes-and-filters-a-command-line-is-a-pipeline.md",
    "title": "Pipes and filters: a command line is a pipeline",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -623,7 +623,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L09",
