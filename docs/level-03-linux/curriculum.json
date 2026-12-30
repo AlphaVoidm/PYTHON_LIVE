@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 18,
+  "written": 19,
   "units": 6
  },
  "units": [
@@ -1228,7 +1228,7 @@
   {
    "id": "L19",
    "slug": "disks-and-filesystems-partitions-inodes-swap",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L19-filesystems-inodes-df-du-fsck.md",
    "title": "Disks and filesystems: partitions, inodes, swap",
    "unit": "3 · The machine",
    "optional": false,
@@ -1282,7 +1282,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L20",

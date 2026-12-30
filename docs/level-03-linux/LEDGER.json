@@ -5555,10 +5555,10 @@
   "L19": {
    "title": "Disks and filesystems: partitions, inodes, swap",
    "unit": "3 · The machine",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L19-filesystems-inodes-df-du-fsck.md",
+   "status": "References verified",
+   "citations_verified": 62,
    "sections": [
     {
      "book": "HLW",

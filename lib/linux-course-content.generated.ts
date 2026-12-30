@@ -29,4 +29,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L16: () => import("@/docs/level-03-linux/lessons/L16-processes-ps-and-signals.md"),
   L17: () => import("@/docs/level-03-linux/lessons/L17-resources-load-memory-and-threads.md"),
   L18: () => import("@/docs/level-03-linux/lessons/L18-devices-and-mounts.md"),
+  L19: () => import("@/docs/level-03-linux/lessons/L19-filesystems-inodes-df-du-fsck.md"),
 };

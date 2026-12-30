@@ -53,7 +53,7 @@ export const LINUX_RAIL: RailUnit[] = [
       { id: "L16", title: "Processes: what runs, what ps shows, and signals", written: true, optional: false },
       { id: "L17", title: "Resource use: CPU time, load, memory, I/O, priorities", written: true, optional: false },
       { id: "L18", title: "Devices and mounts: /dev, /sys, dd, and what attaches where", written: true, optional: false },
-      { id: "L19", title: "Disks and filesystems: partitions, inodes, swap", written: false, optional: false },
+      { id: "L19", title: "Disks and filesystems: partitions, inodes, swap", written: true, optional: false },
     ],
   },
   {

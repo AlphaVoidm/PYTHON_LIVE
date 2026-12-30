@@ -573,5 +573,38 @@
       "The 'must be superuser' and 'special device does not exist' mount failures are shown, but remounting / read-only and forced unmount variants are not attempted, because either could break the machine serving this page.",
       "HLW 3.6 (SCSI internals, pp. 82-90) is summarised in three ideas; its figures and driver-stack detail are described, not exercised, and the book itself calls the section optional."
     ]
+  },
+  "L19": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 173-176 (PDF 205-208): creating new file systems (fdisk, mkfs) and testing/repairing with fsck",
+      "HLW PDF pp. 94-126: chapter 4 in full (4.1 partitioning through 4.5 inside a traditional filesystem), including 4.2.10-4.2.12, swap and the inode walkthrough"
+    ],
+    "figures": [
+      "HLW Figures 4-1/4-2 (kernel disk schematic), 4-3 (disk geometry), 4-4/4-5 (user-level tree versus inode structure) are diagrams; 4-4/4-5 are replaced by real inode and link-count transcripts on this machine, and 4-3's CHS geometry is described in prose only. TLC Tables 15-1/15-2 belong to L18 and are cross-referenced, not repeated."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 62,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "parted, fdisk, gdisk, mkfs/mke2fs, fsck/e2fsck, tune2fs, dumpe2fs, debugfs, blkid, mkswap and swapon are all missing here, so creating, resizing, checking and repairing filesystems could not be demonstrated at all; the lesson cites the book transcripts and says plainly that nothing can be run.",
+      "This disk has no partition table at all (/proc/partitions lists only vda, and lsblk shows the filesystem on the whole disk), so primary/extended/logical partitions, partition-table edits and the fdisk/parted interaction with the kernel are book material only.",
+      "The 5% reserved-blocks explanation is quoted, but the exact reserve on this image cannot be read back (tune2fs/dumpe2fs absent); the lesson computes the real Size-Used-Avail gap of 278,528 KiB and states that it is smaller than a stock 5% reserve.",
+      "The inode-exhaustion demonstration uses tmpfs with nr_inodes=100, not a real ext4 inode table, because the 5.7M-inode root filesystem cannot be filled in a lesson; the mechanism and the error message are identical and the substitution is stated.",
+      "Swap cannot be shown as absent-then-present: there is no swap, and mkswap/swapon are missing. /proc/swaps and free are shown as evidence of the absence, and the recipes are quoted.",
+      "ext4 internals beyond inodes (block bitmaps, journals, extent trees, superblock backups) are described and cited but not inspected, because the tools that expose them are not installed.",
+      "The fdisk interactive transcript is TLC's, not this machine's, since no fdisk exists; the lesson labels it as the book's menu walkthrough."
+    ]
   }
 }
