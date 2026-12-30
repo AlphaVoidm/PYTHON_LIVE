@@ -4,7 +4,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 19,
+  "written": 21,
   "units": 7
  },
  "units": [
@@ -1806,12 +1806,12 @@
     ],
     "LG": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L21",
    "slug": "advanced-merging-strategies-diff3-ours-theirs",
-   "file": "docs/level-02-git/lessons/L21-advanced-merging-strategies-diff3-ours-theirs.md",
+   "file": "docs/level-02-git/lessons/L21-advanced-merging-strategies-conflict-tools-and-reverting-merges.md",
    "title": "Advanced merging: strategies, diff3, ours/theirs, subtrees",
    "unit": "4 · Rewriting history",
    "optional": false,
@@ -1857,7 +1857,7 @@
     ],
     "LG": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L22",

@@ -646,8 +646,8 @@
    "id": "L20",
    "unit": "4 · Rewriting history",
    "title": "Reset demystified: the three trees",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 45,
    "sources": {
     "PG": [
      "Reset Demystified",
@@ -676,8 +676,8 @@
    "id": "L21",
    "unit": "4 · Rewriting history",
    "title": "Advanced merging: strategies, diff3, ours/theirs, subtrees",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 44,
    "sources": {
     "PG": [
      "Advanced Merging",

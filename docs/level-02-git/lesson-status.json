@@ -592,5 +592,66 @@
       "Cherry-pick ranges and -n are named in one sentence, not demonstrated.",
       "Signed patches and GPG verification of am input are deferred to L31."
     ]
+  },
+  "L20": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 251-271 (PDF 257-277)"
+    ],
+    "figures": [
+      "PG Figures 137-156 (the workflow pictures, soft/mixed/hard reset, mixed reset with a path, the squash sequence, the accidental-merge and reset diagrams) read as rendered pages and reduced to ls-tree / ls-files / status / branch -v transcripts"
+    ],
+    "figure_method": "the three trees were printed directly (ls-tree -r HEAD, ls-files -s) and each reset mode was run against git status --short so the diagrams correspond to real states; checkout-vs-reset HEAD movement was confirmed with cat .git/HEAD",
+    "citations_verified": 45,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": false,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "gate_note": "both_books_used is false by assignment: the inventory assigns L20 no LG pages. LG treats the three areas (ch. 2) but never reset; PG's Reset Demystified is the only source.",
+    "omissions": [
+      "git checkout with a path (PG p. 271) is summarised in the checkout-versus-reset comparison rather than demonstrated; L09 owns file-level checkout.",
+      "reset --patch is named and left to L06's interactive staging.",
+      "reset --merge and reset --keep are not covered; they are not in the assigned range.",
+      "Recovery of a reset-away commit is deferred to L38 (reflog)."
+    ]
+  },
+  "L21": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 272-288 (PDF 278-294)"
+    ],
+    "figures": [
+      "PG Figures 155-159 (accidental merge, after reset --hard HEAD~, after revert -m 1, the bad-merge state, re-merging a reverted merge) reproduced as git log --graph output",
+      "PG Figures 160-162 (the rerere sequence) are L14's; this lesson reuses the same machinery without re-rendering"
+    ],
+    "figure_method": "every diagram in range was reproduced: -Xours and -s ours were run and compared, the three stages extracted with git show :1:/:2:/:3:, diff3 markers produced, the combined diff read during and after the merge, and both undo routes taken (reset --hard HEAD~ and revert -m 1 with the re-merge trap)",
+    "citations_verified": 44,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": false,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "gate_note": "both_books_used is false by assignment: the inventory assigns L21 no LG pages. LG's chapter 10 covers conflict resolution basics (used in L14) but not strategies, diff3, stages or reverting merges.",
+    "omissions": [
+      "Subtree merges (PG pp. 287-288) are summarised in one sentence and deferred to L26.",
+      "git merge-file is named as the tool for merging the extracted stage files, not demonstrated.",
+      "mergetool configuration is deferred to L14 where it is described.",
+      "Rerere's interaction with these conflicts is L14's territory and is only referenced."
+    ]
   }
 }
