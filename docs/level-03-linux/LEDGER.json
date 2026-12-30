@@ -5063,10 +5063,10 @@
   "L13": {
    "title": "Finding files: locate, find and the paths they search",
    "unit": "2 · Streams and text",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L13-finding-files-locate-find-xargs.md",
+   "status": "References verified",
+   "citations_verified": 24,
    "sections": [
     {
      "book": "TLC",

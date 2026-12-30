@@ -380,5 +380,36 @@
    "The book's full distros.sed / distros-nl.sed scripts are described and their effect reproduced by command-line -e forms; writing the multi-line i\\ script is left as an exercise because backslash-continuation transcription is fragile.",
    "printf's Table 21-6 row for %5s is a typo in the book (abcedfghijk); the real output is shown and the discrepancy is called out."
   ]
+ },
+ "L13": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 196-208 (PDF 228-240), chapter 17",
+   "HLW PDF pp. 33-34 (2.5.6 find and locate)"
+  ],
+  "figures": [
+   "Tables 17-1 (file types), 17-2 (size units), 17-3 (tests), 17-4 (operators), 17-5 (AND/OR logic), 17-6 (actions), 17-7 (options) are text tables; each is summarised and the interesting rows are executed."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 24,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "locate and updatedb are not installed, so both locate transcripts are the book's and are labelled book-derived; the mechanism is quoted from both books instead.",
+   "The -ok interactive prompt is described from the book only: the sandbox cannot answer a per-file prompt without a terminal.",
+   "-mount and -depth are described and cited but not benchmarked; there is no second filesystem of interest in the sandbox.",
+   "The book's -newer/backup and -mtime examples are reproduced on the playground; a real incremental backup belongs to L34 and is only referenced.",
+   "find -regex (whole-path matching) stays cross-referenced to L10 rather than re-demonstrated here."
+  ]
  }
 }

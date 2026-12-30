@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 12
-- Citations verified across written lessons: 440
+- Lessons written: 13
+- Citations verified across written lessons: 464
 
 ## Coverage by lesson
 
@@ -42,7 +42,7 @@ its PDF page is the citation.
 | L10 | Regular expressions and grep | yes | References verified | 36 | 31 | 1 |
 | L11 | Text processing: sorting, slicing, joining, comparing | yes | References verified | 37 | 45 | 7 |
 | L12 | Editing on the fly: sed, awk and formatted output | yes | References verified | 40 | 56 | 0 |
-| L13 | Finding files: locate, find and the paths they search | no | planned | 0 | 25 | 1 |
+| L13 | Finding files: locate, find and the paths they search | yes | References verified | 24 | 25 | 1 |
 | L14 | Permissions: mode bits, chmod, umask, special bits | no | planned | 0 | 15 | 8 |
 | L15 | Users, groups and becoming root | no | planned | 0 | 12 | 40 |
 | L16 | Processes: what runs, what ps shows, and signals | no | planned | 0 | 24 | 9 |

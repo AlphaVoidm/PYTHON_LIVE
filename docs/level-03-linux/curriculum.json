@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 12,
+  "written": 13,
   "units": 6
  },
  "units": [
@@ -846,7 +846,7 @@
   {
    "id": "L13",
    "slug": "finding-files-locate-find-and-the-paths-they-search",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L13-finding-files-locate-find-xargs.md",
    "title": "Finding files: locate, find and the paths they search",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -879,7 +879,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L14",
