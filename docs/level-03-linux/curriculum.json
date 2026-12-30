@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 23,
+  "written": 24,
   "units": 6
  },
  "units": [
@@ -1570,7 +1570,7 @@
   {
    "id": "L24",
    "slug": "your-first-script-shebang-executability-path",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L24-writing-and-running-scripts.md",
    "title": "Your first script: shebang, executability, PATH",
    "unit": "5 · Scripting",
    "optional": false,
@@ -1614,7 +1614,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L25",

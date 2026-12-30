@@ -6010,10 +6010,10 @@
   "L24": {
    "title": "Your first script: shebang, executability, PATH",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L24-writing-and-running-scripts.md",
+   "status": "References verified",
+   "citations_verified": 35,
    "sections": [
     {
      "book": "HLW",

@@ -739,5 +739,36 @@
       "The prompt is shown as the string /etc/profile installs ('\\w $ ') rather than as a rendered interactive prompt, since this shell has no terminal and TERM is empty; the \\u/\\h/\\w/\\!/\\$ substitutions are quoted from the book rather than demonstrated in colour.",
       "SHLVL is reported with its observed inconsistency (1 in the parent, 1 in a ( ) subshell, 2 in a pipeline child, 1 in a plain bash -c in the same run) instead of being given a clean rule it does not obey."
     ]
+  },
+  "L24": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 323-328: what shell scripts are, how to write one (write/executable/findable), script file format and the shebang, executable permissions 755/700, script file location and ~/bin on PATH, sourcing .bashrc, formatting tricks (long options, indentation and line continuation), and vim settings for script writing",
+      "HLW PDF pp. 324-325: 11.1 shell script basics (shebang, comments, chmod +rx, ./script or PATH) and the start of 11.1.1 limitations of shell scripts"
+    ],
+    "figures": [
+      "The assigned pages contain no figures: they are prose, code listings and console transcripts, all transcribed as text."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 35,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "No editor is demonstrated: vim, nano and gedit are all absent, so scripts were written with printf and read with cat; the vim configuration section (syntax on, hlsearch, tabstop, autoindent) is summarised from the book and its settings are not exercised.",
+      "The bash-only features that a /bin/sh (dash) script lacks are shown with one example (an array assignment failing with a syntax error), not a survey of POSIX-versus-bash differences, which belongs to the later scripting lessons.",
+      "HLW 11.1.1 Limitations of Shell Scripts is only started on the assigned page (p. 325); the limitations section is summarised as a checklist from general knowledge plus the visible page, not read to its end.",
+      "The report-generator project that begins at TLC p. 329 is the next chapter and is not covered here.",
+      "`chmod +rx` is described rather than demonstrated as HLW writes it; the equivalent 755 and the finer-grained 111 experiment are used instead so that the read-bit point is provable."
+    ]
   }
 }

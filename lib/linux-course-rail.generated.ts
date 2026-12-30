@@ -70,7 +70,7 @@ export const LINUX_RAIL: RailUnit[] = [
     title: "5 · Scripting",
     short: "Scripting",
     lessons: [
-      { id: "L24", title: "Your first script: shebang, executability, PATH", written: false, optional: false },
+      { id: "L24", title: "Your first script: shebang, executability, PATH", written: true, optional: false },
       { id: "L25", title: "Variables, constants, substitution and here documents", written: false, optional: false },
       { id: "L26", title: "Functions and top-down design", written: false, optional: false },
       { id: "L27", title: "Branching: if, test, [[ ]] and exit status", written: false, optional: false },
