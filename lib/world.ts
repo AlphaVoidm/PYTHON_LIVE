@@ -13,7 +13,7 @@
 
 import { LEVEL_ARC } from "./world-arc";
 
-export type PhaseId = "foundation" | "swe" | "de" | "ml" | "spec";
+export type PhaseId = "foundation" | "swe" | "de" | "ml" | "llm" | "spec";
 
 export interface WorldPhase {
   id: PhaseId;
@@ -42,6 +42,8 @@ export interface WorldLevel {
   why: string;
   /** The artefact that proves the level is done. */
   project: string;
+  /** Why this level is on the trail *now*, from the 2026 market review. */
+  market?: string;
   book: { title: string; author: string; publisher: string; why: string };
   status: "live" | "next" | "locked";
   /** Only set for live levels. */
@@ -54,7 +56,8 @@ export const PHASES: WorldPhase[] = [
   { id: "swe", title: "Software engineering", tagline: "Build the thing properly", roadmapWindow: "Weeks 13\u201321", accent: "#4ade80" },
   { id: "de", title: "Data engineering", tagline: "Move and model the data", roadmapWindow: "Weeks 22\u201333", accent: "#ffd43b" },
   { id: "ml", title: "AI / machine learning", tagline: "Make it learn", roadmapWindow: "Weeks 34\u201346", accent: "#f783ac" },
-  { id: "spec", title: "Specialisation", tagline: "Scale, serve, specialise", roadmapWindow: "Weeks 47\u201357", accent: "#b197fc" },
+  { id: "llm", title: "LLM engineering", tagline: "Put a model in a product", roadmapWindow: "Added in the 2026 market review", accent: "#2dd4bf" },
+  { id: "spec", title: "Scale & ship", tagline: "Scale it, ship it, run it", roadmapWindow: "Weeks 47\u201357", accent: "#b197fc" },
 ];
 
 type LevelSeed = Omit<WorldLevel, "intro" | "musts">;
@@ -92,6 +95,34 @@ const LEVEL_SEEDS: LevelSeed[] = [
   },
   {
     num: 2,
+    slug: "python-for-data-analysis",
+    title: "Python for Data Analysis",
+    phase: "foundation",
+    what: "NumPy arrays and vectorised operations, pandas Series and DataFrame indexing and alignment, groupby, merge and reshape, reading and writing CSV/Parquet/Excel/SQL, missing-data handling, dates and time series, plotting with matplotlib, and the memory and performance model behind pandas.",
+    topics: [
+      "NumPy arrays, dtypes, broadcasting and vectorised operations",
+      "pandas Series and DataFrame: indexing, alignment, views vs copies",
+      "Loading real data: CSV, Excel, Parquet, SQL, and dirty encodings",
+      "Cleaning: missing values, duplicates, types, categoricals",
+      "Aggregation: groupby, pivot, merge, join, reshape",
+      "Dates, time zones and time-series resampling",
+      "Plotting that answers a question (matplotlib fundamentals)",
+      "Performance: vectorisation, memory use, when to leave pandas",
+    ],
+    why: "Every AI project starts as a table. pandas is the tool you open first in every level after this one, and the analysis you do at level 31 is only as good as this step.",
+    project: "A reproducible analysis over a real dataset: ingest, clean, join, aggregate, and one chart that answers a stated question — as a script, not a notebook of leftovers.",
+    book: {
+      title: "Python for Data Analysis, 3rd Edition",
+      author: "Wes McKinney · 2022",
+      publisher: "O'Reilly",
+      why: "Written by the creator of pandas, so the book explains the design (indexes, alignment, blocks) rather than just the API. Covers NumPy, pandas, data cleaning, time series and plotting in one continuous arc.",
+    },
+
+    market: "Python is required by 59% of AI-engineer postings, and pandas/NumPy are assumed in every data-handling interview question (390-posting analysis, July 2026).",
+    status: "next",
+  },
+  {
+    num: 3,
     slug: "sql",
     title: "SQL",
     phase: "foundation",
@@ -117,10 +148,10 @@ const LEVEL_SEEDS: LevelSeed[] = [
       publisher: "No Starch Press",
       why: "Uses real datasets (US census, crime data) to teach SQL through actual analysis. Covers PostgreSQL deeply including geospatial, full-text search, and performance tuning. The most practical SQL book in print.",
     },
-    status: "next",
+    status: "locked",
   },
   {
-    num: 3,
+    num: 4,
     slug: "linear-algebra",
     title: "Linear Algebra",
     phase: "foundation",
@@ -146,7 +177,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 4,
+    num: 5,
     slug: "probability-and-statistics",
     title: "Probability & Statistics",
     phase: "foundation",
@@ -174,7 +205,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 5,
+    num: 6,
     slug: "git-and-version-control",
     title: "Git & Version Control",
     phase: "foundation",
@@ -207,7 +238,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 6,
+    num: 7,
     slug: "linux-command-line",
     title: "Linux / Command Line",
     phase: "foundation",
@@ -235,7 +266,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 7,
+    num: 8,
     slug: "data-structures",
     title: "Data Structures",
     phase: "foundation",
@@ -265,7 +296,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 8,
+    num: 9,
     slug: "algorithms-and-big-o",
     title: "Algorithms & Big-O",
     phase: "foundation",
@@ -291,7 +322,34 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 9,
+    num: 10,
+    slug: "software-architecture",
+    title: "Software Design & Architecture",
+    phase: "swe",
+    what: "Modularity and boundaries, layering (domain, application, infrastructure), dependency injection, ports and adapters, hexagonal and clean architecture, component coupling and cohesion, architecture decision records, monolith vs services, event-driven architecture, and evolving a design without stopping delivery.",
+    topics: [
+      "What architecture is: the decisions that are expensive to reverse",
+      "Boundaries: modules, layers, dependency direction",
+      "Ports and adapters, dependency injection, testability as a design signal",
+      "Coupling, cohesion and the metrics that expose rot",
+      "Monolith, modular monolith, services: the real trade-off table",
+      "Event-driven and queue-based designs",
+      "Architecture decision records and documenting trade-offs",
+      "Evolving a live system: strangler patterns, seams, migrations",
+    ],
+    why: "Patterns fix a class; architecture fixes a system. Most AI products die from a design that cannot absorb the second model, the second data source or the second customer — not from a bad prompt.",
+    project: "An architecture document plus a refactor: take a working prototype, separate domain logic from infrastructure, and prove with tests that behaviour did not change.",
+    book: {
+      title: "Fundamentals of Software Architecture",
+      author: "Mark Richards & Neal Ford · 2020",
+      publisher: "O'Reilly",
+      why: "The clearest treatment of architecture as a set of trade-offs rather than a religion: characteristics, styles, coupling metrics, decision records and how designs evolve.",
+    },
+
+    status: "locked",
+  },
+  {
+    num: 11,
     slug: "design-patterns-and-solid",
     title: "Design Patterns & SOLID",
     phase: "swe",
@@ -312,7 +370,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 10,
+    num: 12,
     slug: "web-frameworks-fastapi-django",
     title: "Web Frameworks (FastAPI / Django)",
     phase: "swe",
@@ -340,7 +398,35 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 11,
+    num: 13,
+    slug: "api-design",
+    title: "API Design & Contracts",
+    phase: "swe",
+    what: "Resource and domain modelling for APIs, REST semantics, versioning, pagination, filtering, idempotency keys, long-running operations, standard error formats, authentication flows, rate limiting, OpenAPI as a contract, gRPC and GraphQL trade-offs, and evolving an API without breaking clients.",
+    topics: [
+      "Designing the resource model before the routes",
+      "HTTP semantics done properly: methods, status codes, headers, caching",
+      "Pagination, filtering, sorting and partial responses",
+      "Idempotency, retries and long-running operations",
+      "Error contracts and structured problem details",
+      "Versioning and backward compatibility",
+      "Contracts: OpenAPI, generated clients, contract tests",
+      "gRPC and GraphQL: when they are the better shape",
+      "Rate limits, quotas and abuse resistance",
+    ],
+    why: "Every AI feature is consumed through an API — by a UI, an agent or another service. A vague contract turns into broken clients and silent retries.",
+    project: "A versioned public API with an OpenAPI contract, idempotent writes, cursor pagination, typed errors and a client generated from the spec.",
+    book: {
+      title: "API Design Patterns",
+      author: "JJ Geewax · 2021",
+      publisher: "Manning",
+      why: "Organised as named patterns (partial responses, idempotency, long-running operations, versioning), which is exactly how API decisions get made and reviewed in practice.",
+    },
+
+    status: "locked",
+  },
+  {
+    num: 14,
     slug: "testing-and-tdd",
     title: "Testing & TDD",
     phase: "swe",
@@ -367,7 +453,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 12,
+    num: 15,
     slug: "docker-and-kubernetes",
     title: "Docker & Kubernetes",
     phase: "swe",
@@ -396,7 +482,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 13,
+    num: 16,
     slug: "ci-cd-pipelines",
     title: "CI/CD Pipelines",
     phase: "swe",
@@ -423,7 +509,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 14,
+    num: 17,
     slug: "security-owasp-auth",
     title: "Security (OWASP / Auth)",
     phase: "swe",
@@ -450,7 +536,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 15,
+    num: 18,
     slug: "async-programming",
     title: "Async Programming",
     phase: "swe",
@@ -478,7 +564,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 16,
+    num: 19,
     slug: "system-design",
     title: "System Design",
     phase: "swe",
@@ -506,7 +592,35 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 17,
+    num: 20,
+    slug: "working-with-coding-agents",
+    title: "Working with Coding Agents",
+    phase: "swe",
+    what: "How coding agents actually operate (context windows, tools, diffs), task decomposition and planning, checkpointing, review discipline for generated code, test-first prompting, permissions and guardrails for agent actions, measuring agent output quality, and the security risks of giving tools to a model.",
+    topics: [
+      "What the agent sees: context, tools, file edits, terminal",
+      "Decomposition: small tasks, verifiable steps, checkpoints",
+      "Reviewing generated code as if a junior wrote it",
+      "Test-first: using tests to constrain what the agent may change",
+      "Permissions, sandboxes and irreversible actions",
+      "Debugging an agent that is confidently wrong",
+      "Measuring output: review load, revert rate, quality gates",
+      "Where humans must stay in the loop",
+    ],
+    why: "AI engineers are now expected to deliver with agents without lowering the bar. In 2026 hiring, reading a pull request an agent wrote is its own interview round.",
+    project: "A feature shipped from an agent-written pull request that you reviewed line by line — with the review notes and the tests that caught what it got wrong.",
+    book: {
+      title: "Beyond Vibe Coding",
+      author: "Addy Osmani · 2025",
+      publisher: "O'Reilly",
+      why: "Separates fast prototyping from AI-assisted engineering that survives review: prompting, tests, security and maintainability of generated code.",
+    },
+
+    market: "Reviewing agent-generated pull requests is a standard 2026 interview round; postings increasingly ask for disciplined use of coding agents, not just familiarity.",
+    status: "locked",
+  },
+  {
+    num: 21,
     slug: "apache-spark-pyspark",
     title: "Apache Spark / PySpark",
     phase: "de",
@@ -534,7 +648,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 18,
+    num: 22,
     slug: "apache-kafka",
     title: "Apache Kafka",
     phase: "de",
@@ -560,7 +674,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 19,
+    num: 23,
     slug: "data-warehouses-snowflake-bigquery-redshift",
     title: "Data Warehouses (Snowflake / BigQuery / Redshift)",
     phase: "de",
@@ -588,7 +702,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 20,
+    num: 24,
     slug: "etl-elt-pipelines",
     title: "ETL / ELT Pipelines",
     phase: "de",
@@ -615,7 +729,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 21,
+    num: 25,
     slug: "apache-airflow",
     title: "Apache Airflow",
     phase: "de",
@@ -643,7 +757,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 22,
+    num: 26,
     slug: "dbt-data-build-tool",
     title: "dbt (data build tool)",
     phase: "de",
@@ -671,7 +785,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 23,
+    num: 27,
     slug: "dimensional-modeling-kimball",
     title: "Dimensional Modeling (Kimball)",
     phase: "de",
@@ -699,7 +813,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 24,
+    num: 28,
     slug: "nosql-databases",
     title: "NoSQL Databases",
     phase: "de",
@@ -721,7 +835,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 25,
+    num: 29,
     slug: "data-quality-and-testing",
     title: "Data Quality & Testing",
     phase: "de",
@@ -746,7 +860,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 26,
+    num: 30,
     slug: "cloud-platforms-aws-gcp-azure",
     title: "Cloud Platforms (AWS / GCP / Azure)",
     phase: "de",
@@ -772,7 +886,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 27,
+    num: 31,
     slug: "classical-machine-learning",
     title: "Classical Machine Learning",
     phase: "ml",
@@ -801,7 +915,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 28,
+    num: 32,
     slug: "deep-learning-fundamentals",
     title: "Deep Learning Fundamentals",
     phase: "ml",
@@ -829,7 +943,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 29,
+    num: 33,
     slug: "pytorch",
     title: "PyTorch",
     phase: "ml",
@@ -856,7 +970,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 30,
+    num: 34,
     slug: "cnns-and-computer-vision",
     title: "CNNs & Computer Vision",
     phase: "ml",
@@ -882,7 +996,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 31,
+    num: 35,
     slug: "transformers-and-nlp",
     title: "Transformers & NLP",
     phase: "ml",
@@ -907,7 +1021,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 32,
+    num: 36,
     slug: "model-evaluation-and-metrics",
     title: "Model Evaluation & Metrics",
     phase: "ml",
@@ -932,7 +1046,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 33,
+    num: 37,
     slug: "feature-engineering",
     title: "Feature Engineering",
     phase: "ml",
@@ -957,7 +1071,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 34,
+    num: 38,
     slug: "experiment-tracking-mlflow-wandb",
     title: "Experiment Tracking (MLflow / W&B)",
     phase: "ml",
@@ -984,7 +1098,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 35,
+    num: 39,
     slug: "huggingface-ecosystem",
     title: "HuggingFace Ecosystem",
     phase: "ml",
@@ -1008,7 +1122,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 36,
+    num: 40,
     slug: "mlops-and-model-deployment",
     title: "MLOps & Model Deployment",
     phase: "ml",
@@ -1034,36 +1148,66 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 37,
-    slug: "llms-and-fine-tuning-lora-rlhf",
-    title: "LLMs & Fine-Tuning (LoRA / RLHF)",
-    phase: "spec",
-    what: "LLM pretraining concepts (next-token prediction, tokenization, scaling laws), instruction fine-tuning, LoRA/QLoRA (low-rank adaptation for efficient fine-tuning), RLHF pipeline (reward model, PPO), PEFT library, quantization (4-bit, 8-bit), Axolotl/LLaMA-Factory for fine-tuning, and evaluating fine-tuned models.",
+    num: 41,
+    slug: "search-and-ranking",
+    title: "Search & Ranking",
+    phase: "llm",
+    what: "Inverted indexes and analysers, tokenisation, TF-IDF and BM25, ranking metrics (precision, recall, nDCG, MRR), query understanding and rewriting, relevance tuning, hybrid sparse-plus-dense retrieval, learning-to-rank basics, and how to evaluate a ranking system with judged queries.",
     topics: [
-      "LLM pretraining concepts (next-token prediction, tokenization, scaling laws)",
-      "Instruction fine-tuning",
-      "LoRA/QLoRA (low-rank adaptation for efficient fine-tuning)",
-      "RLHF pipeline (reward model, PPO)",
-      "PEFT library",
-      "Quantization (4-bit, 8-bit)",
-      "Axolotl/LLaMA-Factory for fine-tuning",
-      "Evaluating fine-tuned models",
+      "Inverted indexes, terms, analysers and token filters",
+      "TF-IDF and BM25, and why keyword search still wins on exact terms",
+      "Ranking metrics: precision@k, recall@k, nDCG, MRR",
+      "Query understanding: spelling, synonyms, intent, rewriting",
+      "Relevance tuning: boosts, fields, fuzziness, filters",
+      "Hybrid retrieval: sparse + dense, fusion strategies",
+      "Reranking and learning-to-rank",
+      "Building a judged query set and measuring improvements",
     ],
-    why: "LLMs are a new interface layer over your own data.",
-    project: "Fine-tune and evaluate an open LLM on a domain task.",
+    why: "Retrieval quality is the ceiling on every RAG feature, and production retrieval is hybrid: keyword search is still half of it.",
+    project: "A search service over a real corpus with a judged query set, showing nDCG before and after tuning analysers, boosts and a reranker.",
     book: {
-      title: "Build a Large Language Model (From Scratch)",
-      author: "Sebastian Raschka \u00b7 Manning \u00b7 2024",
-      publisher: "Manning (2024)",
-      why: "Builds a GPT-style LLM from scratch in Python/PyTorch \u2014 pretraining, instruction fine-tuning, and RLHF. Raschka is a research scientist at Lightning AI. The most technically rigorous LLM book for engineers who want to understand the full stack, not just use the API.",
+      title: "Relevant Search",
+      author: "Doug Turnbull & John Berryman · 2016",
+      publisher: "Manning",
+      why: "The best book on relevance as an engineering discipline: signals, boosts, judging results, and the loop of measure → tune → measure. Durable despite its age.",
     },
+
+    market: "Hybrid search plus reranking is the production standard for retrieval; postings expect chunking, hybrid retrieval and retrieval evaluation together.",
     status: "locked",
   },
   {
-    num: 38,
+    num: 42,
+    slug: "context-and-prompt-engineering",
+    title: "Context & Prompt Engineering",
+    phase: "llm",
+    what: "Model APIs and sampling parameters, message roles and system prompts, structured output and JSON schemas, reasoning patterns (chain-of-thought, ReAct), context assembly and token budgeting, memory strategies, prompt templates and versioning, injection defences, and evaluating prompts like code.",
+    topics: [
+      "How a request is assembled: roles, system prompt, tools, budget",
+      "Sampling: temperature, top-p, stop sequences, determinism",
+      "Structured output: schemas, function signatures, parsing failures",
+      "Reasoning patterns: decomposition, chain-of-thought, ReAct",
+      "Context assembly: what to include, what to summarise, what to drop",
+      "Memory: conversation state, summarisation, retrieval-as-memory",
+      "Prompt versioning, templates and regression tests",
+      "Injection and prompt-extraction defences",
+    ],
+    why: "What used to be called prompt engineering is now context engineering: designing the entire payload the model sees on every call — instructions, retrieved documents, tools, history and the token budget.",
+    project: "A prompt system with versioned templates, schema-constrained outputs, an explicit token budget and a regression suite that fails when a prompt change breaks behaviour.",
+    book: {
+      title: "Prompt Engineering for LLMs",
+      author: "John Berryman & Albert Ziegler · 2024",
+      publisher: "O'Reilly",
+      why: "Treats prompting as software design by two GitHub Copilot engineers: how the model reads a document, how to assemble context, and how to structure completions an application can parse.",
+    },
+
+    market: "Context engineering is named the core 2026 AI-engineering skill: the design of everything the model sees per call, not clever wording.",
+    status: "locked",
+  },
+  {
+    num: 43,
     slug: "rag-and-vector-databases",
     title: "RAG & Vector Databases",
-    phase: "spec",
+    phase: "llm",
     what: "embedding models (sentence-transformers, OpenAI embeddings), vector similarity search (cosine, dot product, L2), chunking strategies, vector databases (Pinecone, Weaviate, Chroma, pgvector), RAG pipeline architecture (retrieve \u2192 augment \u2192 generate), reranking, hybrid search, and evaluating RAG quality (RAGAS framework).",
     topics: [
       "Embedding models (sentence-transformers, OpenAI embeddings)",
@@ -1086,7 +1230,120 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 39,
+    num: 44,
+    slug: "ai-agents-and-tool-use",
+    title: "AI Agents & Tool Use",
+    phase: "llm",
+    what: "The agent loop (perceive, plan, act, observe), tool and function calling with schemas, the Model Context Protocol, planning and task decomposition, memory types, multi-agent handoffs, step budgets and error recovery, human approval for irreversible actions, and evaluating agent trajectories.",
+    topics: [
+      "The agent loop and where it differs from a single model call",
+      "Tool design: schemas, descriptions, failure messages",
+      "Model Context Protocol and tool ecosystems",
+      "Planning, decomposition and re-planning",
+      "Memory: episodic, semantic, procedural",
+      "Multi-agent handoffs and orchestration frameworks",
+      "Step budgets, retries, dead ends and error recovery",
+      "Human-in-the-loop approval and permissions",
+      "Evaluating trajectories, not just final answers",
+    ],
+    why: "Agents appear in half of AI-engineer postings, and the decisive interview question is not how to build one but when not to.",
+    project: "A tool-calling agent with three real tools, a step budget, approval gates for irreversible actions and a trajectory evaluator that scores its runs.",
+    book: {
+      title: "Building Applications with AI Agents",
+      author: "Michael Albada · 2025",
+      publisher: "O'Reilly",
+      why: "Agent architecture end to end — tools, planning, memory, multi-agent coordination, evaluation and security — with patterns instead of one framework's API surface.",
+    },
+
+    market: "Agents/agentic appears in 50% of AI-engineer postings; agents, evals and fine-tuning carry 25–45% pay premiums (390-posting analysis, July 2026).",
+    status: "locked",
+  },
+  {
+    num: 45,
+    slug: "llms-and-fine-tuning-lora-rlhf",
+    title: "LLMs & Fine-Tuning (LoRA / RLHF)",
+    phase: "llm",
+    what: "LLM pretraining concepts (next-token prediction, tokenization, scaling laws), instruction fine-tuning, LoRA/QLoRA (low-rank adaptation for efficient fine-tuning), RLHF pipeline (reward model, PPO), PEFT library, quantization (4-bit, 8-bit), Axolotl/LLaMA-Factory for fine-tuning, and evaluating fine-tuned models.",
+    topics: [
+      "LLM pretraining concepts (next-token prediction, tokenization, scaling laws)",
+      "Instruction fine-tuning",
+      "LoRA/QLoRA (low-rank adaptation for efficient fine-tuning)",
+      "RLHF pipeline (reward model, PPO)",
+      "PEFT library",
+      "Quantization (4-bit, 8-bit)",
+      "Axolotl/LLaMA-Factory for fine-tuning",
+      "Evaluating fine-tuned models",
+    ],
+    why: "LLMs are a new interface layer over your own data.",
+    project: "Fine-tune and evaluate an open LLM on a domain task.",
+    book: {
+      title: "Build a Large Language Model (From Scratch)",
+      author: "Sebastian Raschka \u00b7 Manning \u00b7 2024",
+      publisher: "Manning (2024)",
+      why: "Builds a GPT-style LLM from scratch in Python/PyTorch \u2014 pretraining, instruction fine-tuning, and RLHF. Raschka is a research scientist at Lightning AI. The most technically rigorous LLM book for engineers who want to understand the full stack, not just use the API.",
+    },
+    status: "locked",
+  },
+  {
+    num: 46,
+    slug: "llm-evaluation-and-guardrails",
+    title: "LLM Evaluation, Safety & Guardrails",
+    phase: "llm",
+    what: "Building golden datasets from real failures, LLM-as-judge and its biases, pairwise and rubric evaluation, regression suites in CI, tracing and transcript review, hallucination and faithfulness metrics, prompt injection and jailbreaks, PII handling, output filtering, and human-in-the-loop policy.",
+    topics: [
+      "Turning real failures into an evaluation set",
+      "LLM-as-judge: rubrics, biases, agreement, when it lies",
+      "Pairwise comparison and inter-rater reliability",
+      "Faithfulness, relevance and hallucination metrics",
+      "Evals in CI: gates, flake control, cost of running them",
+      "Tracing: prompts, tool calls, tokens, latency per step",
+      "Prompt injection, jailbreaks and data exfiltration through tools",
+      "PII, redaction and retention policy",
+      "Guardrails, fallbacks and human approval",
+    ],
+    why: "Evaluation is the skill that separates a demo from a product: outputs are graded, not tested, so without an eval harness you are shipping on vibes.",
+    project: "An evaluation harness with 20–50 real failure cases wired into CI, plus a documented injection attempt that your guardrails stop.",
+    book: {
+      title: "Two books to choose together",
+      author: "not decided",
+      publisher: "—",
+      why: "This level needs a book on evaluation (judging open-ended output honestly) and one on LLM security. Send what you have and we pick the pair for this level.",
+    },
+
+    market: "Evaluation appears in 56% of AI-engineer postings and is repeatedly named the most underrated skill; security of retrieval and tools is the senior differentiator.",
+    status: "locked",
+  },
+  {
+    num: 47,
+    slug: "llm-inference-and-serving",
+    title: "LLM Inference & Serving",
+    phase: "llm",
+    what: "Prefill and decode, the KV cache, continuous and dynamic batching, paged attention, quantization (int8/int4, GPTQ/AWQ), speculative decoding, serving engines (vLLM, TGI, Triton), TTFT versus tokens per second, model routing and cascades, caching, and GPU cost arithmetic.",
+    topics: [
+      "The inference pipeline: prefill, decode, KV cache",
+      "Batching: static, dynamic, continuous; throughput vs latency",
+      "Memory math: weights, KV cache, context length, concurrency",
+      "Quantization: what it buys, what it costs in quality",
+      "Serving engines and their trade-offs",
+      "Latency budgets: TTFT, inter-token latency, p95",
+      "Routing and cascades: small model first, big model when needed",
+      "Caching: prompt caching, semantic caching, result caching",
+      "Cost per 1k requests and how to defend it",
+    ],
+    why: "A model in production is a cost and latency problem. Engineers who cannot halve the price of a slow call do not get to ship the feature.",
+    project: "A serving benchmark: one model, two engines and two quantizations, with measured TTFT, throughput, p95 latency and cost per 1,000 requests.",
+    book: {
+      title: "LLM Engineer's Handbook",
+      author: "Paul Iusztin & Maxime Labonne · 2024",
+      publisher: "Packt",
+      why: "One system built end to end — data pipeline, fine-tuning, retrieval, inference serving and monitoring — which is the only way the serving trade-offs make sense.",
+    },
+
+    market: "Cost and latency are the top production failure modes named in 2026 hiring research: postings ask for caching, batching and smaller-model routing by name.",
+    status: "locked",
+  },
+  {
+    num: 48,
     slug: "distributed-training",
     title: "Distributed Training",
     phase: "spec",
@@ -1112,7 +1369,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 40,
+    num: 49,
     slug: "distributed-systems-advanced",
     title: "Distributed Systems (Advanced)",
     phase: "spec",
@@ -1138,7 +1395,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 41,
+    num: 50,
     slug: "streaming-systems-flink-spark-streaming",
     title: "Streaming Systems (Flink / Spark Streaming)",
     phase: "spec",
@@ -1165,7 +1422,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 42,
+    num: 51,
     slug: "data-lakehouse-iceberg-delta-lake",
     title: "Data Lakehouse (Iceberg / Delta Lake)",
     phase: "spec",
@@ -1191,7 +1448,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 43,
+    num: 52,
     slug: "observability-and-monitoring",
     title: "Observability & Monitoring",
     phase: "spec",
@@ -1218,7 +1475,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 44,
+    num: 53,
     slug: "kubernetes-advanced-helm",
     title: "Kubernetes Advanced / Helm",
     phase: "spec",
@@ -1248,6 +1505,63 @@ const LEVEL_SEEDS: LevelSeed[] = [
     },
     status: "locked",
   },
+  {
+    num: 54,
+    slug: "full-stack-ui-for-ai",
+    title: "Full-Stack UI for AI Products",
+    phase: "spec",
+    what: "Component thinking and React fundamentals, server vs client rendering, streaming responses into the UI, optimistic updates and retries, auth and sessions, state management, accessibility, file uploads, citations and provenance display, and designing UI that survives slow or failing models.",
+    topics: [
+      "React fundamentals: components, state, effects, hooks discipline",
+      "Rendering models: server, client, streaming, suspense",
+      "Streaming model output into a page without layout thrash",
+      "Errors, retries, cancellations and partial results",
+      "Auth, sessions and per-user data boundaries",
+      "Accessibility and keyboard-first interaction",
+      "Showing citations, confidence and provenance honestly",
+      "State management: local, server cache, URL",
+      "Performance budgets and measuring real-user latency",
+    ],
+    why: "An AI feature is a product surface. Someone has to render streaming tokens, citations, retries and refusals without making the product feel broken.",
+    project: "A working AI product UI with streaming answers, citations, retry and error states, keyboard accessibility and a measurable p95 render path.",
+    book: {
+      title: "To be chosen from the books you send",
+      author: "not decided",
+      publisher: "—",
+      why: "This level is about shipping the surface of an AI product; a modern React/Next book plus the framework's own documentation will define it.",
+    },
+
+    status: "locked",
+  },
+  {
+    num: 55,
+    slug: "ai-product-and-business",
+    title: "AI Product & Business",
+    phase: "spec",
+    what: "Finding a problem worth solving, user research and the Mom Test, unit economics of inference, pricing models for AI features, product metrics and quality SLOs, build vs buy, data licensing and compliance, go-to-market for developer tools, and writing the spec a team can execute.",
+    topics: [
+      "Problem selection: pain, frequency, willingness to pay",
+      "Talking to users without leading them",
+      "Unit economics: cost per request, gross margin, scaling the bill",
+      "Pricing: seats, usage, outcome-based, and their risks",
+      "Product metrics that match the model's failure modes",
+      "Quality SLOs: what 'good enough' means, measured",
+      "Build vs buy: models, vector stores, orchestration",
+      "Licensing, privacy and compliance for data and models",
+      "Launch, distribution and iterating on real traffic",
+    ],
+    why: "The trail starts with an idea and ends with a business. An engineer who cannot reason about cost per request, licence of a dataset or why anyone would pay ships a demo, not a product.",
+    project: "A product brief with unit economics measured on your own system: cost per request, pricing model, eval-backed quality bar and a launch plan.",
+    book: {
+      title: "Two books to choose together",
+      author: "not decided",
+      publisher: "—",
+      why: "One book on product discovery and one on the economics of AI products. Send candidates and we pick the pair for this level.",
+    },
+
+    status: "locked",
+  },
+
 ];
 
 /**

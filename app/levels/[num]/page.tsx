@@ -141,6 +141,12 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
             and where it sits in the product you are building — then the ground it stands on, then the deep
             dive.
           </p>
+          {level.market ? (
+            <p className="mt-3 border-l-2 border-gold/60 bg-gold/5 py-2 pl-3 text-[13px] leading-relaxed text-muted">
+              <span className="font-pixel text-[10px] tracking-wider text-gold">WHY IT IS ON THE TRAIL NOW · </span>
+              {level.market}
+            </p>
+          ) : null}
         </div>
       </section>
 

@@ -26,6 +26,7 @@ function regions(): TrailRegion[] {
       book: `${l.book.title} — ${l.book.author}`,
       why: l.why,
       introTitle: l.intro.title,
+      market: l.market,
       lessons: l.lessons,
     })),
   }));
@@ -58,13 +59,14 @@ export default function TrailPage() {
               THE FULL-STACK AI ENGINEER TRAIL
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
-              Forty-four levels. One journey.{" "}
+              Fifty-five levels. Six regions. One journey.{" "}
               <span className="text-good">Level 01 — Python — is already open.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
-              Each skill is a level on this map, and each level is built in three chapters: what the thing
-              is and why it exists, the ground it stands on, then the deep dive. No videos, no time
-              estimates — a level ends when you can build its artefact.
+              Each skill is a level, and each level is built in three chapters: what the thing is and why
+              it exists, the ground it stands on, then the deep dive. The list was re-checked against what
+              AI-engineer roles actually ask for in 2026, which is why LLM engineering became its own
+              region. No videos, no time estimates — a level ends when you can build its artefact.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <Link

@@ -6,8 +6,13 @@ pixel-art **trail of 44 levels**; each level is one skill, and each level is
 taught to textbook depth (not a summary), verified against the books it is built
 from, and experienced through a hands-on code laboratory.
 
-**Level 01 — Python Live — is finished and live.** The other 43 levels are
+**Level 01 — Python Live — is finished and live.** The other 54 levels are
 planned on the map and get built one at a time, when their books arrive.
+
+The trail grew to **55 levels across 6 regions** in round 55, after checking the
+list against what AI-engineer roles actually ask for in 2026 (sources below).
+LLM engineering became its own region, and levels were renumbered into teaching
+order — `SELECT` is no longer the first thing you meet in SQL; a database is.
 
 The name changed in round 54: the site is no longer "Python Live" (that is now
 the name of level 01 only). `ASCENT` is the platform; the Python course keeps its
@@ -17,13 +22,13 @@ identity inside level 01.
 
 | Route | What it is |
 | --- | --- |
-| `/` | The trail map: 5 skyline bands, 44 nodes on a dotted path, a walking dino on the live node, and a spotlight panel for the node you point at |
-| `/levels` | The same 44 levels as a plain list, grouped by region |
+| `/` | The trail map: 6 painted pixel-art regions, 55 nodes on a dotted path, a walking dino on the live node, and a spotlight panel for the node you point at |
+| `/levels` | The same 55 levels as a plain list, grouped by region |
 | `/levels/[num]` | One page per level: Chapter 0 orientation → Chapter 1 the ground → Chapter 2 the deep dive → the artefact that proves it is finished → the book, and what still has to happen before it opens |
 | `/python` | Level 01 itself — the 48-lesson Python course described below |
 
-The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 5
-`PHASES` and 44 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
+The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 6
+`PHASES` and 55 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
 `project`, `book`, `status`, optional `href`/`lessons`). Regions and order come
 from the user's 44-skill roadmap; the "What you learn" paragraph is carried over
 verbatim so it doubles as a per-level checklist; `why` and `project` are written
@@ -42,12 +47,38 @@ page renders exactly that order:
 | **1 · The ground** | The prerequisites and neighbours the roadmap skips: databases and schema design before `SELECT`, memory and cost before data structures, metrics before models | authored in [`lib/world-arc.ts`](lib/world-arc.ts) |
 | **2 · The deep dive** | The roadmap's topics — expanded, ordered, and surrounded by everything else the books cover | roadmap text, per level |
 
-So level 02 opens with *"What SQL is, and what a database is before it is a
-query"*, then *what a database / DBMS / relational model are, schema design,
+So level 03 (SQL) opens with *"What SQL is, and what a database is before it is
+a query"*, then *what a database / DBMS / relational model are, schema design,
 normalisation, how a table is stored, transactions* — and only then
-`SELECT … EXPLAIN`. Level 01 got the same treatment: its missing
-"libraries used for data analysis" ground (NumPy/pandas) is declared on the level
-page, not quietly ignored.
+`SELECT … EXPLAIN`. Level 01's missing "libraries used for data analysis" ground
+became **level 02, Python for Data Analysis**, so the gap is not quietly ignored:
+it is the next thing to build.
+
+### Why the list is 55 levels (2026 market review)
+
+The original 44-skill roadmap was checked against current hiring data. What the
+postings actually ask for, and what changed here:
+
+| Evidence | Consequence on the trail |
+| --- | --- |
+| LLMs 63%, Python 59%, **evals 56%**, **agents 50%**, PyTorch 33%, RAG 26%, fine-tuning 26% of AI-engineer postings (390-posting analysis, July 2026) | evaluation, agents, retrieval and inference became first-class levels, not footnotes |
+| LinkedIn Jobs on the Rise 2026 ranks AI engineer first; most common skills LangChain, RAG, PyTorch | RAG and agent work sit in a dedicated **LLM engineering** region |
+| "Prompt engineering" has grown into **context engineering** — the whole payload per call | level 42 is Context & Prompt Engineering, and it teaches budgets, memory and structured output |
+| MCP (Model Context Protocol) named as the standard way to connect agents to tools | taught inside level 44 |
+| Cost and latency named the top production failure modes; caching, batching, model routing asked by name | level 47, LLM Inference & Serving |
+| Reviewing an agent-written PR is now its own interview round | level 20, Working with Coding Agents |
+| The roadmap had no software-architecture or API-design skill, and both are everyday work | levels 10 and 13 |
+
+Sources: [AI Engineer Roadmap 2026 — 390 job postings](https://dev.to/ali_82f3409ed625e8ba8515b/ai-engineer-roadmap-2026-what-390-job-postings-actually-require-3jdo),
+[AI Engineer Roadmap and Skills for 2026](https://unicoconnect.com/blogs/ai-engineer-skills-2026),
+[AI Engineer Skills to Look for When Hiring](https://unicoconnect.com/blogs/ai-engineer-skills-when-hiring),
+[LLM Engineer Job Reqs in 2026](https://joshpros.com/insights/llm-engineer-skills-2026-real-job-requirements).
+Book research for the new levels:
+[Best LLM and AI Engineering Books 2027](https://wetheflywheel.com/en/ai/education/books/llm-engineering-books/).
+
+Renumbering note: the trail is numbered in teaching order, so numbers moved
+(SQL is now level 03, the ML block 31–40, LLM engineering 41–47, scale & ship
+48–55). Level 01 is unchanged and still lives at `/python`.
 
 **How a level gets built** (and why most are still locked): a level needs its
 book(s) first. Every page is read start to finish, the corpus is indexed, the

@@ -16,6 +16,7 @@ export interface TrailNode {
   book: string;
   why: string;
   introTitle: string;
+  market?: string;
   lessons?: number;
 }
 
@@ -73,85 +74,14 @@ function trailPoints(nodes: Pt[]): Pt[] {
   return out;
 }
 
-/** Low-opacity pixel silhouettes along the foot of each band (one per region). */
-function Scenery({ kind, accent }: { kind: string; accent: string }) {
-  const common = {
-    className: "absolute inset-x-0 bottom-0 h-[46%] w-full",
-    viewBox: "0 0 400 120",
-    preserveAspectRatio: "none",
-    fill: accent,
-    opacity: 0.16,
-    "aria-hidden": true,
-  } as const;
-
-  if (kind === "forest") {
-    return (
-      <svg {...common} style={{ shapeRendering: "crispEdges" }}>
-        {Array.from({ length: 26 }, (_, i) => {
-          const x = i * 16;
-          const h = 34 + ((i * 13) % 30);
-          return <polygon key={i} points={`${x},120 ${x + 8},${120 - h} ${x + 16},120`} />;
-        })}
-      </svg>
-    );
-  }
-  if (kind === "city") {
-    return (
-      <svg {...common} style={{ shapeRendering: "crispEdges" }}>
-        {Array.from({ length: 22 }, (_, i) => {
-          const w = 10 + ((i * 7) % 8);
-          const h = 24 + ((i * 29) % 62);
-          return <rect key={i} x={i * 18} y={120 - h} width={w} height={h} />;
-        })}
-      </svg>
-    );
-  }
-  if (kind === "labs") {
-    return (
-      <svg {...common} style={{ shapeRendering: "crispEdges" }}>
-        {Array.from({ length: 14 }, (_, i) => {
-          const x = i * 30;
-          const h = 26 + ((i * 17) % 40);
-          return (
-            <g key={i}>
-              <rect x={x} y={120 - h} width={16} height={h} />
-              <rect x={x + 5} y={120 - h - 14} width={4} height={14} />
-            </g>
-          );
-        })}
-      </svg>
-    );
-  }
-  if (kind === "peaks") {
-    return (
-      <svg {...common} style={{ shapeRendering: "crispEdges" }}>
-        {Array.from({ length: 9 }, (_, i) => {
-          const x = i * 46;
-          const h = 52 + ((i * 23) % 46);
-          return <polygon key={i} points={`${x},120 ${x + 26},${120 - h} ${x + 52},120`} />;
-        })}
-      </svg>
-    );
-  }
-  // hills
-  return (
-    <svg {...common} style={{ shapeRendering: "crispEdges" }}>
-      <polygon points="0,120 40,74 80,120" />
-      <polygon points="60,120 120,52 180,120" />
-      <polygon points="150,120 210,80 270,120" />
-      <polygon points="240,120 300,60 360,120" />
-      <polygon points="330,120 380,92 400,120" />
-      <rect x="0" y="112" width="400" height="8" />
-    </svg>
-  );
-}
-
-const SCENERY: Record<string, string> = {
-  foundation: "hills",
-  swe: "forest",
-  de: "city",
-  ml: "labs",
-  spec: "peaks",
+/** Painted pixel-art backdrop per region (generated for the trail, then WebP-compressed). */
+const BAND_ART: Record<string, string> = {
+  foundation: "/assets/bands/foundation.webp",
+  swe: "/assets/bands/swe.webp",
+  de: "/assets/bands/de.webp",
+  ml: "/assets/bands/ml.webp",
+  llm: "/assets/bands/llm.webp",
+  spec: "/assets/bands/spec.webp",
 };
 
 function Node({
@@ -256,7 +186,7 @@ export default function TrailMap({ regions }: { regions: TrailRegion[] }) {
   return (
     <div className="flex flex-col gap-5 xl:flex-row xl:items-start">
       <div className="min-w-0 flex-1 space-y-4">
-        {regions.map((region) => {
+        {regions.map((region, regionIndex) => {
           const points = nodePoints(region.nodes.length);
           const dots = trailPoints(points);
           const height = 190 + region.nodes.length * 62;
@@ -270,7 +200,22 @@ export default function TrailMap({ regions }: { regions: TrailRegion[] }) {
                 background: `linear-gradient(to bottom, color-mix(in srgb, ${region.accent} 7%, var(--color-surface)) 0%, var(--color-surface) 62%)`,
               }}
             >
-              <Scenery kind={SCENERY[region.id] ?? "hills"} accent={region.accent} />
+              <img
+                src={BAND_ART[region.id] ?? BAND_ART.foundation}
+                alt=""
+                aria-hidden
+                loading={regionIndex === 0 ? "eager" : "lazy"}
+                decoding="async"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[64%] w-full object-cover object-bottom opacity-70"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, color-mix(in srgb, var(--color-surface) 94%, transparent) 0%, color-mix(in srgb, var(--color-surface) 78%, transparent) 34%, color-mix(in srgb, var(--color-surface) 34%, transparent) 66%, color-mix(in srgb, var(--color-surface) 58%, transparent) 100%)",
+                }}
+              />
 
               {/* signpost */}
               <div className="absolute left-3 top-3 z-10 max-w-[62%]">
@@ -372,6 +317,13 @@ export default function TrailMap({ regions }: { regions: TrailRegion[] }) {
                 <p className="font-pixel text-[9px] tracking-wider text-accent">CHAPTER 0 · ORIENTATION</p>
                 <p className="mt-1 text-[12.5px] font-display font-bold leading-snug">{focused.introTitle}</p>
               </div>
+
+              {focused.market ? (
+                <p className="mt-2 border-l-2 border-gold/60 pl-2 text-[11px] leading-snug text-muted">
+                  <span className="font-pixel text-[9px] tracking-wider text-gold">WHY NOW · </span>
+                  {focused.market}
+                </p>
+              ) : null}
 
               <p className="mt-3 flex items-start gap-1.5 text-[11.5px] text-muted">
                 <BookOpen size={12} aria-hidden className="mt-0.5 shrink-0" />
