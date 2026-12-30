@@ -5100,10 +5100,10 @@
   "L14": {
    "title": "Permissions: mode bits, chmod, umask, special bits",
    "unit": "3 · The machine",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L14-permissions-mode-bits-chmod-umask.md",
+   "status": "References verified",
+   "citations_verified": 30,
    "sections": [
     {
      "book": "HLW",

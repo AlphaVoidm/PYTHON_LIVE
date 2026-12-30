@@ -24,4 +24,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L11: () => import("@/docs/level-03-linux/lessons/L11-text-processing-sort-cut-join-compare.md"),
   L12: () => import("@/docs/level-03-linux/lessons/L12-editing-on-the-fly-sed-awk-formatting.md"),
   L13: () => import("@/docs/level-03-linux/lessons/L13-finding-files-locate-find-xargs.md"),
+  L14: () => import("@/docs/level-03-linux/lessons/L14-permissions-mode-bits-chmod-umask.md"),
 };

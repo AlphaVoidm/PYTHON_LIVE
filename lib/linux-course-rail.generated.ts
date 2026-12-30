@@ -48,7 +48,7 @@ export const LINUX_RAIL: RailUnit[] = [
     title: "3 · The machine",
     short: "The machine",
     lessons: [
-      { id: "L14", title: "Permissions: mode bits, chmod, umask, special bits", written: false, optional: false },
+      { id: "L14", title: "Permissions: mode bits, chmod, umask, special bits", written: true, optional: false },
       { id: "L15", title: "Users, groups and becoming root", written: false, optional: false },
       { id: "L16", title: "Processes: what runs, what ps shows, and signals", written: false, optional: false },
       { id: "L17", title: "Resource use: CPU time, load, memory, I/O, priorities", written: false, optional: false },

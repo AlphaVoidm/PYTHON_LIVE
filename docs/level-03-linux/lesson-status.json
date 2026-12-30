@@ -411,5 +411,36 @@
    "The book's -newer/backup and -mtime examples are reproduced on the playground; a real incremental backup belongs to L34 and is only referenced.",
    "find -regex (whole-path matching) stays cross-referenced to L10 rather than re-demonstrated here."
   ]
+ },
+ "L14": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 82-90 (PDF 114-122), chapter 9 to the start of special permissions",
+   "HLW PDF pp. 51-54 (2.17-2.17.1 file modes and permissions)"
+  ],
+  "figures": [
+   "Figure 9-1 (GNOME permissions dialog, p. 89) and HLW Figure 2-1 (pieces of a file mode, PDF p. 51) are diagrams; the mode string is redrawn as an annotated block and every other table (9-1 to 9-6, HLW 2-4) is exercised with real chmod runs."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 30,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "setgid (2000) and the sticky bit (1000) are explained in TLC pp. 90-91, which the inventory assigns to L15; here only setuid is cited and the /tmp 1777 mode is shown as a machine fact with a forward pointer.",
+   "chown/chgrp/passwd/su/sudo are listed and the chown failure is demonstrated, but their mechanics belong to L15 (TLC pp. 91-93).",
+   "The GUI permissions dialogs (Figure 9-1) and the octal/hex primer (pp. 85-86) are read but not reproduced: there is no desktop here and the number systems are already covered by printf in L12.",
+   "ACLs, SELinux/AppArmor labels and mount options (nosuid/noexec) are named in Limits and deferred; none is in the assigned pages.",
+   "The setuid demonstration uses a copy of /bin/true owned by the invoking user, so it shows the mode string only: becoming root to demonstrate a real privilege escalation is out of scope for a lesson that runs as an unprivileged user."
+  ]
  }
 }

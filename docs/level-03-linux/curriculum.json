@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 13,
+  "written": 14,
   "units": 6
  },
  "units": [
@@ -884,7 +884,7 @@
   {
    "id": "L14",
    "slug": "permissions-mode-bits-chmod-umask-special-bits",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L14-permissions-mode-bits-chmod-umask.md",
    "title": "Permissions: mode bits, chmod, umask, special bits",
    "unit": "3 · The machine",
    "optional": false,
@@ -918,7 +918,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L15",
