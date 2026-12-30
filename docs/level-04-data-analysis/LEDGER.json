@@ -2649,10 +2649,10 @@
   "L11": {
    "title": "Data types: numpy dtypes, nullable types, Arrow, strings",
    "unit": "4 · Types",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L11-data-types-numpy-dtypes-nullable-types-arrow-strings.md",
+   "status": "References verified",
+   "citations_verified": 16,
    "sections": [
     {
      "book": "PCB",
@@ -2731,10 +2731,10 @@
   "L12": {
    "title": "Missing data: NaN, NA, NaT and what to do about them",
    "unit": "4 · Types",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L12-missing-data-nan-na-nat-and-what-to-do-about-them.md",
+   "status": "References verified",
+   "citations_verified": 15,
    "sections": [
     {
      "book": "PCB",

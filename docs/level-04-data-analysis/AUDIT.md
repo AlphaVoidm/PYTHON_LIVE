@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 10
-- Citations verified across written lessons: 212
+- Lessons written: 12
+- Citations verified across written lessons: 243
 
 ## Coverage by lesson
 
@@ -39,8 +39,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L08 | Series and DataFrame: the three objects | yes | References verified | 24 | 28 | 9 |
 | L09 | Selection and assignment: loc, iloc, masks and filter | yes | References verified | 21 | 54 | 28 |
 | L10 | Summarising a column: describe, counts, correlation | yes | References verified | 19 | 15 | 0 |
-| L11 | Data types: numpy dtypes, nullable types, Arrow, strings | no | planned | 0 | 3 | 18 |
-| L12 | Missing data: NaN, NA, NaT and what to do about them | no | planned | 0 | 10 | 3 |
+| L11 | Data types: numpy dtypes, nullable types, Arrow, strings | yes | References verified | 16 | 3 | 18 |
+| L12 | Missing data: NaN, NA, NaT and what to do about them | yes | References verified | 15 | 10 | 3 |
 | L13 | Categorical data | no | planned | 0 | 19 | 4 |
 | L14 | Time types: Timestamp, Timedelta, DateOffset | no | planned | 0 | 5 | 8 |
 | L15 | Text and CSV: reading it without lying to yourself | no | planned | 0 | 29 | 12 |

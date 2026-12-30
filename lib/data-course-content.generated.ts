@@ -21,4 +21,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L08: () => import("@/docs/level-04-data-analysis/lessons/L08-series-and-dataframe-the-three-objects.md"),
   L09: () => import("@/docs/level-04-data-analysis/lessons/L09-selection-and-assignment-loc-iloc-masks-and-filter.md"),
   L10: () => import("@/docs/level-04-data-analysis/lessons/L10-summarising-a-column-describe-counts-correlation.md"),
+  L11: () => import("@/docs/level-04-data-analysis/lessons/L11-data-types-numpy-dtypes-nullable-types-arrow-strings.md"),
+  L12: () => import("@/docs/level-04-data-analysis/lessons/L12-missing-data-nan-na-nat-and-what-to-do-about-them.md"),
 };

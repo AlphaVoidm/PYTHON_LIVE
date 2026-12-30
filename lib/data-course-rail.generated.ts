@@ -51,8 +51,8 @@ export const DATA_RAIL: RailUnit[] = [
     title: "4 · Types",
     short: "Types",
     lessons: [
-      { id: "L11", title: "Data types: numpy dtypes, nullable types, Arrow, strings", written: false, optional: false },
-      { id: "L12", title: "Missing data: NaN, NA, NaT and what to do about them", written: false, optional: false },
+      { id: "L11", title: "Data types: numpy dtypes, nullable types, Arrow, strings", written: true, optional: false },
+      { id: "L12", title: "Missing data: NaN, NA, NaT and what to do about them", written: true, optional: false },
       { id: "L13", title: "Categorical data", written: false, optional: false },
       { id: "L14", title: "Time types: Timestamp, Timedelta, DateOffset", written: false, optional: false },
     ],

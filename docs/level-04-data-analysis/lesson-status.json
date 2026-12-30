@@ -359,5 +359,74 @@
       "Spearman and Kendall are named and explained but only Pearson is run in a transcript.",
       "No plots: the histogram-by-cut output is text. Figures 5-x plotting belongs to lesson 26."
     ]
+  },
+  "L11": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 224-227: section 7.3 Extension Data Types, the legacy float64/NaN behaviour, Int64Dtype and the pd.NA sentinel, StringDtype and its memory claim, the Categorical pointer, and Table 7-3 of extension types",
+      "PCB printed pp. 46-47, 52, 54, 73, 332: the cookbook's Data Types chapter (its extension-types-first policy, pd.NA as NULL, the string accessor, the integral-to-float conversion trade-off, the fillna(0).astype(int) workaround) and the pandas 3.0 default-string-dtype history in chapter 10."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 7-3 is reproduced as a markdown table and Table 7-4 is referenced only."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for float64 upcasting with None, Int64/Float64/boolean/string construction, pd.NA identity and isna, nullable arithmetic and comparisons, bool(pd.NA), to_numeric coerce versus astype, convert_dtypes, str accessor dtypes, and category memory usage were run in the sandbox.",
+      "Measured on tips.csv: dtype listing (str for text columns), day memory 2878 bytes as str versus 422 as category, and str.len() returning Int64."
+    ],
+    "omissions": [
+      "Discovered that the PCB page-label offset is 18, not 19, and re-verified every PCB quote against get_label() before citing; the lesson cites the corrected pages.",
+      "PyArrow-specific behaviour beyond the string dtype (decimal, list, temporal Arrow types, PCB pp. 67-70) is not exercised here and is deferred to lesson 30's Arrow discussion.",
+      "The pandas.api.types helpers are named but only partly demonstrated; is_string_dtype is described rather than run.",
+      "Datetime dtypes are mentioned only as a pointer; lesson 19 owns them.",
+      "Memory numbers are from one small dataset and are not extrapolated as benchmarks."
+    ]
+  },
+  "L12": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 204-211: the sentinel value and NA terminology, isna/notna, Table 7-1, dropna with how and axis and thresh, fillna with scalars dicts and interpolation, Table 7-2, mean/median imputation, and the duplicated/drop_duplicates material",
+      "PCB printed pp. 54-56 (missing value handling in the Data Types chapter) and p. 320 (the sensor-collected-events recipe) were checked for the pd.NA/three-valued-logic framing that the cookbook adds to the book's NaN-only treatment."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Tables 7-1 and 7-2 are reproduced as markdown tables."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 15,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for the four sentinels and pd.isna, NaN equality, isna/notna counts, dropna variants (default, how=all, axis=columns, thresh), fillna with scalar/dict/Series, ffill/bfill with limit, mean/median imputation versus interpolation, Int64 and boolean nullable behaviour, NA propagation in comparisons, NaT arithmetic, and duplicated/drop_duplicates were run in the sandbox."
+    ],
+    "omissions": [
+      "The book's fillna(method=...) spelling is removed in pandas 3; the lesson shows the TypeError and the ffill/bfill replacements.",
+      "The cookbook's sensor recipe (PCB p. 320) is referenced for the three-valued-logic framing but its dataset is not used here; lesson 13 exercises the same logic on the book's data.",
+      "Interpolation methods beyond linear (polynomial, spline, time) are named only in passing.",
+      "No imputation is evaluated for bias with a model; that discussion points forward to lessons 29 and 35.",
+      "The datetime unit prints as datetime64[us] rather than the book's [ns]; the lesson flags it and leaves the explanation to lesson 19."
+    ]
   }
 }

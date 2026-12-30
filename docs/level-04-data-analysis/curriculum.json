@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 10,
+  "written": 12,
   "units": 12
  },
  "units": [
@@ -604,7 +604,7 @@
   {
    "id": "L11",
    "slug": "data-types-numpy-dtypes-nullable-types-arrow-strings",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L11-data-types-numpy-dtypes-nullable-types-arrow-strings.md",
    "title": "Data types: numpy dtypes, nullable types, Arrow, strings",
    "unit": "4 · Types",
    "optional": false,
@@ -663,12 +663,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L12",
    "slug": "missing-data-nan-na-nat-and-what-to-do-about-them",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L12-missing-data-nan-na-nat-and-what-to-do-about-them.md",
    "title": "Missing data: NaN, NA, NaT and what to do about them",
    "unit": "4 · Types",
    "optional": false,
@@ -697,7 +697,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L13",
