@@ -837,8 +837,8 @@
    "id": "L26",
    "unit": "5 · Collaboration",
    "title": "Maintaining projects and managing contributions",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 92,
    "sources": {
     "PG": [
      "Distributed Git",

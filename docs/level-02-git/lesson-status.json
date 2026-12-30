@@ -790,5 +790,41 @@
    "LG pp. 533ff are the appendix that rebuilds the practice repository; only the one sentence explaining its purpose is used.",
    "Protected branches, required reviews and CI checks are mentioned as settings and deferred to L26 and L36."
   ]
+ },
+ "L26": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 150-164 (PDF 156-170)",
+   "LG PDF pp. 512-524"
+  ],
+  "figures": [
+   "PG Figures 72-73 (history with several topic branches, after a topic branch merge) reproduced as the contrib-branch review plus cherry-pick sequence",
+   "PG Figures 74-76 (two-phase master/develop, before and after a release) are described through the two-phase cycle rather than re-rendered",
+   "PG Figures 77-78 (Git's next/seen integration branches) are described from the four-branch topology",
+   "PG Figures 79-80 (before and after a cherry-pick) reproduced as a cherry-pick with a new commit id",
+   "LG Figures 12-5 to 12-8 (after the hosted merge, after deleting the remote branch, after pull -p, after the friend pulls) reproduced with git log --pretty=full, push --delete, branch -d and pull -p"
+  ],
+  "figure_method": "all quoted transcripts come from /tmp/vc/maint (hub.git, maint, c2 patch author, friend2 clone): the apply --check failure, the am failure and -3 attempt, the successful am with Author Jessica and Commit Scott, the two-dot versus three-dot diffstat, cherry-pick, describe, archive, shortlog, and the prune output",
+  "citations_verified": 92,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is true: PG supplies patch intake, remote intake, the two-dot trap, the four integration strategies, rerere, tags, describe, archive and shortlog; LG supplies the hosted-merge mechanics, the generated merge message, remote branch deletion and the pull -p cleanup. LG is cited by PDF page because the book has no printed folios.",
+  "omissions": [
+   "git am -i is quoted from PG's interactive prompt but not driven (it needs a terminal).",
+   "PG's PGP key-in-a-blob recipe is reproduced as commands only; no key was generated in the demo.",
+   "The Git Maintainer's guide and the four-branch workflow are described, not simulated.",
+   "git request-pull, format-patch and am from the contributor side are L25's; this lesson covers only the receiving end.",
+   "GitHub-specific maintainer features are deferred to L27."
+  ]
  }
 }

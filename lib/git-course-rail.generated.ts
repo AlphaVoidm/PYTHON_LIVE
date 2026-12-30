@@ -72,7 +72,7 @@ export const GIT_RAIL: RailUnit[] = [
       { id: "L23", title: "Protocols and servers: how a clone actually gets its data", written: true, optional: false },
       { id: "L24", title: "Distributed workflows: centralised, integration-manager, dictator", written: true, optional: false },
       { id: "L25", title: "Contributing to projects and pull requests", written: true, optional: false },
-      { id: "L26", title: "Maintaining projects and managing contributions", written: false, optional: false },
+      { id: "L26", title: "Maintaining projects and managing contributions", written: true, optional: false },
       { id: "L27", title: "GitHub as a platform: accounts, forks, organisations, API", written: false, optional: false },
       { id: "L28", title: "Keeping clones in sync: fetch, pull, push under real load", written: false, optional: false },
     ],
