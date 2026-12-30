@@ -20,4 +20,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L07: () => import("@/docs/level-02-git/lessons/L07-commits-in-depth-what-is-written-amend-messages.md"),
   L08: () => import("@/docs/level-02-git/lessons/L08-reading-history-log-formats-filters-ranges.md"),
   L09: () => import("@/docs/level-02-git/lessons/L09-undoing-things-locally-restore-reset-checkout-rm.md"),
+  L10: () => import("@/docs/level-02-git/lessons/L10-remotes-tags-and-aliases-the-rest-of-the-day-to-day.md"),
+  L11: () => import("@/docs/level-02-git/lessons/L11-branches-are-pointers-and-head-is-where-you-are.md"),
 };

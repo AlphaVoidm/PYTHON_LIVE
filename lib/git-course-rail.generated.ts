@@ -38,14 +38,14 @@ export const GIT_RAIL: RailUnit[] = [
       { id: "L07", title: "Commits in depth: what is written, amend, messages", written: true, optional: false },
       { id: "L08", title: "Reading history: log, formats, filters, ranges", written: true, optional: false },
       { id: "L09", title: "Undoing things locally: restore, reset, checkout, rm", written: true, optional: false },
-      { id: "L10", title: "Remotes, tags and aliases: the rest of the day-to-day", written: false, optional: false },
+      { id: "L10", title: "Remotes, tags and aliases: the rest of the day-to-day", written: true, optional: false },
     ],
   },
   {
     title: "3 · Branching and merging",
     short: "Branching and merging",
     lessons: [
-      { id: "L11", title: "Branches are pointers, and HEAD is where you are", written: false, optional: false },
+      { id: "L11", title: "Branches are pointers, and HEAD is where you are", written: true, optional: false },
       { id: "L12", title: "Fast-forward merges: when history does not diverge", written: false, optional: false },
       { id: "L13", title: "Three-way merges: the common ancestor decides", written: false, optional: false },
       { id: "L14", title: "Conflicts: markers, resolution strategy, abort, rerere", written: false, optional: false },

@@ -301,8 +301,8 @@
    "id": "L10",
    "unit": "2 · The local repository",
    "title": "Remotes, tags and aliases: the rest of the day-to-day",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 43,
    "sources": {
     "PG": [
      "Git Basics",
@@ -342,8 +342,8 @@
    "id": "L11",
    "unit": "3 · Branching and merging",
    "title": "Branches are pointers, and HEAD is where you are",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 44,
    "sources": {
     "PG": [
      "Branches in a Nutshell",
