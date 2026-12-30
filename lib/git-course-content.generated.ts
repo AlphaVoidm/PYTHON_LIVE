@@ -35,4 +35,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L22: () => import("@/docs/level-02-git/lessons/L22-debugging-bisect-blame-pickaxe-line-history.md"),
   L23: () => import("@/docs/level-02-git/lessons/L23-protocols-and-servers-how-a-clone-actually-gets-its.md"),
   L24: () => import("@/docs/level-02-git/lessons/L24-distributed-workflows-centralised-integration.md"),
+  L25: () => import("@/docs/level-02-git/lessons/L25-contributing-to-projects-and-pull-requests.md"),
 };

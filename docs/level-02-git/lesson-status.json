@@ -754,5 +754,41 @@
    "Martin Fowler's branching-patterns guide is cited by PG as further reading and only referenced.",
    "The lightweight/annotated tag and release side of the maintainer role is L26's."
   ]
+ },
+ "L25": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 129-149 (PDF 135-155)",
+   "LG PDF pp. 478-514 and 533"
+  ],
+  "figures": [
+   "PG Figure 56 (output of git diff --check) reproduced verbatim, including the exit code",
+   "PG Figures 57-63 (divergent histories, after merging origin/master, after pushing, Jessica's topic branch) reproduced as a two-clone rejection/merge/push sequence with git log --graph",
+   "PG Figures 65-68 (managed-team feature branches and the featureBee refspec push) reproduced as a push -u origin featureB:featureBee with its tracking message",
+   "PG Figures 69-71 (featureB, featureA after rebase, featureBv2 after merge --squash) reproduced with request-pull and merge --squash transcripts",
+   "LG Figures 12-1 to 12-6 (book project states around a pull request) are described through the nine-step list and the non-fast-forward merge, not re-rendered as diagrams"
+  ],
+  "figure_method": "every quoted transcript was produced locally: /tmp/vc/pr holds hub.git, dev, contrib, myfork.git and mlist, and covers the rejected push, the range log, the refspec push, request-pull (with and without the branch argument), format-patch plus am, merge --squash and merge --no-ff",
+  "citations_verified": 103,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is true and load-bearing: PG supplies the four contribution situations, the commit-message rules, request-pull and the patch-by-email toolchain; LG supplies the pull-request definition, the nine-step process, the non-fast-forward default and the upstream-on-first-push trick. LG is cited by PDF page because the book has no printed folios.",
+  "omissions": [
+   "git imap-send and git send-email are described from PG's configuration examples, not exercised (no mail server in the demo).",
+   "git request-pull is demonstrated with a local remote; PG's https URL form is quoted but not fetched.",
+   "LG's hosting-service click-throughs (Follow Alongs 12-3 to 12-6) have no CLI equivalent and are summarised.",
+   "LG pp. 533ff are the appendix that rebuilds the practice repository; only the one sentence explaining its purpose is used.",
+   "Protected branches, required reviews and CI checks are mentioned as settings and deferred to L26 and L36."
+  ]
  }
 }
