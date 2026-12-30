@@ -19,6 +19,7 @@ import { useThemeMotion } from "@/app/providers";
 import { PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { GitRail } from "@/components/shell/GitRail";
+import { LinuxRail } from "@/components/shell/LinuxRail";
 import { GIT_RAIL } from "@/lib/git-course-rail.generated";
 import { lessonId, rankFor, RANKS, resetProgress, useProgress } from "@/lib/progress";
 import { useProfile } from "@/lib/profile";
@@ -79,6 +80,12 @@ export function TopBar() {
             className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
           >
             Git
+          </Link>
+          <Link
+            href="/linux"
+            className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
+          >
+            Linux
           </Link>
           <Link
             href="/curriculum"
@@ -300,6 +307,7 @@ export function RailNav() {
   const onTrailRoute =
     pathname === "/" || pathname.startsWith("/levels");
   const onGitRoute = pathname === "/git" || pathname.startsWith("/git/");
+  const onLinuxRoute = pathname === "/linux" || pathname.startsWith("/linux/");
   const hideRail = onTrailRoute;
   const currentIdx = ALL_LESSONS.findIndex((l) => pathname === l.href);
   const pct =
@@ -310,6 +318,7 @@ export function RailNav() {
 
   if (hideRail) return null;
   if (onGitRoute) return <GitRail />;
+  if (onLinuxRoute) return <LinuxRail />;
 
   return (
     <nav

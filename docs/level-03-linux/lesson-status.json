@@ -1,0 +1,42 @@
+{
+ "_note": "Honest per-lesson status. Written by hand only after the lesson passes its checks; scripts/linux/build-audit-doc.py merges this into LEDGER.json and AUDIT.md and never infers a status on its own.",
+ "_vocabulary": [
+  "Not examined",
+  "Partially examined",
+  "Examined",
+  "Integrated",
+  "Depth verified",
+  "References verified",
+  "Intentionally excluded"
+ ],
+ "L01": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. xxvi-xxx (PDF 28-32)",
+   "TLC printed pp. 3-6 (PDF 35-38)",
+   "HLW PDF pp. 23-25"
+  ],
+  "figures": [
+   "HLW Figure 2-1 is not on the assigned pages; no figures cited."
+  ],
+  "figure_method": "page rendered and looked at, not caption-only",
+  "citations_verified": 25,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "TLC's introduction continues into book-wide reading advice (pp. xxviii-xxx), restated only where it bears on this lesson.",
+   "HLW 2.2.3 continues on PDF p. 26 (standard error); that material belongs to L07 by the inventory.",
+   "The shell's expansion rules are named here and taught in L09; the process model is named and taught in L16."
+  ]
+ }
+}

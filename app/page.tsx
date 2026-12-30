@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookMarked, BookOpen, Flag, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, BookMarked, BookOpen, Flag, Layers, Sparkles, Terminal } from "lucide-react";
 import TrailMap, { type TrailRegion } from "@/components/world/TrailMap";
 import { LEVELS, LIVE_LEVEL, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
 import { GIT_LESSON_COUNT } from "@/lib/git-curriculum";
@@ -61,7 +61,7 @@ export default function TrailPage() {
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
               Fifty-nine levels. Six regions. One journey.{" "}
-              <span className="text-good">Levels 01 and 02 — Python and Git — are open.</span>
+              <span className="text-good">Levels 01 and 02 are open; level 03, Linux, is being written.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
               Each skill is a level, and each level is built in three chapters: what the thing is and why
@@ -83,6 +83,12 @@ export default function TrailPage() {
                 className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
               >
                 <Sparkles size={15} aria-hidden /> Enter Git · {GIT_LESSON_COUNT} lessons
+              </Link>
+              <Link
+                href="/linux"
+                className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
+              >
+                <Terminal size={15} aria-hidden /> Linux · in progress
               </Link>
               {NEXT_LEVEL ? (
                 <Link

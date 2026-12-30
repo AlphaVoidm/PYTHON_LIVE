@@ -30,6 +30,9 @@ identity inside level 01.
 | `/git` | Level 02 — the Git course: 38-lesson audited curriculum plus an optional appendix, rendered from Markdown; twelve provisional lessons still live |
 | `/git/curriculum` | the lesson plan, with the source sections and pages behind each lesson |
 | `/git/[module]/[lesson]` | One provisional Git lesson (temporary): claims table with book pages, command walkthroughs, a quiz and a practice set |
+| `/linux` | Level 03 — the Linux / command-line course: 38-lesson audited curriculum plus an optional appendix, rendered from Markdown (L01 written so far) |
+| `/linux/curriculum` | the lesson plan, with the source sections and page ranges behind each lesson |
+| `/linux/lesson/[id]` | one Linux lesson, rendered from `docs/level-03-linux/lessons/` |
 
 The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 6
 `PHASES` and 59 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,

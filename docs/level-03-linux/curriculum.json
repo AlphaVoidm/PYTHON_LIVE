@@ -1,0 +1,2792 @@
+{
+ "generated_from": "docs/level-03-linux/inventory.json",
+ "authoritative_source": "docs/level-03-linux/lessons/*.md",
+ "books": {
+  "TLC": {
+   "name": "The Linux Command Line (2nd ed.)",
+   "pages": 504,
+   "printed_offset": 32,
+   "chapters": 45,
+   "sections": 199,
+   "subsections": 234,
+   "cited_by": "printed page"
+  },
+  "HLW": {
+   "name": "How Linux Works (3rd ed.)",
+   "pages": 524,
+   "printed_offset": null,
+   "chapters": 26,
+   "sections": 174,
+   "subsections": 364,
+   "cited_by": "PDF page"
+  }
+ },
+ "counts": {
+  "lessons": 38,
+  "optional": 1,
+  "written": 1,
+  "units": 6
+ },
+ "units": [
+  {
+   "title": "1 · Foundations",
+   "short": "Foundations",
+   "lessons": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06"
+   ]
+  },
+  {
+   "title": "2 · Streams and text",
+   "short": "Streams and text",
+   "lessons": [
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13"
+   ]
+  },
+  {
+   "title": "3 · The machine",
+   "short": "The machine",
+   "lessons": [
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19"
+   ]
+  },
+  {
+   "title": "4 · The system",
+   "short": "The system",
+   "lessons": [
+    "L20",
+    "L21",
+    "L22",
+    "L23"
+   ]
+  },
+  {
+   "title": "5 · Scripting",
+   "short": "Scripting",
+   "lessons": [
+    "L24",
+    "L25",
+    "L26",
+    "L27",
+    "L28",
+    "L29",
+    "L30",
+    "L31",
+    "L32"
+   ]
+  },
+  {
+   "title": "6 · Network and operations",
+   "short": "Network and operations",
+   "lessons": [
+    "L33",
+    "L34",
+    "L35",
+    "L36",
+    "L37",
+    "L38"
+   ]
+  },
+  {
+   "title": "Appendix A · Optional",
+   "short": "Appendix A · optional extension",
+   "lessons": [
+    "A1"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L01",
+   "slug": "what-a-shell-is-and-what-a-terminal-is-not",
+   "file": "docs/level-03-linux/lessons/L01-what-a-shell-is-and-what-a-terminal-is-not.md",
+   "title": "What a shell is, and what a terminal is not",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "The shell is a program, not the terminal and not the kernel. Everything later assumes this.",
+   "volume": {
+    "pages_tlc": 15,
+    "pages_hlw": 7,
+    "chars": 44713,
+    "commands": 9,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Why Use the Command Line?",
+      "ref": "p. xxvi",
+      "tier": "section"
+     },
+     {
+      "title": "What This Book Is About",
+      "ref": "p. xxvi",
+      "tier": "section"
+     },
+     {
+      "title": "Who Should Read This Book",
+      "ref": "p. xxvii",
+      "tier": "section"
+     },
+     {
+      "title": "What’s in This Book",
+      "ref": "p. xxvii",
+      "tier": "section"
+     },
+     {
+      "title": "How to Read This Book",
+      "ref": "p. xxviii",
+      "tier": "section"
+     },
+     {
+      "title": "What’s New in the Second Edition",
+      "ref": "p. xxix",
+      "tier": "section"
+     },
+     {
+      "title": "Your Feedback Is Needed!",
+      "ref": "p. xxx",
+      "tier": "section"
+     },
+     {
+      "title": "Terminal Emulators",
+      "ref": "p. 3",
+      "tier": "section"
+     },
+     {
+      "title": "Making Your First Keystrokes",
+      "ref": "p. 4",
+      "tier": "section"
+     },
+     {
+      "title": "Try Some Simple Commands",
+      "ref": "p. 5",
+      "tier": "section"
+     },
+     {
+      "title": "Ending a Terminal Session",
+      "ref": "p. 6",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 6",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.1 The Bourne Shell: /bin/sh",
+      "ref": "PDF p. 23",
+      "tier": "section"
+     },
+     {
+      "title": "2.2 Using the Shell",
+      "ref": "PDF pp. 23–25",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": true
+  },
+  {
+   "id": "L02",
+   "slug": "the-machine-under-the-prompt-kernel-user-space-users",
+   "file": null,
+   "title": "The machine under the prompt: kernel, user space, users",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "HLW's levels-and-layers picture: what the kernel guarantees, what a user process is, why the shell is a user process.",
+   "volume": {
+    "pages_tlc": 0,
+    "pages_hlw": 18,
+    "chars": 31818,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "TLC": [],
+    "HLW": [
+     {
+      "title": "1.1 Levels and Layers of Abstraction in a Linux System",
+      "ref": "PDF pp. 11–12",
+      "tier": "section"
+     },
+     {
+      "title": "1.2 Hardware: Understanding Main Memory",
+      "ref": "PDF p. 13",
+      "tier": "section"
+     },
+     {
+      "title": "1.3 The Kernel",
+      "ref": "PDF pp. 13–17",
+      "tier": "section"
+     },
+     {
+      "title": "1.4 User Space",
+      "ref": "PDF pp. 18–19",
+      "tier": "section"
+     },
+     {
+      "title": "1.5 Users",
+      "ref": "PDF p. 20",
+      "tier": "section"
+     },
+     {
+      "title": "1.6 Looking Forward",
+      "ref": "PDF p. 21",
+      "tier": "section"
+     },
+     {
+      "title": "2.21 Looking Forward",
+      "ref": "PDF p. 64",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L03",
+   "slug": "navigation-and-the-filesystem-tree",
+   "file": null,
+   "title": "Navigation and the filesystem tree",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "One tree, one current directory, and the commands that read it.",
+   "volume": {
+    "pages_tlc": 11,
+    "pages_hlw": 14,
+    "chars": 40804,
+    "commands": 22,
+    "figrefs": 2,
+    "images": 2
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Understanding the File System Tree",
+      "ref": "p. 7",
+      "tier": "section"
+     },
+     {
+      "title": "The Current Working Directory",
+      "ref": "p. 8",
+      "tier": "section"
+     },
+     {
+      "title": "Listing the Contents of a Directory",
+      "ref": "p. 9",
+      "tier": "section"
+     },
+     {
+      "title": "Changing the Current Working Directory",
+      "ref": "pp. 9–11",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 12",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.4 Navigating Directories",
+      "ref": "PDF pp. 28–30",
+      "tier": "section"
+     },
+     {
+      "title": "2.19 Linux Directory Hierarchy Essentials",
+      "ref": "PDF pp. 59–61",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L04",
+   "slug": "what-a-file-is-ls-in-long-format-file-less-links",
+   "file": null,
+   "title": "What a file is: ls in long format, file, less, links",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "Read the long listing as data: type, permissions, links, owner, size, time, name.",
+   "volume": {
+    "pages_tlc": 13,
+    "pages_hlw": 8,
+    "chars": 37130,
+    "commands": 34,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "More Fun with ls",
+      "ref": "pp. 13–15",
+      "tier": "section"
+     },
+     {
+      "title": "Determining a File’s Type with file",
+      "ref": "p. 16",
+      "tier": "section"
+     },
+     {
+      "title": "Viewing File Contents with less",
+      "ref": "p. 17",
+      "tier": "section"
+     },
+     {
+      "title": "Taking a Guided Tour",
+      "ref": "pp. 18–20",
+      "tier": "section"
+     },
+     {
+      "title": "Symbolic Links",
+      "ref": "p. 21",
+      "tier": "section"
+     },
+     {
+      "title": "Hard Links",
+      "ref": "p. 22",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 22",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.3 Basic Commands",
+      "ref": "PDF pp. 26–27",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L05",
+   "slug": "manipulating-files-wildcards-mkdir-cp-mv-rm-ln",
+   "file": null,
+   "title": "Manipulating files: wildcards, mkdir, cp, mv, rm, ln",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "The destructive commands, and the arithmetic of links and overwrites.",
+   "volume": {
+    "pages_tlc": 28,
+    "pages_hlw": 11,
+    "chars": 65548,
+    "commands": 21,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Wildcards",
+      "ref": "pp. 24–25",
+      "tier": "section"
+     },
+     {
+      "title": "mkdir—Create Directories",
+      "ref": "p. 26",
+      "tier": "section"
+     },
+     {
+      "title": "cp—Copy Files and Directories",
+      "ref": "p. 26",
+      "tier": "section"
+     },
+     {
+      "title": "mv—Move and Rename Files",
+      "ref": "p. 27",
+      "tier": "section"
+     },
+     {
+      "title": "rm—Remove Files and Directories",
+      "ref": "pp. 28–29",
+      "tier": "section"
+     },
+     {
+      "title": "ln—Create Links",
+      "ref": "p. 30",
+      "tier": "section"
+     },
+     {
+      "title": "Building a Playground",
+      "ref": "pp. 31–36",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 37–38",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.5 Intermediate Commands",
+      "ref": "PDF pp. 31–33",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L06",
+   "slug": "commands-are-programs-types-help-aliases-history",
+   "file": null,
+   "title": "Commands are programs: types, help, aliases, history, editing",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "How the shell finds a word you typed, how to ask Gitless tools what they do, and how to stop retyping.",
+   "volume": {
+    "pages_tlc": 33,
+    "pages_hlw": 7,
+    "chars": 73611,
+    "commands": 9,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "What Exactly Are Commands?",
+      "ref": "p. 40",
+      "tier": "section"
+     },
+     {
+      "title": "Identifying Commands",
+      "ref": "p. 40",
+      "tier": "section"
+     },
+     {
+      "title": "Getting a Command’s Documentation",
+      "ref": "pp. 41–45",
+      "tier": "section"
+     },
+     {
+      "title": "Creating Our Own Commands with alias",
+      "ref": "pp. 46–47",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 48",
+      "tier": "section"
+     },
+     {
+      "title": "Command Line Editing",
+      "ref": "pp. 74–75",
+      "tier": "section"
+     },
+     {
+      "title": "Completion",
+      "ref": "p. 76",
+      "tier": "section"
+     },
+     {
+      "title": "Using History",
+      "ref": "pp. 77–79",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 80",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.9 The Command Path",
+      "ref": "PDF p. 36",
+      "tier": "section"
+     },
+     {
+      "title": "2.10 Special Characters",
+      "ref": "PDF pp. 37–38",
+      "tier": "section"
+     },
+     {
+      "title": "2.11 Command-Line Editing",
+      "ref": "PDF p. 39",
+      "tier": "section"
+     },
+     {
+      "title": "2.13 Getting Online Help",
+      "ref": "PDF pp. 40–42",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L07",
+   "slug": "redirection-three-streams-files-and-dev-null",
+   "file": null,
+   "title": "Redirection: three streams, files, and /dev/null",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "stdout, stderr and stdin are file descriptors; redirection is how you point them somewhere else.",
+   "volume": {
+    "pages_tlc": 10,
+    "pages_hlw": 15,
+    "chars": 43445,
+    "commands": 35,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Standard Input, Output, and Error",
+      "ref": "p. 50",
+      "tier": "section"
+     },
+     {
+      "title": "Redirecting Standard Output",
+      "ref": "pp. 50–51",
+      "tier": "section"
+     },
+     {
+      "title": "Redirecting Standard Error",
+      "ref": "p. 52",
+      "tier": "section"
+     },
+     {
+      "title": "Redirecting Standard Input",
+      "ref": "pp. 53–54",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.14 Shell Input and Output",
+      "ref": "PDF p. 43",
+      "tier": "section"
+     },
+     {
+      "title": "2.15 Understanding Error Messages",
+      "ref": "PDF pp. 44–46",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L08",
+   "slug": "pipes-and-filters-a-command-line-is-a-pipeline",
+   "file": null,
+   "title": "Pipes and filters: a command line is a pipeline",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "Pipelines are the composition rule; every later text tool depends on them.",
+   "volume": {
+    "pages_tlc": 12,
+    "pages_hlw": 0,
+    "chars": 23738,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Pipelines",
+      "ref": "pp. 55–58",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 59–60",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L09",
+   "slug": "expansion-and-quoting-what-the-shell-does-before",
+   "file": null,
+   "title": "Expansion and quoting: what the shell does before the command runs",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "Brace, tilde, parameter, arithmetic, command substitution and pathname expansion, then quoting rules that switch them off.",
+   "volume": {
+    "pages_tlc": 22,
+    "pages_hlw": 0,
+    "chars": 36432,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Expansion",
+      "ref": "pp. 61–66",
+      "tier": "section"
+     },
+     {
+      "title": "Quoting",
+      "ref": "pp. 67–70",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 71–72",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L10",
+   "slug": "regular-expressions-and-grep",
+   "file": null,
+   "title": "Regular expressions and grep",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "The pattern language under grep, sed, awk and most of what follows.",
+   "volume": {
+    "pages_tlc": 31,
+    "pages_hlw": 0,
+    "chars": 55114,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "What Are Regular Expressions?",
+      "ref": "p. 226",
+      "tier": "section"
+     },
+     {
+      "title": "grep",
+      "ref": "p. 226",
+      "tier": "section"
+     },
+     {
+      "title": "Metacharacters and Literals",
+      "ref": "p. 227",
+      "tier": "section"
+     },
+     {
+      "title": "The Any Character",
+      "ref": "p. 228",
+      "tier": "section"
+     },
+     {
+      "title": "Anchors",
+      "ref": "pp. 228–229",
+      "tier": "section"
+     },
+     {
+      "title": "Bracket Expressions and Character Classes",
+      "ref": "p. 230",
+      "tier": "section"
+     },
+     {
+      "title": "POSIX Character Classes",
+      "ref": "pp. 231–233",
+      "tier": "section"
+     },
+     {
+      "title": "POSIX Basic vs. Extended Regular Expressions",
+      "ref": "p. 234",
+      "tier": "section"
+     },
+     {
+      "title": "Alternation",
+      "ref": "p. 235",
+      "tier": "section"
+     },
+     {
+      "title": "Quantifiers",
+      "ref": "pp. 236–238",
+      "tier": "section"
+     },
+     {
+      "title": "Putting Regular Expressions to Work",
+      "ref": "pp. 239–241",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 242–244",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L11",
+   "slug": "text-processing-sorting-slicing-joining-comparing",
+   "file": null,
+   "title": "Text processing: sorting, slicing, joining, comparing",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "The workhorses that turn a pipeline into an answer.",
+   "volume": {
+    "pages_tlc": 45,
+    "pages_hlw": 0,
+    "chars": 88572,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Applications of Text",
+      "ref": "p. 246",
+      "tier": "section"
+     },
+     {
+      "title": "Revisiting Some Old Friends",
+      "ref": "pp. 247–255",
+      "tier": "section"
+     },
+     {
+      "title": "Slicing and Dicing",
+      "ref": "pp. 256–261",
+      "tier": "section"
+     },
+     {
+      "title": "Comparing Text",
+      "ref": "pp. 262–265",
+      "tier": "section"
+     },
+     {
+      "title": "Extra Credit",
+      "ref": "p. 278",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L12",
+   "slug": "editing-on-the-fly-sed-awk-and-formatted-output",
+   "file": null,
+   "title": "Editing on the fly: sed, awk and formatted output",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "Stream editors rewrite text without a text editor; printf and column make output legible.",
+   "volume": {
+    "pages_tlc": 56,
+    "pages_hlw": 0,
+    "chars": 110665,
+    "commands": 4,
+    "figrefs": 7,
+    "images": 3
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Editing on the Fly",
+      "ref": "pp. 266–277",
+      "tier": "section"
+     },
+     {
+      "title": "Simple Formatting Tools",
+      "ref": "pp. 280–289",
+      "tier": "section"
+     },
+     {
+      "title": "Document Formatting Systems",
+      "ref": "pp. 290–294",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 295–296",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L13",
+   "slug": "finding-files-locate-find-and-the-paths-they-search",
+   "file": null,
+   "title": "Finding files: locate, find and the paths they search",
+   "unit": "2 · Streams and text",
+   "optional": false,
+   "summary": "Searching a filesystem is not searching a file; find is the general tool and its expression language matters.",
+   "volume": {
+    "pages_tlc": 25,
+    "pages_hlw": 0,
+    "chars": 51364,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "locate—Find Files the Easy Way",
+      "ref": "p. 196",
+      "tier": "section"
+     },
+     {
+      "title": "find—Find Files the Hard Way",
+      "ref": "pp. 197–207",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 208",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L14",
+   "slug": "permissions-mode-bits-chmod-umask-special-bits",
+   "file": null,
+   "title": "Permissions: mode bits, chmod, umask, special bits",
+   "unit": "3 · The machine",
+   "optional": false,
+   "summary": "rwx is three groups of three bits; umask decides defaults; setuid/setgid/sticky change who runs what.",
+   "volume": {
+    "pages_tlc": 15,
+    "pages_hlw": 8,
+    "chars": 41613,
+    "commands": 8,
+    "figrefs": 4,
+    "images": 3
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Owners, Group Members, and Everybody Else",
+      "ref": "p. 82",
+      "tier": "section"
+     },
+     {
+      "title": "Reading, Writing, and Executing",
+      "ref": "pp. 83–90",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.17 File Modes and Permissions",
+      "ref": "PDF pp. 51–54",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L15",
+   "slug": "users-groups-and-becoming-root",
+   "file": null,
+   "title": "Users, groups and becoming root",
+   "unit": "3 · The machine",
+   "optional": false,
+   "summary": "Who you are is a number; su and sudo are how you change it, and /etc/passwd is where it is written.",
+   "volume": {
+    "pages_tlc": 12,
+    "pages_hlw": 40,
+    "chars": 91537,
+    "commands": 7,
+    "figrefs": 3,
+    "images": 5
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Changing Identities",
+      "ref": "pp. 91–94",
+      "tier": "section"
+     },
+     {
+      "title": "Exercising Our Privileges",
+      "ref": "pp. 95–96",
+      "tier": "section"
+     },
+     {
+      "title": "Changing Your Password",
+      "ref": "p. 97",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 98",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.6 Changing Your Password and Shell",
+      "ref": "PDF p. 34",
+      "tier": "section"
+     },
+     {
+      "title": "2.20 Running Commands as the Superuser",
+      "ref": "PDF pp. 62–63",
+      "tier": "section"
+     },
+     {
+      "title": "7.3 User Management Files",
+      "ref": "PDF pp. 199–202",
+      "tier": "section"
+     },
+     {
+      "title": "7.8 Understanding User IDs and User Switching",
+      "ref": "PDF pp. 210–212",
+      "tier": "section"
+     },
+     {
+      "title": "7.9 User Identification and Authentication",
+      "ref": "PDF pp. 213–214",
+      "tier": "section"
+     },
+     {
+      "title": "7.10 PAM",
+      "ref": "PDF pp. 215–221",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L16",
+   "slug": "processes-what-runs-what-ps-shows-and-signals",
+   "file": null,
+   "title": "Processes: what runs, what ps shows, and signals",
+   "unit": "3 · The machine",
+   "optional": false,
+   "summary": "A process is a running program with a PID, a parent, and a state; kill sends signals, not commands.",
+   "volume": {
+    "pages_tlc": 24,
+    "pages_hlw": 9,
+    "chars": 61371,
+    "commands": 10,
+    "figrefs": 1,
+    "images": 2
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "How a Process Works",
+      "ref": "p. 100",
+      "tier": "section"
+     },
+     {
+      "title": "Viewing Processes",
+      "ref": "pp. 100–103",
+      "tier": "section"
+     },
+     {
+      "title": "Controlling Processes",
+      "ref": "pp. 104–106",
+      "tier": "section"
+     },
+     {
+      "title": "Signals",
+      "ref": "pp. 107–109",
+      "tier": "section"
+     },
+     {
+      "title": "Shutting Down the System",
+      "ref": "p. 110",
+      "tier": "section"
+     },
+     {
+      "title": "More Process-Related Commands",
+      "ref": "p. 111",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 111–112",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.16 Listing and Manipulating Processes",
+      "ref": "PDF pp. 47–50",
+      "tier": "section"
+     },
+     {
+      "title": "8.1 Tracking Processes",
+      "ref": "PDF p. 223",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L17",
+   "slug": "resource-use-cpu-time-load-memory-i-o-priorities",
+   "file": null,
+   "title": "Resource use: CPU time, load, memory, I/O, priorities",
+   "unit": "3 · The machine",
+   "optional": false,
+   "summary": "What 'the machine is slow' actually means, measured.",
+   "volume": {
+    "pages_tlc": 0,
+    "pages_hlw": 39,
+    "chars": 72015,
+    "commands": 34,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [],
+    "HLW": [
+     {
+      "title": "8.2 Finding Open Files with lsof",
+      "ref": "PDF pp. 224–225",
+      "tier": "section"
+     },
+     {
+      "title": "8.3 Tracing Program Execution and System Calls",
+      "ref": "PDF pp. 226–228",
+      "tier": "section"
+     },
+     {
+      "title": "8.4 Threads",
+      "ref": "PDF pp. 229–230",
+      "tier": "section"
+     },
+     {
+      "title": "8.5 Introduction to Resource Monitoring",
+      "ref": "PDF p. 231",
+      "tier": "section"
+     },
+     {
+      "title": "8.6 Measuring CPU Time",
+      "ref": "PDF p. 232",
+      "tier": "section"
+     },
+     {
+      "title": "8.7 Adjusting Process Priorities",
+      "ref": "PDF pp. 232–233",
+      "tier": "section"
+     },
+     {
+      "title": "8.8 Load Averages",
+      "ref": "PDF pp. 234–235",
+      "tier": "section"
+     },
+     {
+      "title": "8.9 Memory",
+      "ref": "PDF pp. 236–237",
+      "tier": "section"
+     },
+     {
+      "title": "8.10 Monitoring CPU and Memory Performance with vmstat",
+      "ref": "PDF pp. 238–240",
+      "tier": "section"
+     },
+     {
+      "title": "8.11 I/O Monitoring",
+      "ref": "PDF pp. 241–242",
+      "tier": "section"
+     },
+     {
+      "title": "8.12 Per-Process Monitoring with pidstat",
+      "ref": "PDF p. 243",
+      "tier": "section"
+     },
+     {
+      "title": "8.13 Further Topics",
+      "ref": "PDF pp. 244–245",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L18",
+   "slug": "devices-and-mounts-dev-sys-dd-and-what-attaches",
+   "file": null,
+   "title": "Devices and mounts: /dev, /sys, dd, and what attaches where",
+   "unit": "3 · The machine",
+   "optional": false,
+   "summary": "Everything is a file, including hardware; a mount is how a filesystem appears in the tree.",
+   "volume": {
+    "pages_tlc": 23,
+    "pages_hlw": 46,
+    "chars": 131296,
+    "commands": 17,
+    "figrefs": 0,
+    "images": 5
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Mounting and Unmounting Storage Devices",
+      "ref": "pp. 166–172",
+      "tier": "section"
+     },
+     {
+      "title": "Moving Data Directly to and from Devices",
+      "ref": "p. 177",
+      "tier": "section"
+     },
+     {
+      "title": "Writing CD-ROM Images",
+      "ref": "p. 178",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 179",
+      "tier": "section"
+     },
+     {
+      "title": "Extra Credit",
+      "ref": "p. 180",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "3.1 Device Files",
+      "ref": "PDF pp. 65–66",
+      "tier": "section"
+     },
+     {
+      "title": "3.2 The sysfs Device Path",
+      "ref": "PDF pp. 67–68",
+      "tier": "section"
+     },
+     {
+      "title": "3.3 dd and Devices",
+      "ref": "PDF p. 69",
+      "tier": "section"
+     },
+     {
+      "title": "3.4 Device Name Summary",
+      "ref": "PDF pp. 70–75",
+      "tier": "section"
+     },
+     {
+      "title": "3.5 udev",
+      "ref": "PDF pp. 76–81",
+      "tier": "section"
+     },
+     {
+      "title": "3.6 In-Depth: SCSI and the Linux Kernel",
+      "ref": "PDF pp. 82–90",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L19",
+   "slug": "disks-and-filesystems-partitions-inodes-swap",
+   "file": null,
+   "title": "Disks and filesystems: partitions, inodes, swap",
+   "unit": "3 · The machine",
+   "optional": false,
+   "summary": "What a filesystem stores, what an inode is, and what happens when you fill a disk.",
+   "volume": {
+    "pages_tlc": 7,
+    "pages_hlw": 65,
+    "chars": 132269,
+    "commands": 19,
+    "figrefs": 0,
+    "images": 5
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Creating New File Systems",
+      "ref": "pp. 173–175",
+      "tier": "section"
+     },
+     {
+      "title": "Testing and Repairing File Systems",
+      "ref": "p. 176",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "4.1 Partitioning Disk Devices",
+      "ref": "PDF pp. 94–100",
+      "tier": "section"
+     },
+     {
+      "title": "4.2 Filesystems",
+      "ref": "PDF pp. 101–116",
+      "tier": "section"
+     },
+     {
+      "title": "4.3 swap space",
+      "ref": "PDF pp. 117–118",
+      "tier": "section"
+     },
+     {
+      "title": "4.4 Looking Forward: Disks and User Space",
+      "ref": "PDF p. 119",
+      "tier": "section"
+     },
+     {
+      "title": "4.5 Inside a Traditional Filesystem",
+      "ref": "PDF pp. 120–126",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L20",
+   "slug": "how-the-machine-boots",
+   "file": null,
+   "title": "How the machine boots",
+   "unit": "4 · The system",
+   "optional": false,
+   "summary": "Firmware to bootloader to kernel to init: where a service's life begins.",
+   "volume": {
+    "pages_tlc": 0,
+    "pages_hlw": 38,
+    "chars": 66733,
+    "commands": 2,
+    "figrefs": 0,
+    "images": 2
+   },
+   "sources": {
+    "TLC": [],
+    "HLW": [
+     {
+      "title": "5.1 Startup Messages",
+      "ref": "PDF p. 128",
+      "tier": "section"
+     },
+     {
+      "title": "5.2 Kernel Initialization and Boot Options",
+      "ref": "PDF p. 129",
+      "tier": "section"
+     },
+     {
+      "title": "5.3 Kernel Parameters",
+      "ref": "PDF p. 130",
+      "tier": "section"
+     },
+     {
+      "title": "5.4 Boot Loaders",
+      "ref": "PDF pp. 131–132",
+      "tier": "section"
+     },
+     {
+      "title": "5.5 GRUB Introduction",
+      "ref": "PDF pp. 133–142",
+      "tier": "section"
+     },
+     {
+      "title": "5.6 UEFI Secure Boot Problems",
+      "ref": "PDF p. 143",
+      "tier": "section"
+     },
+     {
+      "title": "5.7 Chainloading Other Operating Systems",
+      "ref": "PDF p. 144",
+      "tier": "section"
+     },
+     {
+      "title": "5.8 Boot Loader Details",
+      "ref": "PDF pp. 144–147",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L21",
+   "slug": "init-systemd-and-what-a-service-is",
+   "file": null,
+   "title": "init, systemd and what a service is",
+   "unit": "4 · The system",
+   "optional": false,
+   "summary": "Units, targets, dependencies and logs — the vocabulary a deploy script has to speak.",
+   "volume": {
+    "pages_tlc": 0,
+    "pages_hlw": 99,
+    "chars": 169724,
+    "commands": 27,
+    "figrefs": 0,
+    "images": 9
+   },
+   "sources": {
+    "TLC": [],
+    "HLW": [
+     {
+      "title": "6.1 Introduction to init",
+      "ref": "PDF pp. 148–149",
+      "tier": "section"
+     },
+     {
+      "title": "6.2 System V Runlevels",
+      "ref": "PDF p. 150",
+      "tier": "section"
+     },
+     {
+      "title": "6.3 Identifying Your init",
+      "ref": "PDF p. 151",
+      "tier": "section"
+     },
+     {
+      "title": "6.4 systemd",
+      "ref": "PDF pp. 151–170",
+      "tier": "section"
+     },
+     {
+      "title": "6.5 Upstart",
+      "ref": "PDF pp. 171–183",
+      "tier": "section"
+     },
+     {
+      "title": "6.6 System V init",
+      "ref": "PDF pp. 184–188",
+      "tier": "section"
+     },
+     {
+      "title": "6.7 Shutting Down Your System",
+      "ref": "PDF pp. 189–190",
+      "tier": "section"
+     },
+     {
+      "title": "6.8 The Initial RAM Filesystem",
+      "ref": "PDF pp. 191–192",
+      "tier": "section"
+     },
+     {
+      "title": "6.9 Emergency Booting and Single-User Mode",
+      "ref": "PDF p. 193",
+      "tier": "section"
+     },
+     {
+      "title": "7.4 getty and login",
+      "ref": "PDF p. 203",
+      "tier": "section"
+     },
+     {
+      "title": "10.1 The Basics of Services",
+      "ref": "PDF pp. 298–300",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L22",
+   "slug": "logs-time-and-scheduled-jobs-journalctl-date-cron-at",
+   "file": null,
+   "title": "Logs, time and scheduled jobs: journalctl, date, cron, at",
+   "unit": "4 · The system",
+   "optional": false,
+   "summary": "The operational clock: what happened, when, and what runs on a schedule.",
+   "volume": {
+    "pages_tlc": 0,
+    "pages_hlw": 23,
+    "chars": 38897,
+    "commands": 16,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "TLC": [],
+    "HLW": [
+     {
+      "title": "7.1 The Structure of /etc",
+      "ref": "PDF p. 195",
+      "tier": "section"
+     },
+     {
+      "title": "7.2 System Logging",
+      "ref": "PDF pp. 195–198",
+      "tier": "section"
+     },
+     {
+      "title": "7.5 Setting the Time",
+      "ref": "PDF pp. 204–205",
+      "tier": "section"
+     },
+     {
+      "title": "7.6 Scheduling Recurring Tasks with cron",
+      "ref": "PDF pp. 206–208",
+      "tier": "section"
+     },
+     {
+      "title": "7.7 Scheduling One-Time Tasks with at",
+      "ref": "PDF p. 209",
+      "tier": "section"
+     },
+     {
+      "title": "7.11 Looking Forward",
+      "ref": "PDF p. 222",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L23",
+   "slug": "the-environment-variables-startup-files-path-and",
+   "file": null,
+   "title": "The environment: variables, startup files, PATH and dot files",
+   "unit": "4 · The system",
+   "optional": false,
+   "summary": "Why a command works in your shell and not in cron, and where to write the difference down.",
+   "volume": {
+    "pages_tlc": 21,
+    "pages_hlw": 34,
+    "chars": 92810,
+    "commands": 2,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "What Is Stored in the Environment?",
+      "ref": "pp. 116–117",
+      "tier": "section"
+     },
+     {
+      "title": "How Is the Environment Established?",
+      "ref": "pp. 118–120",
+      "tier": "section"
+     },
+     {
+      "title": "Modifying the Environment",
+      "ref": "pp. 121–124",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 125–126",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.7 Dot Files",
+      "ref": "PDF p. 35",
+      "tier": "section"
+     },
+     {
+      "title": "2.8 Environment and Shell Variables",
+      "ref": "PDF p. 35",
+      "tier": "section"
+     },
+     {
+      "title": "13.1 Guidelines for Creating Startup Files",
+      "ref": "PDF p. 370",
+      "tier": "section"
+     },
+     {
+      "title": "13.2 When to Alter Startup Files",
+      "ref": "PDF p. 371",
+      "tier": "section"
+     },
+     {
+      "title": "13.3 Shell Startup File Elements",
+      "ref": "PDF pp. 371–374",
+      "tier": "section"
+     },
+     {
+      "title": "13.4 Startup File Order and Examples",
+      "ref": "PDF pp. 375–378",
+      "tier": "section"
+     },
+     {
+      "title": "13.5 Default User Settings",
+      "ref": "PDF pp. 379–380",
+      "tier": "section"
+     },
+     {
+      "title": "13.6 Startup File Pitfalls",
+      "ref": "PDF p. 381",
+      "tier": "section"
+     },
+     {
+      "title": "13.7 Further Startup Topics",
+      "ref": "PDF pp. 381–382",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L24",
+   "slug": "your-first-script-shebang-executability-path",
+   "file": null,
+   "title": "Your first script: shebang, executability, PATH",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "A script is a text file the kernel agrees to run; the shebang decides with what.",
+   "volume": {
+    "pages_tlc": 12,
+    "pages_hlw": 3,
+    "chars": 28515,
+    "commands": 2,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "What Are Shell Scripts?",
+      "ref": "p. 323",
+      "tier": "section"
+     },
+     {
+      "title": "How to Write a Shell Script",
+      "ref": "pp. 324–326",
+      "tier": "section"
+     },
+     {
+      "title": "More Formatting Tricks",
+      "ref": "p. 327",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 328",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "11.1 Shell Script Basics",
+      "ref": "PDF pp. 324–325",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L25",
+   "slug": "variables-constants-substitution-and-here-documents",
+   "file": null,
+   "title": "Variables, constants, substitution and here documents",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "State in a shell is a string; here documents are how you pass a block of text to a program.",
+   "volume": {
+    "pages_tlc": 11,
+    "pages_hlw": 17,
+    "chars": 44511,
+    "commands": 33,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "First Stage: Minimal Document",
+      "ref": "p. 330",
+      "tier": "section"
+     },
+     {
+      "title": "Second Stage: Adding a Little Data",
+      "ref": "p. 331",
+      "tier": "section"
+     },
+     {
+      "title": "Variables and Constants",
+      "ref": "pp. 332–335",
+      "tier": "section"
+     },
+     {
+      "title": "Here Documents",
+      "ref": "pp. 336–337",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 338",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "11.2 Quoting and Literals",
+      "ref": "PDF pp. 326–328",
+      "tier": "section"
+     },
+     {
+      "title": "11.3 Special Variables",
+      "ref": "PDF pp. 329–330",
+      "tier": "section"
+     },
+     {
+      "title": "11.7 Command Substitution",
+      "ref": "PDF p. 341",
+      "tier": "section"
+     },
+     {
+      "title": "11.9 Here Documents",
+      "ref": "PDF p. 343",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L26",
+   "slug": "functions-and-top-down-design",
+   "file": null,
+   "title": "Functions and top-down design",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "How to keep a growing script readable: functions, locals, and a plan written before the code.",
+   "volume": {
+    "pages_tlc": 9,
+    "pages_hlw": 5,
+    "chars": 18749,
+    "commands": 9,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Shell Functions",
+      "ref": "pp. 340–342",
+      "tier": "section"
+     },
+     {
+      "title": "Local Variables",
+      "ref": "p. 343",
+      "tier": "section"
+     },
+     {
+      "title": "Keep Scripts Running",
+      "ref": "pp. 344–346",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 347–348",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "11.11 Subshells",
+      "ref": "PDF p. 348",
+      "tier": "section"
+     },
+     {
+      "title": "11.12 Including Other Files in Scripts",
+      "ref": "PDF p. 349",
+      "tier": "section"
+     },
+     {
+      "title": "11.13 Reading User Input",
+      "ref": "PDF p. 349",
+      "tier": "section"
+     },
+     {
+      "title": "11.14 When (Not) to Use Shell Scripts",
+      "ref": "PDF pp. 349–350",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L27",
+   "slug": "branching-if-test-and-exit-status",
+   "file": null,
+   "title": "Branching: if, test, [[ ]] and exit status",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "Every command answers with a number; if reads that number.",
+   "volume": {
+    "pages_tlc": 19,
+    "pages_hlw": 19,
+    "chars": 59231,
+    "commands": 4,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "if Statements",
+      "ref": "p. 350",
+      "tier": "section"
+     },
+     {
+      "title": "Exit Status",
+      "ref": "pp. 350–351",
+      "tier": "section"
+     },
+     {
+      "title": "Using test",
+      "ref": "pp. 352–356",
+      "tier": "section"
+     },
+     {
+      "title": "A More Modern Version of test",
+      "ref": "p. 357",
+      "tier": "section"
+     },
+     {
+      "title": "(( ))—Designed for Integers",
+      "ref": "p. 358",
+      "tier": "section"
+     },
+     {
+      "title": "Combining Expressions",
+      "ref": "pp. 359–360",
+      "tier": "section"
+     },
+     {
+      "title": "Control Operators: Another Way to Branch",
+      "ref": "p. 361",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 362",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "11.4 Exit Codes",
+      "ref": "PDF p. 331",
+      "tier": "section"
+     },
+     {
+      "title": "11.5 Conditionals",
+      "ref": "PDF pp. 332–339",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L28",
+   "slug": "loops-while-until-and-for",
+   "file": null,
+   "title": "Loops: while, until and for",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "Iteration over counters, lines and files, and how to stop it cleanly.",
+   "volume": {
+    "pages_tlc": 16,
+    "pages_hlw": 4,
+    "chars": 27904,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Looping",
+      "ref": "pp. 376–377",
+      "tier": "section"
+     },
+     {
+      "title": "Breaking Out of a Loop",
+      "ref": "pp. 378–379",
+      "tier": "section"
+     },
+     {
+      "title": "Reading Files with Loops",
+      "ref": "p. 380",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 381–382",
+      "tier": "section"
+     },
+     {
+      "title": "for: Traditional Shell Form",
+      "ref": "pp. 413–415",
+      "tier": "section"
+     },
+     {
+      "title": "for: C Language Form",
+      "ref": "p. 416",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 417–418",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "11.6 Loops",
+      "ref": "PDF p. 340",
+      "tier": "section"
+     },
+     {
+      "title": "11.8 Temporary File Management",
+      "ref": "PDF p. 342",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L29",
+   "slug": "reading-input-menus-and-case",
+   "file": null,
+   "title": "Reading input, menus and case",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "Interactive scripts need validation and a branch on many values, not a chain of ifs.",
+   "volume": {
+    "pages_tlc": 24,
+    "pages_hlw": 0,
+    "chars": 36110,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "read—Read Values from Standard Input",
+      "ref": "pp. 364–369",
+      "tier": "section"
+     },
+     {
+      "title": "Validating Input",
+      "ref": "pp. 370–371",
+      "tier": "section"
+     },
+     {
+      "title": "Menus",
+      "ref": "p. 372",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 373",
+      "tier": "section"
+     },
+     {
+      "title": "Extra Credit",
+      "ref": "pp. 373–374",
+      "tier": "section"
+     },
+     {
+      "title": "The case Command",
+      "ref": "pp. 396–399",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 400",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L30",
+   "slug": "positional-parameters-turning-a-script-into-a-tool",
+   "file": null,
+   "title": "Positional parameters: turning a script into a tool",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "Arguments, options, shift and usage — the difference between a snippet and a command.",
+   "volume": {
+    "pages_tlc": 16,
+    "pages_hlw": 10,
+    "chars": 40241,
+    "commands": 25,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Accessing the Command Line",
+      "ref": "pp. 401–404",
+      "tier": "section"
+     },
+     {
+      "title": "Handling Positional Parameters en Masse",
+      "ref": "pp. 405–406",
+      "tier": "section"
+     },
+     {
+      "title": "A More Complete Application",
+      "ref": "pp. 407–409",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 410–412",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "11.10 Important Shell Script Utilities",
+      "ref": "PDF pp. 344–347",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L31",
+   "slug": "strings-numbers-arithmetic-and-arrays",
+   "file": null,
+   "title": "Strings, numbers, arithmetic and arrays",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "Parameter expansion and arithmetic are the shell's only real data types; arrays are the one container.",
+   "volume": {
+    "pages_tlc": 56,
+    "pages_hlw": 0,
+    "chars": 88424,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Parameter Expansion",
+      "ref": "pp. 419–426",
+      "tier": "section"
+     },
+     {
+      "title": "Arithmetic Evaluation and Expansion",
+      "ref": "pp. 427–433",
+      "tier": "section"
+     },
+     {
+      "title": "bc—An Arbitrary Precision Calculator Language",
+      "ref": "pp. 434–435",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 436",
+      "tier": "section"
+     },
+     {
+      "title": "Extra Credit",
+      "ref": "p. 436",
+      "tier": "section"
+     },
+     {
+      "title": "What Are Arrays?",
+      "ref": "p. 437",
+      "tier": "section"
+     },
+     {
+      "title": "Creating an Array",
+      "ref": "p. 438",
+      "tier": "section"
+     },
+     {
+      "title": "Assigning Values to an Array",
+      "ref": "p. 438",
+      "tier": "section"
+     },
+     {
+      "title": "Accessing Array Elements",
+      "ref": "pp. 439–440",
+      "tier": "section"
+     },
+     {
+      "title": "Array Operations",
+      "ref": "pp. 441–443",
+      "tier": "section"
+     },
+     {
+      "title": "Associative Arrays",
+      "ref": "p. 444",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 444–446",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L32",
+   "slug": "troubleshooting-syntax-logic-set-x-traps",
+   "file": null,
+   "title": "Troubleshooting: syntax, logic, set -x, traps",
+   "unit": "5 · Scripting",
+   "optional": false,
+   "summary": "How to find the bug when the script is the program, and how to leave the system clean when it fails.",
+   "volume": {
+    "pages_tlc": 39,
+    "pages_hlw": 0,
+    "chars": 71270,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Syntactic Errors",
+      "ref": "pp. 383–386",
+      "tier": "section"
+     },
+     {
+      "title": "Logical Errors",
+      "ref": "pp. 387–389",
+      "tier": "section"
+     },
+     {
+      "title": "Testing",
+      "ref": "p. 390",
+      "tier": "section"
+     },
+     {
+      "title": "Debugging",
+      "ref": "pp. 391–393",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 394",
+      "tier": "section"
+     },
+     {
+      "title": "Group Commands and Subshells",
+      "ref": "pp. 447–452",
+      "tier": "section"
+     },
+     {
+      "title": "Traps",
+      "ref": "pp. 453–455",
+      "tier": "section"
+     },
+     {
+      "title": "Asynchronous Execution with wait",
+      "ref": "p. 456",
+      "tier": "section"
+     },
+     {
+      "title": "Named Pipes",
+      "ref": "p. 457",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "p. 458",
+      "tier": "section"
+     }
+    ],
+    "HLW": []
+   },
+   "written": false
+  },
+  {
+   "id": "L33",
+   "slug": "networking-addresses-routes-dns-and-diagnostics",
+   "file": null,
+   "title": "Networking: addresses, routes, DNS and diagnostics",
+   "unit": "6 · Network and operations",
+   "optional": false,
+   "summary": "Enough of layers, interfaces and sockets to debug 'it cannot reach the service'.",
+   "volume": {
+    "pages_tlc": 7,
+    "pages_hlw": 111,
+    "chars": 206646,
+    "commands": 22,
+    "figrefs": 0,
+    "images": 12
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Examining and Monitoring a Network",
+      "ref": "pp. 182–184",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "9.1 Network Basics",
+      "ref": "PDF p. 247",
+      "tier": "section"
+     },
+     {
+      "title": "9.2 Network Layers",
+      "ref": "PDF pp. 248–249",
+      "tier": "section"
+     },
+     {
+      "title": "9.3 The Internet Layer",
+      "ref": "PDF pp. 250–253",
+      "tier": "section"
+     },
+     {
+      "title": "9.4 Routes and the Kernel Routing Table",
+      "ref": "PDF pp. 254–255",
+      "tier": "section"
+     },
+     {
+      "title": "9.5 Basic ICMP and DNS Tools",
+      "ref": "PDF pp. 256–257",
+      "tier": "section"
+     },
+     {
+      "title": "9.6 The Physical Layer and Ethernet",
+      "ref": "PDF p. 258",
+      "tier": "section"
+     },
+     {
+      "title": "9.7 Understanding Kernel Network Interfaces",
+      "ref": "PDF p. 259",
+      "tier": "section"
+     },
+     {
+      "title": "9.8 Introduction to Network Interface Configuration",
+      "ref": "PDF pp. 260–261",
+      "tier": "section"
+     },
+     {
+      "title": "9.9 Boot-Activated Network Configuration",
+      "ref": "PDF p. 262",
+      "tier": "section"
+     },
+     {
+      "title": "9.10 Problems with Manual and Boot-Activated Network Configuration",
+      "ref": "PDF p. 263",
+      "tier": "section"
+     },
+     {
+      "title": "9.11 Network Configuration Managers",
+      "ref": "PDF pp. 264–267",
+      "tier": "section"
+     },
+     {
+      "title": "9.12 Resolving Hostnames",
+      "ref": "PDF pp. 268–270",
+      "tier": "section"
+     },
+     {
+      "title": "9.13 Localhost",
+      "ref": "PDF p. 271",
+      "tier": "section"
+     },
+     {
+      "title": "9.14 The Transport Layer: TCP, UDP, and Services",
+      "ref": "PDF pp. 272–278",
+      "tier": "section"
+     },
+     {
+      "title": "9.15 Revisiting a Simple Local Network",
+      "ref": "PDF p. 279",
+      "tier": "section"
+     },
+     {
+      "title": "9.16 Understanding DHCP",
+      "ref": "PDF p. 279",
+      "tier": "section"
+     },
+     {
+      "title": "9.17 Configuring Linux as a Router",
+      "ref": "PDF pp. 280–281",
+      "tier": "section"
+     },
+     {
+      "title": "9.18 Private Networks",
+      "ref": "PDF p. 282",
+      "tier": "section"
+     },
+     {
+      "title": "9.19 Network Address Translation (IP Masquerading)",
+      "ref": "PDF pp. 283–284",
+      "tier": "section"
+     },
+     {
+      "title": "9.20 Routers and Linux",
+      "ref": "PDF p. 285",
+      "tier": "section"
+     },
+     {
+      "title": "9.21 Firewalls",
+      "ref": "PDF pp. 286–291",
+      "tier": "section"
+     },
+     {
+      "title": "9.22 Ethernet, IP, and ARP",
+      "ref": "PDF pp. 292–293",
+      "tier": "section"
+     },
+     {
+      "title": "9.23 Wireless Ethernet",
+      "ref": "PDF pp. 294–296",
+      "tier": "section"
+     },
+     {
+      "title": "9.24 Summary",
+      "ref": "PDF p. 297",
+      "tier": "section"
+     },
+     {
+      "title": "10.5 Diagnostic Tools",
+      "ref": "PDF pp. 309–314",
+      "tier": "section"
+     },
+     {
+      "title": "10.9 Sockets: How Processes Communicate with the Network",
+      "ref": "PDF pp. 319–320",
+      "tier": "section"
+     },
+     {
+      "title": "10.10 Unix Domain Sockets",
+      "ref": "PDF pp. 321–323",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L34",
+   "slug": "ssh-keys-agents-tunnels-and-remote-commands",
+   "file": null,
+   "title": "SSH: keys, agents, tunnels and remote commands",
+   "unit": "6 · Network and operations",
+   "optional": false,
+   "summary": "The remote shell is the deployment transport; keys and host verification are the security model.",
+   "volume": {
+    "pages_tlc": 12,
+    "pages_hlw": 22,
+    "chars": 64650,
+    "commands": 12,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Secure Communication with Remote Hosts",
+      "ref": "pp. 188–192",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 193–194",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "10.2 Network Servers",
+      "ref": "PDF p. 301",
+      "tier": "section"
+     },
+     {
+      "title": "10.3 Secure Shell (SSH)",
+      "ref": "PDF pp. 302–307",
+      "tier": "section"
+     },
+     {
+      "title": "10.4 The inetd and xinetd Daemons",
+      "ref": "PDF p. 308",
+      "tier": "section"
+     },
+     {
+      "title": "10.7 Network Security",
+      "ref": "PDF pp. 316–318",
+      "tier": "section"
+     },
+     {
+      "title": "10.8 Looking Forward",
+      "ref": "PDF p. 319",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L35",
+   "slug": "moving-files-scp-rsync-nfs-and-samba",
+   "file": null,
+   "title": "Moving files: scp, rsync, NFS and Samba",
+   "unit": "6 · Network and operations",
+   "optional": false,
+   "summary": "Copying a tree correctly, and the difference between a copy and a shared filesystem.",
+   "volume": {
+    "pages_tlc": 6,
+    "pages_hlw": 43,
+    "chars": 82932,
+    "commands": 39,
+    "figrefs": 0,
+    "images": 5
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Transporting Files over a Network",
+      "ref": "pp. 185–187",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "10.6 Remote Procedure Call (RPC)",
+      "ref": "PDF p. 315",
+      "tier": "section"
+     },
+     {
+      "title": "12.1 Quick Copy",
+      "ref": "PDF p. 351",
+      "tier": "section"
+     },
+     {
+      "title": "12.2 rsync",
+      "ref": "PDF pp. 352–358",
+      "tier": "section"
+     },
+     {
+      "title": "12.3 Introduction to File Sharing",
+      "ref": "PDF p. 359",
+      "tier": "section"
+     },
+     {
+      "title": "12.4 Sharing Files with Samba",
+      "ref": "PDF pp. 360–367",
+      "tier": "section"
+     },
+     {
+      "title": "12.5 NFS Clients",
+      "ref": "PDF p. 368",
+      "tier": "section"
+     },
+     {
+      "title": "12.6 Further Network File Service Options and Limitations",
+      "ref": "PDF p. 369",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L36",
+   "slug": "archiving-and-compression-tar-gzip-xz-zip",
+   "file": null,
+   "title": "Archiving and compression: tar, gzip, xz, zip",
+   "unit": "6 · Network and operations",
+   "optional": false,
+   "summary": "Bundling a tree into one file and back, and why the two operations are separate.",
+   "volume": {
+    "pages_tlc": 25,
+    "pages_hlw": 11,
+    "chars": 72868,
+    "commands": 18,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Compressing Files",
+      "ref": "pp. 210–212",
+      "tier": "section"
+     },
+     {
+      "title": "Archiving Files",
+      "ref": "pp. 213–218",
+      "tier": "section"
+     },
+     {
+      "title": "Synchronizing Files and Directories",
+      "ref": "pp. 219–222",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 223–224",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.18 Archiving and Compressing Files",
+      "ref": "PDF pp. 55–58",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L37",
+   "slug": "packages-and-building-from-source",
+   "file": null,
+   "title": "Packages and building from source",
+   "unit": "6 · Network and operations",
+   "optional": false,
+   "summary": "Where software comes from: a package manager, or a tarball and a compiler.",
+   "volume": {
+    "pages_tlc": 43,
+    "pages_hlw": 79,
+    "chars": 214085,
+    "commands": 72,
+    "figrefs": 0,
+    "images": 4
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Packaging Systems",
+      "ref": "p. 156",
+      "tier": "section"
+     },
+     {
+      "title": "How a Package System Works",
+      "ref": "pp. 156–157",
+      "tier": "section"
+     },
+     {
+      "title": "Common Package Management Tasks",
+      "ref": "pp. 158–161",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 162–164",
+      "tier": "section"
+     },
+     {
+      "title": "What Is Compiling?",
+      "ref": "p. 310",
+      "tier": "section"
+     },
+     {
+      "title": "Compiling a C Program",
+      "ref": "pp. 311–318",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 319–320",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "15.1 The C Compiler",
+      "ref": "PDF pp. 398–408",
+      "tier": "section"
+     },
+     {
+      "title": "15.2 make",
+      "ref": "PDF pp. 409–415",
+      "tier": "section"
+     },
+     {
+      "title": "15.3 Debuggers",
+      "ref": "PDF p. 416",
+      "tier": "section"
+     },
+     {
+      "title": "15.4 Lex and Yacc",
+      "ref": "PDF p. 417",
+      "tier": "section"
+     },
+     {
+      "title": "15.5 Scripting Languages",
+      "ref": "PDF pp. 418–419",
+      "tier": "section"
+     },
+     {
+      "title": "15.6 Java",
+      "ref": "PDF p. 420",
+      "tier": "section"
+     },
+     {
+      "title": "15.7 Looking Forward: Compiling Packages",
+      "ref": "PDF pp. 421–422",
+      "tier": "section"
+     },
+     {
+      "title": "16.1 Software Build Systems",
+      "ref": "PDF p. 424",
+      "tier": "section"
+     },
+     {
+      "title": "16.2 Unpacking C Source Packages",
+      "ref": "PDF p. 425",
+      "tier": "section"
+     },
+     {
+      "title": "16.3 GNU Autoconf",
+      "ref": "PDF pp. 426–432",
+      "tier": "section"
+     },
+     {
+      "title": "16.4 Installation Practice",
+      "ref": "PDF pp. 433–434",
+      "tier": "section"
+     },
+     {
+      "title": "16.5 Applying a Patch",
+      "ref": "PDF p. 435",
+      "tier": "section"
+     },
+     {
+      "title": "16.6 Troubleshooting Compiles and Installations",
+      "ref": "PDF pp. 436–438",
+      "tier": "section"
+     },
+     {
+      "title": "16.7 Looking Forward",
+      "ref": "PDF pp. 439–440",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L38",
+   "slug": "the-deploy-script-provision-run-roll-back",
+   "file": null,
+   "title": "The deploy script: provision, run, roll back",
+   "unit": "6 · Network and operations",
+   "optional": false,
+   "summary": "The level's artefact: one script that installs, starts a service, health-checks it, and can undo itself.",
+   "volume": {
+    "pages_tlc": 1,
+    "pages_hlw": 8,
+    "chars": 17367,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Summing Up",
+      "ref": "p. 278",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "17.1 Web Servers and Applications",
+      "ref": "PDF p. 441",
+      "tier": "section"
+     },
+     {
+      "title": "17.2 Databases",
+      "ref": "PDF p. 442",
+      "tier": "section"
+     },
+     {
+      "title": "17.3 Virtualization",
+      "ref": "PDF p. 443",
+      "tier": "section"
+     },
+     {
+      "title": "17.4 Distributed and On-Demand Computing",
+      "ref": "PDF p. 444",
+      "tier": "section"
+     },
+     {
+      "title": "17.5 Embedded Systems",
+      "ref": "PDF pp. 444–445",
+      "tier": "section"
+     },
+     {
+      "title": "17.6 Final Remarks",
+      "ref": "PDF p. 446",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "A1",
+   "slug": "vi-the-prompt-and-the-interactive-shell-in-depth",
+   "file": null,
+   "title": "vi, the prompt, and the interactive shell, in depth",
+   "unit": "Appendix A · Optional",
+   "optional": true,
+   "summary": "Optional: the editor you will meet on every server, and a prompt that tells you where you are.",
+   "volume": {
+    "pages_tlc": 43,
+    "pages_hlw": 1,
+    "chars": 71046,
+    "commands": 2,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "TLC": [
+     {
+      "title": "Why We Should Learn vi",
+      "ref": "p. 128",
+      "tier": "section"
+     },
+     {
+      "title": "A Little Background",
+      "ref": "p. 128",
+      "tier": "section"
+     },
+     {
+      "title": "Starting and Stopping vi",
+      "ref": "pp. 128–129",
+      "tier": "section"
+     },
+     {
+      "title": "Editing Modes",
+      "ref": "p. 130",
+      "tier": "section"
+     },
+     {
+      "title": "Moving the Cursor Around",
+      "ref": "p. 131",
+      "tier": "section"
+     },
+     {
+      "title": "Basic Editing",
+      "ref": "pp. 132–135",
+      "tier": "section"
+     },
+     {
+      "title": "Search-and-Replace",
+      "ref": "pp. 136–138",
+      "tier": "section"
+     },
+     {
+      "title": "Editing Multiple Files",
+      "ref": "pp. 139–141",
+      "tier": "section"
+     },
+     {
+      "title": "Saving Our Work",
+      "ref": "p. 142",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 143–144",
+      "tier": "section"
+     },
+     {
+      "title": "Anatomy of a Prompt",
+      "ref": "pp. 145–146",
+      "tier": "section"
+     },
+     {
+      "title": "Trying Some Alternative Prompt Designs",
+      "ref": "p. 147",
+      "tier": "section"
+     },
+     {
+      "title": "Adding Color",
+      "ref": "pp. 148–149",
+      "tier": "section"
+     },
+     {
+      "title": "Moving the Cursor",
+      "ref": "p. 150",
+      "tier": "section"
+     },
+     {
+      "title": "Saving the Prompt",
+      "ref": "p. 151",
+      "tier": "section"
+     },
+     {
+      "title": "Summing Up",
+      "ref": "pp. 151–152",
+      "tier": "section"
+     }
+    ],
+    "HLW": [
+     {
+      "title": "2.12 Text Editors",
+      "ref": "PDF p. 39",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  }
+ ]
+}

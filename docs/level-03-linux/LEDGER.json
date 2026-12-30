@@ -1,0 +1,7683 @@
+{
+ "generated": "2026-12-30",
+ "books": {
+  "TLC": {
+   "file": "Linux/thelinuxcommandline.pdf",
+   "pages": 504,
+   "printed_offset": 32,
+   "chapters": 45,
+   "sections": 199,
+   "subsections": 234,
+   "cited_by": "printed page"
+  },
+  "HLW": {
+   "file": "Linux/How Linux Works - Brian Ward.pdf",
+   "pages": 524,
+   "printed_offset": null,
+   "chapters": 26,
+   "sections": 174,
+   "subsections": 364,
+   "cited_by": "PDF page"
+  }
+ },
+ "sections": {
+  "TLC": [
+   {
+    "title": "First Edition",
+    "pdf": [
+     25,
+     25
+    ],
+    "printed": "xxiii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Second Edition",
+    "pdf": [
+     26,
+     26
+    ],
+    "printed": "xxiv",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Why Use the Command Line?",
+    "pdf": [
+     28,
+     28
+    ],
+    "printed": "xxvi",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What This Book Is About",
+    "pdf": [
+     28,
+     28
+    ],
+    "printed": "xxvi",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Who Should Read This Book",
+    "pdf": [
+     29,
+     29
+    ],
+    "printed": "xxvii",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What’s in This Book",
+    "pdf": [
+     29,
+     29
+    ],
+    "printed": "xxvii",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "How to Read This Book",
+    "pdf": [
+     30,
+     30
+    ],
+    "printed": "xxviii",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What’s New in the Second Edition",
+    "pdf": [
+     31,
+     31
+    ],
+    "printed": "xxix",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Your Feedback Is Needed!",
+    "pdf": [
+     32,
+     32
+    ],
+    "printed": "xxx",
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Terminal Emulators",
+    "pdf": [
+     35,
+     35
+    ],
+    "printed": 3,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Making Your First Keystrokes",
+    "pdf": [
+     36,
+     36
+    ],
+    "printed": 4,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Try Some Simple Commands",
+    "pdf": [
+     37,
+     37
+    ],
+    "printed": 5,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Ending a Terminal Session",
+    "pdf": [
+     38,
+     38
+    ],
+    "printed": 6,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     38,
+     38
+    ],
+    "printed": 6,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Understanding the File System Tree",
+    "pdf": [
+     39,
+     39
+    ],
+    "printed": 7,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "The Current Working Directory",
+    "pdf": [
+     40,
+     40
+    ],
+    "printed": 8,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Listing the Contents of a Directory",
+    "pdf": [
+     41,
+     41
+    ],
+    "printed": 9,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Changing the Current Working Directory",
+    "pdf": [
+     41,
+     43
+    ],
+    "printed": 9,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     44,
+     44
+    ],
+    "printed": 12,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "More Fun with ls",
+    "pdf": [
+     45,
+     47
+    ],
+    "printed": 13,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Determining a File’s Type with file",
+    "pdf": [
+     48,
+     48
+    ],
+    "printed": 16,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Viewing File Contents with less",
+    "pdf": [
+     49,
+     49
+    ],
+    "printed": 17,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Taking a Guided Tour",
+    "pdf": [
+     50,
+     52
+    ],
+    "printed": 18,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Symbolic Links",
+    "pdf": [
+     53,
+     53
+    ],
+    "printed": 21,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Hard Links",
+    "pdf": [
+     54,
+     54
+    ],
+    "printed": 22,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     54,
+     54
+    ],
+    "printed": 22,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Wildcards",
+    "pdf": [
+     56,
+     57
+    ],
+    "printed": 24,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "mkdir—Create Directories",
+    "pdf": [
+     58,
+     58
+    ],
+    "printed": 26,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "cp—Copy Files and Directories",
+    "pdf": [
+     58,
+     58
+    ],
+    "printed": 26,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "mv—Move and Rename Files",
+    "pdf": [
+     59,
+     59
+    ],
+    "printed": 27,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "rm—Remove Files and Directories",
+    "pdf": [
+     60,
+     61
+    ],
+    "printed": 28,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "ln—Create Links",
+    "pdf": [
+     62,
+     62
+    ],
+    "printed": 30,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Building a Playground",
+    "pdf": [
+     63,
+     68
+    ],
+    "printed": 31,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     69,
+     70
+    ],
+    "printed": 37,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What Exactly Are Commands?",
+    "pdf": [
+     72,
+     72
+    ],
+    "printed": 40,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Identifying Commands",
+    "pdf": [
+     72,
+     72
+    ],
+    "printed": 40,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Getting a Command’s Documentation",
+    "pdf": [
+     73,
+     77
+    ],
+    "printed": 41,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Creating Our Own Commands with alias",
+    "pdf": [
+     78,
+     79
+    ],
+    "printed": 46,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     80,
+     80
+    ],
+    "printed": 48,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Standard Input, Output, and Error",
+    "pdf": [
+     82,
+     82
+    ],
+    "printed": 50,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Redirecting Standard Output",
+    "pdf": [
+     82,
+     83
+    ],
+    "printed": 50,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Redirecting Standard Error",
+    "pdf": [
+     84,
+     84
+    ],
+    "printed": 52,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Redirecting Standard Input",
+    "pdf": [
+     85,
+     86
+    ],
+    "printed": 53,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Pipelines",
+    "pdf": [
+     87,
+     90
+    ],
+    "printed": 55,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     91,
+     92
+    ],
+    "printed": 59,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Expansion",
+    "pdf": [
+     93,
+     98
+    ],
+    "printed": 61,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Quoting",
+    "pdf": [
+     99,
+     102
+    ],
+    "printed": 67,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     103,
+     104
+    ],
+    "printed": 71,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Command Line Editing",
+    "pdf": [
+     106,
+     107
+    ],
+    "printed": 74,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Completion",
+    "pdf": [
+     108,
+     108
+    ],
+    "printed": 76,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Using History",
+    "pdf": [
+     109,
+     111
+    ],
+    "printed": 77,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     112,
+     112
+    ],
+    "printed": 80,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Owners, Group Members, and Everybody Else",
+    "pdf": [
+     114,
+     114
+    ],
+    "printed": 82,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reading, Writing, and Executing",
+    "pdf": [
+     115,
+     122
+    ],
+    "printed": 83,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Changing Identities",
+    "pdf": [
+     123,
+     126
+    ],
+    "printed": 91,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Exercising Our Privileges",
+    "pdf": [
+     127,
+     128
+    ],
+    "printed": 95,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Changing Your Password",
+    "pdf": [
+     129,
+     129
+    ],
+    "printed": 97,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     130,
+     130
+    ],
+    "printed": 98,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "How a Process Works",
+    "pdf": [
+     132,
+     132
+    ],
+    "printed": 100,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Viewing Processes",
+    "pdf": [
+     132,
+     135
+    ],
+    "printed": 100,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Controlling Processes",
+    "pdf": [
+     136,
+     138
+    ],
+    "printed": 104,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Signals",
+    "pdf": [
+     139,
+     141
+    ],
+    "printed": 107,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Shutting Down the System",
+    "pdf": [
+     142,
+     142
+    ],
+    "printed": 110,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "More Process-Related Commands",
+    "pdf": [
+     143,
+     143
+    ],
+    "printed": 111,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     143,
+     144
+    ],
+    "printed": 111,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What Is Stored in the Environment?",
+    "pdf": [
+     148,
+     149
+    ],
+    "printed": 116,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "How Is the Environment Established?",
+    "pdf": [
+     150,
+     152
+    ],
+    "printed": 118,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Modifying the Environment",
+    "pdf": [
+     153,
+     156
+    ],
+    "printed": 121,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     157,
+     158
+    ],
+    "printed": 125,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Why We Should Learn vi",
+    "pdf": [
+     160,
+     160
+    ],
+    "printed": 128,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A Little Background",
+    "pdf": [
+     160,
+     160
+    ],
+    "printed": 128,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Starting and Stopping vi",
+    "pdf": [
+     160,
+     161
+    ],
+    "printed": 128,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Editing Modes",
+    "pdf": [
+     162,
+     162
+    ],
+    "printed": 130,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Moving the Cursor Around",
+    "pdf": [
+     163,
+     163
+    ],
+    "printed": 131,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Basic Editing",
+    "pdf": [
+     164,
+     167
+    ],
+    "printed": 132,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Search-and-Replace",
+    "pdf": [
+     168,
+     170
+    ],
+    "printed": 136,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Editing Multiple Files",
+    "pdf": [
+     171,
+     173
+    ],
+    "printed": 139,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Saving Our Work",
+    "pdf": [
+     174,
+     174
+    ],
+    "printed": 142,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     175,
+     176
+    ],
+    "printed": 143,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Anatomy of a Prompt",
+    "pdf": [
+     177,
+     178
+    ],
+    "printed": 145,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Trying Some Alternative Prompt Designs",
+    "pdf": [
+     179,
+     179
+    ],
+    "printed": 147,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Adding Color",
+    "pdf": [
+     180,
+     181
+    ],
+    "printed": 148,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Moving the Cursor",
+    "pdf": [
+     182,
+     182
+    ],
+    "printed": 150,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Saving the Prompt",
+    "pdf": [
+     183,
+     183
+    ],
+    "printed": 151,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     183,
+     184
+    ],
+    "printed": 151,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Packaging Systems",
+    "pdf": [
+     188,
+     188
+    ],
+    "printed": 156,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "How a Package System Works",
+    "pdf": [
+     188,
+     189
+    ],
+    "printed": 156,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Common Package Management Tasks",
+    "pdf": [
+     190,
+     193
+    ],
+    "printed": 158,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     194,
+     196
+    ],
+    "printed": 162,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Mounting and Unmounting Storage Devices",
+    "pdf": [
+     198,
+     204
+    ],
+    "printed": 166,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Creating New File Systems",
+    "pdf": [
+     205,
+     207
+    ],
+    "printed": 173,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Testing and Repairing File Systems",
+    "pdf": [
+     208,
+     208
+    ],
+    "printed": 176,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Moving Data Directly to and from Devices",
+    "pdf": [
+     209,
+     209
+    ],
+    "printed": 177,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Writing CD-ROM Images",
+    "pdf": [
+     210,
+     210
+    ],
+    "printed": 178,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     211,
+     211
+    ],
+    "printed": 179,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Extra Credit",
+    "pdf": [
+     212,
+     212
+    ],
+    "printed": 180,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Examining and Monitoring a Network",
+    "pdf": [
+     214,
+     216
+    ],
+    "printed": 182,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Transporting Files over a Network",
+    "pdf": [
+     217,
+     219
+    ],
+    "printed": 185,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Secure Communication with Remote Hosts",
+    "pdf": [
+     220,
+     224
+    ],
+    "printed": 188,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     225,
+     226
+    ],
+    "printed": 193,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "locate—Find Files the Easy Way",
+    "pdf": [
+     228,
+     228
+    ],
+    "printed": 196,
+    "lesson": "L13",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "find—Find Files the Hard Way",
+    "pdf": [
+     229,
+     239
+    ],
+    "printed": 197,
+    "lesson": "L13",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     240,
+     240
+    ],
+    "printed": 208,
+    "lesson": "L13",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Compressing Files",
+    "pdf": [
+     242,
+     244
+    ],
+    "printed": 210,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Archiving Files",
+    "pdf": [
+     245,
+     250
+    ],
+    "printed": 213,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Synchronizing Files and Directories",
+    "pdf": [
+     251,
+     254
+    ],
+    "printed": 219,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     255,
+     256
+    ],
+    "printed": 223,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What Are Regular Expressions?",
+    "pdf": [
+     258,
+     258
+    ],
+    "printed": 226,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "grep",
+    "pdf": [
+     258,
+     258
+    ],
+    "printed": 226,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Metacharacters and Literals",
+    "pdf": [
+     259,
+     259
+    ],
+    "printed": 227,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "The Any Character",
+    "pdf": [
+     260,
+     260
+    ],
+    "printed": 228,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Anchors",
+    "pdf": [
+     260,
+     261
+    ],
+    "printed": 228,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Bracket Expressions and Character Classes",
+    "pdf": [
+     262,
+     262
+    ],
+    "printed": 230,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "POSIX Character Classes",
+    "pdf": [
+     263,
+     265
+    ],
+    "printed": 231,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "POSIX Basic vs. Extended Regular Expressions",
+    "pdf": [
+     266,
+     266
+    ],
+    "printed": 234,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Alternation",
+    "pdf": [
+     267,
+     267
+    ],
+    "printed": 235,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Quantifiers",
+    "pdf": [
+     268,
+     270
+    ],
+    "printed": 236,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Putting Regular Expressions to Work",
+    "pdf": [
+     271,
+     273
+    ],
+    "printed": 239,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     274,
+     276
+    ],
+    "printed": 242,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Applications of Text",
+    "pdf": [
+     278,
+     278
+    ],
+    "printed": 246,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Revisiting Some Old Friends",
+    "pdf": [
+     279,
+     287
+    ],
+    "printed": 247,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Slicing and Dicing",
+    "pdf": [
+     288,
+     293
+    ],
+    "printed": 256,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Comparing Text",
+    "pdf": [
+     294,
+     297
+    ],
+    "printed": 262,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Editing on the Fly",
+    "pdf": [
+     298,
+     309
+    ],
+    "printed": 266,
+    "lesson": "L12",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     310,
+     310
+    ],
+    "printed": 278,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Extra Credit",
+    "pdf": [
+     310,
+     310
+    ],
+    "printed": 278,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Simple Formatting Tools",
+    "pdf": [
+     312,
+     321
+    ],
+    "printed": 280,
+    "lesson": "L12",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Document Formatting Systems",
+    "pdf": [
+     322,
+     326
+    ],
+    "printed": 290,
+    "lesson": "L12",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     327,
+     328
+    ],
+    "printed": 295,
+    "lesson": "L12",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A Brief History of Printing",
+    "pdf": [
+     330,
+     331
+    ],
+    "printed": 298,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "printing on paper: a real skill, but outside a server-focused command-line level."
+   },
+   {
+    "title": "Printing with Linux",
+    "pdf": [
+     332,
+     332
+    ],
+    "printed": 300,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "printing on paper: a real skill, but outside a server-focused command-line level."
+   },
+   {
+    "title": "Preparing Files for Printing",
+    "pdf": [
+     332,
+     332
+    ],
+    "printed": 300,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "printing on paper: a real skill, but outside a server-focused command-line level."
+   },
+   {
+    "title": "Sending a Print Job to a Printer",
+    "pdf": [
+     333,
+     336
+    ],
+    "printed": 301,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "printing on paper: a real skill, but outside a server-focused command-line level."
+   },
+   {
+    "title": "Monitoring and Controlling Print Jobs",
+    "pdf": [
+     337,
+     338
+    ],
+    "printed": 305,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "printing on paper: a real skill, but outside a server-focused command-line level."
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     339,
+     340
+    ],
+    "printed": 307,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "printing on paper: a real skill, but outside a server-focused command-line level."
+   },
+   {
+    "title": "What Is Compiling?",
+    "pdf": [
+     342,
+     342
+    ],
+    "printed": 310,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Compiling a C Program",
+    "pdf": [
+     343,
+     350
+    ],
+    "printed": 311,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     351,
+     352
+    ],
+    "printed": 319,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What Are Shell Scripts?",
+    "pdf": [
+     355,
+     355
+    ],
+    "printed": 323,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "How to Write a Shell Script",
+    "pdf": [
+     356,
+     358
+    ],
+    "printed": 324,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "More Formatting Tricks",
+    "pdf": [
+     359,
+     359
+    ],
+    "printed": 327,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     360,
+     360
+    ],
+    "printed": 328,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "First Stage: Minimal Document",
+    "pdf": [
+     362,
+     362
+    ],
+    "printed": 330,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Second Stage: Adding a Little Data",
+    "pdf": [
+     363,
+     363
+    ],
+    "printed": 331,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Variables and Constants",
+    "pdf": [
+     364,
+     367
+    ],
+    "printed": 332,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Here Documents",
+    "pdf": [
+     368,
+     369
+    ],
+    "printed": 336,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     370,
+     370
+    ],
+    "printed": 338,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Shell Functions",
+    "pdf": [
+     372,
+     374
+    ],
+    "printed": 340,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Local Variables",
+    "pdf": [
+     375,
+     375
+    ],
+    "printed": 343,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Keep Scripts Running",
+    "pdf": [
+     376,
+     378
+    ],
+    "printed": 344,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     379,
+     380
+    ],
+    "printed": 347,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "if Statements",
+    "pdf": [
+     382,
+     382
+    ],
+    "printed": 350,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Exit Status",
+    "pdf": [
+     382,
+     383
+    ],
+    "printed": 350,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Using test",
+    "pdf": [
+     384,
+     388
+    ],
+    "printed": 352,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A More Modern Version of test",
+    "pdf": [
+     389,
+     389
+    ],
+    "printed": 357,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "(( ))—Designed for Integers",
+    "pdf": [
+     390,
+     390
+    ],
+    "printed": 358,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Combining Expressions",
+    "pdf": [
+     391,
+     392
+    ],
+    "printed": 359,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Control Operators: Another Way to Branch",
+    "pdf": [
+     393,
+     393
+    ],
+    "printed": 361,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     394,
+     394
+    ],
+    "printed": 362,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "read—Read Values from Standard Input",
+    "pdf": [
+     396,
+     401
+    ],
+    "printed": 364,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Validating Input",
+    "pdf": [
+     402,
+     403
+    ],
+    "printed": 370,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Menus",
+    "pdf": [
+     404,
+     404
+    ],
+    "printed": 372,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     405,
+     405
+    ],
+    "printed": 373,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Extra Credit",
+    "pdf": [
+     405,
+     406
+    ],
+    "printed": 373,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Looping",
+    "pdf": [
+     408,
+     409
+    ],
+    "printed": 376,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Breaking Out of a Loop",
+    "pdf": [
+     410,
+     411
+    ],
+    "printed": 378,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reading Files with Loops",
+    "pdf": [
+     412,
+     412
+    ],
+    "printed": 380,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     413,
+     414
+    ],
+    "printed": 381,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Syntactic Errors",
+    "pdf": [
+     415,
+     418
+    ],
+    "printed": 383,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Logical Errors",
+    "pdf": [
+     419,
+     421
+    ],
+    "printed": 387,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Testing",
+    "pdf": [
+     422,
+     422
+    ],
+    "printed": 390,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Debugging",
+    "pdf": [
+     423,
+     425
+    ],
+    "printed": 391,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     426,
+     426
+    ],
+    "printed": 394,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "The case Command",
+    "pdf": [
+     428,
+     431
+    ],
+    "printed": 396,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     432,
+     432
+    ],
+    "printed": 400,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Accessing the Command Line",
+    "pdf": [
+     433,
+     436
+    ],
+    "printed": 401,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Handling Positional Parameters en Masse",
+    "pdf": [
+     437,
+     438
+    ],
+    "printed": 405,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A More Complete Application",
+    "pdf": [
+     439,
+     441
+    ],
+    "printed": 407,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     442,
+     444
+    ],
+    "printed": 410,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "for: Traditional Shell Form",
+    "pdf": [
+     445,
+     447
+    ],
+    "printed": 413,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "for: C Language Form",
+    "pdf": [
+     448,
+     448
+    ],
+    "printed": 416,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     449,
+     450
+    ],
+    "printed": 417,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Parameter Expansion",
+    "pdf": [
+     451,
+     458
+    ],
+    "printed": 419,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Arithmetic Evaluation and Expansion",
+    "pdf": [
+     459,
+     465
+    ],
+    "printed": 427,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "bc—An Arbitrary Precision Calculator Language",
+    "pdf": [
+     466,
+     467
+    ],
+    "printed": 434,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     468,
+     468
+    ],
+    "printed": 436,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Extra Credit",
+    "pdf": [
+     468,
+     468
+    ],
+    "printed": 436,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "What Are Arrays?",
+    "pdf": [
+     469,
+     469
+    ],
+    "printed": 437,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Creating an Array",
+    "pdf": [
+     470,
+     470
+    ],
+    "printed": 438,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Assigning Values to an Array",
+    "pdf": [
+     470,
+     470
+    ],
+    "printed": 438,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Accessing Array Elements",
+    "pdf": [
+     471,
+     472
+    ],
+    "printed": 439,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Array Operations",
+    "pdf": [
+     473,
+     475
+    ],
+    "printed": 441,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Associative Arrays",
+    "pdf": [
+     476,
+     476
+    ],
+    "printed": 444,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     476,
+     478
+    ],
+    "printed": 444,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Group Commands and Subshells",
+    "pdf": [
+     479,
+     484
+    ],
+    "printed": 447,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Traps",
+    "pdf": [
+     485,
+     487
+    ],
+    "printed": 453,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Asynchronous Execution with wait",
+    "pdf": [
+     488,
+     488
+    ],
+    "printed": 456,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Named Pipes",
+    "pdf": [
+     489,
+     489
+    ],
+    "printed": 457,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summing Up",
+    "pdf": [
+     490,
+     490
+    ],
+    "printed": 458,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   }
+  ],
+  "HLW": [
+   {
+    "title": "Who Should Read This Book?",
+    "pdf": [
+     5,
+     5
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Prerequisites",
+    "pdf": [
+     5,
+     5
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "How to Read This Book",
+    "pdf": [
+     6,
+     6
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "A Hands-On Approach",
+    "pdf": [
+     6,
+     6
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "How This Book is Organized",
+    "pdf": [
+     7,
+     7
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "What’s New in the Second Edition?",
+    "pdf": [
+     7,
+     7
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "A Note on Terminology",
+    "pdf": [
+     8,
+     8
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "1.1 Levels and Layers of Abstraction in a Linux System",
+    "pdf": [
+     11,
+     12
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.2 Hardware: Understanding Main Memory",
+    "pdf": [
+     13,
+     13
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.3 The Kernel",
+    "pdf": [
+     13,
+     17
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.4 User Space",
+    "pdf": [
+     18,
+     19
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.5 Users",
+    "pdf": [
+     20,
+     20
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.6 Looking Forward",
+    "pdf": [
+     21,
+     21
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.1 The Bourne Shell: /bin/sh",
+    "pdf": [
+     23,
+     23
+    ],
+    "printed": null,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.2 Using the Shell",
+    "pdf": [
+     23,
+     25
+    ],
+    "printed": null,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.3 Basic Commands",
+    "pdf": [
+     26,
+     27
+    ],
+    "printed": null,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.4 Navigating Directories",
+    "pdf": [
+     28,
+     30
+    ],
+    "printed": null,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.5 Intermediate Commands",
+    "pdf": [
+     31,
+     33
+    ],
+    "printed": null,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.6 Changing Your Password and Shell",
+    "pdf": [
+     34,
+     34
+    ],
+    "printed": null,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.7 Dot Files",
+    "pdf": [
+     35,
+     35
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.8 Environment and Shell Variables",
+    "pdf": [
+     35,
+     35
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.9 The Command Path",
+    "pdf": [
+     36,
+     36
+    ],
+    "printed": null,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.10 Special Characters",
+    "pdf": [
+     37,
+     38
+    ],
+    "printed": null,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.11 Command-Line Editing",
+    "pdf": [
+     39,
+     39
+    ],
+    "printed": null,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.12 Text Editors",
+    "pdf": [
+     39,
+     39
+    ],
+    "printed": null,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.13 Getting Online Help",
+    "pdf": [
+     40,
+     42
+    ],
+    "printed": null,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.14 Shell Input and Output",
+    "pdf": [
+     43,
+     43
+    ],
+    "printed": null,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.15 Understanding Error Messages",
+    "pdf": [
+     44,
+     46
+    ],
+    "printed": null,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.16 Listing and Manipulating Processes",
+    "pdf": [
+     47,
+     50
+    ],
+    "printed": null,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.17 File Modes and Permissions",
+    "pdf": [
+     51,
+     54
+    ],
+    "printed": null,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.18 Archiving and Compressing Files",
+    "pdf": [
+     55,
+     58
+    ],
+    "printed": null,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.19 Linux Directory Hierarchy Essentials",
+    "pdf": [
+     59,
+     61
+    ],
+    "printed": null,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.20 Running Commands as the Superuser",
+    "pdf": [
+     62,
+     63
+    ],
+    "printed": null,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.21 Looking Forward",
+    "pdf": [
+     64,
+     64
+    ],
+    "printed": null,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.1 Device Files",
+    "pdf": [
+     65,
+     66
+    ],
+    "printed": null,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.2 The sysfs Device Path",
+    "pdf": [
+     67,
+     68
+    ],
+    "printed": null,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.3 dd and Devices",
+    "pdf": [
+     69,
+     69
+    ],
+    "printed": null,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.4 Device Name Summary",
+    "pdf": [
+     70,
+     75
+    ],
+    "printed": null,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.5 udev",
+    "pdf": [
+     76,
+     81
+    ],
+    "printed": null,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.6 In-Depth: SCSI and the Linux Kernel",
+    "pdf": [
+     82,
+     90
+    ],
+    "printed": null,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.1 Partitioning Disk Devices",
+    "pdf": [
+     94,
+     100
+    ],
+    "printed": null,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.2 Filesystems",
+    "pdf": [
+     101,
+     116
+    ],
+    "printed": null,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.3 swap space",
+    "pdf": [
+     117,
+     118
+    ],
+    "printed": null,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.4 Looking Forward: Disks and User Space",
+    "pdf": [
+     119,
+     119
+    ],
+    "printed": null,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.5 Inside a Traditional Filesystem",
+    "pdf": [
+     120,
+     126
+    ],
+    "printed": null,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.1 Startup Messages",
+    "pdf": [
+     128,
+     128
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.2 Kernel Initialization and Boot Options",
+    "pdf": [
+     129,
+     129
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.3 Kernel Parameters",
+    "pdf": [
+     130,
+     130
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.4 Boot Loaders",
+    "pdf": [
+     131,
+     132
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.5 GRUB Introduction",
+    "pdf": [
+     133,
+     142
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.6 UEFI Secure Boot Problems",
+    "pdf": [
+     143,
+     143
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.7 Chainloading Other Operating Systems",
+    "pdf": [
+     144,
+     144
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.8 Boot Loader Details",
+    "pdf": [
+     144,
+     147
+    ],
+    "printed": null,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.1 Introduction to init",
+    "pdf": [
+     148,
+     149
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.2 System V Runlevels",
+    "pdf": [
+     150,
+     150
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.3 Identifying Your init",
+    "pdf": [
+     151,
+     151
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.4 systemd",
+    "pdf": [
+     151,
+     170
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.5 Upstart",
+    "pdf": [
+     171,
+     183
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.6 System V init",
+    "pdf": [
+     184,
+     188
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.7 Shutting Down Your System",
+    "pdf": [
+     189,
+     190
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.8 The Initial RAM Filesystem",
+    "pdf": [
+     191,
+     192
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.9 Emergency Booting and Single-User Mode",
+    "pdf": [
+     193,
+     193
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.1 The Structure of /etc",
+    "pdf": [
+     195,
+     195
+    ],
+    "printed": null,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.2 System Logging",
+    "pdf": [
+     195,
+     198
+    ],
+    "printed": null,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.3 User Management Files",
+    "pdf": [
+     199,
+     202
+    ],
+    "printed": null,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.4 getty and login",
+    "pdf": [
+     203,
+     203
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.5 Setting the Time",
+    "pdf": [
+     204,
+     205
+    ],
+    "printed": null,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.6 Scheduling Recurring Tasks with cron",
+    "pdf": [
+     206,
+     208
+    ],
+    "printed": null,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.7 Scheduling One-Time Tasks with at",
+    "pdf": [
+     209,
+     209
+    ],
+    "printed": null,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.8 Understanding User IDs and User Switching",
+    "pdf": [
+     210,
+     212
+    ],
+    "printed": null,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.9 User Identification and Authentication",
+    "pdf": [
+     213,
+     214
+    ],
+    "printed": null,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.10 PAM",
+    "pdf": [
+     215,
+     221
+    ],
+    "printed": null,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.11 Looking Forward",
+    "pdf": [
+     222,
+     222
+    ],
+    "printed": null,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.1 Tracking Processes",
+    "pdf": [
+     223,
+     223
+    ],
+    "printed": null,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.2 Finding Open Files with lsof",
+    "pdf": [
+     224,
+     225
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.3 Tracing Program Execution and System Calls",
+    "pdf": [
+     226,
+     228
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.4 Threads",
+    "pdf": [
+     229,
+     230
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.5 Introduction to Resource Monitoring",
+    "pdf": [
+     231,
+     231
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.6 Measuring CPU Time",
+    "pdf": [
+     232,
+     232
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.7 Adjusting Process Priorities",
+    "pdf": [
+     232,
+     233
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.8 Load Averages",
+    "pdf": [
+     234,
+     235
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.9 Memory",
+    "pdf": [
+     236,
+     237
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.10 Monitoring CPU and Memory Performance with vmstat",
+    "pdf": [
+     238,
+     240
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.11 I/O Monitoring",
+    "pdf": [
+     241,
+     242
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.12 Per-Process Monitoring with pidstat",
+    "pdf": [
+     243,
+     243
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.13 Further Topics",
+    "pdf": [
+     244,
+     245
+    ],
+    "printed": null,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.1 Network Basics",
+    "pdf": [
+     247,
+     247
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.2 Network Layers",
+    "pdf": [
+     248,
+     249
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.3 The Internet Layer",
+    "pdf": [
+     250,
+     253
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.4 Routes and the Kernel Routing Table",
+    "pdf": [
+     254,
+     255
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.5 Basic ICMP and DNS Tools",
+    "pdf": [
+     256,
+     257
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.6 The Physical Layer and Ethernet",
+    "pdf": [
+     258,
+     258
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.7 Understanding Kernel Network Interfaces",
+    "pdf": [
+     259,
+     259
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.8 Introduction to Network Interface Configuration",
+    "pdf": [
+     260,
+     261
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.9 Boot-Activated Network Configuration",
+    "pdf": [
+     262,
+     262
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.10 Problems with Manual and Boot-Activated Network Configuration",
+    "pdf": [
+     263,
+     263
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.11 Network Configuration Managers",
+    "pdf": [
+     264,
+     267
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.12 Resolving Hostnames",
+    "pdf": [
+     268,
+     270
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.13 Localhost",
+    "pdf": [
+     271,
+     271
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.14 The Transport Layer: TCP, UDP, and Services",
+    "pdf": [
+     272,
+     278
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.15 Revisiting a Simple Local Network",
+    "pdf": [
+     279,
+     279
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.16 Understanding DHCP",
+    "pdf": [
+     279,
+     279
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.17 Configuring Linux as a Router",
+    "pdf": [
+     280,
+     281
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.18 Private Networks",
+    "pdf": [
+     282,
+     282
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.19 Network Address Translation (IP Masquerading)",
+    "pdf": [
+     283,
+     284
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.20 Routers and Linux",
+    "pdf": [
+     285,
+     285
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.21 Firewalls",
+    "pdf": [
+     286,
+     291
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.22 Ethernet, IP, and ARP",
+    "pdf": [
+     292,
+     293
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.23 Wireless Ethernet",
+    "pdf": [
+     294,
+     296
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.24 Summary",
+    "pdf": [
+     297,
+     297
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.1 The Basics of Services",
+    "pdf": [
+     298,
+     300
+    ],
+    "printed": null,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.2 Network Servers",
+    "pdf": [
+     301,
+     301
+    ],
+    "printed": null,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.3 Secure Shell (SSH)",
+    "pdf": [
+     302,
+     307
+    ],
+    "printed": null,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.4 The inetd and xinetd Daemons",
+    "pdf": [
+     308,
+     308
+    ],
+    "printed": null,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.5 Diagnostic Tools",
+    "pdf": [
+     309,
+     314
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.6 Remote Procedure Call (RPC)",
+    "pdf": [
+     315,
+     315
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.7 Network Security",
+    "pdf": [
+     316,
+     318
+    ],
+    "printed": null,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.8 Looking Forward",
+    "pdf": [
+     319,
+     319
+    ],
+    "printed": null,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.9 Sockets: How Processes Communicate with the Network",
+    "pdf": [
+     319,
+     320
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.10 Unix Domain Sockets",
+    "pdf": [
+     321,
+     323
+    ],
+    "printed": null,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.1 Shell Script Basics",
+    "pdf": [
+     324,
+     325
+    ],
+    "printed": null,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.2 Quoting and Literals",
+    "pdf": [
+     326,
+     328
+    ],
+    "printed": null,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.3 Special Variables",
+    "pdf": [
+     329,
+     330
+    ],
+    "printed": null,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.4 Exit Codes",
+    "pdf": [
+     331,
+     331
+    ],
+    "printed": null,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.5 Conditionals",
+    "pdf": [
+     332,
+     339
+    ],
+    "printed": null,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.6 Loops",
+    "pdf": [
+     340,
+     340
+    ],
+    "printed": null,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.7 Command Substitution",
+    "pdf": [
+     341,
+     341
+    ],
+    "printed": null,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.8 Temporary File Management",
+    "pdf": [
+     342,
+     342
+    ],
+    "printed": null,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.9 Here Documents",
+    "pdf": [
+     343,
+     343
+    ],
+    "printed": null,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.10 Important Shell Script Utilities",
+    "pdf": [
+     344,
+     347
+    ],
+    "printed": null,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.11 Subshells",
+    "pdf": [
+     348,
+     348
+    ],
+    "printed": null,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.12 Including Other Files in Scripts",
+    "pdf": [
+     349,
+     349
+    ],
+    "printed": null,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.13 Reading User Input",
+    "pdf": [
+     349,
+     349
+    ],
+    "printed": null,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.14 When (Not) to Use Shell Scripts",
+    "pdf": [
+     349,
+     350
+    ],
+    "printed": null,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.1 Quick Copy",
+    "pdf": [
+     351,
+     351
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.2 rsync",
+    "pdf": [
+     352,
+     358
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.3 Introduction to File Sharing",
+    "pdf": [
+     359,
+     359
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.4 Sharing Files with Samba",
+    "pdf": [
+     360,
+     367
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.5 NFS Clients",
+    "pdf": [
+     368,
+     368
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.6 Further Network File Service Options and Limitations",
+    "pdf": [
+     369,
+     369
+    ],
+    "printed": null,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.1 Guidelines for Creating Startup Files",
+    "pdf": [
+     370,
+     370
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.2 When to Alter Startup Files",
+    "pdf": [
+     371,
+     371
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.3 Shell Startup File Elements",
+    "pdf": [
+     371,
+     374
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.4 Startup File Order and Examples",
+    "pdf": [
+     375,
+     378
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.5 Default User Settings",
+    "pdf": [
+     379,
+     380
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.6 Startup File Pitfalls",
+    "pdf": [
+     381,
+     381
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.7 Further Startup Topics",
+    "pdf": [
+     381,
+     382
+    ],
+    "printed": null,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "14.1 Desktop Components",
+    "pdf": [
+     384,
+     385
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "14.2 A Closer Look at the X Window System",
+    "pdf": [
+     386,
+     386
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "14.3 Exploring X Clients",
+    "pdf": [
+     387,
+     391
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "14.4 The Future of X",
+    "pdf": [
+     392,
+     392
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "14.5 D-Bus",
+    "pdf": [
+     393,
+     394
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "14.6 Printing",
+    "pdf": [
+     395,
+     396
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "14.7 Other Desktop Topics",
+    "pdf": [
+     397,
+     397
+    ],
+    "printed": null,
+    "lesson": null,
+    "status": "excluded",
+    "reason": "desktop survey: the level is about servers and the shell, and this chapter is the one part of HLW that is not."
+   },
+   {
+    "title": "15.1 The C Compiler",
+    "pdf": [
+     398,
+     408
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "15.2 make",
+    "pdf": [
+     409,
+     415
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "15.3 Debuggers",
+    "pdf": [
+     416,
+     416
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "15.4 Lex and Yacc",
+    "pdf": [
+     417,
+     417
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "15.5 Scripting Languages",
+    "pdf": [
+     418,
+     419
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "15.6 Java",
+    "pdf": [
+     420,
+     420
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "15.7 Looking Forward: Compiling Packages",
+    "pdf": [
+     421,
+     422
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.1 Software Build Systems",
+    "pdf": [
+     424,
+     424
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.2 Unpacking C Source Packages",
+    "pdf": [
+     425,
+     425
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.3 GNU Autoconf",
+    "pdf": [
+     426,
+     432
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.4 Installation Practice",
+    "pdf": [
+     433,
+     434
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.5 Applying a Patch",
+    "pdf": [
+     435,
+     435
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.6 Troubleshooting Compiles and Installations",
+    "pdf": [
+     436,
+     438
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "16.7 Looking Forward",
+    "pdf": [
+     439,
+     440
+    ],
+    "printed": null,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "17.1 Web Servers and Applications",
+    "pdf": [
+     441,
+     441
+    ],
+    "printed": null,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "17.2 Databases",
+    "pdf": [
+     442,
+     442
+    ],
+    "printed": null,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "17.3 Virtualization",
+    "pdf": [
+     443,
+     443
+    ],
+    "printed": null,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "17.4 Distributed and On-Demand Computing",
+    "pdf": [
+     444,
+     444
+    ],
+    "printed": null,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "17.5 Embedded Systems",
+    "pdf": [
+     444,
+     445
+    ],
+    "printed": null,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "17.6 Final Remarks",
+    "pdf": [
+     446,
+     446
+    ],
+    "printed": null,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   }
+  ]
+ },
+ "lessons": {
+  "L01": {
+   "title": "What a shell is, and what a terminal is not",
+   "unit": "1 · Foundations",
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L01-what-a-shell-is-and-what-a-terminal-is-not.md",
+   "status": "References verified",
+   "citations_verified": 25,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.1 The Bourne Shell: /bin/sh",
+     "printed": null,
+     "pdf": [
+      23,
+      23
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.2 Using the Shell",
+     "printed": null,
+     "pdf": [
+      23,
+      25
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Why Use the Command Line?",
+     "printed": "xxvi",
+     "pdf": [
+      28,
+      28
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What This Book Is About",
+     "printed": "xxvi",
+     "pdf": [
+      28,
+      28
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Who Should Read This Book",
+     "printed": "xxvii",
+     "pdf": [
+      29,
+      29
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What’s in This Book",
+     "printed": "xxvii",
+     "pdf": [
+      29,
+      29
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "How to Read This Book",
+     "printed": "xxviii",
+     "pdf": [
+      30,
+      30
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What’s New in the Second Edition",
+     "printed": "xxix",
+     "pdf": [
+      31,
+      31
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Your Feedback Is Needed!",
+     "printed": "xxx",
+     "pdf": [
+      32,
+      32
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Terminal Emulators",
+     "printed": 3,
+     "pdf": [
+      35,
+      35
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Making Your First Keystrokes",
+     "printed": 4,
+     "pdf": [
+      36,
+      36
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Try Some Simple Commands",
+     "printed": 5,
+     "pdf": [
+      37,
+      37
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Ending a Terminal Session",
+     "printed": 6,
+     "pdf": [
+      38,
+      38
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 6,
+     "pdf": [
+      38,
+      38
+     ]
+    }
+   ]
+  },
+  "L02": {
+   "title": "The machine under the prompt: kernel, user space, users",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "1.1 Levels and Layers of Abstraction in a Linux System",
+     "printed": null,
+     "pdf": [
+      11,
+      12
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "1.2 Hardware: Understanding Main Memory",
+     "printed": null,
+     "pdf": [
+      13,
+      13
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "1.3 The Kernel",
+     "printed": null,
+     "pdf": [
+      13,
+      17
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "1.4 User Space",
+     "printed": null,
+     "pdf": [
+      18,
+      19
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "1.5 Users",
+     "printed": null,
+     "pdf": [
+      20,
+      20
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "1.6 Looking Forward",
+     "printed": null,
+     "pdf": [
+      21,
+      21
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.21 Looking Forward",
+     "printed": null,
+     "pdf": [
+      64,
+      64
+     ]
+    }
+   ]
+  },
+  "L03": {
+   "title": "Navigation and the filesystem tree",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.4 Navigating Directories",
+     "printed": null,
+     "pdf": [
+      28,
+      30
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.19 Linux Directory Hierarchy Essentials",
+     "printed": null,
+     "pdf": [
+      59,
+      61
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Understanding the File System Tree",
+     "printed": 7,
+     "pdf": [
+      39,
+      39
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "The Current Working Directory",
+     "printed": 8,
+     "pdf": [
+      40,
+      40
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Listing the Contents of a Directory",
+     "printed": 9,
+     "pdf": [
+      41,
+      41
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Changing the Current Working Directory",
+     "printed": 9,
+     "pdf": [
+      41,
+      43
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 12,
+     "pdf": [
+      44,
+      44
+     ]
+    }
+   ]
+  },
+  "L04": {
+   "title": "What a file is: ls in long format, file, less, links",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.3 Basic Commands",
+     "printed": null,
+     "pdf": [
+      26,
+      27
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "More Fun with ls",
+     "printed": 13,
+     "pdf": [
+      45,
+      47
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Determining a File’s Type with file",
+     "printed": 16,
+     "pdf": [
+      48,
+      48
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Viewing File Contents with less",
+     "printed": 17,
+     "pdf": [
+      49,
+      49
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Taking a Guided Tour",
+     "printed": 18,
+     "pdf": [
+      50,
+      52
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Symbolic Links",
+     "printed": 21,
+     "pdf": [
+      53,
+      53
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Hard Links",
+     "printed": 22,
+     "pdf": [
+      54,
+      54
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 22,
+     "pdf": [
+      54,
+      54
+     ]
+    }
+   ]
+  },
+  "L05": {
+   "title": "Manipulating files: wildcards, mkdir, cp, mv, rm, ln",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.5 Intermediate Commands",
+     "printed": null,
+     "pdf": [
+      31,
+      33
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Wildcards",
+     "printed": 24,
+     "pdf": [
+      56,
+      57
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "mkdir—Create Directories",
+     "printed": 26,
+     "pdf": [
+      58,
+      58
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "cp—Copy Files and Directories",
+     "printed": 26,
+     "pdf": [
+      58,
+      58
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "mv—Move and Rename Files",
+     "printed": 27,
+     "pdf": [
+      59,
+      59
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "rm—Remove Files and Directories",
+     "printed": 28,
+     "pdf": [
+      60,
+      61
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "ln—Create Links",
+     "printed": 30,
+     "pdf": [
+      62,
+      62
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Building a Playground",
+     "printed": 31,
+     "pdf": [
+      63,
+      68
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 37,
+     "pdf": [
+      69,
+      70
+     ]
+    }
+   ]
+  },
+  "L06": {
+   "title": "Commands are programs: types, help, aliases, history, editing",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.9 The Command Path",
+     "printed": null,
+     "pdf": [
+      36,
+      36
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.10 Special Characters",
+     "printed": null,
+     "pdf": [
+      37,
+      38
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.11 Command-Line Editing",
+     "printed": null,
+     "pdf": [
+      39,
+      39
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.13 Getting Online Help",
+     "printed": null,
+     "pdf": [
+      40,
+      42
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What Exactly Are Commands?",
+     "printed": 40,
+     "pdf": [
+      72,
+      72
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Identifying Commands",
+     "printed": 40,
+     "pdf": [
+      72,
+      72
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Getting a Command’s Documentation",
+     "printed": 41,
+     "pdf": [
+      73,
+      77
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Creating Our Own Commands with alias",
+     "printed": 46,
+     "pdf": [
+      78,
+      79
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 48,
+     "pdf": [
+      80,
+      80
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Command Line Editing",
+     "printed": 74,
+     "pdf": [
+      106,
+      107
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Completion",
+     "printed": 76,
+     "pdf": [
+      108,
+      108
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Using History",
+     "printed": 77,
+     "pdf": [
+      109,
+      111
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 80,
+     "pdf": [
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  "L07": {
+   "title": "Redirection: three streams, files, and /dev/null",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.14 Shell Input and Output",
+     "printed": null,
+     "pdf": [
+      43,
+      43
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.15 Understanding Error Messages",
+     "printed": null,
+     "pdf": [
+      44,
+      46
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Standard Input, Output, and Error",
+     "printed": 50,
+     "pdf": [
+      82,
+      82
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Redirecting Standard Output",
+     "printed": 50,
+     "pdf": [
+      82,
+      83
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Redirecting Standard Error",
+     "printed": 52,
+     "pdf": [
+      84,
+      84
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Redirecting Standard Input",
+     "printed": 53,
+     "pdf": [
+      85,
+      86
+     ]
+    }
+   ]
+  },
+  "L08": {
+   "title": "Pipes and filters: a command line is a pipeline",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "Pipelines",
+     "printed": 55,
+     "pdf": [
+      87,
+      90
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 59,
+     "pdf": [
+      91,
+      92
+     ]
+    }
+   ]
+  },
+  "L09": {
+   "title": "Expansion and quoting: what the shell does before the command runs",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "Expansion",
+     "printed": 61,
+     "pdf": [
+      93,
+      98
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Quoting",
+     "printed": 67,
+     "pdf": [
+      99,
+      102
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 71,
+     "pdf": [
+      103,
+      104
+     ]
+    }
+   ]
+  },
+  "L10": {
+   "title": "Regular expressions and grep",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "What Are Regular Expressions?",
+     "printed": 226,
+     "pdf": [
+      258,
+      258
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "grep",
+     "printed": 226,
+     "pdf": [
+      258,
+      258
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Metacharacters and Literals",
+     "printed": 227,
+     "pdf": [
+      259,
+      259
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "The Any Character",
+     "printed": 228,
+     "pdf": [
+      260,
+      260
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Anchors",
+     "printed": 228,
+     "pdf": [
+      260,
+      261
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Bracket Expressions and Character Classes",
+     "printed": 230,
+     "pdf": [
+      262,
+      262
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "POSIX Character Classes",
+     "printed": 231,
+     "pdf": [
+      263,
+      265
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "POSIX Basic vs. Extended Regular Expressions",
+     "printed": 234,
+     "pdf": [
+      266,
+      266
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Alternation",
+     "printed": 235,
+     "pdf": [
+      267,
+      267
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Quantifiers",
+     "printed": 236,
+     "pdf": [
+      268,
+      270
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Putting Regular Expressions to Work",
+     "printed": 239,
+     "pdf": [
+      271,
+      273
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 242,
+     "pdf": [
+      274,
+      276
+     ]
+    }
+   ]
+  },
+  "L11": {
+   "title": "Text processing: sorting, slicing, joining, comparing",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "Applications of Text",
+     "printed": 246,
+     "pdf": [
+      278,
+      278
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Revisiting Some Old Friends",
+     "printed": 247,
+     "pdf": [
+      279,
+      287
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Slicing and Dicing",
+     "printed": 256,
+     "pdf": [
+      288,
+      293
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Comparing Text",
+     "printed": 262,
+     "pdf": [
+      294,
+      297
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Extra Credit",
+     "printed": 278,
+     "pdf": [
+      310,
+      310
+     ]
+    }
+   ]
+  },
+  "L12": {
+   "title": "Editing on the fly: sed, awk and formatted output",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "Editing on the Fly",
+     "printed": 266,
+     "pdf": [
+      298,
+      309
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Simple Formatting Tools",
+     "printed": 280,
+     "pdf": [
+      312,
+      321
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Document Formatting Systems",
+     "printed": 290,
+     "pdf": [
+      322,
+      326
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 295,
+     "pdf": [
+      327,
+      328
+     ]
+    }
+   ]
+  },
+  "L13": {
+   "title": "Finding files: locate, find and the paths they search",
+   "unit": "2 · Streams and text",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "locate—Find Files the Easy Way",
+     "printed": 196,
+     "pdf": [
+      228,
+      228
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "find—Find Files the Hard Way",
+     "printed": 197,
+     "pdf": [
+      229,
+      239
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 208,
+     "pdf": [
+      240,
+      240
+     ]
+    }
+   ]
+  },
+  "L14": {
+   "title": "Permissions: mode bits, chmod, umask, special bits",
+   "unit": "3 · The machine",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.17 File Modes and Permissions",
+     "printed": null,
+     "pdf": [
+      51,
+      54
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Owners, Group Members, and Everybody Else",
+     "printed": 82,
+     "pdf": [
+      114,
+      114
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Reading, Writing, and Executing",
+     "printed": 83,
+     "pdf": [
+      115,
+      122
+     ]
+    }
+   ]
+  },
+  "L15": {
+   "title": "Users, groups and becoming root",
+   "unit": "3 · The machine",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.6 Changing Your Password and Shell",
+     "printed": null,
+     "pdf": [
+      34,
+      34
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.20 Running Commands as the Superuser",
+     "printed": null,
+     "pdf": [
+      62,
+      63
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.3 User Management Files",
+     "printed": null,
+     "pdf": [
+      199,
+      202
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.8 Understanding User IDs and User Switching",
+     "printed": null,
+     "pdf": [
+      210,
+      212
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.9 User Identification and Authentication",
+     "printed": null,
+     "pdf": [
+      213,
+      214
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.10 PAM",
+     "printed": null,
+     "pdf": [
+      215,
+      221
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Changing Identities",
+     "printed": 91,
+     "pdf": [
+      123,
+      126
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Exercising Our Privileges",
+     "printed": 95,
+     "pdf": [
+      127,
+      128
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Changing Your Password",
+     "printed": 97,
+     "pdf": [
+      129,
+      129
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 98,
+     "pdf": [
+      130,
+      130
+     ]
+    }
+   ]
+  },
+  "L16": {
+   "title": "Processes: what runs, what ps shows, and signals",
+   "unit": "3 · The machine",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.16 Listing and Manipulating Processes",
+     "printed": null,
+     "pdf": [
+      47,
+      50
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.1 Tracking Processes",
+     "printed": null,
+     "pdf": [
+      223,
+      223
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "How a Process Works",
+     "printed": 100,
+     "pdf": [
+      132,
+      132
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Viewing Processes",
+     "printed": 100,
+     "pdf": [
+      132,
+      135
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Controlling Processes",
+     "printed": 104,
+     "pdf": [
+      136,
+      138
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Signals",
+     "printed": 107,
+     "pdf": [
+      139,
+      141
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Shutting Down the System",
+     "printed": 110,
+     "pdf": [
+      142,
+      142
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "More Process-Related Commands",
+     "printed": 111,
+     "pdf": [
+      143,
+      143
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 111,
+     "pdf": [
+      143,
+      144
+     ]
+    }
+   ]
+  },
+  "L17": {
+   "title": "Resource use: CPU time, load, memory, I/O, priorities",
+   "unit": "3 · The machine",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "8.2 Finding Open Files with lsof",
+     "printed": null,
+     "pdf": [
+      224,
+      225
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.3 Tracing Program Execution and System Calls",
+     "printed": null,
+     "pdf": [
+      226,
+      228
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.4 Threads",
+     "printed": null,
+     "pdf": [
+      229,
+      230
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.5 Introduction to Resource Monitoring",
+     "printed": null,
+     "pdf": [
+      231,
+      231
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.6 Measuring CPU Time",
+     "printed": null,
+     "pdf": [
+      232,
+      232
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.7 Adjusting Process Priorities",
+     "printed": null,
+     "pdf": [
+      232,
+      233
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.8 Load Averages",
+     "printed": null,
+     "pdf": [
+      234,
+      235
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.9 Memory",
+     "printed": null,
+     "pdf": [
+      236,
+      237
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.10 Monitoring CPU and Memory Performance with vmstat",
+     "printed": null,
+     "pdf": [
+      238,
+      240
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.11 I/O Monitoring",
+     "printed": null,
+     "pdf": [
+      241,
+      242
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.12 Per-Process Monitoring with pidstat",
+     "printed": null,
+     "pdf": [
+      243,
+      243
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "8.13 Further Topics",
+     "printed": null,
+     "pdf": [
+      244,
+      245
+     ]
+    }
+   ]
+  },
+  "L18": {
+   "title": "Devices and mounts: /dev, /sys, dd, and what attaches where",
+   "unit": "3 · The machine",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "3.1 Device Files",
+     "printed": null,
+     "pdf": [
+      65,
+      66
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "3.2 The sysfs Device Path",
+     "printed": null,
+     "pdf": [
+      67,
+      68
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "3.3 dd and Devices",
+     "printed": null,
+     "pdf": [
+      69,
+      69
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "3.4 Device Name Summary",
+     "printed": null,
+     "pdf": [
+      70,
+      75
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "3.5 udev",
+     "printed": null,
+     "pdf": [
+      76,
+      81
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "3.6 In-Depth: SCSI and the Linux Kernel",
+     "printed": null,
+     "pdf": [
+      82,
+      90
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Mounting and Unmounting Storage Devices",
+     "printed": 166,
+     "pdf": [
+      198,
+      204
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Moving Data Directly to and from Devices",
+     "printed": 177,
+     "pdf": [
+      209,
+      209
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Writing CD-ROM Images",
+     "printed": 178,
+     "pdf": [
+      210,
+      210
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 179,
+     "pdf": [
+      211,
+      211
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Extra Credit",
+     "printed": 180,
+     "pdf": [
+      212,
+      212
+     ]
+    }
+   ]
+  },
+  "L19": {
+   "title": "Disks and filesystems: partitions, inodes, swap",
+   "unit": "3 · The machine",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "4.1 Partitioning Disk Devices",
+     "printed": null,
+     "pdf": [
+      94,
+      100
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "4.2 Filesystems",
+     "printed": null,
+     "pdf": [
+      101,
+      116
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "4.3 swap space",
+     "printed": null,
+     "pdf": [
+      117,
+      118
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "4.4 Looking Forward: Disks and User Space",
+     "printed": null,
+     "pdf": [
+      119,
+      119
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "4.5 Inside a Traditional Filesystem",
+     "printed": null,
+     "pdf": [
+      120,
+      126
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Creating New File Systems",
+     "printed": 173,
+     "pdf": [
+      205,
+      207
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Testing and Repairing File Systems",
+     "printed": 176,
+     "pdf": [
+      208,
+      208
+     ]
+    }
+   ]
+  },
+  "L20": {
+   "title": "How the machine boots",
+   "unit": "4 · The system",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "5.1 Startup Messages",
+     "printed": null,
+     "pdf": [
+      128,
+      128
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.2 Kernel Initialization and Boot Options",
+     "printed": null,
+     "pdf": [
+      129,
+      129
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.3 Kernel Parameters",
+     "printed": null,
+     "pdf": [
+      130,
+      130
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.4 Boot Loaders",
+     "printed": null,
+     "pdf": [
+      131,
+      132
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.5 GRUB Introduction",
+     "printed": null,
+     "pdf": [
+      133,
+      142
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.6 UEFI Secure Boot Problems",
+     "printed": null,
+     "pdf": [
+      143,
+      143
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.7 Chainloading Other Operating Systems",
+     "printed": null,
+     "pdf": [
+      144,
+      144
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "5.8 Boot Loader Details",
+     "printed": null,
+     "pdf": [
+      144,
+      147
+     ]
+    }
+   ]
+  },
+  "L21": {
+   "title": "init, systemd and what a service is",
+   "unit": "4 · The system",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "6.1 Introduction to init",
+     "printed": null,
+     "pdf": [
+      148,
+      149
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.2 System V Runlevels",
+     "printed": null,
+     "pdf": [
+      150,
+      150
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.3 Identifying Your init",
+     "printed": null,
+     "pdf": [
+      151,
+      151
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.4 systemd",
+     "printed": null,
+     "pdf": [
+      151,
+      170
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.5 Upstart",
+     "printed": null,
+     "pdf": [
+      171,
+      183
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.6 System V init",
+     "printed": null,
+     "pdf": [
+      184,
+      188
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.7 Shutting Down Your System",
+     "printed": null,
+     "pdf": [
+      189,
+      190
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.8 The Initial RAM Filesystem",
+     "printed": null,
+     "pdf": [
+      191,
+      192
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "6.9 Emergency Booting and Single-User Mode",
+     "printed": null,
+     "pdf": [
+      193,
+      193
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.4 getty and login",
+     "printed": null,
+     "pdf": [
+      203,
+      203
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.1 The Basics of Services",
+     "printed": null,
+     "pdf": [
+      298,
+      300
+     ]
+    }
+   ]
+  },
+  "L22": {
+   "title": "Logs, time and scheduled jobs: journalctl, date, cron, at",
+   "unit": "4 · The system",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "7.1 The Structure of /etc",
+     "printed": null,
+     "pdf": [
+      195,
+      195
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.2 System Logging",
+     "printed": null,
+     "pdf": [
+      195,
+      198
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.5 Setting the Time",
+     "printed": null,
+     "pdf": [
+      204,
+      205
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.6 Scheduling Recurring Tasks with cron",
+     "printed": null,
+     "pdf": [
+      206,
+      208
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.7 Scheduling One-Time Tasks with at",
+     "printed": null,
+     "pdf": [
+      209,
+      209
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "7.11 Looking Forward",
+     "printed": null,
+     "pdf": [
+      222,
+      222
+     ]
+    }
+   ]
+  },
+  "L23": {
+   "title": "The environment: variables, startup files, PATH and dot files",
+   "unit": "4 · The system",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.7 Dot Files",
+     "printed": null,
+     "pdf": [
+      35,
+      35
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "2.8 Environment and Shell Variables",
+     "printed": null,
+     "pdf": [
+      35,
+      35
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.1 Guidelines for Creating Startup Files",
+     "printed": null,
+     "pdf": [
+      370,
+      370
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.2 When to Alter Startup Files",
+     "printed": null,
+     "pdf": [
+      371,
+      371
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.3 Shell Startup File Elements",
+     "printed": null,
+     "pdf": [
+      371,
+      374
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.4 Startup File Order and Examples",
+     "printed": null,
+     "pdf": [
+      375,
+      378
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.5 Default User Settings",
+     "printed": null,
+     "pdf": [
+      379,
+      380
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.6 Startup File Pitfalls",
+     "printed": null,
+     "pdf": [
+      381,
+      381
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "13.7 Further Startup Topics",
+     "printed": null,
+     "pdf": [
+      381,
+      382
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What Is Stored in the Environment?",
+     "printed": 116,
+     "pdf": [
+      148,
+      149
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "How Is the Environment Established?",
+     "printed": 118,
+     "pdf": [
+      150,
+      152
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Modifying the Environment",
+     "printed": 121,
+     "pdf": [
+      153,
+      156
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 125,
+     "pdf": [
+      157,
+      158
+     ]
+    }
+   ]
+  },
+  "L24": {
+   "title": "Your first script: shebang, executability, PATH",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "11.1 Shell Script Basics",
+     "printed": null,
+     "pdf": [
+      324,
+      325
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What Are Shell Scripts?",
+     "printed": 323,
+     "pdf": [
+      355,
+      355
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "How to Write a Shell Script",
+     "printed": 324,
+     "pdf": [
+      356,
+      358
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "More Formatting Tricks",
+     "printed": 327,
+     "pdf": [
+      359,
+      359
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 328,
+     "pdf": [
+      360,
+      360
+     ]
+    }
+   ]
+  },
+  "L25": {
+   "title": "Variables, constants, substitution and here documents",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "11.2 Quoting and Literals",
+     "printed": null,
+     "pdf": [
+      326,
+      328
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.3 Special Variables",
+     "printed": null,
+     "pdf": [
+      329,
+      330
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.7 Command Substitution",
+     "printed": null,
+     "pdf": [
+      341,
+      341
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.9 Here Documents",
+     "printed": null,
+     "pdf": [
+      343,
+      343
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "First Stage: Minimal Document",
+     "printed": 330,
+     "pdf": [
+      362,
+      362
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Second Stage: Adding a Little Data",
+     "printed": 331,
+     "pdf": [
+      363,
+      363
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Variables and Constants",
+     "printed": 332,
+     "pdf": [
+      364,
+      367
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Here Documents",
+     "printed": 336,
+     "pdf": [
+      368,
+      369
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 338,
+     "pdf": [
+      370,
+      370
+     ]
+    }
+   ]
+  },
+  "L26": {
+   "title": "Functions and top-down design",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "11.11 Subshells",
+     "printed": null,
+     "pdf": [
+      348,
+      348
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.12 Including Other Files in Scripts",
+     "printed": null,
+     "pdf": [
+      349,
+      349
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.13 Reading User Input",
+     "printed": null,
+     "pdf": [
+      349,
+      349
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.14 When (Not) to Use Shell Scripts",
+     "printed": null,
+     "pdf": [
+      349,
+      350
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Shell Functions",
+     "printed": 340,
+     "pdf": [
+      372,
+      374
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Local Variables",
+     "printed": 343,
+     "pdf": [
+      375,
+      375
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Keep Scripts Running",
+     "printed": 344,
+     "pdf": [
+      376,
+      378
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 347,
+     "pdf": [
+      379,
+      380
+     ]
+    }
+   ]
+  },
+  "L27": {
+   "title": "Branching: if, test, [[ ]] and exit status",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "11.4 Exit Codes",
+     "printed": null,
+     "pdf": [
+      331,
+      331
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.5 Conditionals",
+     "printed": null,
+     "pdf": [
+      332,
+      339
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "if Statements",
+     "printed": 350,
+     "pdf": [
+      382,
+      382
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Exit Status",
+     "printed": 350,
+     "pdf": [
+      382,
+      383
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Using test",
+     "printed": 352,
+     "pdf": [
+      384,
+      388
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "A More Modern Version of test",
+     "printed": 357,
+     "pdf": [
+      389,
+      389
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "(( ))—Designed for Integers",
+     "printed": 358,
+     "pdf": [
+      390,
+      390
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Combining Expressions",
+     "printed": 359,
+     "pdf": [
+      391,
+      392
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Control Operators: Another Way to Branch",
+     "printed": 361,
+     "pdf": [
+      393,
+      393
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 362,
+     "pdf": [
+      394,
+      394
+     ]
+    }
+   ]
+  },
+  "L28": {
+   "title": "Loops: while, until and for",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "11.6 Loops",
+     "printed": null,
+     "pdf": [
+      340,
+      340
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "11.8 Temporary File Management",
+     "printed": null,
+     "pdf": [
+      342,
+      342
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Looping",
+     "printed": 376,
+     "pdf": [
+      408,
+      409
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Breaking Out of a Loop",
+     "printed": 378,
+     "pdf": [
+      410,
+      411
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Reading Files with Loops",
+     "printed": 380,
+     "pdf": [
+      412,
+      412
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 381,
+     "pdf": [
+      413,
+      414
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "for: Traditional Shell Form",
+     "printed": 413,
+     "pdf": [
+      445,
+      447
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "for: C Language Form",
+     "printed": 416,
+     "pdf": [
+      448,
+      448
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 417,
+     "pdf": [
+      449,
+      450
+     ]
+    }
+   ]
+  },
+  "L29": {
+   "title": "Reading input, menus and case",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "read—Read Values from Standard Input",
+     "printed": 364,
+     "pdf": [
+      396,
+      401
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Validating Input",
+     "printed": 370,
+     "pdf": [
+      402,
+      403
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Menus",
+     "printed": 372,
+     "pdf": [
+      404,
+      404
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 373,
+     "pdf": [
+      405,
+      405
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Extra Credit",
+     "printed": 373,
+     "pdf": [
+      405,
+      406
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "The case Command",
+     "printed": 396,
+     "pdf": [
+      428,
+      431
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 400,
+     "pdf": [
+      432,
+      432
+     ]
+    }
+   ]
+  },
+  "L30": {
+   "title": "Positional parameters: turning a script into a tool",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "11.10 Important Shell Script Utilities",
+     "printed": null,
+     "pdf": [
+      344,
+      347
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Accessing the Command Line",
+     "printed": 401,
+     "pdf": [
+      433,
+      436
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Handling Positional Parameters en Masse",
+     "printed": 405,
+     "pdf": [
+      437,
+      438
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "A More Complete Application",
+     "printed": 407,
+     "pdf": [
+      439,
+      441
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 410,
+     "pdf": [
+      442,
+      444
+     ]
+    }
+   ]
+  },
+  "L31": {
+   "title": "Strings, numbers, arithmetic and arrays",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "Parameter Expansion",
+     "printed": 419,
+     "pdf": [
+      451,
+      458
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Arithmetic Evaluation and Expansion",
+     "printed": 427,
+     "pdf": [
+      459,
+      465
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "bc—An Arbitrary Precision Calculator Language",
+     "printed": 434,
+     "pdf": [
+      466,
+      467
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 436,
+     "pdf": [
+      468,
+      468
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Extra Credit",
+     "printed": 436,
+     "pdf": [
+      468,
+      468
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What Are Arrays?",
+     "printed": 437,
+     "pdf": [
+      469,
+      469
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Creating an Array",
+     "printed": 438,
+     "pdf": [
+      470,
+      470
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Assigning Values to an Array",
+     "printed": 438,
+     "pdf": [
+      470,
+      470
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Accessing Array Elements",
+     "printed": 439,
+     "pdf": [
+      471,
+      472
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Array Operations",
+     "printed": 441,
+     "pdf": [
+      473,
+      475
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Associative Arrays",
+     "printed": 444,
+     "pdf": [
+      476,
+      476
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 444,
+     "pdf": [
+      476,
+      478
+     ]
+    }
+   ]
+  },
+  "L32": {
+   "title": "Troubleshooting: syntax, logic, set -x, traps",
+   "unit": "5 · Scripting",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "TLC",
+     "title": "Syntactic Errors",
+     "printed": 383,
+     "pdf": [
+      415,
+      418
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Logical Errors",
+     "printed": 387,
+     "pdf": [
+      419,
+      421
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Testing",
+     "printed": 390,
+     "pdf": [
+      422,
+      422
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Debugging",
+     "printed": 391,
+     "pdf": [
+      423,
+      425
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 394,
+     "pdf": [
+      426,
+      426
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Group Commands and Subshells",
+     "printed": 447,
+     "pdf": [
+      479,
+      484
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Traps",
+     "printed": 453,
+     "pdf": [
+      485,
+      487
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Asynchronous Execution with wait",
+     "printed": 456,
+     "pdf": [
+      488,
+      488
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Named Pipes",
+     "printed": 457,
+     "pdf": [
+      489,
+      489
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 458,
+     "pdf": [
+      490,
+      490
+     ]
+    }
+   ]
+  },
+  "L33": {
+   "title": "Networking: addresses, routes, DNS and diagnostics",
+   "unit": "6 · Network and operations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "9.1 Network Basics",
+     "printed": null,
+     "pdf": [
+      247,
+      247
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.2 Network Layers",
+     "printed": null,
+     "pdf": [
+      248,
+      249
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.3 The Internet Layer",
+     "printed": null,
+     "pdf": [
+      250,
+      253
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.4 Routes and the Kernel Routing Table",
+     "printed": null,
+     "pdf": [
+      254,
+      255
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.5 Basic ICMP and DNS Tools",
+     "printed": null,
+     "pdf": [
+      256,
+      257
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.6 The Physical Layer and Ethernet",
+     "printed": null,
+     "pdf": [
+      258,
+      258
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.7 Understanding Kernel Network Interfaces",
+     "printed": null,
+     "pdf": [
+      259,
+      259
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.8 Introduction to Network Interface Configuration",
+     "printed": null,
+     "pdf": [
+      260,
+      261
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.9 Boot-Activated Network Configuration",
+     "printed": null,
+     "pdf": [
+      262,
+      262
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.10 Problems with Manual and Boot-Activated Network Configuration",
+     "printed": null,
+     "pdf": [
+      263,
+      263
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.11 Network Configuration Managers",
+     "printed": null,
+     "pdf": [
+      264,
+      267
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.12 Resolving Hostnames",
+     "printed": null,
+     "pdf": [
+      268,
+      270
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.13 Localhost",
+     "printed": null,
+     "pdf": [
+      271,
+      271
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.14 The Transport Layer: TCP, UDP, and Services",
+     "printed": null,
+     "pdf": [
+      272,
+      278
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.15 Revisiting a Simple Local Network",
+     "printed": null,
+     "pdf": [
+      279,
+      279
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.16 Understanding DHCP",
+     "printed": null,
+     "pdf": [
+      279,
+      279
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.17 Configuring Linux as a Router",
+     "printed": null,
+     "pdf": [
+      280,
+      281
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.18 Private Networks",
+     "printed": null,
+     "pdf": [
+      282,
+      282
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.19 Network Address Translation (IP Masquerading)",
+     "printed": null,
+     "pdf": [
+      283,
+      284
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.20 Routers and Linux",
+     "printed": null,
+     "pdf": [
+      285,
+      285
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.21 Firewalls",
+     "printed": null,
+     "pdf": [
+      286,
+      291
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.22 Ethernet, IP, and ARP",
+     "printed": null,
+     "pdf": [
+      292,
+      293
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.23 Wireless Ethernet",
+     "printed": null,
+     "pdf": [
+      294,
+      296
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "9.24 Summary",
+     "printed": null,
+     "pdf": [
+      297,
+      297
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.5 Diagnostic Tools",
+     "printed": null,
+     "pdf": [
+      309,
+      314
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.9 Sockets: How Processes Communicate with the Network",
+     "printed": null,
+     "pdf": [
+      319,
+      320
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.10 Unix Domain Sockets",
+     "printed": null,
+     "pdf": [
+      321,
+      323
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Examining and Monitoring a Network",
+     "printed": 182,
+     "pdf": [
+      214,
+      216
+     ]
+    }
+   ]
+  },
+  "L34": {
+   "title": "SSH: keys, agents, tunnels and remote commands",
+   "unit": "6 · Network and operations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "10.2 Network Servers",
+     "printed": null,
+     "pdf": [
+      301,
+      301
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.3 Secure Shell (SSH)",
+     "printed": null,
+     "pdf": [
+      302,
+      307
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.4 The inetd and xinetd Daemons",
+     "printed": null,
+     "pdf": [
+      308,
+      308
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.7 Network Security",
+     "printed": null,
+     "pdf": [
+      316,
+      318
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "10.8 Looking Forward",
+     "printed": null,
+     "pdf": [
+      319,
+      319
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Secure Communication with Remote Hosts",
+     "printed": 188,
+     "pdf": [
+      220,
+      224
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 193,
+     "pdf": [
+      225,
+      226
+     ]
+    }
+   ]
+  },
+  "L35": {
+   "title": "Moving files: scp, rsync, NFS and Samba",
+   "unit": "6 · Network and operations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "10.6 Remote Procedure Call (RPC)",
+     "printed": null,
+     "pdf": [
+      315,
+      315
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "12.1 Quick Copy",
+     "printed": null,
+     "pdf": [
+      351,
+      351
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "12.2 rsync",
+     "printed": null,
+     "pdf": [
+      352,
+      358
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "12.3 Introduction to File Sharing",
+     "printed": null,
+     "pdf": [
+      359,
+      359
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "12.4 Sharing Files with Samba",
+     "printed": null,
+     "pdf": [
+      360,
+      367
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "12.5 NFS Clients",
+     "printed": null,
+     "pdf": [
+      368,
+      368
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "12.6 Further Network File Service Options and Limitations",
+     "printed": null,
+     "pdf": [
+      369,
+      369
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Transporting Files over a Network",
+     "printed": 185,
+     "pdf": [
+      217,
+      219
+     ]
+    }
+   ]
+  },
+  "L36": {
+   "title": "Archiving and compression: tar, gzip, xz, zip",
+   "unit": "6 · Network and operations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.18 Archiving and Compressing Files",
+     "printed": null,
+     "pdf": [
+      55,
+      58
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Compressing Files",
+     "printed": 210,
+     "pdf": [
+      242,
+      244
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Archiving Files",
+     "printed": 213,
+     "pdf": [
+      245,
+      250
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Synchronizing Files and Directories",
+     "printed": 219,
+     "pdf": [
+      251,
+      254
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 223,
+     "pdf": [
+      255,
+      256
+     ]
+    }
+   ]
+  },
+  "L37": {
+   "title": "Packages and building from source",
+   "unit": "6 · Network and operations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "15.1 The C Compiler",
+     "printed": null,
+     "pdf": [
+      398,
+      408
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "15.2 make",
+     "printed": null,
+     "pdf": [
+      409,
+      415
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "15.3 Debuggers",
+     "printed": null,
+     "pdf": [
+      416,
+      416
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "15.4 Lex and Yacc",
+     "printed": null,
+     "pdf": [
+      417,
+      417
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "15.5 Scripting Languages",
+     "printed": null,
+     "pdf": [
+      418,
+      419
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "15.6 Java",
+     "printed": null,
+     "pdf": [
+      420,
+      420
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "15.7 Looking Forward: Compiling Packages",
+     "printed": null,
+     "pdf": [
+      421,
+      422
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.1 Software Build Systems",
+     "printed": null,
+     "pdf": [
+      424,
+      424
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.2 Unpacking C Source Packages",
+     "printed": null,
+     "pdf": [
+      425,
+      425
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.3 GNU Autoconf",
+     "printed": null,
+     "pdf": [
+      426,
+      432
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.4 Installation Practice",
+     "printed": null,
+     "pdf": [
+      433,
+      434
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.5 Applying a Patch",
+     "printed": null,
+     "pdf": [
+      435,
+      435
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.6 Troubleshooting Compiles and Installations",
+     "printed": null,
+     "pdf": [
+      436,
+      438
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "16.7 Looking Forward",
+     "printed": null,
+     "pdf": [
+      439,
+      440
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Packaging Systems",
+     "printed": 156,
+     "pdf": [
+      188,
+      188
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "How a Package System Works",
+     "printed": 156,
+     "pdf": [
+      188,
+      189
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Common Package Management Tasks",
+     "printed": 158,
+     "pdf": [
+      190,
+      193
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 162,
+     "pdf": [
+      194,
+      196
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "What Is Compiling?",
+     "printed": 310,
+     "pdf": [
+      342,
+      342
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Compiling a C Program",
+     "printed": 311,
+     "pdf": [
+      343,
+      350
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 319,
+     "pdf": [
+      351,
+      352
+     ]
+    }
+   ]
+  },
+  "L38": {
+   "title": "The deploy script: provision, run, roll back",
+   "unit": "6 · Network and operations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "17.1 Web Servers and Applications",
+     "printed": null,
+     "pdf": [
+      441,
+      441
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "17.2 Databases",
+     "printed": null,
+     "pdf": [
+      442,
+      442
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "17.3 Virtualization",
+     "printed": null,
+     "pdf": [
+      443,
+      443
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "17.4 Distributed and On-Demand Computing",
+     "printed": null,
+     "pdf": [
+      444,
+      444
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "17.5 Embedded Systems",
+     "printed": null,
+     "pdf": [
+      444,
+      445
+     ]
+    },
+    {
+     "book": "HLW",
+     "title": "17.6 Final Remarks",
+     "printed": null,
+     "pdf": [
+      446,
+      446
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 278,
+     "pdf": [
+      310,
+      310
+     ]
+    }
+   ]
+  },
+  "A1": {
+   "title": "vi, the prompt, and the interactive shell, in depth",
+   "unit": "Appendix A · Optional",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "HLW",
+     "title": "2.12 Text Editors",
+     "printed": null,
+     "pdf": [
+      39,
+      39
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Why We Should Learn vi",
+     "printed": 128,
+     "pdf": [
+      160,
+      160
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "A Little Background",
+     "printed": 128,
+     "pdf": [
+      160,
+      160
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Starting and Stopping vi",
+     "printed": 128,
+     "pdf": [
+      160,
+      161
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Editing Modes",
+     "printed": 130,
+     "pdf": [
+      162,
+      162
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Moving the Cursor Around",
+     "printed": 131,
+     "pdf": [
+      163,
+      163
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Basic Editing",
+     "printed": 132,
+     "pdf": [
+      164,
+      167
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Search-and-Replace",
+     "printed": 136,
+     "pdf": [
+      168,
+      170
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Editing Multiple Files",
+     "printed": 139,
+     "pdf": [
+      171,
+      173
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Saving Our Work",
+     "printed": 142,
+     "pdf": [
+      174,
+      174
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 143,
+     "pdf": [
+      175,
+      176
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Anatomy of a Prompt",
+     "printed": 145,
+     "pdf": [
+      177,
+      178
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Trying Some Alternative Prompt Designs",
+     "printed": 147,
+     "pdf": [
+      179,
+      179
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Adding Color",
+     "printed": 148,
+     "pdf": [
+      180,
+      181
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Moving the Cursor",
+     "printed": 150,
+     "pdf": [
+      182,
+      182
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Saving the Prompt",
+     "printed": 151,
+     "pdf": [
+      183,
+      183
+     ]
+    },
+    {
+     "book": "TLC",
+     "title": "Summing Up",
+     "printed": 151,
+     "pdf": [
+      183,
+      184
+     ]
+    }
+   ]
+  }
+ }
+}
