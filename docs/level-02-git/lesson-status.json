@@ -967,5 +967,42 @@
    "The stash commit anatomy in section 7 is an observation from the reproduction, not a claim attributed to either book; it is flagged as preparation for L36.",
    "Rebase --autostash and the interaction with worktrees are mentioned as connections only."
   ]
+ },
+ "L31": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 236-239 (PDF 242-245)"
+  ],
+  "figures": [
+   "PG's signed tag object reproduced with the SSH signature block in place of PG's PGP block, showing the same tag header and message followed by armour",
+   "PG's git tag -v output reproduced as 'Good \"git\" signature for ann@example.com with ED25519 key SHA256:...' followed by the tag object",
+   "PG's missing-signature failure reproduced with an unsigned annotated tag ('error: no signature found') and extended with a tampered tag object ('Signature verification failed: incorrect signature', exit 1)",
+   "PG's signed commit and --show-signature transcript reproduced, with the signature line in the same position under the commit header",
+   "PG's %G? table reproduced over a mixed history (G for signed, N for unsigned) and extended with U for a key absent from the allowed-signers file",
+   "PG's merge --verify-signatures failure reproduced ('fatal: Commit 2d027bb does not have a GPG signature.', exit 128) and its success case ('Commit 590cbf7 has a good GPG signature by ann@example.com', then Fast-forward)",
+   "PG's merge --verify-signatures -S transcript reproduced, with 'ort' in place of 'recursive', plus --show-signature proving the merge commit is signed",
+   "commit.gpgsign true reproduced as an auto-signed commit with %G? = G"
+  ],
+  "figure_method": "everything was run in /tmp/vc/sign (repo, key, other, allowed_signers) with Git 2.39.5 and the SSH signing backend, because gpg is not installed in the environment; the lesson states this on the page and marks which output text differs",
+  "citations_verified": 37,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L31 no LG pages, and a keyword sweep of Learning Git finds no signing chapter (the only hits are the word 'signed' in prose).",
+  "omissions": [
+   "GPG key servers, web of trust and key signing are not covered; the lesson stays on the local mechanics PG describes.",
+   "gpg-agent, pinentry and hardware-token signing are not demonstrated, since gpg is absent from the environment.",
+   "git verify-commit and git verify-tag (the plumbing under tag -v) are named only in passing.",
+   "GitHub's own signature-verification and vigilant mode settings are deferred to L27."
+  ]
  }
 }

@@ -1019,8 +1019,8 @@
    "id": "L31",
    "unit": "6 · Tools and customisation",
    "title": "Signing: keys, signed commits, signed tags, verification",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 37,
    "sources": {
     "PG": [
      "Signing Your Work",
