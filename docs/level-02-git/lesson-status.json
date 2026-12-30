@@ -1044,5 +1044,50 @@
    "git archive is demonstrated as an observation only; the book's chapter on exporting is L33's source.",
    "Alternatives to submodules (subtree, package managers, git subrepo) are named in prose but not exercised."
   ]
+ },
+ "L33": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 336-354 (PDF 342-360)"
+  ],
+  "figures": [
+   "PG's three configuration levels reproduced with git config --list --show-origin, showing the global file and .git/config in one listing",
+   "PG's commit.template example reproduced: the template text arrives pre-filled and Git takes line one as the subject",
+   "PG's core.excludesfile example reproduced with the same three patterns plus build/, leaving git status empty",
+   "PG's help.autocorrect example reproduced on both sides: the refusal with the suggestion, then the WARNING and the branch actually switching",
+   "PG's colour section reproduced as escape sequences: none through a pipe under auto, bold under always, and 1;34;40 for color.diff.meta 'blue black bold'",
+   "PG's external diff contract reproduced with a script that prints its seven arguments, showing the old file as a temporary blob path",
+   "PG's mergetool --tool-help reproduced, including the available/not-available split",
+   "PG's autocrlf input claim reproduced on a CRLF file (the staged blob has no carriage return)",
+   "PG's whitespace section reproduced: git diff --cached --check reports trailing whitespace with exit 2, git apply --whitespace=warn warns and keeps it, --whitespace=fix removes it",
+   "PG's server policy reproduced on a bare repository: denyNonFastForwards rejects a forced push after an amend, denyDeletes rejects a branch deletion",
+   "PG's binary attribute reproduced as 'Binary files a/data.bin and b/data.bin differ', contrasted with git diff --text",
+   "PG's textconv mechanism reproduced with a bintxt driver in place of docx2txt, producing a readable one-line diff",
+   "PG's ident transcript reproduced exactly: $Id: <blob sha> $ on checkout and $Id$ in the index",
+   "PG's clean/smudge filter reproduced twice: a trailing-whitespace clean filter with cat as smudge, and the $Date$ filter with PG's Perl clean expression",
+   "PG's export-ignore and export-subst reproduced with git archive: docs/ absent from the tarball, LAST_COMMIT rendered with %cd and %aN",
+   "PG's merge=ours reproduced twice: a real CONFLICT on database.xml without the attribute, and 'Auto-merging database.xml' with our version kept once merge.ours.driver true is set"
+  ],
+  "figure_method": "everything ran in /tmp/vc/attr (repo, attrs, ours, srv.git, free.git) with the helper scripts under /tmp/vc/attr; external tools (p4merge, kdiff3, docx2txt, indent) are absent, so PG's driver examples were reproduced with equivalent shell converters and the substitution is stated on the page",
+  "citations_verified": 91,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L33 no LG pages. LG covers git config at the command level but has no attributes or filters chapter.",
+  "omissions": [
+   "git mergetool itself is not driven (no graphical session); only its --tool-help listing is shown.",
+   "diff.word.textconv with docx2txt and diff.exif.textconv with exiftool are quoted from PG; the reproduction uses a shell textconv instead.",
+   "includeIf conditional includes are named from PG's note but not demonstrated.",
+   "receive.fsckObjects is quoted but not measured; the lesson does not claim a performance figure."
+  ]
  }
 }

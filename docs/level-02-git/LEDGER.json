@@ -1080,8 +1080,8 @@
    "id": "L33",
    "unit": "6 · Tools and customisation",
    "title": "Attributes, filters and configuration in depth",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 91,
    "sources": {
     "PG": [
      "Customizing Git",
