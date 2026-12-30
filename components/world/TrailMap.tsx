@@ -209,7 +209,7 @@ function Node({
             {live ? <Play size={10} /> : next ? <Flag size={10} /> : <Lock size={10} />}
           </span>
         </span>
-        <span className="max-w-[132px] text-center">
+        <span className="max-w-[104px] text-center sm:max-w-[136px]">
           <span
             className={`block font-display text-[12px] font-bold leading-tight ${
               live || next || focused ? "text-text" : "text-muted"
