@@ -107,7 +107,7 @@ export const DATA_RAIL: RailUnit[] = [
     title: "10 · Visualisation",
     short: "Visualisation",
     lessons: [
-      { id: "L31", title: "The matplotlib object model", written: false, optional: false },
+      { id: "L31", title: "The matplotlib object model", written: true, optional: false },
       { id: "L32", title: "Plotting from pandas and seaborn", written: false, optional: false },
       { id: "L33", title: "Exploring data visually: distributions, scatter, categories", written: false, optional: false },
     ],

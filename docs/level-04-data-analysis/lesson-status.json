@@ -1045,5 +1045,39 @@
       "The percentile-rank example needs scipy.stats.percentileofscore, which is unavailable; an equivalent rank computed with a plain lambda is described rather than executed.",
       "rolling(...).std(ddof=0) is no longer accepted as a keyword; the population figure is obtained through agg and the removal is recorded instead of silently corrected."
     ]
+  },
+  "L31": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 282-297: why the matplotlib API matters, Figure and Subplots, add_subplot and plt.subplots, the preferred axes methods, colour/marker/line-style options and alpha, ticks/labels/legends with set_xticks and rotation, the batch set method, text and annotate, drawing patches, and savefig with dpi and format inference",
+      "PCB printed pp. 187-190: the figure/axes/axis terminology, plotting a Series three ways into three axes, GridSpec layouts, suptitle, per-axes label rotation and titles, and putting a legend outside the axes with bbox_to_anchor"
+    ],
+    "figures": [
+      "The figures on these pages are the subject matter rather than illustrations of it: the axes examined are PDA Figures 9-2 through 9-12 and the Cookbook's three-way Series layout. Each was looked at and rebuilt in code, and the rebuilt figures were written to PNG/PDF files whose byte sizes are reported as evidence that rendering happened."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only; the object model was exercised by constructing figures under the Agg backend and reading properties back",
+    "citations_verified": 17,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes under matplotlib Agg 3.11.2: Figure/Axes types, Line2D returned by plot, auto limits 0.9-3.1 and 0.6-9.4, plt.subplots(2,3) ndarray shape and an 800x400 canvas at figsize (8,4) dpi 100, GridSpec 2x2 with a bottom-row span and a suptitle, tick labels with rotation read back, the batch set() call, alpha 0.3, the RGB prop_cycle values, legend labels from a DataFrame plus a positional override, annotate/text artists and three bar patches, PDF versus 300-dpi PNG byte sizes, sharey limits equality, and twinx adding a third axes.",
+      "Measured: grid.png 34883 bytes at 100 dpi, books.png 27944 bytes, bar.pdf 6675 bytes, bar_300.png 16465 bytes; df.plot() returns an Axes with 2 lines and legend ['a','b']."
+    ],
+    "omissions": [
+      "There is no display in the sandbox, so every figure is produced with the Agg backend and plt.show() draws nothing; the lesson states this and uses savefig for evidence.",
+      "The book's Yahoo Finance S&P 500 data is not available, so the annotation example uses a small bar series with the same text/arrow calls.",
+      "No figure images are committed to the repository; the transcript reports file sizes and canvas dimensions instead, because the lesson pages are text-only.",
+      "The 3D plotting and some patch-drawing details of section 9.1 are summarised but not reproduced."
+    ]
   }
 }

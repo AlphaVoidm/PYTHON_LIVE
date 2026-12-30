@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 30,
+  "written": 31,
   "units": 12
  },
  "units": [
@@ -1510,7 +1510,7 @@
   {
    "id": "L31",
    "slug": "the-matplotlib-object-model",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L31-the-matplotlib-object-model.md",
    "title": "The matplotlib object model",
    "unit": "10 · Visualisation",
    "optional": false,
@@ -1539,7 +1539,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L32",
