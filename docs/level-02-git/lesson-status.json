@@ -826,5 +826,43 @@
    "git request-pull, format-patch and am from the contributor side are L25's; this lesson covers only the receiving end.",
    "GitHub-specific maintainer features are deferred to L27."
   ]
+ },
+ "L27": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 166-217 (PDF 172-223)",
+   "LG PDF pp. 171-175"
+  ],
+  "figures": [
+   "PG Figures 81-87 (sign-up, SSH keys, avatar, emails, 2FA) are UI screenshots and are described rather than reproduced",
+   "PG Figures 96-97 (a pull request that does not merge cleanly, then does) reproduced as the upstream/fetch/merge/push loop",
+   "PG Figures 98-100 (cross references written, rendered, then trackback) are described with the #num syntax instead of being rendered",
+   "PG Figures 101-108 (markdown examples: task lists, fenced code, quoting, emoji, drag-and-drop images) are described syntax by syntax",
+   "PG Figures 109-127 (repository creation, collaborators, PR management, notifications, teams) are UI and are summarised",
+   "PG Figures 132-135 (webhook debugging, API responses, commit status) reproduced in part: the API JSON shape and the status endpoint are quoted, the webhook is described",
+   "LG Table 6-1 (credentials per hosting service) rebuilt as a table"
+  ],
+  "figure_method": "the mechanical claims were run against /tmp/vc/gh, a local simulation: blink.git carries hand-made refs/pull/*/head and refs/pull/2/merge, so ls-remote, the refspec fetch, origin/pr/* and git checkout pr/2 could be reproduced exactly; a fork/upstream pair demonstrates branch --set-upstream-to plus remote.pushDefault. No GitHub account was used and no network call was made.",
+  "citations_verified": 132,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is true and necessary: PG supplies the account model, forks, the eight-step flow, pull request refs, cross references, markdown, fork upkeep, organisations, webhooks, the API and commit statuses; LG supplies the current credential reality (personal access token versus app password versus account password) that PG's edition predates. LG is cited by PDF page because the book has no printed folios.",
+  "omissions": [
+   "No GitHub account was used: host-side behaviour (fork button, merge button, comment threads) is described from the book, while the Git-facing mechanics are simulated locally.",
+   "The GitHub CLI is mentioned only as PG mentions it; no CLI commands are taught.",
+   "Hosted CI systems are deferred to L34; only the commit-status API is covered.",
+   "PG's webhook handler in Ruby is summarised, not reproduced.",
+   "Screenshots of settings pages are not reproduced, per PG's own warning that they drift."
+  ]
  }
 }

@@ -37,4 +37,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L24: () => import("@/docs/level-02-git/lessons/L24-distributed-workflows-centralised-integration.md"),
   L25: () => import("@/docs/level-02-git/lessons/L25-contributing-to-projects-and-pull-requests.md"),
   L26: () => import("@/docs/level-02-git/lessons/L26-maintaining-projects-and-managing-contributions.md"),
+  L27: () => import("@/docs/level-02-git/lessons/L27-github-as-a-platform-accounts-forks-organisations.md"),
 };
