@@ -1169,5 +1169,42 @@
    "Apache, nginx and sshd configuration for hosting are out of scope; the lesson points at the web server as the authentication layer.",
    "osxkeychain and Git Credential Manager are quoted but cannot be run on this platform."
   ]
+ },
+ "L36": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 414-424 (PDF 420-430)",
+   "PG printed pp. 429-431 (PDF 435-437)"
+  ],
+  "figures": [
+   "PG's hash-object transcript reproduced exactly: 'test content' hashes to d670460b4b4aece5915caf5c68d12f560a9fe3e4 and lands in .git/objects/d6/70460b...",
+   "PG's two blob versions reproduced with the same hashes (83baae61..., 1f7a7a47...), including the observation that neither has a filename",
+   "PG's update-index --add --cacheinfo, write-tree, read-tree --prefix and second write-tree reproduced with the book's tree hashes d8329fc, 0155eb4 and 3c4e9cd",
+   "PG's commit-tree transcripts reproduced, with the hashes differing from the book's exactly as PG warns and the log/stat output matching the shape",
+   "PG's object-storage section reproduced in Python in place of Ruby: header plus content, SHA-1 bd9dbf5aae1a3862dd1526723246b20206e5fc37 matching hash-object, zlib-compressed by hand into .git/objects and read back by git cat-file",
+   "PG's packfile section reproduced: count-objects before and after git gc (11 loose to 8 packed plus 3 loose), the pack and idx files, and fsck naming the three dangling blobs",
+   "PG's delta demonstration reproduced with a 400-line file: blob sizes 24292 and 24302 before gc, then verify-pack showing the older blob stored as a 9-byte delta at depth 1 against the newer"
+  ],
+  "figure_method": "everything ran in /tmp/vc/plumb (repo for objects and packing, pack for the delta demonstration); the storage section uses python3 because Ruby's irb is unavailable, and the lesson says so",
+  "citations_verified": 51,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L36 no LG pages. LG keeps to porcelain and has no internals chapter.",
+  "omissions": [
+   "git ls-tree and git rev-parse are named in passing; the lesson builds trees with index plumbing instead.",
+   "PG's tag objects and the annotated-tag loop in his example are not rebuilt by hand (L08 and L37 cover tags).",
+   "The SHA-256 object format is mentioned only as a difference that changes the numbers.",
+   "Pack delta-chain depth limits and bitmaps are outside the lesson's scope."
+  ]
  }
 }
