@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 7
-- Citations verified across written lessons: 148
+- Lessons written: 10
+- Citations verified across written lessons: 212
 
 ## Coverage by lesson
 
@@ -36,9 +36,9 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L05 | The ndarray: shape, dtype, and vectorised arithmetic | yes | References verified | 24 | 35 | 0 |
 | L06 | Randomness, ufuncs and array-oriented thinking | yes | References verified | 24 | 19 | 0 |
 | L07 | Array files, linear algebra, and a random walk | yes | References verified | 20 | 9 | 0 |
-| L08 | Series and DataFrame: the three objects | no | planned | 0 | 28 | 9 |
-| L09 | Selection and assignment: loc, iloc, masks and filter | no | planned | 0 | 54 | 28 |
-| L10 | Summarising a column: describe, counts, correlation | no | planned | 0 | 15 | 0 |
+| L08 | Series and DataFrame: the three objects | yes | References verified | 24 | 28 | 9 |
+| L09 | Selection and assignment: loc, iloc, masks and filter | yes | References verified | 21 | 54 | 28 |
+| L10 | Summarising a column: describe, counts, correlation | yes | References verified | 19 | 15 | 0 |
 | L11 | Data types: numpy dtypes, nullable types, Arrow, strings | no | planned | 0 | 3 | 18 |
 | L12 | Missing data: NaN, NA, NaT and what to do about them | no | planned | 0 | 10 | 3 |
 | L13 | Categorical data | no | planned | 0 | 19 | 4 |

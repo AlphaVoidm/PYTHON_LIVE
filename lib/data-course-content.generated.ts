@@ -18,4 +18,7 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L05: () => import("@/docs/level-04-data-analysis/lessons/L05-the-ndarray-shape-dtype-and-vectorised-arithmetic.md"),
   L06: () => import("@/docs/level-04-data-analysis/lessons/L06-randomness-ufuncs-and-array-oriented-thinking.md"),
   L07: () => import("@/docs/level-04-data-analysis/lessons/L07-array-files-linear-algebra-and-a-random-walk.md"),
+  L08: () => import("@/docs/level-04-data-analysis/lessons/L08-series-and-dataframe-the-three-objects.md"),
+  L09: () => import("@/docs/level-04-data-analysis/lessons/L09-selection-and-assignment-loc-iloc-masks-and-filter.md"),
+  L10: () => import("@/docs/level-04-data-analysis/lessons/L10-summarising-a-column-describe-counts-correlation.md"),
 };

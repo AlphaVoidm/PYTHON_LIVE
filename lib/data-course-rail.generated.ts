@@ -42,9 +42,9 @@ export const DATA_RAIL: RailUnit[] = [
     title: "3 · pandas core",
     short: "pandas core",
     lessons: [
-      { id: "L08", title: "Series and DataFrame: the three objects", written: false, optional: false },
-      { id: "L09", title: "Selection and assignment: loc, iloc, masks and filter", written: false, optional: false },
-      { id: "L10", title: "Summarising a column: describe, counts, correlation", written: false, optional: false },
+      { id: "L08", title: "Series and DataFrame: the three objects", written: true, optional: false },
+      { id: "L09", title: "Selection and assignment: loc, iloc, masks and filter", written: true, optional: false },
+      { id: "L10", title: "Summarising a column: describe, counts, correlation", written: true, optional: false },
     ],
   },
   {

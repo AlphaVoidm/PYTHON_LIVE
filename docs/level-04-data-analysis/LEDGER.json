@@ -2430,10 +2430,10 @@
   "L08": {
    "title": "Series and DataFrame: the three objects",
    "unit": "3 · pandas core",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L08-series-and-dataframe-the-three-objects.md",
+   "status": "References verified",
+   "citations_verified": 24,
    "sections": [
     {
      "book": "PCB",
@@ -2494,10 +2494,10 @@
   "L09": {
    "title": "Selection and assignment: loc, iloc, masks and filter",
    "unit": "3 · pandas core",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L09-selection-and-assignment-loc-iloc-masks-and-filter.md",
+   "status": "References verified",
+   "citations_verified": 21,
    "sections": [
     {
      "book": "PCB",
@@ -2621,10 +2621,10 @@
   "L10": {
    "title": "Summarising a column: describe, counts, correlation",
    "unit": "3 · pandas core",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L10-summarising-a-column-describe-counts-correlation.md",
+   "status": "References verified",
+   "citations_verified": 19,
    "sections": [
     {
      "book": "PDA",

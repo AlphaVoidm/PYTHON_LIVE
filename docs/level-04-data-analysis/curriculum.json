@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 7,
+  "written": 10,
   "units": 12
  },
  "units": [
@@ -428,7 +428,7 @@
   {
    "id": "L08",
    "slug": "series-and-dataframe-the-three-objects",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L08-series-and-dataframe-the-three-objects.md",
    "title": "Series and DataFrame: the three objects",
    "unit": "3 · pandas core",
    "optional": false,
@@ -477,12 +477,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L09",
    "slug": "selection-and-assignment-loc-iloc-masks-and-filter",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L09-selection-and-assignment-loc-iloc-masks-and-filter.md",
    "title": "Selection and assignment: loc, iloc, masks and filter",
    "unit": "3 · pandas core",
    "optional": false,
@@ -566,12 +566,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L10",
    "slug": "summarising-a-column-describe-counts-correlation",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L10-summarising-a-column-describe-counts-correlation.md",
    "title": "Summarising a column: describe, counts, correlation",
    "unit": "3 · pandas core",
    "optional": false,
@@ -599,7 +599,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L11",

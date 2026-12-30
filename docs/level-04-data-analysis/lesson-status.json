@@ -256,5 +256,108 @@
       "eig, svd, qr and pinv are listed from Table 4-8 but not exercised in transcripts; only dot, inv, det and solve are run.",
       "The many-walks chunking advice points forward to lesson 15 and is not benchmarked here."
     ]
+  },
+  "L08": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 123-137: the pandas import conventions, Series from lists and dicts, Series alignment and names, DataFrame construction from dicts and nested dicts, column and row access, assignment and realignment, to_numpy, and Index objects",
+      "PCB printed pp. 20-45: the cookbook's Series/DataFrame construction chapter, used to check that the dict-of-lists framing and the head/tail idiom are shared by both books."
+    ],
+    "figures": [
+      "Figure 5-1 (a DataFrame as it appears in Jupyter) was rendered and looked at; no image is reproduced and the lesson renders head/tail as text instead."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 24,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for Series construction and alignment, reindex-to-missing, DataFrame column ordering, missing-column dtype, dot versus bracket access, loc/iloc rows, scalar/list/Series assignment, copy-on-write column semantics, Index immutability and to_numpy promotion were run in the sandbox."
+    ],
+    "omissions": [
+      "Jupyter is not installed, so Figure 5-1's notebook rendering cannot be shown; the same output appears as text.",
+      "The book's claim that an extracted column is a view (PDA p. 134) no longer holds under pandas 3 copy-on-write; the lesson demonstrates the current behaviour and flags the divergence rather than repeating the book.",
+      "String columns print as StringDtype where the book printed object; the lesson shows the current dtype line.",
+      "No groupby, no plotting, and no file I/O here: those are lessons 14-18 and 24-26."
+    ]
+  },
+  "L09": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 138-158: reindex and its method/fill_value arguments, drop, Series and DataFrame indexing with [], loc and iloc, the integer-indexing pitfalls, Table 5-4, assignment through loc/iloc, chained indexing, and arithmetic alignment with fill_value",
+      "PCB printed pp. 46-70: the cookbook's selection chapter was checked for loc/iloc guidance and for the filter() naming, which the lesson separates from row masking."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 5-4 and Table 5-5 are reproduced as markdown tables."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 21,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for reindex with fill_value and ffill (including the monotonicity error), drop, four-way bracket semantics, inclusive loc versus exclusive iloc slices, KeyError on positional list indexing, chained-assignment no-op, and DataFrame alignment with and without fill_value were run in the sandbox.",
+      "The fill_value transcript was re-run after a first draft mis-stated which cells stay NaN, and the corrected explanation distinguishes 'missing operand' from 'missing data'."
+    ],
+    "omissions": [
+      "The book's obj[[1, 3]] positional fallback is removed in pandas 3; the lesson shows the KeyError and points at iloc.",
+      "SettingWithCopyWarning no longer exists, so the book's warning-based explanation of chained assignment is replaced by the copy-on-write guarantee.",
+      "query() is only named here; it is taught in lesson 12.",
+      "MultiIndex slicing is out of scope and deferred to lesson 23.",
+      "No timing claims are made about loc versus iloc; performance is lesson 34's subject."
+    ]
+  },
+  "L10": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 158-172: function application and mapping, sort_index and sort_values, ranking and Table 5-6 tie-breaking, reductions and Table 5-7, describe on numeric and non-numeric data, Table 5-8, Series/DataFrame corr and cov, corrwith, unique and Table 5-9, value_counts and isin",
+      "PCB printed pp. 71-95: the cookbook's summarisation recipes were checked for value_counts/describe usage and for the histogram-by-cut idiom."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Tables 5-6, 5-7, 5-8 and 5-9 are reproduced or paraphrased as markdown tables."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 19,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Real data, not simulated: the book's own stock_px.csv (2,214 daily rows, 2003-2011) and tips.csv (244 rows) were downloaded from the pydata-book repository into a scratch directory and analysed with pandas 3.1.2.",
+      "Measured: returns.corr() over AAPL/MSFT/XOM/SPX, MSFT-AAPL covariance 0.00019296, tips value_counts by day (Sat 87, Sun 76, Thur 62, Fri 19), weekend isin count 163 of 244 with mean bill 20.89, and describe blocks for both datasets."
+    ],
+    "omissions": [
+      "The two datasets are not committed to this repository; they are fetched from the book's repository into /tmp for the transcripts, for size and licence reasons.",
+      "pd.value_counts (used by the book) was removed in pandas 3; the lesson shows the AttributeError and uses the method form.",
+      "The book's hedge that unique() does not preserve appearance order is contradicted by both the book's own transcript and ours; the lesson says so.",
+      "Spearman and Kendall are named and explained but only Pearson is run in a transcript.",
+      "No plots: the histogram-by-cut output is text. Figures 5-x plotting belongs to lesson 26."
+    ]
   }
 }
