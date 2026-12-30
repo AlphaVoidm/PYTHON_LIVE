@@ -12,4 +12,5 @@ type MDXModule = { default: ComponentType<Record<string, unknown>> };
 
 export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L01: () => import("@/docs/level-02-git/lessons/L01-what-version-control-is-and-why-distributed-won.md"),
+  L02: () => import("@/docs/level-02-git/lessons/L02-gits-model-snapshots-integrity-append-only-history.md"),
 };

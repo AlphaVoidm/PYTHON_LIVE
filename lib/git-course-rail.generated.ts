@@ -24,7 +24,7 @@ export const GIT_RAIL: RailUnit[] = [
     short: "Foundations",
     lessons: [
       { id: "L01", title: "What version control is, and why distributed won", written: true, optional: false },
-      { id: "L02", title: "Git's model: snapshots, integrity, append-only history", written: false, optional: false },
+      { id: "L02", title: "Git's model: snapshots, integrity, append-only history", written: true, optional: false },
       { id: "L03", title: "The command line, installation, configuration and help", written: false, optional: false },
       { id: "L04", title: "First repository: init, the first commit, reading the log", written: false, optional: false },
     ],

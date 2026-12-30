@@ -43,8 +43,8 @@
    "id": "L02",
    "unit": "1 · Foundations",
    "title": "Git's model: snapshots, integrity, append-only history",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 34,
    "sources": {
     "PG": [
      "Getting Started",
