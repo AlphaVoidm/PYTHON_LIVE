@@ -70,5 +70,37 @@
    "SHA-1 collision hardening and SHA-256 transitions are mentioned in one sentence and left to L36/L38; PG 1.3 predates them.",
    "The three trees behind reset (PG ch. 7) are named in the connections and taught in L20."
   ]
+ },
+ "L03": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 18-20, 24 (PDF 24-26, 30)",
+   "LG PDF pp. 24-53"
+  ],
+  "figures": [
+   "LG Figure 1-1 (PDF 26, prompt)",
+   "LG Figure 1-2 (PDF 29, executing a command)",
+   "LG Figure 1-3 (PDF 33, option and argument)",
+   "LG Figure 1-4 (PDF 46, desktop before/after)"
+  ],
+  "figure_method": "figure captions and surrounding text read; the four LG figures are screenshots whose point is made in the prose",
+  "citations_verified": 43,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "PG 1.5 First-Time Git Setup (pp. 21-23) is L04: configuration precedence, editor choice, default branch, and --show-origin's place in checking settings.",
+   "LG's Follow Alongs are converted into the reader's own exercises rather than reproduced step by step; their commands and expected output appear inline.",
+   "The macOS and Windows installers' screenshots (PG Figure 7, p. 19) are named but not described: they show installer dialogs, not behaviour."
+  ]
  }
 }

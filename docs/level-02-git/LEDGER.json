@@ -74,8 +74,8 @@
    "id": "L03",
    "unit": "1 · Foundations",
    "title": "The command line, installation, configuration and help",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 43,
    "sources": {
     "PG": [
      "The Command Line",
