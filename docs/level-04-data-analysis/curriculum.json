@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 31,
+  "written": 32,
   "units": 12
  },
  "units": [
@@ -1544,7 +1544,7 @@
   {
    "id": "L32",
    "slug": "plotting-from-pandas-and-seaborn",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L32-plotting-from-pandas-and-seaborn.md",
    "title": "Plotting from pandas and seaborn",
    "unit": "10 · Visualisation",
    "optional": false,
@@ -1583,7 +1583,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L33",

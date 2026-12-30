@@ -3651,10 +3651,10 @@
   "L32": {
    "title": "Plotting from pandas and seaborn",
    "unit": "10 · Visualisation",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L32-plotting-from-pandas-and-seaborn.md",
+   "status": "References verified",
+   "citations_verified": 17,
    "sections": [
     {
      "book": "PCB",

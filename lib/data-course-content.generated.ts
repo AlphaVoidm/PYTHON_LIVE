@@ -42,4 +42,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L29: () => import("@/docs/level-04-data-analysis/lessons/L29-resampling-and-frequency-conversion.md"),
   L30: () => import("@/docs/level-04-data-analysis/lessons/L30-moving-windows.md"),
   L31: () => import("@/docs/level-04-data-analysis/lessons/L31-the-matplotlib-object-model.md"),
+  L32: () => import("@/docs/level-04-data-analysis/lessons/L32-plotting-from-pandas-and-seaborn.md"),
 };

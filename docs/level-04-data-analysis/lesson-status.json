@@ -1079,5 +1079,38 @@
       "No figure images are committed to the repository; the transcript reports file sizes and canvas dimensions instead, because the lesson pages are text-only.",
       "The 3D plotting and some patch-drawing details of section 9.1 are summarised but not reproduced."
     ]
+  },
+  "L32": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 298-318: pandas plotting as a simplification of matplotlib, line plots and column-per-series with automatic legend and plt.style.use, bar/barh with the column name as legend title, histograms and density plots, seaborn lineplot/barplot with aggregation, regplot, pairs plots, catplot with kind=box and swarm, the other-visualisation-tools survey, and the chapter conclusion",
+      "PCB printed pp. 212-222: why seaborn is used, its different call signature with data/x/y/hue, barplot and lineplot recipes, the movie-ratings cleanse, violin versus swarm plot reasoning about volume, and catplot with col= and col_wrap="
+    ],
+    "figures": [
+      "The figures on these pages are the output under discussion (Figures 9-13 to 9-28 and the Cookbook's seaborn charts), so each was looked at and then rebuilt in code under the Agg backend, with artist counts and canvas/patch evidence reported instead of images."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only; every chart type named was constructed and its artists counted",
+    "citations_verified": 17,
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: the pandas plot kind family, df.plot() with four columns and its automatic legend, subplots=True returning an ndarray of four axes, bar patch counts, stacked area on positive-only columns and the mixed-sign ValueError, histogram bin patches, the axes-overlay demonstration (40 bars plus 15 bins equals 55 patches), Series.plot.kde failing on missing scipy while sns.kdeplot works, sns.barplot with hue and its legend, errorbar=None versus the deprecated ci= warning, regplot line and collection counts, pairplot axes for two variables, catplot with col and col_wrap, and sns.load_dataset failing without network.",
+      "Measured: sns.barplot on four days by two times produced 10 patches; sns.catplot(col='grp', col_wrap=2) produced 2 axes; a two-variable pairplot produced 4 axes."
+    ],
+    "omissions": [
+      "sns.load_dataset cannot reach the network in this sandbox, so the tips and movie datasets are replaced by synthetic frames with the same column names; the discrepancy is shown in a transcript rather than hidden.",
+      "scipy is not installed, so Series.plot.kde() raises ModuleNotFoundError; the seaborn equivalent is demonstrated as the working path.",
+      "No figures are committed to the repository; the lesson reports artist counts, file byte sizes and structure instead of images.",
+      "The Cookbook's movie-ratings dataset and its cleansing steps are summarised rather than reproduced, since the parquet source file is not available."
+    ]
   }
 }
