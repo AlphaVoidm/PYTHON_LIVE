@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 29,
+  "written": 30,
   "units": 6
  },
  "units": [
@@ -1953,7 +1953,7 @@
   {
    "id": "L30",
    "slug": "positional-parameters-turning-a-script-into-a-tool",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L30-positional-parameters-and-script-utilities.md",
    "title": "Positional parameters: turning a script into a tool",
    "unit": "5 · Scripting",
    "optional": false,
@@ -1997,7 +1997,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L31",

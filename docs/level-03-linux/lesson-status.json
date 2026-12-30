@@ -930,5 +930,38 @@
       "The `;&` fall-through form is named and distinguished from ;;& but not demonstrated, because the three-way distinction is better taught by the two forms that run here.",
       "HLW's treatment of case (11.5.6) was already covered in lesson 27, so this lesson cites TLC for the fuller pattern table and ;;& material and does not repeat HLW's page citations."
     ]
+  },
+  "L30": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 401-410: positional parameters ($0-$9, braces above nine, $#), shift, the PROGNAME/basename idiom, positional parameters in shell functions, $* versus $@ (Table 32-1) and the option-parsing rewrite of sys_info_page with usage(), the while/case/shift loop and the interactive -i branch",
+      "HLW PDF pp. 344-348: 11.10 important shell script utilities (basename, awk, sed, xargs, expr, exec) and the here-document lead-in on p. 344"
+    ],
+    "figures": [
+      "The assigned pages contain two tables (the * and @ special parameters) and code listings, reproduced as markdown; no pictorial figures."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 28,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The `file` command that HLW's find/-exec and xargs examples use is not installed in this image, so those examples were re-run with wc -c; the substitution is stated in the text rather than disguised.",
+      "The full sys_info_page program with all its options is described from TLC pp. 407-411 but not assembled and run end to end; the option parser is reproduced as a standalone script and exercised branch by branch.",
+      "The interactive -i prompt loop (read + case on Y|y/Q|q/*) is explained from TLC p. 409 and not run, because it needs a keyboard.",
+      "getopts is named as the alternative for short-option parsing but not demonstrated, since it is not in either book's assigned pages.",
+      "awk and sed are shown at the one-liner level only (field picking, filtering, substitution, addressing); their programming languages are explicitly out of scope, as HLW itself says entire books cover them.",
+      "The `--long=value` gap in the book's parser is demonstrated as a rejection and the fix is described (case on --file=* with ${1#*=}), but the extended parser is not written here.",
+      "HLW's here-document introduction on p. 344 is read for context but the here-document mechanics belong to lessons 25 and 32 and are not repeated."
+    ]
   }
 }

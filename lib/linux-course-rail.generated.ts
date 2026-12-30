@@ -76,7 +76,7 @@ export const LINUX_RAIL: RailUnit[] = [
       { id: "L27", title: "Branching: if, test, [[ ]] and exit status", written: true, optional: false },
       { id: "L28", title: "Loops: while, until and for", written: true, optional: false },
       { id: "L29", title: "Reading input, menus and case", written: true, optional: false },
-      { id: "L30", title: "Positional parameters: turning a script into a tool", written: false, optional: false },
+      { id: "L30", title: "Positional parameters: turning a script into a tool", written: true, optional: false },
       { id: "L31", title: "Strings, numbers, arithmetic and arrays", written: false, optional: false },
       { id: "L32", title: "Troubleshooting: syntax, logic, set -x, traps", written: false, optional: false },
     ],

@@ -6502,10 +6502,10 @@
   "L30": {
    "title": "Positional parameters: turning a script into a tool",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L30-positional-parameters-and-script-utilities.md",
+   "status": "References verified",
+   "citations_verified": 28,
    "sections": [
     {
      "book": "HLW",
