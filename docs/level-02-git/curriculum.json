@@ -4,7 +4,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 38,
+  "written": 39,
   "units": 7
  },
  "units": [
@@ -3576,7 +3576,7 @@
     ],
     "LG": []
    },
-   "written": false
+   "written": true
   }
  ]
 }

@@ -1287,5 +1287,43 @@
    "git filter-repo is not installed, so the removal section uses filter-branch with its deprecation noted.",
    "The appendix continues past p. 458 with Visual Studio's Git tooling, which is outside the inventory's range for this lesson."
   ]
+ },
+ "A1": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 367-412, read closely at 367-372, 377-382, 384-389, 399-403 and 406-412"
+  ],
+  "figures": [
+   "PG's bridge architecture made runnable: a real remote helper named git-remote-demo spawned by git ls-remote demo::/anything, its stderr log of the capabilities/options/list conversation, the GIT_TRACE line showing the exec, and the shipped helper inventory (ext, fd, ftp, ftps, http, https) with no hg or p4 helper present",
+   "PG's git-remote-hg ref layout reproduced with plumbing: refs/hg/origin/branches/default, refs/hg/origin/bookmarks/master and a refs/notes/hg note, then cat-file and ls-tree walked down to the blob whose name is the Git commit and whose content is the Mercurial changeset id",
+   "PG's hgignore advice reproduced: .git/info/exclude copied from .hgignore, with an untracked *.o file disappearing from git status and the exclude file itself staying local",
+   "PG's post-import SVN cleanup run verbatim on a fabricated git svn layout: the tag loop, the branch loop, the peg-revision loop and git branch -d trunk, with show-ref before and after",
+   "PG's Perforce message scrub reproduced: commits carrying [git-p4: ...] trailers passed through filter-branch --msg-filter with the book's exact sed, showing the stripped messages and every hash rewritten",
+   "PG's custom importer ported from Ruby to Python and run: the five backup directories, the fast-import stream it prints (mark, committer, data framing, from, deleteall, M 644 inline), the statistics block from the import, git log and git log --stat on the result",
+   "The import verified two ways: git fast-export --all piped into a fresh repository reproducing identical commit hashes and trees, plus git fsck --full, the unique author list and the branch list",
+   "Figures 171 (the Git Fusion virtual-machine boot screen) and 172 (the Perforce revision graph after a Git push) are screenshots of software that does not exist here and are described rather than captured"
+  ],
+  "figure_method": "remote-helper and ref/notes experiments plus the whole migration half ran in /tmp/vc/imps (bin/git-remote-demo, hgshape, svnshape, p4msg, import_from, import_to, roundtrip) with HOME=/tmp/vc/home; the bridges themselves (svn, hg, p4, git-svn, git-p4) are not installed, so those sections are book-derived and say so",
+  "citations_verified": 115,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns A1 no LG pages. LG has no bridges or migration chapter at all.",
+  "omissions": [
+   "git svn, git-remote-hg and git-p4 cannot run here (no svn, hg or p4, and neither git subcommand is built), so the three bridge workflows are read from the book; only the remote-helper mechanism and the artefacts the bridges leave behind are demonstrated.",
+   "pp. 372-376 and 390-398, the remaining command reference for the SVN and Perforce bridges (git svn's further subcommands and the git p4 clone/sync/submit options), are not reproduced; the lesson cites the pages it needed and stops there.",
+   "Git Fusion, the Perforce server-side bridge, is a virtual appliance and is described from the book only, including its INI configuration and p4gf_usermap files.",
+   "hg-fast-export is not installed and cannot be obtained without Mercurial, so the Mercurial migration is described and its fast-import output format is demonstrated with the custom importer instead.",
+   "The graphical-interface pages of the appendix (453-458) are covered in L38 sections 12-12.3 rather than repeated here; this lesson points at them."
+  ]
  }
 }

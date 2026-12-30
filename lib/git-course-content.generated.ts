@@ -49,4 +49,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L36: () => import("@/docs/level-02-git/lessons/L36-plumbing-and-porcelain-the-object-database-by-hand.md"),
   L37: () => import("@/docs/level-02-git/lessons/L37-references-the-refspec-and-transfer-protocols.md"),
   L38: () => import("@/docs/level-02-git/lessons/L38-maintenance-data-recovery-and-environment-variables.md"),
+  A1: () => import("@/docs/level-02-git/lessons/A1-git-in-other-environments-bridges-migration-and-guis.md"),
 };

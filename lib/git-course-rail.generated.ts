@@ -103,7 +103,7 @@ export const GIT_RAIL: RailUnit[] = [
     title: "Appendix A · Optional",
     short: "Appendix A · optional extension",
     lessons: [
-      { id: "A1", title: "Git in other environments: bridges, migration and GUIs", written: false, optional: true },
+      { id: "A1", title: "Git in other environments: bridges, migration and GUIs", written: true, optional: true },
     ],
   },
 ];

@@ -1282,8 +1282,8 @@
    "id": "A1",
    "unit": "Appendix A · Optional",
    "title": "Git in other environments: bridges, migration and GUIs",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 115,
    "sources": {
     "PG": [
      "Git and Other Systems",
