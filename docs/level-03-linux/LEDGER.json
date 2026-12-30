@@ -6065,10 +6065,10 @@
   "L25": {
    "title": "Variables, constants, substitution and here documents",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L25-variables-quoting-and-special-parameters.md",
+   "status": "References verified",
+   "citations_verified": 74,
    "sections": [
     {
      "book": "HLW",

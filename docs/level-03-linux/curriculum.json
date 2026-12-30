@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 24,
+  "written": 25,
   "units": 6
  },
  "units": [
@@ -1619,7 +1619,7 @@
   {
    "id": "L25",
    "slug": "variables-constants-substitution-and-here-documents",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L25-variables-quoting-and-special-parameters.md",
    "title": "Variables, constants, substitution and here documents",
    "unit": "5 · Scripting",
    "optional": false,
@@ -1683,7 +1683,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L26",

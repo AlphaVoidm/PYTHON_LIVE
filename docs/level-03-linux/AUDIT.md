@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 24
-- Citations verified across written lessons: 1026
+- Lessons written: 25
+- Citations verified across written lessons: 1100
 
 ## Coverage by lesson
 
@@ -54,7 +54,7 @@ its PDF page is the citation.
 | L22 | Logs, time and scheduled jobs: journalctl, date, cron, at | yes | References verified | 45 | 0 | 23 |
 | L23 | The environment: variables, startup files, PATH and dot files | yes | References verified | 66 | 21 | 34 |
 | L24 | Your first script: shebang, executability, PATH | yes | References verified | 35 | 12 | 3 |
-| L25 | Variables, constants, substitution and here documents | no | planned | 0 | 11 | 17 |
+| L25 | Variables, constants, substitution and here documents | yes | References verified | 74 | 11 | 17 |
 | L26 | Functions and top-down design | no | planned | 0 | 9 | 5 |
 | L27 | Branching: if, test, [[ ]] and exit status | no | planned | 0 | 19 | 19 |
 | L28 | Loops: while, until and for | no | planned | 0 | 16 | 4 |

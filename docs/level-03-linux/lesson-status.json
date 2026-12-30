@@ -770,5 +770,37 @@
       "The report-generator project that begins at TLC p. 329 is the next chapter and is not covered here.",
       "`chmod +rx` is described rather than demonstrated as HLW writes it; the equivalent 755 and the finer-grained 111 experiment are used instead so that the read-bit point is provable."
     ]
+  },
+  "L25": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 330-338: first stage (minimal HTML document), second stage (adding data), variables and constants, assigning values, the future chapters' project, here documents (including <<- and the ftp example) and the chapter summary",
+      "HLW PDF pp. 326-332: 11.2 quoting and literals (literals, single quotes, double quotes, passing a literal single quote), 11.3 special variables ($1.., shift, $#, $@, $0, $$, $?), 11.4 exit codes; plus 11.7 command substitution (p. 341) and 11.9 here documents (p. 343)"
+    ],
+    "figures": [
+      "No figures on the assigned pages; the pages are prose, code listings and console transcripts, all transcribed as text."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 74,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The HTML report is never rendered in a browser: there is no graphical browser in this environment, so the script's output is shown as text and the file:// URL from the book is not exercised.",
+      "HLW's ftp here-document example is not run (no ftp client, no network egress to an FTP server); the book's example is quoted and the here-document mechanism is demonstrated with cat, cat -A and wc instead.",
+      "HLW 11.8 temporary file management and the trap handler (p. 343) are named in the command-substitution section but not developed, because they belong to lesson 26's 'keep scripts running' material.",
+      "The exit-code example diverges from the book on purpose: ls returns 2 for a missing operand here where HLW shows 1, and the divergence is reported rather than smoothed over.",
+      "`$@` versus `$*`, unquoted `$@` splitting and IFS are only touched through the quoted/unquoted rule and are developed in lesson 26-27 rather than here.",
+      "The backtick form of command substitution is quoted from the book but no backtick example is executed, since the lesson recommends $() and the terminal transcripts would be indistinguishable."
+    ]
   }
 }
