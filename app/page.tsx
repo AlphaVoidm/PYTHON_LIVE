@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, BookMarked, BookOpen, Flag, Layers, Sparkles, Terminal } from "lucide-react";
 import TrailMap, { type TrailRegion } from "@/components/world/TrailMap";
-import { LEVELS, LIVE_LEVEL, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
+import { LEVELS, LIVE_LEVELS, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
 import { GIT_LESSON_COUNT } from "@/lib/git-curriculum";
+import { COURSE_COUNTS } from "@/lib/linux-course";
 import { ALL_LESSONS } from "@/lib/curriculum";
 
 export const metadata = {
@@ -10,6 +11,8 @@ export const metadata = {
   description:
     "Forty-four levels from Python to a deployed AI product. Every level starts with what the thing is and why it exists, then the ground it stands on, then the deep dive.",
 };
+
+const LINUX_LESSON_COUNT = COURSE_COUNTS.written;
 
 function regions(): TrailRegion[] {
   return PHASES.map((phase) => ({
@@ -34,8 +37,9 @@ function regions(): TrailRegion[] {
 }
 
 export default function TrailPage() {
-  const liveCount = LEVELS.filter((l) => l.status === "live").length;
-  const builtLessons = LIVE_LEVEL.lessons ?? 0;
+  const liveLevels = LEVELS.filter((l) => l.status === "live");
+  const liveCount = liveLevels.length;
+  const builtLessons = liveLevels.reduce((sum, l) => sum + (l.lessons ?? 0), 0);
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-7 sm:px-6 sm:py-9">
@@ -61,7 +65,9 @@ export default function TrailPage() {
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
               Fifty-nine levels. Six regions. One journey.{" "}
-              <span className="text-good">Levels 01 and 02 are open; level 03, Linux, is being written.</span>
+              <span className="text-good">
+                Levels 01–03 are open — {LIVE_LEVELS.map((l) => l.title).join(", ")}.
+              </span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
               Each skill is a level, and each level is built in three chapters: what the thing is and why
@@ -71,7 +77,7 @@ export default function TrailPage() {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <Link
-                href={levelHref(LIVE_LEVEL)}
+                href={levelHref(liveLevels[0])}
                 prefetch
                 className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
               >
@@ -86,9 +92,10 @@ export default function TrailPage() {
               </Link>
               <Link
                 href="/linux"
-                className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
+                prefetch
+                className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
               >
-                <Terminal size={15} aria-hidden /> Linux · in progress
+                <Terminal size={15} aria-hidden /> Enter Linux · {LINUX_LESSON_COUNT} lessons
               </Link>
               {NEXT_LEVEL ? (
                 <Link

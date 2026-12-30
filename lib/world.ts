@@ -261,7 +261,9 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Linux Bible", reason: "Broad survey" },
       { title: "Linux Basics for Hackers", reason: "Security tour, not the system" },
     ],
-    status: "next",
+    status: "live",
+    href: "/linux",
+    lessons: 39,
   },
   {
     num: 4,
@@ -316,7 +318,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Pandas in Action", reason: "Introductory" },
     ],
     market: "Python is required by 59% of AI-engineer postings, and pandas/NumPy are assumed in every data-handling interview question (390-posting analysis, July 2026).",
-    status: "locked",
+    status: "next",
   },
   {
     num: 5,
@@ -2592,7 +2594,8 @@ export const LEVELS: WorldLevel[] = LEVEL_SEEDS.map((seed) => {
 });
 
 export const LEVEL_COUNT = LEVELS.length;
-export const LIVE_LEVEL = LEVELS.find((l) => l.status === "live")!;
+export const LIVE_LEVELS = LEVELS.filter((l) => l.status === "live");
+export const LIVE_LEVEL = LIVE_LEVELS[0];
 export const NEXT_LEVEL = LEVELS.find((l) => l.status === "next");
 
 /** The book that opens the level (or the level's only candidate). */

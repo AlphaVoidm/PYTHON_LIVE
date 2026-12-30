@@ -6,7 +6,7 @@ import { PixelLandscape } from "@/components/art/PixelArt";
 export const metadata = {
   title: "Linux & the Command Line — level 03 of ASCENT",
   description:
-    "Level 03's command-line curriculum: a 38-lesson course plus an optional appendix written from The Linux Command Line (2nd ed.) and How Linux Works (3rd ed.), with every claim carrying a page.",
+    "Level 03's command-line curriculum: a 38-lesson course plus an optional appendix, written from The Linux Command Line (2nd ed.) and How Linux Works (3rd ed.), with every claim carrying a page.",
 };
 
 export default function LinuxHub() {
@@ -29,7 +29,7 @@ export default function LinuxHub() {
       <section aria-label="Linux level" className="pixel-panel relative overflow-hidden mb-6 h-52 sm:h-64">
         <PixelLandscape className="absolute inset-0 h-full w-full" />
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 border-2 border-line bg-surface/90 px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] tracking-wider text-accent">
-          <Terminal size={13} aria-hidden /> LEVEL 03 · IN PROGRESS
+          <Terminal size={13} aria-hidden /> LEVEL 03 · LIVE
         </span>
       </section>
 

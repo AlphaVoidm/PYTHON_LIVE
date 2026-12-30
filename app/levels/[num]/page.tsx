@@ -35,7 +35,7 @@ const STATUS = {
     label: "LIVE",
     chip: "border-good/70 bg-good/10 text-good",
     Icon: Play,
-    blurb: "Built and open. Every lesson runs real code in the browser.",
+    blurb: "Built and open. Every lesson is written, cited and published.",
   },
   next: {
     label: "NEXT TO BUILD",
