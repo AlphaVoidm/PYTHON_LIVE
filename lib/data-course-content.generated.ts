@@ -50,4 +50,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L37: () => import("@/docs/level-04-data-analysis/lessons/L37-end-to-end-analysis.md"),
   L38: () => import("@/docs/level-04-data-analysis/lessons/L38-the-pandas-ecosystem.md"),
   A1: () => import("@/docs/level-04-data-analysis/lessons/A1-advanced-numpy.md"),
+  A2: () => import("@/docs/level-04-data-analysis/lessons/A2-ipython-in-depth.md"),
 };

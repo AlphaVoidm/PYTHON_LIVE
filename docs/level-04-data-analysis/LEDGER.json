@@ -4163,10 +4163,10 @@
   "A2": {
    "title": "IPython in depth: magics, history and the debugger",
    "unit": "Appendix A · Optional",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/A2-ipython-in-depth.md",
+   "status": "References verified",
+   "citations_verified": 15,
    "sections": [
     {
      "book": "PDA",

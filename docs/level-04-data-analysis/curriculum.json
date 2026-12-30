@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 39,
+  "written": 40,
   "units": 12
  },
  "units": [
@@ -1971,7 +1971,7 @@
   {
    "id": "A2",
    "slug": "ipython-in-depth-magics-history-and-the-debugger",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/A2-ipython-in-depth.md",
    "title": "IPython in depth: magics, history and the debugger",
    "unit": "Appendix A · Optional",
    "optional": true,
@@ -2029,7 +2029,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   }
  ]
 }
