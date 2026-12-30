@@ -110,7 +110,7 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
               href="/levels"
               className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
             >
-              <Layers size={14} aria-hidden /> See all 44 levels
+              <Layers size={14} aria-hidden /> See all {LEVELS.length} levels
             </Link>
           )}
           <Link
@@ -255,18 +255,87 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
         <aside className="space-y-4">
           <section className="border-2 border-line bg-surface p-4" aria-labelledby="book">
             <h2 id="book" className="font-display text-[13px] font-bold uppercase tracking-wider text-muted">
-              Canonical book
+              Books for this level · {level.books.length}
             </h2>
-            <p className="mt-2 font-display text-[15px] font-bold leading-tight">{level.book.title}</p>
-            <p className="text-[12.5px] text-muted">{level.book.author}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted">
-              <Building2 size={11} aria-hidden /> {level.book.publisher}
-            </p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{level.book.why}</p>
-            <p className="mt-3 border-t-2 border-line pt-2 text-[11.5px] leading-snug text-muted">
-              One book is rarely enough for a level: a database book sits beside a SQL book here, exactly as
-              several Python books sit behind level 01. The roadmap&apos;s free/paid courses are deliberately
-              not used — the curriculum is books only.
+            <ol className="mt-2 space-y-3">
+              {level.books.map((b, i) => (
+                <li key={b.title} className="border-b-2 border-line/60 pb-2.5 last:border-0 last:pb-0">
+                  <p className="flex items-start gap-1.5">
+                    <span className="mt-0.5 font-pixel text-[10px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-[14px] font-bold leading-tight">{b.title}</span>
+                      <span className="block text-[12px] text-muted">
+                        {b.authors}
+                        {b.edition && b.edition !== "—" ? ` · ${b.edition}` : ""}
+                        {b.year ? ` · ${b.year}` : ""}
+                      </span>
+                    </span>
+                  </p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted">
+                    <span className="inline-flex items-center gap-1">
+                      <Building2 size={10} aria-hidden /> {b.publisher}
+                    </span>
+                    {b.pages ? <span>{b.pages} pp.</span> : null}
+                    <span
+                      className={`border px-1 py-0.5 ${
+                        b.verified ? "border-good/60 text-good" : "border-gold/60 text-gold"
+                      }`}
+                      title={
+                        b.verified
+                          ? "Metadata reported as checked against the publisher by the book-research pass"
+                          : "Metadata not yet confirmed — treat title, edition and page count as provisional"
+                      }
+                    >
+                      {b.verified ? "metadata checked" : "unconfirmed"}
+                    </span>
+                  </p>
+                  <p className="mt-1 text-[12px] leading-snug text-muted">
+                    <span className="font-display font-bold text-text">Carries: </span>
+                    {b.role}
+                  </p>
+                  <p className="mt-0.5 text-[12px] leading-snug text-muted">{b.why}</p>
+                  {b.weaknesses.length ? (
+                    <p className="mt-0.5 text-[11.5px] leading-snug text-muted">
+                      <span className="text-red-300/80">Weak: </span>
+                      {b.weaknesses.join(" · ")}
+                    </p>
+                  ) : null}
+                  {b.availability ? (
+                    <p className="mt-0.5 text-[11px] text-muted">{b.availability}</p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+
+            {level.noGoodBook ? (
+              <p className="mt-2 border-l-2 border-gold/60 pl-2 text-[11.5px] leading-snug text-muted">
+                <span className="font-pixel text-[9px] tracking-wider text-gold">GAP · </span>
+                The research found no book that truly fits this skill yet. What is listed is the closest
+                stopgap, not the answer.
+              </p>
+            ) : null}
+
+            {level.rejectedBooks?.length ? (
+              <details className="mt-2.5 border-t-2 border-line pt-2">
+                <summary className="cursor-pointer font-display text-[11.5px] font-bold text-muted hover:text-accent">
+                  Rejected for this level ({level.rejectedBooks.length})
+                </summary>
+                <ul className="mt-1.5 space-y-1">
+                  {level.rejectedBooks.map((r) => (
+                    <li key={r.title} className="text-[11.5px] leading-snug text-muted">
+                      <span className="line-through decoration-line">{r.title}</span> — {r.reason}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+
+            <p className="mt-3 border-t-2 border-line pt-2 text-[11px] leading-snug text-muted">
+              One book is rarely enough for a level: a database-design book sits beside a SQL book exactly
+              as ten Python books sit behind level 01. Videos and courses are deliberately excluded.
+              &ldquo;Metadata checked&rdquo; means the research pass reported confirming the edition against
+              the publisher — ISBNs and page counts are shown only for those, and are still worth
+              confirming before you buy.
             </p>
           </section>
 
@@ -306,7 +375,7 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
             href="/levels"
             className="flex items-center justify-center gap-1.5 border-2 border-line bg-surface px-3 py-2 font-display text-[12.5px] font-bold hover:border-accent"
           >
-            <BookOpen size={13} aria-hidden /> All 44 levels
+            <BookOpen size={13} aria-hidden /> All {LEVELS.length} levels
           </Link>
         </aside>
       </div>

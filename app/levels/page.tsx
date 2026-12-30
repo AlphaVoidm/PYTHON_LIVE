@@ -3,7 +3,7 @@ import { BookOpen } from "lucide-react";
 import { LEVELS, PHASES, levelHref } from "@/lib/world";
 
 export const metadata = {
-  title: "All 44 levels — full-stack AI engineer trail",
+  title: `All ${LEVELS.length} levels — full-stack AI engineer trail`,
   description: "The complete skill list of the trail, in order, with the book that teaches each one.",
 };
 
@@ -51,7 +51,7 @@ export default function LevelsIndex() {
                         {level.intro.title}
                       </span>
                       <span className="mt-1 inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-                        <BookOpen size={11} aria-hidden /> {level.book.title}
+                        <BookOpen size={11} aria-hidden /> {level.books[0]?.title}
                       </span>
                     </span>
                   </Link>

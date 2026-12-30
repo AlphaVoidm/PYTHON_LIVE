@@ -23,7 +23,7 @@ function regions(): TrailRegion[] {
       phase: l.phase,
       status: l.status,
       href: levelHref(l),
-      book: `${l.book.title} — ${l.book.author}`,
+      book: l.books.length > 1 ? `${l.books[0].title} +${l.books.length - 1}` : l.books[0].title,
       why: l.why,
       introTitle: l.intro.title,
       market: l.market,
@@ -59,7 +59,7 @@ export default function TrailPage() {
               THE FULL-STACK AI ENGINEER TRAIL
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
-              Fifty-five levels. Six regions. One journey.{" "}
+              Fifty-eight levels. Six regions. One journey.{" "}
               <span className="text-good">Level 01 — Python — is already open.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
