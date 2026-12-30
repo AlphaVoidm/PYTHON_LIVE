@@ -3540,10 +3540,10 @@
   "L29": {
    "title": "Resampling and frequency conversion",
    "unit": "9 · Time series",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L29-resampling-and-frequency-conversion.md",
+   "status": "References verified",
+   "citations_verified": 18,
    "sections": [
     {
      "book": "PCB",

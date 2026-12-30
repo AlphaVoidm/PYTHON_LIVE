@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 28,
+  "written": 29,
   "units": 12
  },
  "units": [
@@ -1428,7 +1428,7 @@
   {
    "id": "L29",
    "slug": "resampling-and-frequency-conversion",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L29-resampling-and-frequency-conversion.md",
    "title": "Resampling and frequency conversion",
    "unit": "9 · Time series",
    "optional": false,
@@ -1472,7 +1472,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L30",

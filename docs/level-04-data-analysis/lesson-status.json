@@ -977,5 +977,39 @@
       "PeriodIndex(year=..., quarter=..., freq=) is gone in pandas 3; from_fields is shown instead of the book's constructor.",
       "No figure reproducing a period-indexed macrodata plot is included; the pipeline itself is exercised in lesson 23."
     ]
+  },
+  "L29": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 387-395: the definition of resampling with downsampling/upsampling/neither, Table 11-5 arguments, the closed/label defaults footnote, 5-minute bin examples with label='right' and closed='right', OHLC resampling, upsampling with asfreq/ffill/limit, the convention argument with annual-to-quarterly, the Q-MAR alignment warning, and grouped time resampling with Grouper",
+      "PCB printed pp. 308-330: tz-aware string selection, resampling per-second sensor series to 3s with sum, weekly resampling at W-SAT and W-WED, the Grouper rewrite, aggregating weekly crime and traffic data, year-over-year changes by category, and the sensor missing-value recipe where sums dip with data gaps"
+    ],
+    "figures": [
+      "Figure 11-3 (five-minute resampling with closed/label conventions) is on the assigned pages and was looked at; the same four-point bin table is reproduced numerically with real output instead of the illustration."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 18,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: resample('ME') mean/sum/count/size on a 100-day ramp, agg list and named aggregation, ohlc on 10-day bins, the four-timestamp closed/label/origin table (five variants), upsampling with asfreq/ffill/bfill/nearest/interpolate and ffill(limit=1), the year-end versus year-start annual-to-monthly placement trap, groupby('key').resample('2D') with MultiIndex keys, per-column agg dict, Grouper-versus-resample equality check, W-SAT and W-WED weekly bins, and the three pandas 3 failures (kind=, fill_method=, 'QE' on a PeriodIndex).",
+      "Measured: the 31/29/31/9-day bins give means 15/45/75/95 and counts 31/29/31/9; a 7-day gap leaves mean 1.0 while sum falls to 24.0; year-end-labelled annual data yields 13 monthly bins with only the first value present."
+    ],
+    "omissions": [
+      "The Cookbook's crime and sensor datasets (parquet files) are not in the repository, so those recipes are described and their aggregation pattern reproduced on synthetic data rather than re-run on the original files.",
+      "kind='period' is documented but removed in pandas 3; the replacement to_period is demonstrated and the removal recorded instead of silently modernising the book's code.",
+      "Table 11-5 is summarised in prose and by example rather than reproduced row by row; axis= and the deprecated fill_method row are named as removed/rarely needed.",
+      "No figure or chart is generated for the OHLC or weekly partial-bin examples."
+    ]
   }
 }
