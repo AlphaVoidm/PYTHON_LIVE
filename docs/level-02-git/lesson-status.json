@@ -163,5 +163,65 @@
    "git status --ignored and git check-ignore are demonstrated but are not in either book's cited pages; they are labelled as Git behaviour rather than sourced.",
    "Advanced .gitignore topics (negation examples, core.excludesFile, per-directory ignore files) are not covered here."
   ]
+ },
+ "L06": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 33-35, 226-229 (PDF 39-41, 232-235)",
+   "LG PDF pp. 407-425"
+  ],
+  "figures": [
+   "PG Figure 56 is on p. 130 (L07), not here; no figures in this range"
+  ],
+  "figure_method": "no figure needed; every claim is a command whose output was reproduced in a real repository",
+  "citations_verified": 30,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "git restore without --staged (discarding working-tree changes) is deliberately left to L09.",
+   "git difftool is a note on PG p. 36, which belongs to L07's range, and is listed there.",
+   "Binary diffs and rename detection are mentioned as limits but taught in L32 and L21.",
+   "PG's interactive-mode 'add untracked' (menu item 4) is described only in passing: it stages untracked files, which L05 already covers."
+  ]
+ },
+ "L07": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 36-37, 130, 243 (PDF 42-43, 136, 249)"
+  ],
+  "figures": [
+   "PG Figure 56 (p. 130, git diff --check output) reproduced as a real transcript instead"
+  ],
+  "figure_method": "figure caption read; the output it shows was regenerated on this machine rather than described",
+  "citations_verified": 22,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory gives L07 no LG pages (its two-step commit model is used in L04).",
+  "omissions": [
+   "PG's seven rules for a good commit message (p. 131 onward) are outside this lesson's assigned page; only the standard they serve is stated.",
+   "git difftool (PG p. 36 note) is not taught here: it is a viewing tool that belongs with the tooling unit.",
+   "The content half of --amend (staging a forgotten file then amending) is described but demonstrated only for the message, to keep the transcript short; L18 demonstrates the content case.",
+   "PG p. 244's mechanics of amend (and its warning not to amend pushed commits beyond p. 243's box) are left to L17."
+  ]
  }
 }

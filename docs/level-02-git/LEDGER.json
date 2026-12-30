@@ -191,8 +191,8 @@
    "id": "L06",
    "unit": "2 · The local repository",
    "title": "Recording changes: status, diff, staging, interactive staging",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 30,
    "sources": {
     "PG": [
      "Viewing Your Staged and Unstaged Changes",
@@ -220,8 +220,8 @@
    "id": "L07",
    "unit": "2 · The local repository",
    "title": "Commits in depth: what is written, amend, messages",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 22,
    "sources": {
     "PG": [
      "Committing Your Changes",

@@ -16,4 +16,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L03: () => import("@/docs/level-02-git/lessons/L03-the-command-line-installation-configuration-and-help.md"),
   L04: () => import("@/docs/level-02-git/lessons/L04-first-repository-init-the-first-commit-reading-the.md"),
   L05: () => import("@/docs/level-02-git/lessons/L05-the-three-areas-and-what-the-index-really-is.md"),
+  L06: () => import("@/docs/level-02-git/lessons/L06-recording-changes-status-diff-staging-interactive.md"),
+  L07: () => import("@/docs/level-02-git/lessons/L07-commits-in-depth-what-is-written-amend-messages.md"),
 };
