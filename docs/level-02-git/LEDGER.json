@@ -445,7 +445,6 @@
      "Setting Up a Merge Conflict Scenario",
      "The Merge Conflict Resolution Process",
      "Resolving Merge Conflicts in Practice",
-     "Syncing the Repositories",
      "State of the Local and Remote Repositories"
     ]
    },
@@ -608,8 +607,6 @@
    "sources": {
     "PG": [
      "Applying Patches from Email",
-     "Checking Out Remote Branches",
-     "Determining What Is Introduced",
      "Integrating Contributed Work"
     ],
     "LG": []
@@ -775,22 +772,15 @@
   {
    "id": "L25",
    "unit": "5 · Collaboration",
-   "title": "Contributing well: commit hygiene, patch series, review",
+   "title": "Contributing to projects and pull requests",
    "status": "Not examined",
    "sources": {
     "PG": [
-     "Distributed Git",
      "Contributing to a Project",
      "Private Small Team",
      "Private Managed Team",
      "Forked Public Project",
-     "Public Project over Email",
-     "Maintaining a Project",
-     "Working in Topic Branches",
-     "Tagging Your Releases",
-     "Generating a Build Number",
-     "Preparing a Release",
-     "The Shortlog"
+     "Public Project over Email"
     ],
     "LG": [
      "Pull Requests (Merge Requests)",
@@ -803,9 +793,6 @@
      "An Easier Way to Define Upstream Branches",
      "Creating a Pull Request on a Hosting Service",
      "Reviewing and Approving a Pull Request",
-     "Merging a Pull Request",
-     "Deleting Remote Branches",
-     "Syncing the Local Repositories and Cleaning Up",
      "State of the Local and Remote Repositories"
     ]
    },
@@ -823,6 +810,41 @@
   },
   {
    "id": "L26",
+   "unit": "5 · Collaboration",
+   "title": "Maintaining projects and managing contributions",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Distributed Git",
+     "Maintaining a Project",
+     "Working in Topic Branches",
+     "Checking Out Remote Branches",
+     "Determining What Is Introduced",
+     "Tagging Your Releases",
+     "Generating a Build Number",
+     "Preparing a Release",
+     "The Shortlog"
+    ],
+    "LG": [
+     "Merging a Pull Request",
+     "Deleting Remote Branches",
+     "Syncing the Local Repositories and Cleaning Up"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L27",
    "unit": "5 · Collaboration",
    "title": "GitHub as a platform: accounts, forks, organisations, API",
    "status": "Not examined",
@@ -881,7 +903,7 @@
    }
   },
   {
-   "id": "L27",
+   "id": "L28",
    "unit": "5 · Collaboration",
    "title": "Keeping clones in sync: fetch, pull, push under real load",
    "status": "Not examined",
@@ -891,7 +913,8 @@
      "Incorporating Changes from the Remote Repository",
      "Deleting Branches (Continued)",
      "Pulling Changes from a Remote Repository",
-     "Staying Up to Date with a Remote Repository"
+     "Staying Up to Date with a Remote Repository",
+     "Syncing the Repositories"
     ]
    },
    "gate": {
@@ -907,7 +930,7 @@
    }
   },
   {
-   "id": "L28",
+   "id": "L29",
    "unit": "6 · Tools and customisation",
    "title": "Revision selection: the language of commit names",
    "status": "Not examined",
@@ -936,7 +959,7 @@
    }
   },
   {
-   "id": "L29",
+   "id": "L30",
    "unit": "6 · Tools and customisation",
    "title": "Stash and clean: work in progress without fake commits",
    "status": "Not examined",
@@ -963,7 +986,7 @@
    }
   },
   {
-   "id": "L30",
+   "id": "L31",
    "unit": "6 · Tools and customisation",
    "title": "Signing: keys, signed commits, signed tags, verification",
    "status": "Not examined",
@@ -991,7 +1014,7 @@
    }
   },
   {
-   "id": "L31",
+   "id": "L32",
    "unit": "6 · Tools and customisation",
    "title": "Submodules, bundles, replace and archives",
    "status": "Not examined",
@@ -1022,7 +1045,7 @@
    }
   },
   {
-   "id": "L32",
+   "id": "L33",
    "unit": "6 · Tools and customisation",
    "title": "Attributes, filters and configuration in depth",
    "status": "Not examined",
@@ -1056,7 +1079,7 @@
    }
   },
   {
-   "id": "L33",
+   "id": "L34",
    "unit": "6 · Tools and customisation",
    "title": "Hooks: client, server, and enforcing policy",
    "status": "Not examined",
@@ -1085,7 +1108,7 @@
    }
   },
   {
-   "id": "L34",
+   "id": "L35",
    "unit": "6 · Tools and customisation",
    "title": "Credentials, hosting and self-hosted options",
    "status": "Not examined",
@@ -1117,7 +1140,7 @@
    }
   },
   {
-   "id": "L35",
+   "id": "L36",
    "unit": "7 · Internals",
    "title": "Plumbing and porcelain: the object database by hand",
    "status": "Not examined",
@@ -1145,7 +1168,7 @@
    }
   },
   {
-   "id": "L36",
+   "id": "L37",
    "unit": "7 · Internals",
    "title": "References, the refspec, and transfer protocols",
    "status": "Not examined",
@@ -1178,7 +1201,7 @@
    }
   },
   {
-   "id": "L37",
+   "id": "L38",
    "unit": "7 · Internals",
    "title": "Maintenance, data recovery and environment variables",
    "status": "Not examined",
@@ -1197,7 +1220,11 @@
      "Networking",
      "Diffing and Merging",
      "Debugging",
-     "Miscellaneous"
+     "Miscellaneous",
+     "Graphical Interfaces",
+     "gitk and git-gui",
+     "GitHub for macOS and Windows",
+     "Other GUIs"
     ],
     "LG": []
    },
@@ -1214,9 +1241,9 @@
    }
   },
   {
-   "id": "L38",
-   "unit": "7 · Internals",
-   "title": "Git in other environments, and migrating to Git",
+   "id": "A1",
+   "unit": "Appendix A · Optional",
+   "title": "Git in other environments: bridges, migration and GUIs",
    "status": "Not examined",
    "sources": {
     "PG": [
@@ -1229,11 +1256,7 @@
      "Subversion",
      "Mercurial",
      "Perforce",
-     "A Custom Importer",
-     "Graphical Interfaces",
-     "gitk and git-gui",
-     "GitHub for macOS and Windows",
-     "Other GUIs"
+     "A Custom Importer"
     ],
     "LG": []
    },

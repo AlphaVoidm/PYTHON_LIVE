@@ -1,0 +1,3582 @@
+{
+ "generated_from": "docs/level-02-git/inventory.json",
+ "authoritative_source": "docs/level-02-git/lessons/*.md",
+ "counts": {
+  "lessons": 38,
+  "optional": 1,
+  "written": 0,
+  "units": 7
+ },
+ "units": [
+  {
+   "title": "1 · Foundations",
+   "short": "Foundations",
+   "lessons": [
+    "L01",
+    "L02",
+    "L03",
+    "L04"
+   ]
+  },
+  {
+   "title": "2 · The local repository",
+   "short": "The local repository",
+   "lessons": [
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10"
+   ]
+  },
+  {
+   "title": "3 · Branching and merging",
+   "short": "Branching and merging",
+   "lessons": [
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16"
+   ]
+  },
+  {
+   "title": "4 · Rewriting history",
+   "short": "Rewriting history",
+   "lessons": [
+    "L17",
+    "L18",
+    "L19",
+    "L20",
+    "L21",
+    "L22"
+   ]
+  },
+  {
+   "title": "5 · Collaboration",
+   "short": "Collaboration",
+   "lessons": [
+    "L23",
+    "L24",
+    "L25",
+    "L26",
+    "L27",
+    "L28"
+   ]
+  },
+  {
+   "title": "6 · Tools and customisation",
+   "short": "Tools and customisation",
+   "lessons": [
+    "L29",
+    "L30",
+    "L31",
+    "L32",
+    "L33",
+    "L34",
+    "L35"
+   ]
+  },
+  {
+   "title": "7 · Internals",
+   "short": "Internals",
+   "lessons": [
+    "L36",
+    "L37",
+    "L38"
+   ]
+  },
+  {
+   "title": "Appendix A · Optional",
+   "short": "Appendix A · optional extension",
+   "lessons": [
+    "A1"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L01",
+   "slug": "what-version-control-is-and-why-distributed-won",
+   "file": "docs/level-02-git/lessons/L01-what-version-control-is-and-why-distributed-won.md",
+   "title": "What version control is, and why distributed won",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "PG's three generations (local, centralised, distributed) merged with LG's definition of Git and its repository/commit vocabulary.",
+   "volume": {
+    "pages_pg": 4,
+    "pages_lg": 2,
+    "chars": 7440,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "About Version Control",
+      "pages": [
+       10,
+       13
+      ]
+     },
+     {
+      "title": "Local Version Control Systems",
+      "pages": [
+       10,
+       10
+      ]
+     },
+     {
+      "title": "Centralized Version Control Systems",
+      "pages": [
+       11,
+       11
+      ]
+     },
+     {
+      "title": "Distributed Version Control Systems",
+      "pages": [
+       12,
+       13
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "What Is Git?",
+      "pages": [
+       22,
+       23
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L02",
+   "slug": "gits-model-snapshots-integrity-append-only-history",
+   "file": "docs/level-02-git/lessons/L02-gits-model-snapshots-integrity-append-only-history.md",
+   "title": "Git's model: snapshots, integrity, append-only history",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "PG-only in substance: 1.2-1.3 carry the history and the four properties (snapshots not differences, local operation, integrity, append-only) and 1.3.5 the three states. LG's pictures of the same model are used in L01 and L05, where they belong to the operational story rather than the definition.",
+   "volume": {
+    "pages_pg": 4,
+    "pages_lg": 0,
+    "chars": 8666,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "A Short History of Git",
+      "pages": [
+       14,
+       14
+      ]
+     },
+     {
+      "title": "What is Git?",
+      "pages": [
+       14,
+       17
+      ]
+     },
+     {
+      "title": "Snapshots, Not Differences",
+      "pages": [
+       14,
+       14
+      ]
+     },
+     {
+      "title": "Nearly Every Operation Is Local",
+      "pages": [
+       15,
+       15
+      ]
+     },
+     {
+      "title": "Git Has Integrity",
+      "pages": [
+       16,
+       16
+      ]
+     },
+     {
+      "title": "Git Generally Only Adds Data",
+      "pages": [
+       16,
+       16
+      ]
+     },
+     {
+      "title": "The Three States",
+      "pages": [
+       16,
+       17
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L03",
+   "slug": "the-command-line-installation-configuration-and-help",
+   "file": "docs/level-02-git/lessons/L03-the-command-line-installation-configuration-and-help.md",
+   "title": "The command line, installation, configuration and help",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "PG 1.4-1.6 is a page each on the command line, installation and help; LG chapter 1 is the only real instruction in either book on using a terminal, reading command syntax, setting a text editor and finding your way around a directory tree. The hands-on half of this lesson is therefore LG-led, the version and configuration model PG-led.",
+   "volume": {
+    "pages_pg": 4,
+    "pages_lg": 30,
+    "chars": 35910,
+    "commands": 7,
+    "figrefs": 5,
+    "images": 37
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "The Command Line",
+      "pages": [
+       18,
+       18
+      ]
+     },
+     {
+      "title": "Installing Git",
+      "pages": [
+       18,
+       20
+      ]
+     },
+     {
+      "title": "Installing on Linux",
+      "pages": [
+       18,
+       18
+      ]
+     },
+     {
+      "title": "Installing on macOS",
+      "pages": [
+       19,
+       19
+      ]
+     },
+     {
+      "title": "Installing on Windows",
+      "pages": [
+       19,
+       19
+      ]
+     },
+     {
+      "title": "Installing from Source",
+      "pages": [
+       20,
+       20
+      ]
+     },
+     {
+      "title": "Getting Help",
+      "pages": [
+       24,
+       24
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "The Graphical User Interface and the Command Line",
+      "pages": [
+       24,
+       24
+      ]
+     },
+     {
+      "title": "Opening a Command Line Window",
+      "pages": [
+       25,
+       27
+      ]
+     },
+     {
+      "title": "Executing Commands in the Command Line",
+      "pages": [
+       28,
+       31
+      ]
+     },
+     {
+      "title": "Installing Git",
+      "pages": [
+       32,
+       32
+      ]
+     },
+     {
+      "title": "Command Options and Arguments",
+      "pages": [
+       32,
+       32
+      ]
+     },
+     {
+      "title": "Clearing the Command Line",
+      "pages": [
+       33,
+       33
+      ]
+     },
+     {
+      "title": "Working with Directories",
+      "pages": [
+       35,
+       46
+      ]
+     },
+     {
+      "title": "Closing the Command Line",
+      "pages": [
+       47,
+       47
+      ]
+     },
+     {
+      "title": "Setting Git Configurations",
+      "pages": [
+       48,
+       50
+      ]
+     },
+     {
+      "title": "Preparing a Text Editor",
+      "pages": [
+       51,
+       52
+      ]
+     },
+     {
+      "title": "Integrated Terminals",
+      "pages": [
+       53,
+       53
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L04",
+   "slug": "first-repository-init-the-first-commit-reading-the",
+   "file": "docs/level-02-git/lessons/L04-first-repository-init-the-first-commit-reading-the.md",
+   "title": "First repository: init, the first commit, reading the log",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "LG chapters 2-3 give the init-add-commit sequence step by step, including the two-step commit model and how to read the first log; PG 1.5-1.6 supplies the configuration precedence and the init-versus-clone split that LG states in one paragraph.",
+   "volume": {
+    "pages_pg": 5,
+    "pages_lg": 28,
+    "chars": 35018,
+    "commands": 15,
+    "figrefs": 2,
+    "images": 24
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "First-Time Git Setup",
+      "pages": [
+       21,
+       23
+      ]
+     },
+     {
+      "title": "Your Identity",
+      "pages": [
+       22,
+       22
+      ]
+     },
+     {
+      "title": "Your Editor",
+      "pages": [
+       22,
+       22
+      ]
+     },
+     {
+      "title": "Your default branch name",
+      "pages": [
+       23,
+       23
+      ]
+     },
+     {
+      "title": "Checking Your Settings",
+      "pages": [
+       23,
+       23
+      ]
+     },
+     {
+      "title": "Getting a Git Repository",
+      "pages": [
+       26,
+       27
+      ]
+     },
+     {
+      "title": "Initializing a Repository in an Existing Directory",
+      "pages": [
+       26,
+       26
+      ]
+     },
+     {
+      "title": "Cloning an Existing Repository",
+      "pages": [
+       27,
+       27
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "Current Setup",
+      "pages": [
+       55,
+       55
+      ]
+     },
+     {
+      "title": "Introducing Repositories",
+      "pages": [
+       56,
+       56
+      ]
+     },
+     {
+      "title": "Initializing a Local Repository",
+      "pages": [
+       56,
+       63
+      ]
+     },
+     {
+      "title": "Adding a File to a Git Project",
+      "pages": [
+       71,
+       73
+      ]
+     },
+     {
+      "title": "Current Setup",
+      "pages": [
+       75,
+       75
+      ]
+     },
+     {
+      "title": "Why Do We Make Commits?",
+      "pages": [
+       76,
+       76
+      ]
+     },
+     {
+      "title": "The Two Steps to Make a Commit",
+      "pages": [
+       77,
+       87
+      ]
+     },
+     {
+      "title": "Viewing a List of Commits",
+      "pages": [
+       88,
+       90
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L05",
+   "slug": "the-three-areas-and-what-the-index-really-is",
+   "file": "docs/level-02-git/lessons/L05-the-three-areas-and-what-the-index-really-is.md",
+   "title": "The three areas and what the index really is",
+   "unit": "2 · The local repository",
+   "optional": false,
+   "summary": "PG names the areas and the index file; LG's four-area diagram and unmodified/modified distinction give the operational picture.",
+   "volume": {
+    "pages_pg": 5,
+    "pages_lg": 10,
+    "chars": 19232,
+    "commands": 11,
+    "figrefs": 1,
+    "images": 8
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Recording Changes to the Repository",
+      "pages": [
+       28,
+       39
+      ]
+     },
+     {
+      "title": "Checking the Status of Your Files",
+      "pages": [
+       28,
+       28
+      ]
+     },
+     {
+      "title": "Tracking New Files",
+      "pages": [
+       29,
+       29
+      ]
+     },
+     {
+      "title": "Staging Modified Files",
+      "pages": [
+       30,
+       30
+      ]
+     },
+     {
+      "title": "Short Status",
+      "pages": [
+       31,
+       31
+      ]
+     },
+     {
+      "title": "Ignoring Files",
+      "pages": [
+       32,
+       32
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "The Areas of Git",
+      "pages": [
+       64,
+       70
+      ]
+     },
+     {
+      "title": "Unmodified and Modified Files",
+      "pages": [
+       102,
+       104
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L06",
+   "slug": "recording-changes-status-diff-staging-interactive",
+   "file": "docs/level-02-git/lessons/L06-recording-changes-status-diff-staging-interactive.md",
+   "title": "Recording changes: status, diff, staging, interactive staging",
+   "unit": "2 · The local repository",
+   "optional": false,
+   "summary": "PG 2.2 subsections (tracking, staging, diff, committing, skipping the staging area) plus 7.2 patch mode.",
+   "volume": {
+    "pages_pg": 7,
+    "pages_lg": 19,
+    "chars": 23145,
+    "commands": 9,
+    "figrefs": 0,
+    "images": 18
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Viewing Your Staged and Unstaged Changes",
+      "pages": [
+       33,
+       35
+      ]
+     },
+     {
+      "title": "Interactive Staging",
+      "pages": [
+       226,
+       229
+      ]
+     },
+     {
+      "title": "Staging and Unstaging Files",
+      "pages": [
+       226,
+       227
+      ]
+     },
+     {
+      "title": "Staging Patches",
+      "pages": [
+       228,
+       229
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "Unstaging and Staging Files",
+      "pages": [
+       407,
+       425
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L07",
+   "slug": "commits-in-depth-what-is-written-amend-messages",
+   "file": "docs/level-02-git/lessons/L07-commits-in-depth-what-is-written-amend-messages.md",
+   "title": "Commits in depth: what is written, amend, messages",
+   "unit": "2 · The local repository",
+   "optional": false,
+   "summary": "Drawn from PG 2.2 commit subsections, PG 2.4 undo section and PG 5.2 commit guidelines; LG 3.2 two-step commit model.",
+   "volume": {
+    "pages_pg": 4,
+    "pages_lg": 0,
+    "chars": 8727,
+    "commands": 5,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Committing Your Changes",
+      "pages": [
+       36,
+       36
+      ]
+     },
+     {
+      "title": "Skipping the Staging Area",
+      "pages": [
+       37,
+       37
+      ]
+     },
+     {
+      "title": "Commit Guidelines",
+      "pages": [
+       130,
+       130
+      ]
+     },
+     {
+      "title": "Changing the Last Commit",
+      "pages": [
+       243,
+       243
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L08",
+   "slug": "reading-history-log-formats-filters-ranges",
+   "file": "docs/level-02-git/lessons/L08-reading-history-log-formats-filters-ranges.md",
+   "title": "Reading history: log, formats, filters, ranges",
+   "unit": "2 · The local repository",
+   "optional": false,
+   "summary": "PG 2.3 is the only systematic treatment of log formats, limiting output and history filtering. LG's 'Viewing a List of Commits' (p88) contributes the habit of reading the history graph.",
+   "volume": {
+    "pages_pg": 6,
+    "pages_lg": 0,
+    "chars": 11431,
+    "commands": 12,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Viewing the Commit History",
+      "pages": [
+       40,
+       45
+      ]
+     },
+     {
+      "title": "Limiting Log Output",
+      "pages": [
+       44,
+       45
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L09",
+   "slug": "undoing-things-locally-restore-reset-checkout-rm",
+   "file": "docs/level-02-git/lessons/L09-undoing-things-locally-restore-reset-checkout-rm.md",
+   "title": "Undoing things locally: restore, reset, checkout, rm",
+   "unit": "2 · The local repository",
+   "optional": false,
+   "summary": "PG 2.4 gives the mechanism (unstage, unmodify, git restore). LG's 'Unstaging and Staging Files' (p407) shows the same operations against its repository diagrams. Reset theory is deferred to L20.",
+   "volume": {
+    "pages_pg": 6,
+    "pages_lg": 0,
+    "chars": 11915,
+    "commands": 24,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Removing Files",
+      "pages": [
+       38,
+       38
+      ]
+     },
+     {
+      "title": "Moving Files",
+      "pages": [
+       39,
+       39
+      ]
+     },
+     {
+      "title": "Undoing Things",
+      "pages": [
+       46,
+       49
+      ]
+     },
+     {
+      "title": "Unstaging a Staged File",
+      "pages": [
+       47,
+       47
+      ]
+     },
+     {
+      "title": "Unmodifying a Modified File",
+      "pages": [
+       48,
+       48
+      ]
+     },
+     {
+      "title": "Undoing things with git restore",
+      "pages": [
+       49,
+       49
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L10",
+   "slug": "remotes-tags-and-aliases-the-rest-of-the-day-to-day",
+   "file": "docs/level-02-git/lessons/L10-remotes-tags-and-aliases-the-rest-of-the-day-to-day.md",
+   "title": "Remotes, tags and aliases: the rest of the day-to-day",
+   "unit": "2 · The local repository",
+   "optional": false,
+   "summary": "PG 2.5-2.7 (remotes, tagging, aliases) has almost no LG counterpart: one orientation page at p171. The lesson is PG-led, using LG's vocabulary for the remote side.",
+   "volume": {
+    "pages_pg": 12,
+    "pages_lg": 0,
+    "chars": 22282,
+    "commands": 47,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Working with Remotes",
+      "pages": [
+       50,
+       54
+      ]
+     },
+     {
+      "title": "Showing Your Remotes",
+      "pages": [
+       51,
+       51
+      ]
+     },
+     {
+      "title": "Adding Remote Repositories",
+      "pages": [
+       52,
+       52
+      ]
+     },
+     {
+      "title": "Fetching and Pulling from Your Remotes",
+      "pages": [
+       52,
+       52
+      ]
+     },
+     {
+      "title": "Pushing to Your Remotes",
+      "pages": [
+       53,
+       53
+      ]
+     },
+     {
+      "title": "Inspecting a Remote",
+      "pages": [
+       53,
+       53
+      ]
+     },
+     {
+      "title": "Renaming and Removing Remotes",
+      "pages": [
+       54,
+       54
+      ]
+     },
+     {
+      "title": "Tagging",
+      "pages": [
+       55,
+       59
+      ]
+     },
+     {
+      "title": "Listing Your Tags",
+      "pages": [
+       55,
+       55
+      ]
+     },
+     {
+      "title": "Creating Tags",
+      "pages": [
+       56,
+       56
+      ]
+     },
+     {
+      "title": "Annotated Tags",
+      "pages": [
+       56,
+       56
+      ]
+     },
+     {
+      "title": "Lightweight Tags",
+      "pages": [
+       57,
+       57
+      ]
+     },
+     {
+      "title": "Tagging Later",
+      "pages": [
+       57,
+       57
+      ]
+     },
+     {
+      "title": "Sharing Tags",
+      "pages": [
+       58,
+       58
+      ]
+     },
+     {
+      "title": "Deleting Tags",
+      "pages": [
+       59,
+       59
+      ]
+     },
+     {
+      "title": "Checking out Tags",
+      "pages": [
+       60,
+       60
+      ]
+     },
+     {
+      "title": "Git Aliases",
+      "pages": [
+       60,
+       61
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L11",
+   "slug": "branches-are-pointers-and-head-is-where-you-are",
+   "file": "docs/level-02-git/lessons/L11-branches-are-pointers-and-head-is-where-you-are.md",
+   "title": "Branches are pointers, and HEAD is where you are",
+   "unit": "3 · Branching and merging",
+   "optional": false,
+   "summary": "LG chapter 4 is the visual treatment (why branches, creating one, HEAD, switching, detached checkout); PG 3.1 supplies the pointer-and-commit model that makes LG's pictures provable.",
+   "volume": {
+    "pages_pg": 7,
+    "pages_lg": 41,
+    "chars": 39657,
+    "commands": 9,
+    "figrefs": 1,
+    "images": 55
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Branches in a Nutshell",
+      "pages": [
+       63,
+       69
+      ]
+     },
+     {
+      "title": "Creating a New Branch",
+      "pages": [
+       65,
+       65
+      ]
+     },
+     {
+      "title": "Switching Branches",
+      "pages": [
+       66,
+       69
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "State of the Local Repository",
+      "pages": [
+       92,
+       94
+      ]
+     },
+     {
+      "title": "Why Do We Use Branches?",
+      "pages": [
+       95,
+       101
+      ]
+     },
+     {
+      "title": "Making Commits on a Branch",
+      "pages": [
+       105,
+       109
+      ]
+     },
+     {
+      "title": "Creating a Branch",
+      "pages": [
+       110,
+       113
+      ]
+     },
+     {
+      "title": "What Is HEAD?",
+      "pages": [
+       114,
+       116
+      ]
+     },
+     {
+      "title": "Switching Branches",
+      "pages": [
+       117,
+       121
+      ]
+     },
+     {
+      "title": "Working on a Separate Branch",
+      "pages": [
+       122,
+       124
+      ]
+     },
+     {
+      "title": "State of the Local Repository",
+      "pages": [
+       126,
+       126
+      ]
+     },
+     {
+      "title": "Checking Out Commits",
+      "pages": [
+       159,
+       167
+      ]
+     },
+     {
+      "title": "Creating a Branch and Switching onto It in One Go",
+      "pages": [
+       168,
+       168
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L12",
+   "slug": "fast-forward-merges-when-history-does-not-diverge",
+   "file": "docs/level-02-git/lessons/L12-fast-forward-merges-when-history-does-not-diverge.md",
+   "title": "Fast-forward merges: when history does not diverge",
+   "unit": "3 · Branching and merging",
+   "optional": false,
+   "summary": "LG's chapter 5 is the only step-by-step fast-forward merge in either book (p139-158). PG's 'Basic Branching' states the same operation in a few paragraphs and adds the graph diagram.",
+   "volume": {
+    "pages_pg": 5,
+    "pages_lg": 32,
+    "chars": 28081,
+    "commands": 12,
+    "figrefs": 9,
+    "images": 32
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Basic Branching and Merging",
+      "pages": [
+       70,
+       78
+      ]
+     },
+     {
+      "title": "Basic Branching",
+      "pages": [
+       70,
+       74
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "Introducing Merging",
+      "pages": [
+       127,
+       128
+      ]
+     },
+     {
+      "title": "Types of Merges",
+      "pages": [
+       129,
+       138
+      ]
+     },
+     {
+      "title": "Doing a Fast-Forward Merge",
+      "pages": [
+       139,
+       158
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L13",
+   "slug": "three-way-merges-the-common-ancestor-decides",
+   "file": "docs/level-02-git/lessons/L13-three-way-merges-the-common-ancestor-decides.md",
+   "title": "Three-way merges: the common ancestor decides",
+   "unit": "3 · Branching and merging",
+   "optional": false,
+   "summary": "LG chapter 9 is the only worked three-way merge (p274-326), with the common-ancestor trace and two divergence scenarios. PG's 'Basic Merging' (p75) supplies the definition of the merge commit and the log explanation.",
+   "volume": {
+    "pages_pg": 1,
+    "pages_lg": 63,
+    "chars": 34210,
+    "commands": 2,
+    "figrefs": 7,
+    "images": 59
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Basic Merging",
+      "pages": [
+       75,
+       75
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       267,
+       273
+      ]
+     },
+     {
+      "title": "Why Are Three-Way Merges Important?",
+      "pages": [
+       274,
+       280
+      ]
+     },
+     {
+      "title": "Setting Up a Three-Way Merge Scenario",
+      "pages": [
+       281,
+       284
+      ]
+     },
+     {
+      "title": "Defining Upstream Branches",
+      "pages": [
+       285,
+       290
+      ]
+     },
+     {
+      "title": "Editing the Same File Multiple Times Between Commits",
+      "pages": [
+       291,
+       303
+      ]
+     },
+     {
+      "title": "Working at the Same Time as Others on Different Files",
+      "pages": [
+       304,
+       311
+      ]
+     },
+     {
+      "title": "Three-Way Merge in Practice",
+      "pages": [
+       312,
+       326
+      ]
+     },
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       335,
+       337
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L14",
+   "slug": "conflicts-markers-resolution-strategy-abort-rerere",
+   "file": "docs/level-02-git/lessons/L14-conflicts-markers-resolution-strategy-abort-rerere.md",
+   "title": "Conflicts: markers, resolution strategy, abort, rerere",
+   "unit": "3 · Branching and merging",
+   "optional": false,
+   "summary": "LG chapter 10 walks the conflict-resolution process in the working tree. PG 3.2 supplies the conflict markers and `git mergetool`; PG 7.9 supplies rerere. Advanced strategies stay in L21.",
+   "volume": {
+    "pages_pg": 10,
+    "pages_lg": 37,
+    "chars": 33672,
+    "commands": 26,
+    "figrefs": 4,
+    "images": 39
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Basic Merge Conflicts",
+      "pages": [
+       76,
+       78
+      ]
+     },
+     {
+      "title": "Rerere",
+      "pages": [
+       288,
+       294
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       340,
+       345
+      ]
+     },
+     {
+      "title": "Introducing Merge Conflicts",
+      "pages": [
+       346,
+       348
+      ]
+     },
+     {
+      "title": "How to Resolve Merge Conflicts",
+      "pages": [
+       349,
+       349
+      ]
+     },
+     {
+      "title": "Setting Up a Merge Conflict Scenario",
+      "pages": [
+       350,
+       361
+      ]
+     },
+     {
+      "title": "The Merge Conflict Resolution Process",
+      "pages": [
+       362,
+       367
+      ]
+     },
+     {
+      "title": "Resolving Merge Conflicts in Practice",
+      "pages": [
+       368,
+       373
+      ]
+     },
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       380,
+       382
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L15",
+   "slug": "branch-management-long-running-branches-workflow",
+   "file": "docs/level-02-git/lessons/L15-branch-management-long-running-branches-workflow.md",
+   "title": "Branch management, long-running branches, workflow shapes",
+   "unit": "3 · Branching and merging",
+   "optional": false,
+   "summary": "PG 3.3-3.4 (branch management, long-running and topic branch workflows) has no LG counterpart. LG contributes its collaboration-branch picture at p242.",
+   "volume": {
+    "pages_pg": 6,
+    "pages_lg": 11,
+    "chars": 20165,
+    "commands": 15,
+    "figrefs": 0,
+    "images": 16
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Branch Management",
+      "pages": [
+       79,
+       81
+      ]
+     },
+     {
+      "title": "Changing a branch name",
+      "pages": [
+       80,
+       81
+      ]
+     },
+     {
+      "title": "Branching Workflows",
+      "pages": [
+       82,
+       84
+      ]
+     },
+     {
+      "title": "Long-Running Branches",
+      "pages": [
+       82,
+       82
+      ]
+     },
+     {
+      "title": "Topic Branches",
+      "pages": [
+       83,
+       84
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "Git Collaboration and Branches",
+      "pages": [
+       242,
+       252
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L16",
+   "slug": "remote-tracking-branches-see-what-the-server-knows",
+   "file": "docs/level-02-git/lessons/L16-remote-tracking-branches-see-what-the-server-knows.md",
+   "title": "Remote-tracking branches: see what the server knows",
+   "unit": "3 · Branching and merging",
+   "optional": false,
+   "summary": "Both books cover remote branches, differently: PG 3.5 explains refs/remotes and upstream tracking formally; LG chapter 8 (p223-241) demonstrates cloning, upstream branches and deletion.",
+   "volume": {
+    "pages_pg": 10,
+    "pages_lg": 63,
+    "chars": 58460,
+    "commands": 10,
+    "figrefs": 2,
+    "images": 63
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Remote Branches",
+      "pages": [
+       85,
+       94
+      ]
+     },
+     {
+      "title": "Pushing",
+      "pages": [
+       91,
+       91
+      ]
+     },
+     {
+      "title": "Tracking Branches",
+      "pages": [
+       92,
+       93
+      ]
+     },
+     {
+      "title": "Pulling",
+      "pages": [
+       94,
+       94
+      ]
+     },
+     {
+      "title": "Deleting Remote Branches",
+      "pages": [
+       94,
+       94
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "State of the Local Repository",
+      "pages": [
+       178,
+       178
+      ]
+     },
+     {
+      "title": "The Two Ways to Start Work on a Git Project",
+      "pages": [
+       179,
+       182
+      ]
+     },
+     {
+      "title": "The Interaction Between Local and Remote Repositories",
+      "pages": [
+       183,
+       183
+      ]
+     },
+     {
+      "title": "Why Do We Use Remote Repositories?",
+      "pages": [
+       183,
+       185
+      ]
+     },
+     {
+      "title": "Creating a Remote Repository with Data",
+      "pages": [
+       186,
+       216
+      ]
+     },
+     {
+      "title": "Working on a Remote Repository Directly on a Hosting Service",
+      "pages": [
+       217,
+       217
+      ]
+     },
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       220,
+       222
+      ]
+     },
+     {
+      "title": "Cloning a Remote Repository",
+      "pages": [
+       223,
+       236
+      ]
+     },
+     {
+      "title": "Deleting Branches",
+      "pages": [
+       237,
+       241
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L17",
+   "slug": "rebase-replays-new-hashes-the-golden-rule",
+   "file": "docs/level-02-git/lessons/L17-rebase-replays-new-hashes-the-golden-rule.md",
+   "title": "Rebase: replays, new hashes, the golden rule",
+   "unit": "4 · Rewriting history",
+   "optional": false,
+   "summary": "Both books teach rebase. PG 3.6 argues the mechanism, the replay and the perils; LG chapter 11 gives the five-stage process step by step and states the golden rule at length (p453-470).",
+   "volume": {
+    "pages_pg": 9,
+    "pages_lg": 67,
+    "chars": 42267,
+    "commands": 12,
+    "figrefs": 13,
+    "images": 62
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Rebasing",
+      "pages": [
+       95,
+       103
+      ]
+     },
+     {
+      "title": "The Basic Rebase",
+      "pages": [
+       95,
+       96
+      ]
+     },
+     {
+      "title": "More Interesting Rebases",
+      "pages": [
+       97,
+       99
+      ]
+     },
+     {
+      "title": "The Perils of Rebasing",
+      "pages": [
+       100,
+       101
+      ]
+     },
+     {
+      "title": "Rebase When You Rebase",
+      "pages": [
+       102,
+       102
+      ]
+     },
+     {
+      "title": "Rebase vs. Merge",
+      "pages": [
+       103,
+       103
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       384,
+       390
+      ]
+     },
+     {
+      "title": "Integrating Changes in Git",
+      "pages": [
+       391,
+       391
+      ]
+     },
+     {
+      "title": "Why Is Rebasing Helpful?",
+      "pages": [
+       392,
+       401
+      ]
+     },
+     {
+      "title": "Setting Up the Rebasing Example",
+      "pages": [
+       402,
+       406
+      ]
+     },
+     {
+      "title": "Preparing to Rebase",
+      "pages": [
+       426,
+       430
+      ]
+     },
+     {
+      "title": "The Five Stages of the Rebase Process",
+      "pages": [
+       431,
+       441
+      ]
+     },
+     {
+      "title": "Rebasing and Merge Conflicts",
+      "pages": [
+       442,
+       442
+      ]
+     },
+     {
+      "title": "Rebasing a Branch in Practice",
+      "pages": [
+       443,
+       452
+      ]
+     },
+     {
+      "title": "The Golden Rule of Rebasing",
+      "pages": [
+       453,
+       461
+      ]
+     },
+     {
+      "title": "Syncing the Repositories",
+      "pages": [
+       462,
+       466
+      ]
+     },
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       467,
+       469
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L18",
+   "slug": "interactive-rebase-squash-reword-drop-split-edit",
+   "file": "docs/level-02-git/lessons/L18-interactive-rebase-squash-reword-drop-split-edit.md",
+   "title": "Interactive rebase: squash, reword, drop, split, edit",
+   "unit": "4 · Rewriting history",
+   "optional": false,
+   "summary": "Interactive rebase exists only in PG (7.6). LG's rebase chapter never opens the todo list, so this lesson is PG-led and uses LG's vocabulary for the commits being rewritten.",
+   "volume": {
+    "pages_pg": 7,
+    "pages_lg": 0,
+    "chars": 15397,
+    "commands": 16,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Rewriting History",
+      "pages": [
+       243,
+       250
+      ]
+     },
+     {
+      "title": "Changing Multiple Commit Messages",
+      "pages": [
+       244,
+       245
+      ]
+     },
+     {
+      "title": "Reordering Commits",
+      "pages": [
+       246,
+       246
+      ]
+     },
+     {
+      "title": "Squashing Commits",
+      "pages": [
+       247,
+       247
+      ]
+     },
+     {
+      "title": "Splitting a Commit",
+      "pages": [
+       248,
+       248
+      ]
+     },
+     {
+      "title": "Deleting a commit",
+      "pages": [
+       249,
+       249
+      ]
+     },
+     {
+      "title": "The Nuclear Option: filter-branch",
+      "pages": [
+       249,
+       250
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L19",
+   "slug": "cherry-pick-patch-application-and-range-based-work",
+   "file": "docs/level-02-git/lessons/L19-cherry-pick-patch-application-and-range-based-work.md",
+   "title": "Cherry-pick, patch application and range-based work",
+   "unit": "4 · Rewriting history",
+   "optional": false,
+   "summary": "PG 5.2's patch and cherry-pick workflows, taught together with the commands rather than as an email ritual.",
+   "volume": {
+    "pages_pg": 8,
+    "pages_lg": 0,
+    "chars": 12454,
+    "commands": 12,
+    "figrefs": 0,
+    "images": 9
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Applying Patches from Email",
+      "pages": [
+       151,
+       153
+      ]
+     },
+     {
+      "title": "Integrating Contributed Work",
+      "pages": [
+       156,
+       161
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L20",
+   "slug": "reset-demystified-the-three-trees",
+   "file": "docs/level-02-git/lessons/L20-reset-demystified-the-three-trees.md",
+   "title": "Reset demystified: the three trees",
+   "unit": "4 · Rewriting history",
+   "optional": false,
+   "summary": "PG 7.7 (Reset Demystified) is the only source: the three trees, the workflow diagram and reset with a path. LG's staging material (moved into L06) is the prerequisite it assumes.",
+   "volume": {
+    "pages_pg": 20,
+    "pages_lg": 0,
+    "chars": 14328,
+    "commands": 3,
+    "figrefs": 0,
+    "images": 18
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Reset Demystified",
+      "pages": [
+       251,
+       270
+      ]
+     },
+     {
+      "title": "The Three Trees",
+      "pages": [
+       251,
+       252
+      ]
+     },
+     {
+      "title": "The Workflow",
+      "pages": [
+       253,
+       258
+      ]
+     },
+     {
+      "title": "The Role of Reset",
+      "pages": [
+       259,
+       263
+      ]
+     },
+     {
+      "title": "Reset With a Path",
+      "pages": [
+       264,
+       265
+      ]
+     },
+     {
+      "title": "Squashing",
+      "pages": [
+       266,
+       268
+      ]
+     },
+     {
+      "title": "Check It Out",
+      "pages": [
+       269,
+       270
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L21",
+   "slug": "advanced-merging-strategies-diff3-ours-theirs",
+   "file": "docs/level-02-git/lessons/L21-advanced-merging-strategies-diff3-ours-theirs.md",
+   "title": "Advanced merging: strategies, diff3, ours/theirs, subtrees",
+   "unit": "4 · Rewriting history",
+   "optional": false,
+   "summary": "PG 7.8 covers merge strategies, diff3, ours/theirs and subtree merges. LG has nothing at this depth, so the lesson is PG-led and reuses LG's conflict vocabulary from L14.",
+   "volume": {
+    "pages_pg": 16,
+    "pages_lg": 0,
+    "chars": 26053,
+    "commands": 44,
+    "figrefs": 0,
+    "images": 5
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Advanced Merging",
+      "pages": [
+       271,
+       287
+      ]
+     },
+     {
+      "title": "Merge Conflicts",
+      "pages": [
+       272,
+       281
+      ]
+     },
+     {
+      "title": "Undoing Merges",
+      "pages": [
+       282,
+       284
+      ]
+     },
+     {
+      "title": "Other Types of Merges",
+      "pages": [
+       285,
+       287
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L22",
+   "slug": "debugging-bisect-blame-pickaxe-line-history",
+   "file": "docs/level-02-git/lessons/L22-debugging-bisect-blame-pickaxe-line-history.md",
+   "title": "Debugging: bisect, blame, pickaxe, line history",
+   "unit": "4 · Rewriting history",
+   "optional": false,
+   "summary": "PG 7.4-7.5 (searching, bisect, blame, pickaxe) is the only source. LG's history diagrams are useful scaffolding for what bisect is searching over.",
+   "volume": {
+    "pages_pg": 6,
+    "pages_lg": 0,
+    "chars": 14024,
+    "commands": 17,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Searching",
+      "pages": [
+       239,
+       242
+      ]
+     },
+     {
+      "title": "Git Grep",
+      "pages": [
+       240,
+       240
+      ]
+     },
+     {
+      "title": "Git Log Searching",
+      "pages": [
+       241,
+       242
+      ]
+     },
+     {
+      "title": "Debugging with Git",
+      "pages": [
+       295,
+       297
+      ]
+     },
+     {
+      "title": "File Annotation",
+      "pages": [
+       295,
+       295
+      ]
+     },
+     {
+      "title": "Binary Search",
+      "pages": [
+       296,
+       297
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L23",
+   "slug": "protocols-and-servers-how-a-clone-actually-gets-its",
+   "file": "docs/level-02-git/lessons/L23-protocols-and-servers-how-a-clone-actually-gets-its.md",
+   "title": "Protocols and servers: how a clone actually gets its data",
+   "unit": "5 · Collaboration",
+   "optional": false,
+   "summary": "Server building blocks are taught for the mechanism (what SSH auth does, what a bare repo is), not as a hosting tutorial.",
+   "volume": {
+    "pages_pg": 14,
+    "pages_lg": 0,
+    "chars": 34622,
+    "commands": 20,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "The Protocols",
+      "pages": [
+       105,
+       109
+      ]
+     },
+     {
+      "title": "Local Protocol",
+      "pages": [
+       105,
+       106
+      ]
+     },
+     {
+      "title": "The HTTP Protocols",
+      "pages": [
+       107,
+       107
+      ]
+     },
+     {
+      "title": "The SSH Protocol",
+      "pages": [
+       108,
+       108
+      ]
+     },
+     {
+      "title": "The Git Protocol",
+      "pages": [
+       109,
+       109
+      ]
+     },
+     {
+      "title": "Getting Git on a Server",
+      "pages": [
+       110,
+       111
+      ]
+     },
+     {
+      "title": "Putting the Bare Repository on a Server",
+      "pages": [
+       111,
+       111
+      ]
+     },
+     {
+      "title": "Small Setups",
+      "pages": [
+       111,
+       111
+      ]
+     },
+     {
+      "title": "Generating Your SSH Public Key",
+      "pages": [
+       112,
+       112
+      ]
+     },
+     {
+      "title": "Setting Up the Server",
+      "pages": [
+       113,
+       115
+      ]
+     },
+     {
+      "title": "Git Daemon",
+      "pages": [
+       116,
+       116
+      ]
+     },
+     {
+      "title": "Smart HTTP",
+      "pages": [
+       117,
+       118
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L24",
+   "slug": "distributed-workflows-centralised-integration",
+   "file": "docs/level-02-git/lessons/L24-distributed-workflows-centralised-integration.md",
+   "title": "Distributed workflows: centralised, integration-manager, dictator",
+   "unit": "5 · Collaboration",
+   "optional": false,
+   "summary": "PG 5.1's three workflows are the only treatment. LG contributes the collaboration-branch picture (p242) and, through L25, the modern instance of the integration-manager model.",
+   "volume": {
+    "pages_pg": 4,
+    "pages_lg": 0,
+    "chars": 9258,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Distributed Workflows",
+      "pages": [
+       126,
+       128
+      ]
+     },
+     {
+      "title": "Centralized Workflow",
+      "pages": [
+       126,
+       126
+      ]
+     },
+     {
+      "title": "Integration-Manager Workflow",
+      "pages": [
+       127,
+       127
+      ]
+     },
+     {
+      "title": "Dictator and Lieutenants Workflow",
+      "pages": [
+       128,
+       128
+      ]
+     },
+     {
+      "title": "Patterns for Managing Source Code Branches",
+      "pages": [
+       128,
+       128
+      ]
+     },
+     {
+      "title": "Workflows Summary",
+      "pages": [
+       129,
+       129
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L25",
+   "slug": "contributing-to-projects-and-pull-requests",
+   "file": "docs/level-02-git/lessons/L25-contributing-to-projects-and-pull-requests.md",
+   "title": "Contributing to projects and pull requests",
+   "unit": "5 · Collaboration",
+   "optional": false,
+   "summary": "The contributor's half of the act: PG 5.2 walks three team shapes (private small team, private managed team, forked public project) and the email-patch variant; LG chapter 12 walks the same work as a pull request, from preparing the branch to review and approval. PG states the mechanics of a patch series, LG states the social protocol of a PR; the lesson teaches both and names where they genuinely disagree.",
+   "volume": {
+    "pages_pg": 19,
+    "pages_lg": 41,
+    "chars": 51491,
+    "commands": 55,
+    "figrefs": 6,
+    "images": 47
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Contributing to a Project",
+      "pages": [
+       129,
+       149
+      ]
+     },
+     {
+      "title": "Private Small Team",
+      "pages": [
+       131,
+       137
+      ]
+     },
+     {
+      "title": "Private Managed Team",
+      "pages": [
+       138,
+       142
+      ]
+     },
+     {
+      "title": "Forked Public Project",
+      "pages": [
+       143,
+       146
+      ]
+     },
+     {
+      "title": "Public Project over Email",
+      "pages": [
+       147,
+       149
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       471,
+       477
+      ]
+     },
+     {
+      "title": "Introducing Pull Requests",
+      "pages": [
+       478,
+       478
+      ]
+     },
+     {
+      "title": "Hosting Service Specifics",
+      "pages": [
+       479,
+       479
+      ]
+     },
+     {
+      "title": "Why Use Pull Requests?",
+      "pages": [
+       480,
+       485
+      ]
+     },
+     {
+      "title": "Understanding How Pull Requests Are Merged",
+      "pages": [
+       486,
+       493
+      ]
+     },
+     {
+      "title": "Preparing to Make a Pull Request",
+      "pages": [
+       494,
+       497
+      ]
+     },
+     {
+      "title": "An Easier Way to Define Upstream Branches",
+      "pages": [
+       498,
+       504
+      ]
+     },
+     {
+      "title": "Creating a Pull Request on a Hosting Service",
+      "pages": [
+       505,
+       505
+      ]
+     },
+     {
+      "title": "Reviewing and Approving a Pull Request",
+      "pages": [
+       506,
+       508
+      ]
+     },
+     {
+      "title": "State of the Local and Remote Repositories",
+      "pages": [
+       527,
+       529
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L26",
+   "slug": "maintaining-projects-and-managing-contributions",
+   "file": "docs/level-02-git/lessons/L26-maintaining-projects-and-managing-contributions.md",
+   "title": "Maintaining projects and managing contributions",
+   "unit": "5 · Collaboration",
+   "optional": false,
+   "summary": "The maintainer's half: PG 5.3 (printed pp. 150-164) is the only treatment in either book of what happens on the receiving side — topic branches, checking out a contributor's branch, deciding what a contribution introduces, tagging and numbering releases, and reading a shortlog. LG supplies the platform end of the same act: merging a PR, deleting the remote branch and the clean-up pass. No overlap between the two halves, so nothing is duplicated or dropped by the split.",
+   "volume": {
+    "pages_pg": 6,
+    "pages_lg": 18,
+    "chars": 21435,
+    "commands": 18,
+    "figrefs": 0,
+    "images": 16
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Maintaining a Project",
+      "pages": [
+       150,
+       164
+      ]
+     },
+     {
+      "title": "Working in Topic Branches",
+      "pages": [
+       151,
+       151
+      ]
+     },
+     {
+      "title": "Checking Out Remote Branches",
+      "pages": [
+       154,
+       154
+      ]
+     },
+     {
+      "title": "Determining What Is Introduced",
+      "pages": [
+       155,
+       155
+      ]
+     },
+     {
+      "title": "Tagging Your Releases",
+      "pages": [
+       162,
+       162
+      ]
+     },
+     {
+      "title": "Generating a Build Number",
+      "pages": [
+       163,
+       163
+      ]
+     },
+     {
+      "title": "Preparing a Release",
+      "pages": [
+       164,
+       164
+      ]
+     },
+     {
+      "title": "The Shortlog",
+      "pages": [
+       164,
+       164
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "Merging a Pull Request",
+      "pages": [
+       509,
+       511
+      ]
+     },
+     {
+      "title": "Deleting Remote Branches",
+      "pages": [
+       512,
+       515
+      ]
+     },
+     {
+      "title": "Syncing the Local Repositories and Cleaning Up",
+      "pages": [
+       516,
+       526
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L27",
+   "slug": "github-as-a-platform-accounts-forks-organisations",
+   "file": "docs/level-02-git/lessons/L27-github-as-a-platform-accounts-forks-organisations.md",
+   "title": "GitHub as a platform: accounts, forks, organisations, API",
+   "unit": "5 · Collaboration",
+   "optional": false,
+   "summary": "PG chapter 6 is the deep GitHub chapter (accounts, forks, pull-request mechanics, organisations, API). LG chapters 6-7 contribute the account and credential setup that PG assumes.",
+   "volume": {
+    "pages_pg": 52,
+    "pages_lg": 6,
+    "chars": 77667,
+    "commands": 25,
+    "figrefs": 0,
+    "images": 57
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Account Setup and Configuration",
+      "pages": [
+       166,
+       170
+      ]
+     },
+     {
+      "title": "SSH Access",
+      "pages": [
+       167,
+       167
+      ]
+     },
+     {
+      "title": "Your Avatar",
+      "pages": [
+       168,
+       169
+      ]
+     },
+     {
+      "title": "Your Email Addresses",
+      "pages": [
+       170,
+       170
+      ]
+     },
+     {
+      "title": "Two Factor Authentication",
+      "pages": [
+       170,
+       170
+      ]
+     },
+     {
+      "title": "Contributing to a Project",
+      "pages": [
+       171,
+       190
+      ]
+     },
+     {
+      "title": "Forking Projects",
+      "pages": [
+       171,
+       171
+      ]
+     },
+     {
+      "title": "The GitHub Flow",
+      "pages": [
+       172,
+       179
+      ]
+     },
+     {
+      "title": "Advanced Pull Requests",
+      "pages": [
+       180,
+       183
+      ]
+     },
+     {
+      "title": "GitHub Flavored Markdown",
+      "pages": [
+       184,
+       188
+      ]
+     },
+     {
+      "title": "Keep your GitHub public repository up-to-date",
+      "pages": [
+       189,
+       190
+      ]
+     },
+     {
+      "title": "Maintaining a Project",
+      "pages": [
+       191,
+       204
+      ]
+     },
+     {
+      "title": "Creating a New Repository",
+      "pages": [
+       191,
+       191
+      ]
+     },
+     {
+      "title": "Adding Collaborators",
+      "pages": [
+       192,
+       192
+      ]
+     },
+     {
+      "title": "Managing Pull Requests",
+      "pages": [
+       193,
+       198
+      ]
+     },
+     {
+      "title": "Mentions and Notifications",
+      "pages": [
+       199,
+       201
+      ]
+     },
+     {
+      "title": "Special Files",
+      "pages": [
+       202,
+       202
+      ]
+     },
+     {
+      "title": "README",
+      "pages": [
+       203,
+       203
+      ]
+     },
+     {
+      "title": "CONTRIBUTING",
+      "pages": [
+       203,
+       203
+      ]
+     },
+     {
+      "title": "Project Administration",
+      "pages": [
+       203,
+       204
+      ]
+     },
+     {
+      "title": "Managing an organization",
+      "pages": [
+       205,
+       207
+      ]
+     },
+     {
+      "title": "Organization Basics",
+      "pages": [
+       205,
+       205
+      ]
+     },
+     {
+      "title": "Teams",
+      "pages": [
+       205,
+       206
+      ]
+     },
+     {
+      "title": "Audit Log",
+      "pages": [
+       207,
+       207
+      ]
+     },
+     {
+      "title": "Scripting GitHub",
+      "pages": [
+       208,
+       216
+      ]
+     },
+     {
+      "title": "Services and Hooks",
+      "pages": [
+       208,
+       211
+      ]
+     },
+     {
+      "title": "The GitHub API",
+      "pages": [
+       212,
+       212
+      ]
+     },
+     {
+      "title": "Basic Usage",
+      "pages": [
+       213,
+       213
+      ]
+     },
+     {
+      "title": "Commenting on an Issue",
+      "pages": [
+       214,
+       214
+      ]
+     },
+     {
+      "title": "Changing the Status of a Pull Request",
+      "pages": [
+       215,
+       216
+      ]
+     },
+     {
+      "title": "Octokit",
+      "pages": [
+       217,
+       217
+      ]
+     }
+    ],
+    "LG": [
+     {
+      "title": "Hosting Services and Remote Repositories",
+      "pages": [
+       171,
+       171
+      ]
+     },
+     {
+      "title": "Setting Up a Hosting Service Account",
+      "pages": [
+       172,
+       172
+      ]
+     },
+     {
+      "title": "Setting Up Authentication Credentials",
+      "pages": [
+       173,
+       175
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L28",
+   "slug": "keeping-clones-in-sync-fetch-pull-push-under-real",
+   "file": "docs/level-02-git/lessons/L28-keeping-clones-in-sync-fetch-pull-push-under-real.md",
+   "title": "Keeping clones in sync: fetch, pull, push under real load",
+   "unit": "5 · Collaboration",
+   "optional": false,
+   "summary": "LG's chapter 8 walk-through, taught with PG's remote-branch theory from L16.",
+   "volume": {
+    "pages_pg": 0,
+    "pages_lg": 27,
+    "chars": 18640,
+    "commands": 0,
+    "figrefs": 1,
+    "images": 25
+   },
+   "sources": {
+    "PG": [],
+    "LG": [
+     {
+      "title": "Incorporating Changes from the Remote Repository",
+      "pages": [
+       253,
+       261
+      ]
+     },
+     {
+      "title": "Deleting Branches (Continued)",
+      "pages": [
+       262,
+       265
+      ]
+     },
+     {
+      "title": "Pulling Changes from a Remote Repository",
+      "pages": [
+       327,
+       334
+      ]
+     },
+     {
+      "title": "Staying Up to Date with a Remote Repository",
+      "pages": [
+       374,
+       374
+      ]
+     },
+     {
+      "title": "Syncing the Repositories",
+      "pages": [
+       375,
+       379
+      ]
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L29",
+   "slug": "revision-selection-the-language-of-commit-names",
+   "file": "docs/level-02-git/lessons/L29-revision-selection-the-language-of-commit-names.md",
+   "title": "Revision selection: the language of commit names",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 7.1 is the only source for the full revision language. LG uses short SHAs and branch names without ever naming the grammar.",
+   "volume": {
+    "pages_pg": 8,
+    "pages_lg": 0,
+    "chars": 15989,
+    "commands": 33,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Revision Selection",
+      "pages": [
+       218,
+       225
+      ]
+     },
+     {
+      "title": "Single Revisions",
+      "pages": [
+       218,
+       218
+      ]
+     },
+     {
+      "title": "Short SHA-1",
+      "pages": [
+       218,
+       219
+      ]
+     },
+     {
+      "title": "Branch References",
+      "pages": [
+       220,
+       220
+      ]
+     },
+     {
+      "title": "RefLog Shortnames",
+      "pages": [
+       220,
+       221
+      ]
+     },
+     {
+      "title": "Ancestry References",
+      "pages": [
+       222,
+       223
+      ]
+     },
+     {
+      "title": "Commit Ranges",
+      "pages": [
+       224,
+       225
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L30",
+   "slug": "stash-and-clean-work-in-progress-without-fake",
+   "file": "docs/level-02-git/lessons/L30-stash-and-clean-work-in-progress-without-fake.md",
+   "title": "Stash and clean: work in progress without fake commits",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 7.3 (stashing and cleaning) is the only source in either book.",
+   "volume": {
+    "pages_pg": 6,
+    "pages_lg": 0,
+    "chars": 11477,
+    "commands": 21,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Stashing and Cleaning",
+      "pages": [
+       230,
+       235
+      ]
+     },
+     {
+      "title": "Stashing Your Work",
+      "pages": [
+       230,
+       231
+      ]
+     },
+     {
+      "title": "Creative Stashing",
+      "pages": [
+       232,
+       232
+      ]
+     },
+     {
+      "title": "Creating a Branch from a Stash",
+      "pages": [
+       233,
+       233
+      ]
+     },
+     {
+      "title": "Cleaning your Working Directory",
+      "pages": [
+       234,
+       235
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L31",
+   "slug": "signing-keys-signed-commits-signed-tags-verification",
+   "file": "docs/level-02-git/lessons/L31-signing-keys-signed-commits-signed-tags-verification.md",
+   "title": "Signing: keys, signed commits, signed tags, verification",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 7.4 (signing work) is the only source in either book.",
+   "volume": {
+    "pages_pg": 4,
+    "pages_lg": 0,
+    "chars": 6823,
+    "commands": 10,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Signing Your Work",
+      "pages": [
+       236,
+       238
+      ]
+     },
+     {
+      "title": "GPG Introduction",
+      "pages": [
+       236,
+       236
+      ]
+     },
+     {
+      "title": "Signing Tags",
+      "pages": [
+       236,
+       236
+      ]
+     },
+     {
+      "title": "Verifying Tags",
+      "pages": [
+       237,
+       237
+      ]
+     },
+     {
+      "title": "Signing Commits",
+      "pages": [
+       238,
+       238
+      ]
+     },
+     {
+      "title": "Everyone Must Sign",
+      "pages": [
+       239,
+       239
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L32",
+   "slug": "submodules-bundles-replace-and-archives",
+   "file": "docs/level-02-git/lessons/L32-submodules-bundles-replace-and-archives.md",
+   "title": "Submodules, bundles, replace and archives",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 7.11-7.13 (submodules, bundling, replace) is the only source in either book.",
+   "volume": {
+    "pages_pg": 32,
+    "pages_lg": 0,
+    "chars": 55418,
+    "commands": 109,
+    "figrefs": 0,
+    "images": 5
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Submodules",
+      "pages": [
+       298,
+       317
+      ]
+     },
+     {
+      "title": "Starting with Submodules",
+      "pages": [
+       298,
+       299
+      ]
+     },
+     {
+      "title": "Cloning a Project with Submodules",
+      "pages": [
+       300,
+       301
+      ]
+     },
+     {
+      "title": "Working on a Project with Submodules",
+      "pages": [
+       302,
+       312
+      ]
+     },
+     {
+      "title": "Submodule Tips",
+      "pages": [
+       313,
+       314
+      ]
+     },
+     {
+      "title": "Issues with Submodules",
+      "pages": [
+       315,
+       317
+      ]
+     },
+     {
+      "title": "Bundling",
+      "pages": [
+       318,
+       321
+      ]
+     },
+     {
+      "title": "Replace",
+      "pages": [
+       322,
+       329
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L33",
+   "slug": "attributes-filters-and-configuration-in-depth",
+   "file": "docs/level-02-git/lessons/L33-attributes-filters-and-configuration-in-depth.md",
+   "title": "Attributes, filters and configuration in depth",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 8.1-8.2 (configuration, attributes) is the only source in either book.",
+   "volume": {
+    "pages_pg": 19,
+    "pages_lg": 0,
+    "chars": 37784,
+    "commands": 48,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Git Configuration",
+      "pages": [
+       336,
+       345
+      ]
+     },
+     {
+      "title": "Basic Client Configuration",
+      "pages": [
+       336,
+       338
+      ]
+     },
+     {
+      "title": "Colors in Git",
+      "pages": [
+       339,
+       339
+      ]
+     },
+     {
+      "title": "External Merge and Diff Tools",
+      "pages": [
+       340,
+       342
+      ]
+     },
+     {
+      "title": "Formatting and Whitespace",
+      "pages": [
+       343,
+       344
+      ]
+     },
+     {
+      "title": "Server Configuration",
+      "pages": [
+       345,
+       345
+      ]
+     },
+     {
+      "title": "Git Attributes",
+      "pages": [
+       346,
+       353
+      ]
+     },
+     {
+      "title": "Binary Files",
+      "pages": [
+       346,
+       348
+      ]
+     },
+     {
+      "title": "Keyword Expansion",
+      "pages": [
+       349,
+       351
+      ]
+     },
+     {
+      "title": "Exporting Your Repository",
+      "pages": [
+       352,
+       353
+      ]
+     },
+     {
+      "title": "Merge Strategies",
+      "pages": [
+       354,
+       354
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L34",
+   "slug": "hooks-client-server-and-enforcing-policy",
+   "file": "docs/level-02-git/lessons/L34-hooks-client-server-and-enforcing-policy.md",
+   "title": "Hooks: client, server, and enforcing policy",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 8.3-8.4 (hooks and an example enforced policy) is the only source in either book.",
+   "volume": {
+    "pages_pg": 11,
+    "pages_lg": 0,
+    "chars": 24241,
+    "commands": 7,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Git Hooks",
+      "pages": [
+       354,
+       356
+      ]
+     },
+     {
+      "title": "Installing a Hook",
+      "pages": [
+       354,
+       354
+      ]
+     },
+     {
+      "title": "Client-Side Hooks",
+      "pages": [
+       355,
+       355
+      ]
+     },
+     {
+      "title": "Server-Side Hooks",
+      "pages": [
+       356,
+       356
+      ]
+     },
+     {
+      "title": "An Example Git-Enforced Policy",
+      "pages": [
+       357,
+       365
+      ]
+     },
+     {
+      "title": "Server-Side Hook",
+      "pages": [
+       357,
+       362
+      ]
+     },
+     {
+      "title": "Client-Side Hooks",
+      "pages": [
+       363,
+       365
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L35",
+   "slug": "credentials-hosting-and-self-hosted-options",
+   "file": "docs/level-02-git/lessons/L35-credentials-hosting-and-self-hosted-options.md",
+   "title": "Credentials, hosting and self-hosted options",
+   "unit": "6 · Tools and customisation",
+   "optional": false,
+   "summary": "PG 7.14 and 4.5-4.9 (credential storage, GitWeb, GitLab, third-party hosts) present the server options as choices; LG's hosting-service survey (p171) is the user's-eye view of the same field.",
+   "volume": {
+    "pages_pg": 11,
+    "pages_lg": 0,
+    "chars": 21562,
+    "commands": 13,
+    "figrefs": 0,
+    "images": 4
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "GitWeb",
+      "pages": [
+       119,
+       120
+      ]
+     },
+     {
+      "title": "GitLab",
+      "pages": [
+       121,
+       123
+      ]
+     },
+     {
+      "title": "Installation",
+      "pages": [
+       121,
+       121
+      ]
+     },
+     {
+      "title": "Administration",
+      "pages": [
+       121,
+       122
+      ]
+     },
+     {
+      "title": "Basic Usage",
+      "pages": [
+       123,
+       123
+      ]
+     },
+     {
+      "title": "Working Together",
+      "pages": [
+       124,
+       124
+      ]
+     },
+     {
+      "title": "Third Party Hosted Options",
+      "pages": [
+       124,
+       124
+      ]
+     },
+     {
+      "title": "Credential Storage",
+      "pages": [
+       330,
+       334
+      ]
+     },
+     {
+      "title": "Under the Hood",
+      "pages": [
+       331,
+       332
+      ]
+     },
+     {
+      "title": "A Custom Credential Cache",
+      "pages": [
+       333,
+       334
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L36",
+   "slug": "plumbing-and-porcelain-the-object-database-by-hand",
+   "file": "docs/level-02-git/lessons/L36-plumbing-and-porcelain-the-object-database-by-hand.md",
+   "title": "Plumbing and porcelain: the object database by hand",
+   "unit": "7 · Internals",
+   "optional": false,
+   "summary": "PG chapter 10 (plumbing, objects, packfiles) is the only source. The lesson rebuilds a commit by hand from the same commands PG demonstrates.",
+   "volume": {
+    "pages_pg": 14,
+    "pages_lg": 0,
+    "chars": 27659,
+    "commands": 33,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Plumbing and Porcelain",
+      "pages": [
+       414,
+       414
+      ]
+     },
+     {
+      "title": "Git Objects",
+      "pages": [
+       415,
+       424
+      ]
+     },
+     {
+      "title": "Tree Objects",
+      "pages": [
+       417,
+       419
+      ]
+     },
+     {
+      "title": "Commit Objects",
+      "pages": [
+       420,
+       422
+      ]
+     },
+     {
+      "title": "Object Storage",
+      "pages": [
+       423,
+       424
+      ]
+     },
+     {
+      "title": "Packfiles",
+      "pages": [
+       429,
+       431
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L37",
+   "slug": "references-the-refspec-and-transfer-protocols",
+   "file": "docs/level-02-git/lessons/L37-references-the-refspec-and-transfer-protocols.md",
+   "title": "References, the refspec, and transfer protocols",
+   "unit": "7 · Internals",
+   "optional": false,
+   "summary": "PG 10.3-10.6 (references, refspec, transfer protocols) is the only source; the refspec syntax reappears in L16's tracking-branch explanation.",
+   "volume": {
+    "pages_pg": 13,
+    "pages_lg": 0,
+    "chars": 25550,
+    "commands": 25,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Git References",
+      "pages": [
+       425,
+       428
+      ]
+     },
+     {
+      "title": "The HEAD",
+      "pages": [
+       426,
+       426
+      ]
+     },
+     {
+      "title": "Tags",
+      "pages": [
+       427,
+       427
+      ]
+     },
+     {
+      "title": "Remotes",
+      "pages": [
+       428,
+       428
+      ]
+     },
+     {
+      "title": "The Refspec",
+      "pages": [
+       432,
+       434
+      ]
+     },
+     {
+      "title": "Pushing Refspecs",
+      "pages": [
+       434,
+       434
+      ]
+     },
+     {
+      "title": "Deleting References",
+      "pages": [
+       434,
+       434
+      ]
+     },
+     {
+      "title": "Transfer Protocols",
+      "pages": [
+       435,
+       439
+      ]
+     },
+     {
+      "title": "The Dumb Protocol",
+      "pages": [
+       435,
+       436
+      ]
+     },
+     {
+      "title": "The Smart Protocol",
+      "pages": [
+       437,
+       439
+      ]
+     },
+     {
+      "title": "Protocols Summary",
+      "pages": [
+       440,
+       440
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "L38",
+   "slug": "maintenance-data-recovery-and-environment-variables",
+   "file": "docs/level-02-git/lessons/L38-maintenance-data-recovery-and-environment-variables.md",
+   "title": "Maintenance, data recovery and environment variables",
+   "unit": "7 · Internals",
+   "optional": false,
+   "summary": "",
+   "volume": {
+    "pages_pg": 17,
+    "pages_lg": 0,
+    "chars": 34106,
+    "commands": 25,
+    "figrefs": 0,
+    "images": 6
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Maintenance and Data Recovery",
+      "pages": [
+       440,
+       446
+      ]
+     },
+     {
+      "title": "Maintenance",
+      "pages": [
+       440,
+       440
+      ]
+     },
+     {
+      "title": "Data Recovery",
+      "pages": [
+       441,
+       442
+      ]
+     },
+     {
+      "title": "Removing Objects",
+      "pages": [
+       443,
+       446
+      ]
+     },
+     {
+      "title": "Environment Variables",
+      "pages": [
+       447,
+       451
+      ]
+     },
+     {
+      "title": "Global Behavior",
+      "pages": [
+       447,
+       447
+      ]
+     },
+     {
+      "title": "Repository Locations",
+      "pages": [
+       447,
+       447
+      ]
+     },
+     {
+      "title": "Pathspecs",
+      "pages": [
+       448,
+       448
+      ]
+     },
+     {
+      "title": "Committing",
+      "pages": [
+       448,
+       448
+      ]
+     },
+     {
+      "title": "Networking",
+      "pages": [
+       448,
+       448
+      ]
+     },
+     {
+      "title": "Diffing and Merging",
+      "pages": [
+       449,
+       449
+      ]
+     },
+     {
+      "title": "Debugging",
+      "pages": [
+       449,
+       450
+      ]
+     },
+     {
+      "title": "Miscellaneous",
+      "pages": [
+       451,
+       451
+      ]
+     },
+     {
+      "title": "Graphical Interfaces",
+      "pages": [
+       453,
+       457
+      ]
+     },
+     {
+      "title": "gitk and git-gui",
+      "pages": [
+       453,
+       454
+      ]
+     },
+     {
+      "title": "GitHub for macOS and Windows",
+      "pages": [
+       455,
+       457
+      ]
+     },
+     {
+      "title": "Other GUIs",
+      "pages": [
+       458,
+       458
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  },
+  {
+   "id": "A1",
+   "slug": "git-in-other-environments-bridges-migration-and-guis",
+   "file": "docs/level-02-git/lessons/A1-git-in-other-environments-bridges-migration-and-guis.md",
+   "title": "Git in other environments: bridges, migration and GUIs",
+   "unit": "Appendix A · Optional",
+   "optional": true,
+   "summary": "PG 9.x plus the appendix material: bridges to other systems, migration, GUIs. Included as optional reading because the material is real but not needed by a Git user working inside Git.",
+   "volume": {
+    "pages_pg": 46,
+    "pages_lg": 0,
+    "chars": 91962,
+    "commands": 79,
+    "figrefs": 0,
+    "images": 2
+   },
+   "sources": {
+    "PG": [
+     {
+      "title": "Git as a Client",
+      "pages": [
+       367,
+       398
+      ]
+     },
+     {
+      "title": "Git and Subversion",
+      "pages": [
+       367,
+       376
+      ]
+     },
+     {
+      "title": "Git and Mercurial",
+      "pages": [
+       377,
+       383
+      ]
+     },
+     {
+      "title": "Git and Perforce",
+      "pages": [
+       384,
+       398
+      ]
+     },
+     {
+      "title": "Migrating to Git",
+      "pages": [
+       399,
+       412
+      ]
+     },
+     {
+      "title": "Subversion",
+      "pages": [
+       399,
+       401
+      ]
+     },
+     {
+      "title": "Mercurial",
+      "pages": [
+       402,
+       403
+      ]
+     },
+     {
+      "title": "Perforce",
+      "pages": [
+       404,
+       405
+      ]
+     },
+     {
+      "title": "A Custom Importer",
+      "pages": [
+       406,
+       412
+      ]
+     }
+    ],
+    "LG": []
+   },
+   "written": false
+  }
+ ]
+}

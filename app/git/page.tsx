@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, GitBranch, CheckCircle2 } from "lucide-react";
 import { GIT_MODULES, GIT_LESSON_COUNT } from "@/lib/git-curriculum";
+import { COURSE_COUNTS } from "@/lib/git-course";
 import { PixelLandscape } from "@/components/art/PixelArt";
 
 export const metadata = {
   title: "Git & Version Control — level 02 of ASCENT",
   description:
-    "Twelve lessons on what Git actually stores: snapshots and the object model, the three areas, branches and merges, rebase and history rewriting, remotes, pull requests and recovery. Built from Pro Git and Learning Git.",
+    "Level 02's Git curriculum: a 38-lesson course plus an optional appendix written from Pro Git and Learning Git, with a provisional twelve-lesson track while it is being written.",
 };
 
 export default function GitHub() {
@@ -36,7 +37,7 @@ export default function GitHub() {
 
       <section className="pixel-panel p-5 sm:p-7">
         <p className="font-pixel text-pyyellow text-xs tracking-wider mb-3">
-          {GIT_LESSON_COUNT} LESSONS · 4 MODULES · 2 BOOKS
+          {COURSE_COUNTS.lessons} CORE LESSONS · {COURSE_COUNTS.written} WRITTEN · PROVISIONAL TRACK BELOW
         </p>
         <h1 className="font-display font-bold text-3xl sm:text-5xl leading-[1.08]">
           Git, taught as a database of snapshots — not a list of commands to memorise.
@@ -57,6 +58,33 @@ export default function GitHub() {
           </span>
         </p>
       </section>
+
+      <section aria-label="Authoritative curriculum" className="pixel-panel mt-6 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="font-display font-bold text-xl">The authoritative curriculum is being written</h2>
+            <p className="text-[13.5px] text-muted mt-2 max-w-2xl">
+              {COURSE_COUNTS.lessons} core lessons in {COURSE_COUNTS.units} units, plus one optional
+              appendix, each built from named sections and pages of <em>Pro Git</em> and{" "}
+              <em>Learning Git</em>. The Markdown lessons are the source of truth; this site renders them.
+              {" "}
+              {COURSE_COUNTS.written === 0
+                ? "None is written yet, so nothing is published under their names."
+                : `${COURSE_COUNTS.written} of ${COURSE_COUNTS.lessons} are written so far.`}
+            </p>
+          </div>
+          <Link
+            href="/git/curriculum"
+            className="inline-flex min-h-11 items-center gap-2 border-2 border-line bg-surface2 px-4 font-display text-[13px] font-semibold hover:bg-surface3 hover:text-accent"
+          >
+            See the plan <ArrowRight size={14} aria-hidden />
+          </Link>
+        </div>
+      </section>
+
+      <p className="mt-8 font-pixel text-[10px] tracking-wider text-muted">
+        PROVISIONAL TRACK · {GIT_LESSON_COUNT} LESSONS · REPLACED LESSON BY LESSON
+      </p>
 
       <ol className="mt-8 space-y-6">
         {GIT_MODULES.map((mod) => (

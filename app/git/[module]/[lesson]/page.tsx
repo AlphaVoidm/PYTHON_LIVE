@@ -14,24 +14,24 @@ type MDXModule = { default: ComponentType<Record<string, unknown>> };
 /** Static import map: every Git lesson is prerendered, one entry per lesson. */
 const CONTENT_LOADERS: Record<string, Record<string, () => Promise<MDXModule>>> = {
   "git-orientation": {
-    "what-version-control-is": () => import("@/content/git/02-1-what-version-control-is.mdx"),
-    "the-three-areas": () => import("@/content/git/02-2-the-three-areas.mdx"),
-    "first-repository": () => import("@/content/git/02-3-first-repository.mdx"),
+    "what-version-control-is": () => import("@/docs/level-02-git/provisional/02-1-what-version-control-is.mdx"),
+    "the-three-areas": () => import("@/docs/level-02-git/provisional/02-2-the-three-areas.mdx"),
+    "first-repository": () => import("@/docs/level-02-git/provisional/02-3-first-repository.mdx"),
   },
   "git-objects": {
-    "objects-and-hashes": () => import("@/content/git/02-4-objects-and-hashes.mdx"),
-    "the-index-and-amend": () => import("@/content/git/02-5-the-index-and-amend.mdx"),
-    "reading-history": () => import("@/content/git/02-6-reading-history.mdx"),
+    "objects-and-hashes": () => import("@/docs/level-02-git/provisional/02-4-objects-and-hashes.mdx"),
+    "the-index-and-amend": () => import("@/docs/level-02-git/provisional/02-5-the-index-and-amend.mdx"),
+    "reading-history": () => import("@/docs/level-02-git/provisional/02-6-reading-history.mdx"),
   },
   "git-branches": {
-    "branches-are-pointers": () => import("@/content/git/02-7-branches-are-pointers.mdx"),
-    "merges-and-conflicts": () => import("@/content/git/02-8-merges-and-conflicts.mdx"),
-    "rebase-and-cherry-pick": () => import("@/content/git/02-9-rebase-and-cherry-pick.mdx"),
+    "branches-are-pointers": () => import("@/docs/level-02-git/provisional/02-7-branches-are-pointers.mdx"),
+    "merges-and-conflicts": () => import("@/docs/level-02-git/provisional/02-8-merges-and-conflicts.mdx"),
+    "rebase-and-cherry-pick": () => import("@/docs/level-02-git/provisional/02-9-rebase-and-cherry-pick.mdx"),
   },
   "git-collaboration": {
-    "remotes-and-sync": () => import("@/content/git/02-10-remotes-and-sync.mdx"),
-    "pull-requests-and-review": () => import("@/content/git/02-11-pull-requests-and-review.mdx"),
-    "recovery-and-hygiene": () => import("@/content/git/02-12-recovery-and-hygiene.mdx"),
+    "remotes-and-sync": () => import("@/docs/level-02-git/provisional/02-10-remotes-and-sync.mdx"),
+    "pull-requests-and-review": () => import("@/docs/level-02-git/provisional/02-11-pull-requests-and-review.mdx"),
+    "recovery-and-hygiene": () => import("@/docs/level-02-git/provisional/02-12-recovery-and-hygiene.mdx"),
   },
 };
 

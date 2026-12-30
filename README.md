@@ -27,8 +27,9 @@ identity inside level 01.
 | `/levels` | The same 59 levels as a plain list, grouped by region |
 | `/levels/[num]` | One page per level: Chapter 0 orientation → Chapter 1 the ground → Chapter 2 the deep dive → the artefact that proves it is finished → the book, and what still has to happen before it opens |
 | `/python` | Level 01 itself — the 48-lesson Python course described below |
-| `/git` | Level 02 — the 12-lesson Git course: four modules, 12 check-yourself quizzes, built from both Git books |
-| `/git/[module]/[lesson]` | One Git lesson: three chapters, a claims table with book pages, command walkthroughs, a quiz and a practice set |
+| `/git` | Level 02 — the Git course: 38-lesson audited curriculum plus an optional appendix, rendered from Markdown; twelve provisional lessons still live |
+| `/git/curriculum` | the lesson plan, with the source sections and pages behind each lesson |
+| `/git/[module]/[lesson]` | One provisional Git lesson (temporary): claims table with book pages, command walkthroughs, a quiz and a practice set |
 
 The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 6
 `PHASES` and 59 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
@@ -165,37 +166,44 @@ there are no study-time estimates anywhere.
 
 ### Level 02 — Git & Version Control
 
-✅ **12 lessons, 4 modules, every claim cited to a PDF page in one of two books.**
+🚧 **A 38-lesson course plus one optional appendix, written lesson by lesson from two books.**
+Twelve provisional lessons are live while it is written.
 
-| Module | Lessons |
+The level is no longer "twelve short lessons". It is a curriculum audited against the actual page text
+of both books, then written one lesson at a time at textbook depth. The audit is checked, not asserted:
+
+| Artefact | What it is |
 | --- | --- |
-| 01 · What version control is, and what Git stores | what version control is · the three areas · your first repository |
-| 02 · What a commit really is | blobs, trees and hashes · the index and amend · reading history |
-| 03 · Branching, merging and rewriting | branches are pointers · merges and conflicts · rebase and cherry-pick |
-| 04 · Working with other people | remotes and sync · pull requests · recovery and hygiene |
+| [`docs/level-02-git/AUDIT.md`](docs/level-02-git/AUDIT.md) | the audit: both books' structure, the combined inventory, the curriculum, every exclusion with its reason, and an honest account of what has actually been read |
+| `docs/level-02-git/inventory.json` | every heading of both books with its page range and the lesson it belongs to (or the reason it is excluded) |
+| `docs/level-02-git/curriculum.json` | site-facing curriculum: units, lessons, sources, status (generated) |
+| `docs/level-02-git/LEDGER.json` | per-lesson status in the agreed vocabulary, plus the nine-point gate |
+| `docs/level-02-git/lessons/*.md` | **the authoritative lesson content** — the site renders these files |
+| `docs/level-02-git/provisional/` | the twelve temporary lessons, removed as their replacements are verified |
 
-Two scripts keep this honest, and both are runnable:
+Numbers behind it: 1,134 pages across the two books, 555 heading rows re-verified, **931 pages assigned
+to a lesson, 203 excluded with a stated reason, 0 unassigned**. Pro Git's printed page numbers are
+verified (printed = PDF − 6); Learning Git has none, so it is cited by PDF page and says so.
 
-- `python3 scripts/audit/check-citations.py content/git` — every claims-table row is tested against
-  the page it cites (distinctive-word weighting), and failures are reported with the page that does
-  carry the claim.
-- `python3 scripts/audit/coverage-report.py` — writes
-  [`docs/book-coverage/level-02-git.md`](docs/book-coverage/level-02-git.md): all 497 headings in both
-  books, each with the lesson that teaches it or the reason it is left out, plus a citation-review
-  appendix quoting the supporting sentence for every row the checker could not confirm automatically.
+Scripts, all runnable:
 
-That report is the answer to "was the whole book used?": 291 headings taught outright, 96 inside a
-stated partial scope, 41 deliberately excluded (server setup, email/patch workflow, other VCSs,
-appendices).
+- `python3 scripts/audit/build-inventory.py` — extracts both outlines by font tier and assigns every
+  section to a lesson; fails loudly on any unassigned section.
+- `python3 scripts/audit/verify-inventory.py` — independent re-check: every heading found on its own
+  opening page, ranges tile both books, folio offsets verified.
+- `python3 scripts/audit/build-audit-doc.py` — renders `AUDIT.md` and `LEDGER.json` from the JSON.
+- `python3 scripts/git/build-curriculum.py` (`npm run build:curriculum`) — regenerates `curriculum.json`
+  and the MDX import map the site uses.
+- `python3 scripts/audit/check-citations.py docs/level-02-git/provisional` — every claims-table row in the
+  provisional lessons is tested against the page it cites.
+
+The provisional twelve lessons remain at `/git/*` and are labelled as such on the hub. They are removed
+once their replacements exist and pass the same checks; the retirement checklist and the
+provisional-to-new lesson mapping are in
+[`docs/level-02-git/PROVISIONAL-RETIREMENT.md`](docs/level-02-git/PROVISIONAL-RETIREMENT.md).
 
 Sources: `PG` = *Pro Git* 2nd ed (Chacon & Straub, Apress 2014, 501 PDF pages) and `LG` = *Learning Git*
-(Skoulikari, O'Reilly 2023, 633 PDF pages), both in the repository. Every lesson opens with a paragraph
-naming its pages, keeps a "verified insights" table with a page per row, and ends with a quiz and
-exercises run in a throwaway repository.
-
-The lesson shell gained two small things for this level: `hideConsole` (Git lessons do not run Python, so
-the Python console is hidden) and `hubHref`/`hubLabel` so the breadcrumb points at `/git` rather than the
-Python learning path.
+(Skoulikari, O'Reilly 2023, 633 PDF pages), both in the repository.
 
 ### Level 01 — Python
 

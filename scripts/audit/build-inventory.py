@@ -112,43 +112,49 @@ CURRICULUM = [
          note="Server building blocks are taught for the mechanism (what SSH auth does, what a bare repo is), not as a hosting tutorial."),
     dict(id="L24", unit="5 · Collaboration", title="Distributed workflows: centralised, integration-manager, dictator",
          pg=["Distributed Workflows"], lg=[]),
-    dict(id="L25", unit="5 · Collaboration", title="Contributing well: commit hygiene, patch series, review",
-         pg=["Maintaining a Project"], lg=["Introducing Pull Requests", "Why Use Pull Requests?",
+    dict(id="L25", unit="5 · Collaboration", title="Contributing to projects and pull requests",
+         pg=["Contributing to a Project"], lg=["Introducing Pull Requests", "Why Use Pull Requests?",
              "Understanding How Pull Requests Are Merged", "Preparing to Make a Pull Request",
              "An Easier Way to Define Upstream Branches", "Creating a Pull Request on a Hosting Service",
-             "Reviewing and Approving a Pull Request", "Merging a Pull Request", "Deleting Remote Branches",
-             "Syncing the Local Repositories and Cleaning Up", "Hosting Service Specifics"]),
-    dict(id="L26", unit="5 · Collaboration", title="GitHub as a platform: accounts, forks, organisations, API",
+             "Reviewing and Approving a Pull Request", "Hosting Service Specifics"]),
+    dict(id="L26", unit="5 · Collaboration", title="Maintaining projects and managing contributions",
+         pg=["Maintaining a Project", "Working in Topic Branches", "Checking Out Remote Branches",
+             "Determining What Is Introduced", "Tagging Your Releases", "Generating a Build Number",
+             "Preparing a Release", "The Shortlog"],
+         lg=["Merging a Pull Request", "Deleting Remote Branches", "Syncing the Local Repositories and Cleaning Up"]),
+    dict(id="L27", unit="5 · Collaboration", title="GitHub as a platform: accounts, forks, organisations, API",
          pg=["Account Setup and Configuration", "Managing an organization", "Scripting GitHub"], lg=[]),
-    dict(id="L27", unit="5 · Collaboration", title="Keeping clones in sync: fetch, pull, push under real load",
+    dict(id="L28", unit="5 · Collaboration", title="Keeping clones in sync: fetch, pull, push under real load",
          pg=[], lg=["Incorporating Changes from the Remote Repository", "Pulling Changes from a Remote Repository",
              "Staying Up to Date with a Remote Repository", "Syncing the Repositories", "Deleting Branches (Continued)",
              "Staying Up to Date with a Remote Repository Syncing the Repositories"],
          note="LG's chapter 8 walk-through, taught with PG's remote-branch theory from L16."),
     # Unit 6 — Tools and customisation
-    dict(id="L28", unit="6 · Tools and customisation", title="Revision selection: the language of commit names",
+    dict(id="L29", unit="6 · Tools and customisation", title="Revision selection: the language of commit names",
          pg=["Revision Selection"], lg=[]),
-    dict(id="L29", unit="6 · Tools and customisation", title="Stash and clean: work in progress without fake commits",
+    dict(id="L30", unit="6 · Tools and customisation", title="Stash and clean: work in progress without fake commits",
          pg=["Stashing and Cleaning"], lg=[]),
-    dict(id="L30", unit="6 · Tools and customisation", title="Signing: keys, signed commits, signed tags, verification",
+    dict(id="L31", unit="6 · Tools and customisation", title="Signing: keys, signed commits, signed tags, verification",
          pg=["Signing Your Work"], lg=[]),
-    dict(id="L31", unit="6 · Tools and customisation", title="Submodules, bundles, replace and archives",
+    dict(id="L32", unit="6 · Tools and customisation", title="Submodules, bundles, replace and archives",
          pg=["Submodules", "Bundling", "Replace"], lg=[]),
-    dict(id="L32", unit="6 · Tools and customisation", title="Attributes, filters and configuration in depth",
+    dict(id="L33", unit="6 · Tools and customisation", title="Attributes, filters and configuration in depth",
          pg=["Git Configuration", "Git Attributes"], lg=[]),
-    dict(id="L33", unit="6 · Tools and customisation", title="Hooks: client, server, and enforcing policy",
+    dict(id="L34", unit="6 · Tools and customisation", title="Hooks: client, server, and enforcing policy",
          pg=["Git Hooks", "An Example Git-Enforced Policy"], lg=[]),
-    dict(id="L34", unit="6 · Tools and customisation", title="Credentials, hosting and self-hosted options",
+    dict(id="L35", unit="6 · Tools and customisation", title="Credentials, hosting and self-hosted options",
          pg=["Credential Storage", "GitWeb", "GitLab", "Third Party Hosted Options"], lg=[]),
     # Unit 7 — Internals
-    dict(id="L35", unit="7 · Internals", title="Plumbing and porcelain: the object database by hand",
+    dict(id="L36", unit="7 · Internals", title="Plumbing and porcelain: the object database by hand",
          pg=["Plumbing and Porcelain", "Git Objects", "Packfiles"], lg=[]),
-    dict(id="L36", unit="7 · Internals", title="References, the refspec, and transfer protocols",
+    dict(id="L37", unit="7 · Internals", title="References, the refspec, and transfer protocols",
          pg=["Git References", "The Refspec", "Transfer Protocols"], lg=[]),
-    dict(id="L37", unit="7 · Internals", title="Maintenance, data recovery and environment variables",
+    dict(id="L38", unit="7 · Internals", title="Maintenance, data recovery and environment variables",
          pg=["Maintenance and Data Recovery", "Environment Variables"], lg=[]),
-    dict(id="L38", unit="7 · Internals", title="Git in other environments, and migrating to Git",
-         pg=["Git as a Client", "Migrating to Git", "Graphical Interfaces"], lg=[], optional=True),
+    # Appendix — optional, not part of the mandatory progression
+    dict(id="A1", unit="Appendix A · Optional", optional=True,
+         title="Git in other environments: bridges, migration and GUIs",
+         pg=["Git as a Client", "Migrating to Git", "Graphical Interfaces"], lg=[]),
 ]
 
 EXCLUSIONS = {
@@ -226,8 +232,8 @@ MOVES = {
     ("PG", "Contributing to a Project"): "L25",
     ("PG", "Applying Patches from Email"): "L19",
     ("PG", "Integrating Contributed Work"): "L19",
-    ("PG", "Checking Out Remote Branches"): "L19",
-    ("PG", "Determining What Is Introduced"): "L19",
+    ("PG", "Checking Out Remote Branches"): "L26",
+    ("PG", "Determining What Is Introduced"): "L26",
     # PG's "Basic Merging" is the three-way merge; fast-forward is "Basic Branching".
     ("PG", "Graphical Interfaces"): "L38",
     ("PG", "gitk and git-gui"): "L38",
@@ -238,9 +244,9 @@ MOVES = {
     # Conflict resolution has its own lesson (L14).
     ("PG", "Basic Merge Conflicts"): "L14",
     # Hosting accounts and credentials are platform material (L26).
-    ("LG", "Hosting Services and Remote Repositories"): "L26",
-    ("LG", "Setting Up a Hosting Service Account"): "L26",
-    ("LG", "Setting Up Authentication Credentials"): "L26",
+    ("LG", "Hosting Services and Remote Repositories"): "L27",
+    ("LG", "Setting Up a Hosting Service Account"): "L27",
+    ("LG", "Setting Up Authentication Credentials"): "L27",
     # LG's branch-chapter orientation pages belong with branching (L11).
     ("LG", "State of the Local Repository"): "L11",
     # LG's staging walk-through is index material (L06), not interactive rebase (L18).
@@ -251,7 +257,7 @@ MOVES = {
 PINS = {
     # LG prints a second "Deleting Branches" inside the three-way merge chapter; it is remote
     # branch cleanup, which belongs with the syncing lesson.
-    ("LG", "Deleting Branches", 262): "L27",
+    ("LG", "Deleting Branches", 262): "L28",
 }
 
 # How each lesson combines the two books, and which book leads. Written per lesson because the
@@ -299,25 +305,34 @@ NOTES = {
            "scaffolding for what bisect is searching over.",
     "L24": "PG 5.1's three workflows are the only treatment. LG contributes the collaboration-branch picture "
            "(p242) and, through L25, the modern instance of the integration-manager model.",
-    "L25": "PG 5.2-5.3 and LG chapter 12 teach the same activity in two eras: patch-and-email versus pull "
-           "request. The lesson teaches both and states where they genuinely disagree.",
-    "L26": "PG chapter 6 is the deep GitHub chapter (accounts, forks, pull-request mechanics, organisations, "
+    "L25": "The contributor's half of the act: PG 5.2 walks three team shapes (private small team, private "
+           "managed team, forked public project) and the email-patch variant; LG chapter 12 walks the same "
+           "work as a pull request, from preparing the branch to review and approval. PG states the "
+           "mechanics of a patch series, LG states the social protocol of a PR; the lesson teaches both "
+           "and names where they genuinely disagree.",
+    "L26": "The maintainer's half: PG 5.3 (printed pp. 150-164) is the only treatment in either book of what "
+           "happens on the receiving side — topic branches, checking out a contributor's branch, deciding "
+           "what a contribution introduces, tagging and numbering releases, and reading a shortlog. LG "
+           "supplies the platform end of the same act: merging a PR, deleting the remote branch and the "
+           "clean-up pass. No overlap between the two halves, so nothing is duplicated or dropped by the "
+           "split.",
+    "L27": "PG chapter 6 is the deep GitHub chapter (accounts, forks, pull-request mechanics, organisations, "
            "API). LG chapters 6-7 contribute the account and credential setup that PG assumes.",
-    "L28": "PG 7.1 is the only source for the full revision language. LG uses short SHAs and branch names "
+    "L29": "PG 7.1 is the only source for the full revision language. LG uses short SHAs and branch names "
            "without ever naming the grammar.",
-    "L29": "PG 7.3 (stashing and cleaning) is the only source in either book.",
-    "L30": "PG 7.4 (signing work) is the only source in either book.",
-    "L31": "PG 7.11-7.13 (submodules, bundling, replace) is the only source in either book.",
-    "L32": "PG 8.1-8.2 (configuration, attributes) is the only source in either book.",
-    "L33": "PG 8.3-8.4 (hooks and an example enforced policy) is the only source in either book.",
-    "L34": "PG 7.14 and 4.5-4.9 (credential storage, GitWeb, GitLab, third-party hosts) present the server "
+    "L30": "PG 7.3 (stashing and cleaning) is the only source in either book.",
+    "L31": "PG 7.4 (signing work) is the only source in either book.",
+    "L32": "PG 7.11-7.13 (submodules, bundling, replace) is the only source in either book.",
+    "L33": "PG 8.1-8.2 (configuration, attributes) is the only source in either book.",
+    "L34": "PG 8.3-8.4 (hooks and an example enforced policy) is the only source in either book.",
+    "L35": "PG 7.14 and 4.5-4.9 (credential storage, GitWeb, GitLab, third-party hosts) present the server "
            "options as choices; LG's hosting-service survey (p171) is the user's-eye view of the same field.",
-    "L35": "PG chapter 10 (plumbing, objects, packfiles) is the only source. The lesson rebuilds a commit by "
+    "L36": "PG chapter 10 (plumbing, objects, packfiles) is the only source. The lesson rebuilds a commit by "
            "hand from the same commands PG demonstrates.",
-    "L36": "PG 10.3-10.6 (references, refspec, transfer protocols) is the only source; the refspec syntax "
+    "L37": "PG 10.3-10.6 (references, refspec, transfer protocols) is the only source; the refspec syntax "
            "reappears in L16's tracking-branch explanation.",
-    "L37": "PG 10.7-10.9 (maintenance, data recovery, environment variables) is the only source.",
-    "L38": "PG 9.x plus the appendix material: bridges to other systems, migration, GUIs. Included as optional "
+    "A1": "PG 10.7-10.9 (maintenance, data recovery, environment variables) is the only source.",
+    "A1": "PG 9.x plus the appendix material: bridges to other systems, migration, GUIs. Included as optional "
            "reading because the material is real but not needed by a Git user working inside Git.",
 }
 
@@ -507,13 +522,18 @@ def main() -> None:
                 counts[ch][r["lesson"]] = counts[ch].get(r["lesson"], 0) + 1
         majority = {ch: max(c, key=c.get) for ch, c in counts.items() if c}
 
+        first_seen: set[str] = set()
         for i, r in enumerate(book):
             pin = PINS.get((code, r["title"], r["pdf_from"]))
             if pin:
                 r["status"], r["lesson"] = "assigned", pin
+                first_seen.add(r["title"])
             elif (r["tier"] == "section" and r["status"] == "assigned"
-                  and seen[r["title"]] > 1 and where.get(i) in majority):
+                  and seen[r["title"]] > 1 and r["title"] in first_seen
+                  and where.get(i) in majority):
                 r["lesson"] = majority[where[i]]
+            elif r["tier"] == "section":
+                first_seen.add(r["title"])
 
     rank = {"chapter": 0, "section": 1, "subsection": 2}
     for _ in range(4):
