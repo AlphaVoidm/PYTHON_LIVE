@@ -1166,5 +1166,41 @@
       "tar's --null/-print0 handling of filenames containing newlines is described as a caveat but not demonstrated.",
       "HLW's older table-of-contents commentary about archives that lack a single top-level directory is summarised in the listing advice rather than shown as a separate mistake."
     ]
+  },
+  "L37": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 156-164: packaging systems, how a package system works (package files, repositories, dependencies), high- and low-level package tools, the common package management tasks with Tables 14-1 to 14-12, the chapter summary and the software installation myth sidebar",
+      "TLC printed pp. 310-319: compiling programs (why compile, what compiling is, linking and libraries, gcc availability, obtaining source, examining the source tree, headers and include directories, ./configure, make, Makefiles and targets, staying up to date, make install, summary)",
+      "HLW PDF pp. 398-422: development tools (the C compiler, multiple source files, header files and the C preprocessor, linking with libraries, shared libraries, ldd, how ld.so finds libraries, rpath, make and Makefiles with built-in rules, standard macros, conventional targets, organizing a Makefile, debuggers, Lex and Yacc, scripting languages, Java)",
+      "HLW PDF pp. 424-436: software build systems, unpacking C source packages, GNU Autoconf and the configure/make/make install sequence, pkg-config, installation practice, applying a patch, and troubleshooting compiles"
+    ],
+    "figures": [
+      "HLW PDF p. 411 carries Figure 15-1 (Makefile dependencies), which was rendered and looked at; its content is reproduced as the rule graph described in the text and the make transcripts."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 58,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The image is Debian, so only dpkg/apt could be exercised; rpm, yum and dnf are absent and the Red Hat column of the command table is quoted from the book.",
+      "There is no network access to Debian mirrors, so no package was actually installed or removed; apt-get -s install was used, and its 'Unable to locate package' result is reported honestly as an index/network limitation.",
+      "autoconf, automake and pkg-config are not installed, so TLC's ./configure workflow is explained from the book and cannot be run; the make transcripts use hand-written Makefiles instead, which is stated in the text.",
+      "TLC compiles the diction package from an ftp.gnu.org tarball; that download is impossible here, so the compiling half of the lesson is demonstrated with small local C programs, and the diction walkthrough is described rather than reproduced.",
+      "No system-wide install was performed: make install used an overridden PREFIX under /tmp, and the book's privileged 'sudo make install' into /usr/local/bin is quoted and labelled rather than executed.",
+      "gdb (and the debugger discussion) is named only; no program was debugged, since HLW gives debuggers one page and gdb is not installed.",
+      "java and javac are absent, so the Java bytecode section is a summary of HLW's page rather than a demonstration.",
+      "The shared-library section demonstrates rpath's sibling LD_LIBRARY_PATH but does not install into /etc/ld.so.conf or run ldconfig, which needs root and would alter the image."
+    ]
   }
 }

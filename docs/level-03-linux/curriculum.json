@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 36,
+  "written": 37,
   "units": 6
  },
  "units": [
@@ -2494,7 +2494,7 @@
   {
    "id": "L37",
    "slug": "packages-and-building-from-source",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L37-packages-and-building-from-source.md",
    "title": "Packages and building from source",
    "unit": "6 · Network and operations",
    "optional": false,
@@ -2618,7 +2618,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L38",

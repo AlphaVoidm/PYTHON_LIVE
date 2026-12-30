@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 36
-- Citations verified across written lessons: 1506
+- Lessons written: 37
+- Citations verified across written lessons: 1564
 
 ## Coverage by lesson
 
@@ -66,7 +66,7 @@ its PDF page is the citation.
 | L34 | SSH: keys, agents, tunnels and remote commands | yes | References verified | 28 | 12 | 22 |
 | L35 | Moving files: scp, rsync, NFS and Samba | yes | References verified | 45 | 6 | 43 |
 | L36 | Archiving and compression: tar, gzip, xz, zip | yes | References verified | 39 | 25 | 11 |
-| L37 | Packages and building from source | no | planned | 0 | 43 | 79 |
+| L37 | Packages and building from source | yes | References verified | 58 | 43 | 79 |
 | L38 | The deploy script: provision, run, roll back | no | planned | 0 | 1 | 8 |
 | A1 | vi, the prompt, and the interactive shell, in depth | no | planned | 0 | 43 | 1 |
 

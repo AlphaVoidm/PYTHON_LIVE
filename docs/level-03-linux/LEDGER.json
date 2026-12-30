@@ -7247,10 +7247,10 @@
   "L37": {
    "title": "Packages and building from source",
    "unit": "6 · Network and operations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L37-packages-and-building-from-source.md",
+   "status": "References verified",
+   "citations_verified": 58,
    "sections": [
     {
      "book": "HLW",
