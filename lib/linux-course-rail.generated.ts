@@ -85,7 +85,7 @@ export const LINUX_RAIL: RailUnit[] = [
     title: "6 · Network and operations",
     short: "Network and operations",
     lessons: [
-      { id: "L33", title: "Networking: addresses, routes, DNS and diagnostics", written: false, optional: false },
+      { id: "L33", title: "Networking: addresses, routes, DNS and diagnostics", written: true, optional: false },
       { id: "L34", title: "SSH: keys, agents, tunnels and remote commands", written: false, optional: false },
       { id: "L35", title: "Moving files: scp, rsync, NFS and Samba", written: false, optional: false },
       { id: "L36", title: "Archiving and compression: tar, gzip, xz, zip", written: false, optional: false },

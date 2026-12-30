@@ -6775,10 +6775,10 @@
   "L33": {
    "title": "Networking: addresses, routes, DNS and diagnostics",
    "unit": "6 · Network and operations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L33-examining-and-monitoring-a-network.md",
+   "status": "References verified",
+   "citations_verified": 60,
    "sections": [
     {
      "book": "HLW",

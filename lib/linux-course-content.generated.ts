@@ -43,4 +43,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L30: () => import("@/docs/level-03-linux/lessons/L30-positional-parameters-and-script-utilities.md"),
   L31: () => import("@/docs/level-03-linux/lessons/L31-string-arithmetic-and-array-expansion.md"),
   L32: () => import("@/docs/level-03-linux/lessons/L32-debugging-groups-traps-and-pipes.md"),
+  L33: () => import("@/docs/level-03-linux/lessons/L33-examining-and-monitoring-a-network.md"),
 };

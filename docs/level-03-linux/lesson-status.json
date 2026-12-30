@@ -1027,5 +1027,40 @@
       "TLC's full dir-delete script and its commented-out test scaffolding are reproduced in the improved form only; the intermediate test version is described, not shown in full.",
       "No editor is available here, so the syntax-highlighting advice is quoted rather than exercised."
     ]
+  },
+  "L33": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 182-184: examining and monitoring a network (networking overview, ping, traceroute, ip, netstat)",
+      "HLW PDF pp. 247-297: network basics, packets, the network stack, the Internet layer, IP addresses and subnets, CIDR, the routing table and default gateway, ping, traceroute, host and DNS, Ethernet, kernel network interfaces, interface configuration, boot-activated configuration, NetworkManager, /etc/hosts and resolv.conf, nsswitch, localhost, TCP/UDP and ports, /etc/services, routing a router, private networks, NAT, firewalls, wireless",
+      "HLW PDF pp. 309-314: diagnostic tools (lsof, tcpdump and its primitives, netcat, port scanning)",
+      "HLW PDF pp. 319-323: sockets, the listening/accept/fork server model, Unix domain sockets and listing them"
+    ],
+    "figures": [
+      "HLW PDF pp. 247, 251, 279, 281 and 321 carry the chapter's figures (a typical LAN, a network with IP addresses, the TCP send path, two subnets joined by a router, and the accept loop). They were rendered and looked at; this lesson reproduces their content as prose and tables rather than as images."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 60,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "netstat, ifconfig, route, lsof, tcpdump, traceroute, tracepath, host, dig, nslookup, nmap, sysctl and dhclient are all absent from this image, so those sections use the book's transcripts and are demonstrated with the modern equivalents that are present (ip, ss, nc, getent, curl). Every substitution is stated in the text.",
+      "Promiscuous-mode capture needs root and tcpdump is not installed, so no packet capture was performed; the tcpdump section explains primitives and ethics rather than showing our own capture.",
+      "The sandbox's default gateway does not answer ICMP, so the ping transcript honestly shows 100% loss to the gateway against 0% to loopback; this is presented as the book's blocked-ICMP case rather than smoothed over.",
+      "The gateway, DHCP, router/IP-forwarding, firewall, NAT, port-forwarding and wireless sections of HLW 9.15-9.23 are summarised rather than exercised, because the sandbox has no control over its network (no root, no sysctl, no NetworkManager, no wireless interface).",
+      "HLW's NetworkManager material (9.11) is compressed to one paragraph: there is no NetworkManager in this image and no D-Bus access, so its operation is described from the book only.",
+      "Port scanning was demonstrated only against 127.0.0.1; the book's Nmap examples against networks were not run, as scanning hosts one does not own is out of scope for a lesson environment.",
+      "The socket accept()/fork() flowchart is described in prose; it is a C-level interface and no socket program is compiled or run here."
+    ]
   }
 }

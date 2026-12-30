@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 32,
+  "written": 33,
   "units": 6
  },
  "units": [
@@ -2158,7 +2158,7 @@
   {
    "id": "L33",
    "slug": "networking-addresses-routes-dns-and-diagnostics",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L33-examining-and-monitoring-a-network.md",
    "title": "Networking: addresses, routes, DNS and diagnostics",
    "unit": "6 · Network and operations",
    "optional": false,
@@ -2317,7 +2317,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L34",
