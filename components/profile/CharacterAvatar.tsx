@@ -23,13 +23,13 @@ export default function CharacterAvatar({
   return (
     <span className={`relative inline-block shrink-0 ${className}`} aria-hidden="true">
       <img
-        src={`/assets/creator/base-${s}.png`}
+        src={`/assets/creator/base-${s}.webp`}
         alt=""
         className="absolute inset-0 h-full w-full object-contain"
         style={{ imageRendering: "pixelated" }}
       />
       <img
-        src={`/assets/creator/hair-${h}.png`}
+        src={`/assets/creator/hair-${h}.webp`}
         alt=""
         className="absolute inset-0 h-full w-full object-contain"
         style={{ imageRendering: "pixelated" }}

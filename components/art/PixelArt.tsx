@@ -20,13 +20,13 @@ export function PixelLandscape({ className }: { className?: string }) {
       preserveAspectRatio="xMidYMid slice"
     >
       {/* painted plate: sky, castle, path, moon, hills, grass — smooth scaling, no pixelation */}
-      <image href="/assets/bundle/landscape-plate.png" x={0} y={0} width={960} height={240} preserveAspectRatio="xMidYMid slice" />
+      <image href="/assets/bundle/landscape-plate.webp" x={0} y={0} width={960} height={240} preserveAspectRatio="xMidYMid slice" />
       {/* explorer: generated pixel sprite (agent-sprite-forge pilot), standing on the painted path */}
-      <image href="/sprites/explorer.png" x={185} y={160} width={46} height={72} style={{ imageRendering: "pixelated" }} />
+      <image href="/sprites/explorer.webp" x={185} y={160} width={46} height={72} style={{ imageRendering: "pixelated" }} />
       {/* bundle pine tree sprite (left foreground, inset from edge) */}
-      <image href="/assets/bundle/pine-tree.png" x={104} y={150} width={44} height={62} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/pine-tree.webp" x={104} y={150} width={44} height={62} style={{ imageRendering: "pixelated" }} />
       {/* bundle lit torch sprite (right foreground, inset from edge) */}
-      <image href="/assets/bundle/lit-torch.png" x={803} y={166} width={26} height={48} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/lit-torch.webp" x={803} y={166} width={26} height={48} style={{ imageRendering: "pixelated" }} />
     </svg>
   );
 }
@@ -42,30 +42,30 @@ export function PixelSidebarScene({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <img
-        src="/assets/bundle/sidebar-plate.png"
+        src="/assets/bundle/sidebar-plate.webp"
         alt=""
         className="absolute inset-0 block h-full w-full"
       />
       <img
-        src="/sprites/explorer.png"
+        src="/sprites/explorer.webp"
         alt=""
         className="absolute h-auto"
         style={{ ...px, left: "33.3%", top: "55%", width: "16%" }}
       />
       <img
-        src="/assets/bundle/purple-portal.png"
+        src="/assets/bundle/purple-portal.webp"
         alt=""
         className="absolute h-auto"
         style={{ ...px, left: "68.7%", top: "40%", width: "24.7%" }}
       />
       <img
-        src="/assets/bundle/treasure-chest.png"
+        src="/assets/bundle/treasure-chest.webp"
         alt=""
         className="absolute h-auto"
         style={{ ...px, left: "82.7%", top: "75%", width: "13.3%" }}
       />
       <img
-        src="/assets/concept/lantern.png"
+        src="/assets/concept/lantern.webp"
         alt=""
         className="absolute h-auto"
         style={{ ...px, left: "53.3%", top: "69%", width: "6.7%" }}

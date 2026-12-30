@@ -14,9 +14,9 @@ export default function PixelWorkshop({ className }: { className?: string }) {
       preserveAspectRatio="xMidYMid slice"
     >
       {/* painted workshop plate: room, desk, monitor, bookshelf, window — smooth scaling */}
-      <image href="/assets/bundle/workshop-plate.png" x={0} y={0} width={640} height={360} preserveAspectRatio="xMidYMid slice" />
+      <image href="/assets/bundle/workshop-plate.webp" x={0} y={0} width={640} height={360} preserveAspectRatio="xMidYMid slice" />
       {/* snake mascot: generated pixel sprite on the bare desktop */}
-      <image href="/assets/bundle/snake.png" x={150} y={162} width={84} height={60} style={{ imageRendering: "pixelated" }} />
+      <image href="/assets/bundle/snake.webp" x={150} y={162} width={84} height={60} style={{ imageRendering: "pixelated" }} />
     </svg>
   );
 }

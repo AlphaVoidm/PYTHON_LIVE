@@ -227,3 +227,23 @@ body {
   50% { transform: translateY(-2px); }
 }
 .animate-flame { animation: flame-flicker 0.9s steps(2, end) infinite; }
+
+/* Map walker: a two-frame pixel step, plus the reverse walk when scrolling up. */
+@keyframes trail-step {
+  0%   { transform: translateY(-50%) rotate(-2deg); }
+  50%  { transform: translateY(calc(-50% - 4px)) rotate(0deg); }
+  100% { transform: translateY(-50%) rotate(2deg); }
+}
+.animate-trail-step { animation: trail-step 0.55s steps(2, end) infinite; }
+
+@keyframes trail-step-up {
+  0%   { transform: translateY(-50%) rotate(2deg); }
+  50%  { transform: translateY(calc(-50% - 4px)) rotate(0deg); }
+  100% { transform: translateY(-50%) rotate(-2deg); }
+}
+.animate-trail-step-up { animation: trail-step-up 0.55s steps(2, end) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-trail-step,
+  .animate-trail-step-up { animation: none; }
+}

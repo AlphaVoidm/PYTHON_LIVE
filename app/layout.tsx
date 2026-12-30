@@ -14,9 +14,9 @@ import Providers from "./providers";
 import { BottomTabs, RailNav, TopBar } from "@/components/shell/AppShell";
 
 export const metadata: Metadata = {
-  title: "Python Live — a pixel workshop for Python",
+  title: "Python Live — the full-stack AI engineer trail",
   description:
-    "Learn Python deeply: real code execution in your browser, visualisations of how Python actually works, and lessons built to teach — not just tell.",
+    "A 44-level trail from Python to production AI: a pixel map, an in-browser code workshop, and lessons built from whole books — 48 Python lessons live now.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -277,7 +277,7 @@ export default function LessonShell({
 
           <section aria-label="Key takeaways" className="pixel-panel overflow-hidden">
             <header className="px-4 py-2.5 border-b-2 border-line bg-surface2 font-pixel text-[11px] tracking-wider text-accent flex items-center gap-2">
-              <img src="/assets/bundle/gold-star.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
+              <img src="/assets/bundle/gold-star.webp" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
               KEY TAKEAWAYS
             </header>
             <div className="p-4">
@@ -319,7 +319,7 @@ export default function LessonShell({
             {done ? (
               <p className="inline-flex items-center gap-2 font-display font-bold text-good" role="status">
                 <img
-                  src="/assets/concept/sparkle.png"
+                  src="/assets/concept/sparkle.webp"
                   alt=""
                   className="h-5 w-auto"
                   style={{ imageRendering: "pixelated" }}
@@ -338,7 +338,7 @@ export default function LessonShell({
           </div>
           <div className="hidden sm:flex items-center gap-2.5">
             <img
-              src="/assets/bundle/brown-spellbook.png"
+              src="/assets/bundle/brown-spellbook.webp"
               alt=""
               className="h-9 w-auto"
               style={{ imageRendering: "pixelated" }}
@@ -392,7 +392,7 @@ export default function LessonShell({
               className="pixel-press inline-flex items-center gap-2.5 min-h-11 px-4 border-2 border-line bg-accent-deep text-white font-display font-bold"
             >
               <img
-                src="/assets/bundle/open-tome.png"
+                src="/assets/bundle/open-tome.webp"
                 alt=""
                 className="h-7 w-auto"
                 style={{ imageRendering: "pixelated" }}
@@ -409,7 +409,7 @@ export default function LessonShell({
               className="pixel-press inline-flex items-center gap-2.5 min-h-11 px-4 border-2 border-line bg-accent-deep text-white font-display font-bold"
             >
               <img
-                src="/assets/bundle/brown-spellbook.png"
+                src="/assets/bundle/brown-spellbook.webp"
                 alt=""
                 className="h-7 w-auto"
                 style={{ imageRendering: "pixelated" }}

@@ -1,12 +1,41 @@
-# PYTHON_LIVE — Interactive Python Learning Codex
+# PYTHON_LIVE — the full-stack AI engineer trail
 
-A personal, interactive platform for learning Python deeply: how it works,
-why it behaves the way it does, and how to apply that knowledge in real
-programs — taught to textbook depth, verified against official references,
-and experienced through a hands-on code laboratory with a distinctive
-pixel-art identity.
+A personal, interactive platform for becoming an engineer who can build an AI
+product end to end — idea, model, data, service, deployment, business. It is a
+pixel-art **trail of 44 levels**; each level is one skill, and each level is
+taught to textbook depth (not a summary), verified against the books it is built
+from, and experienced through a hands-on code laboratory.
+
+**Level 01 — Python — is finished and live.** The other 43 levels are planned on
+the map and get built one at a time, when their books arrive.
+
+## The trail
+
+| Route | What it is |
+| --- | --- |
+| `/` | The trail map: 5 regions, 44 levels, a character that walks the path, live progress on level 01 |
+| `/levels` | The same 44 levels as a plain list, grouped by region |
+| `/levels/[num]` | One page per level: why it exists, its topic checklist, the book that teaches it, the artefact that proves it is finished, and what still has to happen before it opens |
+| `/python` | Level 01 itself — the 48-lesson Python course described below |
+
+The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 5
+`PHASES` and 44 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
+`project`, `book`, `status`, optional `href`/`lessons`). Regions and order come
+from the user's 44-skill roadmap; the "What you learn" paragraph is carried over
+verbatim so it doubles as a per-level checklist; `why` and `project` are written
+per level here, because a level is only "done" when you can build its artefact.
+
+**How a level gets built** (and why most are still locked): a level needs its
+book(s) first. Every page is read start to finish, the corpus is indexed, the
+usual way the topic is taught is researched, chapters are designed to cover
+everything beginner→advanced, and every claim stays traceable to the uploaded
+books. One book is rarely enough for a level this size, so several are combined.
+Video and course resources are deliberately excluded from this site — the
+curriculum is books-only — and there are no study-time estimates anywhere.
 
 ## Status
+
+### Level 01 — Python
 
 ✅ **16 modules, 48 lessons, every roadmap node taught.** The curriculum covers the language
 (Modules 01–12), then the algorithm/tooling/web/ecosystem layers (13–16). Reach is reported
@@ -16,7 +45,7 @@ lesson that teaches it.
 Verification for every lesson: `npm run verify:lessons` executes every `python` block
 (**541 blocks**, CPython 3.11.2, one pandas block skipped by design), `scripts/audit-citations.py`
 re-checks every book citation against the scanned book structure (0 findings), `npm test` runs the
-viz/curriculum suite, and `npm run typecheck` is clean. All 52 routes are prerendered (`● SSG`).
+viz/curriculum suite, and `npm run typecheck` is clean. All 100 routes are prerendered (`● SSG`).
 
 ## Run locally
 
@@ -47,9 +76,9 @@ a lesson is served in **10–20 ms** at **~30 KB gzipped** instead of 1–2.5 s 
 ~200 KB unzipped. Measured here:
 
 ```text
-production  npm start            lesson TTFB 10-19 ms · 52 routes in 0.7 s · gzip on · ETag set
+production  npm start            lesson TTFB 10-19 ms · 100 routes prerendered · gzip on · ETag set
 dev         npm run dev          lesson TTFB 1.2-2.5 s first hit (compile), ~0.2-0.4 s warm
-dev + warm  npm run warm         precompiles all 52 routes once, so first visits are warm hits
+dev + warm  npm run warm         precompiles every route once, so first visits are warm hits
 ```
 
 If lessons feel slow, you are almost certainly on the dev server, or on a dev server that has just
@@ -61,9 +90,24 @@ restarted. Three habits keep it fast:
 * Keep the number of Node processes to one. This sandbox has ~4 GB of RAM; a dev server and a
   production server competing for it is what triggers the restart (and the recompile).
 
-Two deliberate choices behind the numbers: `@monaco-editor/react` and Pyodide live in a lazy chunk
-loaded only when a CodeLab approaches the viewport (`components/lab/CodeLabLazy.tsx`), and
-`browserslist` targets evergreen browsers so first-load JS stays ~720 KB raw / ~200 KB gzipped. The
+Payload after the round-53 pass (measured with `curl` against `npm start`, modern browser, i.e.
+the `noModule` polyfill chunk excluded):
+
+```text
+route              HTML (gzip)   JS raw     JS gzip    CSS (gzip)
+/                   16.8 KB      544 KB     164 KB     11.8 KB
+/python                            536 KB     161 KB     11.8 KB
+/levels/2           7.7 KB        536 KB     161 KB     11.8 KB
+lesson page         30.0 KB       852 KB     266 KB     11.8 KB
+images              all 37 sprites/plates 1.26 MB -> 0.40 MB (-68%), served as WebP
+```
+
+Three deliberate choices behind the numbers: `@monaco-editor/react` and Pyodide live in a lazy chunk
+loaded only when a CodeLab approaches the viewport (`components/lab/CodeLabLazy.tsx`), GSAP +
+ScrollTrigger are `import()`ed inside the effect that uses them (`components/home/HomeReveal.tsx`)
+so the reveal animation never blocks first paint, and `browserslist` targets evergreen browsers.
+Roughly 132 KB gzipped of the remaining JS is the Next 16 router + React DOM, which the app does not
+control. The
 lab's first Python run still downloads the ~11 MB Pyodide engine once per session; after that runs
 are warm. Dev mode stays on webpack because Turbopack in Next 16.5 rejects `@next/mdx`'s loader
 options (function-valued `remarkPlugins`) as non-serializable — verified twice; enabling Turbopack

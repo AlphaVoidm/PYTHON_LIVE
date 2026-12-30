@@ -8,9 +8,9 @@ const EVENT = "python-live-profile-changed";
 export interface ProfileState {
   /** Display name ("" = unset, UI shows "Traveler"). */
   name: string;
-  /** Skin tone index 0..3 (public/assets/creator/base-{n}.png). */
+  /** Skin tone index 0..3 (public/assets/creator/base-{n}.webp). */
   skin: number;
-  /** Hair style index 0..5 (public/assets/creator/hair-{n}.png). */
+  /** Hair style index 0..5 (public/assets/creator/hair-{n}.webp). */
   hair: number;
 }
 

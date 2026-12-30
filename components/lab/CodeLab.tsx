@@ -168,7 +168,7 @@ export default function CodeLab({
       className="pixel-panel my-6 overflow-hidden"
     >
       <header className="flex flex-wrap items-center gap-3 px-4 py-3 border-b-2 border-line bg-surface2">
-        <img src="/assets/bundle/terminal-prompt.png" alt="" aria-hidden className="h-6 w-auto" style={{ imageRendering: "pixelated" }} />
+        <img src="/assets/bundle/terminal-prompt.webp" alt="" aria-hidden className="h-6 w-auto" style={{ imageRendering: "pixelated" }} />
         <h3 className="font-pixel text-[12px] sm:text-[13px] tracking-wide">{title}</h3>
         <span aria-hidden className="ml-1 hidden sm:flex gap-1">
           <span className="w-2.5 h-2.5 bg-surface3 border border-line" />

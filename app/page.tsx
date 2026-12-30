@@ -1,136 +1,134 @@
 import Link from "next/link";
-import { ArrowRight, FlaskConical, GitBranch, Eye } from "lucide-react";
-import PixelWorkshop from "@/components/home/PixelWorkshop";
-import { PixelLandscape } from "@/components/art/PixelArt";
-import { ContinueCard, TerminalMotif } from "@/components/home/HomeWidgets";
-import { MODULES } from "@/lib/curriculum";
-import HomeReveal from "@/components/home/HomeReveal";
+import { ArrowRight, BookMarked, Flag, Layers, Sparkles } from "lucide-react";
+import TrailMap, { type TrailRegion } from "@/components/world/TrailMap";
+import { LEVELS, LIVE_LEVEL, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
+import { ALL_LESSONS } from "@/lib/curriculum";
 
-export default function HomePage() {
-  const mod = MODULES[0];
+export const metadata = {
+  title: "The Trail — full-stack AI engineer",
+  description:
+    "One journey, 44 levels, from Python to a deployed AI product. Every level is a region of the map; the first one is live.",
+};
+
+function regions(): TrailRegion[] {
+  return PHASES.map((phase) => ({
+    id: phase.id,
+    title: phase.title,
+    tagline: phase.tagline,
+    accent: phase.accent,
+    nodes: LEVELS.filter((l) => l.phase === phase.id).map((l) => ({
+      num: l.num,
+      slug: l.slug,
+      title: l.title,
+      phase: l.phase,
+      status: l.status,
+      href: levelHref(l),
+      book: l.book.title,
+      why: l.why,
+      lessons: l.lessons,
+    })),
+  }));
+}
+
+export default function TrailPage() {
+  const liveCount = LEVELS.filter((l) => l.status === "live").length;
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
-      <section
-        data-reveal
-        aria-label="Python Live in a pixel night landscape"
-        className="pixel-panel relative overflow-hidden mb-6 h-60 sm:h-[288px]"
-      >
-        <PixelLandscape className="absolute inset-0 h-full w-full" />
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 border-2 border-line bg-surface/90 px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] tracking-wider text-accent">
-          <span aria-hidden className="inline-block w-2 h-3.5 bg-pyyellow animate-caret" />
-          PYTHON LIVE · MODULE 01 OPEN
-        </span>
-      </section>
-      <div data-reveal className="grid lg:grid-cols-5 gap-6 items-stretch">
-        <section className="lg:col-span-3 pixel-panel p-5 sm:p-7 relative overflow-hidden min-w-0">
-          <p className="font-pixel text-pyblue text-xs tracking-wider mb-3">
-            MODULE 01 · OPEN NOW
-          </p>
-          <h1 className="font-display font-bold text-3xl sm:text-5xl leading-[1.08]">
-            Learn Python like it&apos;s a place you can walk around in.
-          </h1>
-          <p className="text-muted text-lg mt-4 max-w-xl">
-            Not syntax flashcards — a workshop bench where you run real
-            Python, watch names point at objects, and see exactly why
-            programs behave the way they do.
-          </p>
-          <div className="mt-6">
-            <ContinueCard />
-          </div>
-        </section>
+    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-8 sm:py-10">
+      <header className="relative overflow-hidden border-2 border-line bg-surface p-5 sm:p-8">
         <div
-          data-reveal
-          className="lg:col-span-2 pixel-panel overflow-hidden min-w-0 self-start"
-        >
-          <PixelWorkshop className="block w-full h-auto aspect-[16/9]" />
-          <p className="px-4 py-2.5 text-xs text-muted border-t-2 border-line bg-surface flex items-center gap-2">
-            <span
-              aria-hidden
-              className="inline-block w-2.5 h-3.5 bg-pyyellow animate-caret"
-            />
-            The Night Lab bench — lesson 1.2 starts right here.
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px 24px), repeating-linear-gradient(to bottom, var(--color-line) 0 1px, transparent 1px 24px)",
+          }}
+        />
+        <div className="relative">
+          <p className="font-pixel text-[11px] tracking-[0.25em] text-accent">THE FULL-STACK AI ENGINEER TRAIL</p>
+          <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.08] sm:text-5xl">
+            Forty-four levels. One journey.{" "}
+            <span className="text-good">Level 01 — Python — is already open.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
+            Every level is a skill you will need to ship an AI product end to end: from syntax and SQL to
+            Spark, PyTorch, retrieval, evaluation and production. Each one is taught from whole books, read
+            page by page, with runnable code — the way level 01 already works.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <Link
+              href={levelHref(LIVE_LEVEL)}
+              prefetch
+              className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
+            >
+              <Sparkles size={15} aria-hidden /> Enter Python Live · {ALL_LESSONS.length} lessons
+            </Link>
+            {NEXT_LEVEL ? (
+              <Link
+                href={`/levels/${NEXT_LEVEL.num}`}
+                className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
+              >
+                <Flag size={15} aria-hidden /> Next level: {NEXT_LEVEL.title}
+              </Link>
+            ) : null}
+            <Link
+              href="/levels"
+              className="inline-flex items-center gap-2 border-2 border-line px-4 py-2 font-display text-sm font-bold hover:border-accent"
+            >
+              <Layers size={15} aria-hidden /> All 44 levels
+            </Link>
+          </div>
+          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              ["44", "levels"],
+              ["5", "regions"],
+              [`${liveCount}`, "live now"],
+              ["10", "books read"],
+            ].map(([value, label]) => (
+              <div key={label} className="border-2 border-line bg-surface2 px-3 py-2">
+                <dt className="font-display text-xl font-black">{value}</dt>
+                <dd className="text-[11px] uppercase tracking-wider text-muted">{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+      </header>
+
+      <div className="mt-8">
+        <TrailMap regions={regions()} />
       </div>
 
-      <section data-reveal className="mt-10" aria-labelledby="how-heading">
-        <h2 id="how-heading" className="font-display font-bold text-2xl mb-4">
-          How this workshop works
+      <section className="mt-12 border-2 border-line bg-surface p-5 sm:p-7" aria-labelledby="how">
+        <h2 id="how" className="font-display text-2xl font-black">
+          How a level gets built
         </h2>
-        <div className="grid sm:grid-cols-3 gap-4">
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            {
-              icon: FlaskConical,
-              title: "Run real Python",
-              body: "Every lesson has a working lab: genuine CPython 3.13 running in your browser. No simulator, no fake output — predictions meet reality.",
-            },
-            {
-              icon: Eye,
-              title: "See the machine",
-              body: "Names, objects, mutation — visualised step by step from the same state model that drives the explanation. If the diagram and the code ever disagreed, the lesson would fail review.",
-            },
-            {
-              icon: GitBranch,
-              title: "Predict first",
-              body: "Most exercises ask what you think happens before showing the result. Being wrong in private is how the mental model gets fixed for good.",
-            },
-          ].map(({ icon: Icon, title, body }) => (
-            <article key={title} className="pixel-panel p-5">
-              <Icon size={22} className="text-pyblue mb-3" aria-hidden />
-              <h3 className="font-display font-bold text-lg">{title}</h3>
-              <p className="text-muted mt-2 leading-relaxed">{body}</p>
-            </article>
+            ["You send the books", "One canonical book per skill from the roadmap (more where one is not enough)."],
+            ["I read them whole", "Every page, start to finish, with the corpus scanned into a page index."],
+            ["I build the curriculum", "Chapters → lessons, each with page-cited insights and runnable code."],
+            ["Level goes live", "The node turns green on this map and its lessons open, exactly like Python's."],
+          ].map(([title, body], i) => (
+            <li key={title} className="border-2 border-line bg-surface2 p-3.5">
+              <span className="font-pixel text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <p className="mt-1 font-display font-bold">{title}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted">{body}</p>
+            </li>
           ))}
-        </div>
-      </section>
-
-      <section data-reveal className="mt-10 grid lg:grid-cols-5 gap-6 items-stretch">
-        <div className="lg:col-span-3 pixel-panel p-5 sm:p-6 min-w-0">
-          <p className="font-pixel text-[11px] text-pyblue tracking-wider">
-            DISTRICT 01
-          </p>
-          <h2 className="font-display font-bold text-2xl mt-2">{mod.title}</h2>
-          <p className="text-muted mt-2">{mod.description}</p>
-          <ol className="mt-4 space-y-2">
-            {mod.lessons.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="flex items-center justify-between gap-3 border-2 border-line bg-surface2 px-4 py-3 hover:border-pyyellow"
-                >
-                  <span>
-                    <span className="font-pixel text-[10px] text-muted block">
-                      {mod.order}.{l.order}
-                    </span>
-                    <span className="font-display font-semibold">{l.shortTitle}</span>
-                  </span>
-                  <ArrowRight size={18} className="text-muted shrink-0" />
-                </Link>
-              </li>
-            ))}
-          </ol>
+        </ol>
+        <p className="mt-4 flex items-start gap-2 text-[13px] text-muted">
+          <BookMarked size={15} aria-hidden className="mt-0.5 shrink-0" />
+          No videos and no time estimates: the roadmap&apos;s day counts are generated guesses, and each level
+          here is measured by what you can build, not by how long it took.
+        </p>
+        <div className="mt-4">
           <Link
-            href="/curriculum"
-            className="inline-flex items-center gap-2 mt-4 font-display font-bold text-pyblue hover:underline"
+            href="/levels/2"
+            className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent hover:text-pyyellow"
           >
-            See the whole path <ArrowRight size={17} />
+            See what level 02 needs <ArrowRight size={14} aria-hidden />
           </Link>
         </div>
-        <div className="lg:col-span-2 pixel-panel p-4 flex flex-col min-w-0">
-          <p className="font-pixel text-[11px] text-muted tracking-wider px-1">
-            MEANWHILE, IN THE TERMINAL…
-          </p>
-          <div className="flex-1 min-w-0 grid place-items-center py-2 overflow-hidden">
-            <TerminalMotif />
-          </div>
-          <p className="text-xs text-muted px-1">
-            The little snake is <code className="font-mono">ascii.rest</code> —
-            it only plays while on screen, and holds still if you prefer
-            reduced motion.
-          </p>
-        </div>
       </section>
-      <HomeReveal />
     </div>
   );
 }

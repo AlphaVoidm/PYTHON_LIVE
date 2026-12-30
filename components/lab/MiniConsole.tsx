@@ -128,7 +128,7 @@ export default function MiniConsole() {
           </p>
         </div>
         <img
-          src="/assets/bundle/crt-console.png"
+          src="/assets/bundle/crt-console.webp"
           alt=""
           className="hidden sm:block w-36 h-auto shrink-0 self-center"
           style={{ imageRendering: "pixelated" }}

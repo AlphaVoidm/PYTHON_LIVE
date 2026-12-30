@@ -109,7 +109,7 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
         <div className="mt-4">
           <p className="flex items-center gap-1.5 font-pixel text-[10px] tracking-wider text-muted">
             <img
-              src="/assets/concept/hairbrush.png"
+              src="/assets/concept/hairbrush.webp"
               alt=""
               className="h-4 w-auto"
               style={{ imageRendering: "pixelated" }}
@@ -131,7 +131,7 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
                 )}
               >
                 <img
-                  src={`/assets/creator/hair-${i}.png`}
+                  src={`/assets/creator/hair-${i}.webp`}
                   alt=""
                   className="absolute left-1/2 top-[3px] h-[76px] w-auto -translate-x-1/2"
                   style={{ imageRendering: "pixelated" }}
@@ -153,7 +153,7 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
           <div className="pixel-inset bg-surface2 px-2 py-2 text-center">
             <p className="flex items-center justify-center gap-1 font-display text-[15px] font-bold leading-none">
               <img
-                src="/assets/concept/gem.png"
+                src="/assets/concept/gem.webp"
                 alt=""
                 className="h-4 w-auto"
                 style={{ imageRendering: "pixelated" }}
@@ -167,7 +167,7 @@ export default function ProfileModal({ onClose }: { onClose: () => void }) {
           <div className="pixel-inset bg-surface2 px-2 py-2 text-center">
             <p className="flex items-center justify-center gap-1 font-display text-[15px] font-bold leading-none">
               <img
-                src="/assets/bundle/flame-streak.png"
+                src="/assets/bundle/flame-streak.webp"
                 alt=""
                 className="h-4 w-auto"
                 style={{ imageRendering: "pixelated" }}

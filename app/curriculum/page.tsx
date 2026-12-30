@@ -15,7 +15,7 @@ export default function CurriculumPage() {
         className="pixel-panel relative overflow-hidden h-36 sm:h-44 mb-6"
       >
         <img
-          src="/assets/bundle/library-grove.png"
+          src="/assets/bundle/library-grove.webp"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           style={{ imageRendering: "pixelated" }}

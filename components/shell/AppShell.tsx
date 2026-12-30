@@ -26,14 +26,14 @@ import { cn } from "@/lib/utils";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Python Live home">
-      <img src="/assets/bundle/green-dino.png" alt="" className="h-11 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
+    <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="The trail — home">
+      <img src="/assets/bundle/green-dino.webp" alt="" className="h-11 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
       <span className="leading-none">
         <span className="block font-pixel text-[15px] tracking-wide whitespace-nowrap">
           PYTHON<span className="text-[#4ade80]">LIVE</span>
         </span>
         <span className="hidden sm:block text-[11px] text-muted mt-1 font-display whitespace-nowrap">
-          a pixel workshop for Python
+          the full-stack AI trail · level 01
         </span>
       </span>
     </Link>
@@ -61,7 +61,13 @@ export function TopBar() {
             href="/"
             className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
           >
-            Workshop
+            Trail
+          </Link>
+          <Link
+            href="/python"
+            className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
+          >
+            Python Live
           </Link>
           <Link
             href="/curriculum"
@@ -107,7 +113,7 @@ export function TopBar() {
             className="hidden xl:inline-flex items-center gap-1.5 border-2 border-line bg-surface2 px-2.5 min-h-10 font-display text-xs font-bold whitespace-nowrap"
             title="Experience points: 100 per completed lesson"
           >
-            <img src="/assets/bundle/xp-diamond.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
+            <img src="/assets/bundle/xp-diamond.webp" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
             {completed.length * 100} XP
           </span>
           <button
@@ -176,7 +182,7 @@ export function TopBar() {
               title="Settings"
               className="pixel-press inline-flex items-center justify-center min-w-10 min-h-10 border-2 border-line bg-surface2 cursor-pointer"
             >
-              <img src="/assets/bundle/gear-settings.png" alt="" className="h-5 w-5" style={{ imageRendering: "pixelated" }} />
+              <img src="/assets/bundle/gear-settings.webp" alt="" className="h-5 w-5" style={{ imageRendering: "pixelated" }} />
             </button>
             {settingsOpen ? (
               <>
@@ -265,12 +271,19 @@ const LESSON_ICONS: Record<string, typeof Terminal> = {
 export function RailNav() {
   const pathname = usePathname();
   const { completed, isComplete, streak } = useProgress();
+  // The trail map and its level pages own the full width; the Python rail only
+  // belongs on the Python course routes.
+  const onTrailRoute =
+    pathname === "/" || pathname.startsWith("/levels");
+  const hideRail = onTrailRoute;
   const currentIdx = ALL_LESSONS.findIndex((l) => pathname === l.href);
   const pct =
     ALL_LESSONS.length === 0
       ? 0
       : Math.round((completed.length / ALL_LESSONS.length) * 100);
   const atTopRank = completed.length >= RANKS.length - 1;
+
+  if (hideRail) return null;
 
   return (
     <nav
@@ -332,7 +345,7 @@ export function RailNav() {
                           )}
                         >
                           {done ? (
-                            <img src="/assets/bundle/checkmark.png" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
+                            <img src="/assets/bundle/checkmark.webp" alt="" className="h-4 w-auto" style={{ imageRendering: "pixelated" }} />
                           ) : (
                             (() => {
                               const Icon = LESSON_ICONS[lesson.slug] ?? Terminal;
@@ -353,7 +366,7 @@ export function RailNav() {
                         {isCurrent ? (
                           <ChevronRight size={16} className="text-accent shrink-0" aria-hidden />
                         ) : locked ? (
-                          <img src="/assets/bundle/purple-lock.png" alt="" className="h-4 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
+                          <img src="/assets/bundle/purple-lock.webp" alt="" className="h-4 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
                         ) : null}
                       </Link>
                     </li>
@@ -380,7 +393,7 @@ export function RailNav() {
             title="Study streak — consecutive days with a completed lesson"
           >
             <img
-              src="/assets/bundle/flame-streak.png"
+              src="/assets/bundle/flame-streak.webp"
               alt=""
               className="h-4 w-auto"
               style={{ imageRendering: "pixelated" }}
@@ -424,12 +437,23 @@ export function RailNav() {
 export function BottomTabs() {
   const pathname = usePathname();
   const tabs = [
-    { href: "/", label: "Workshop", icon: Home, active: pathname === "/" },
     {
-      href: "/curriculum",
-      label: "Path",
+      href: "/",
+      label: "Trail",
+      icon: Home,
+      active: pathname === "/" || pathname.startsWith("/levels"),
+    },
+    {
+      href: "/python",
+      label: "Python",
+      icon: Terminal,
+      active: pathname === "/python",
+    },
+    {
+      href: "/learn/running-programs",
+      label: "Lessons",
       icon: Map,
-      active: pathname.startsWith("/curriculum") || pathname.startsWith("/learn"),
+      active: pathname.startsWith("/learn") || pathname.startsWith("/curriculum"),
     },
   ];
   return (
@@ -437,7 +461,7 @@ export function BottomTabs() {
       aria-label="Primary mobile"
       className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t-[3px] border-line bg-surface/97 backdrop-blur-sm"
     >
-      <div className="grid grid-cols-2">
+      <div className="grid grid-cols-3">
         {tabs.map(({ href, label, icon: Icon, active }) => (
           <Link
             key={href}
