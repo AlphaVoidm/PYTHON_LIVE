@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 34,
+  "written": 35,
   "units": 12
  },
  "units": [
@@ -1690,7 +1690,7 @@
   {
    "id": "L35",
    "slug": "testing-data-code",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L35-testing-data-code.md",
    "title": "Testing data code",
    "unit": "11 · Performance and craft",
    "optional": false,
@@ -1713,7 +1713,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L36",

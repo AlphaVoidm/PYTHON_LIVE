@@ -1180,5 +1180,39 @@
       "No profiling with cProfile or line_profiler is included; the lesson measures end-to-end block timings only.",
       "Memory figures are for a single machine and dtype set; the ratios are reported rather than absolute promises."
     ]
+  },
+  "L35": {
+    "status": "References verified",
+    "sources_read": [
+      "PCB printed pp. 341-346: why tests matter for data code, the pd.testing module, the unittest TestCase example that fails on Series equality, the element-wise == explanation, assert_series_equal, the intentional dtype failure and its traceback, assert_frame_equal, and what the asserters compare",
+      "PDA has no testing chapter; its only related material is the assertion style in the appendix, which is not a substitute, so the second-book check records an absence rather than a substitute"
+    ],
+    "figures": [
+      "No figures on pp. 341-346; the evidence in this lesson is the executed pytest session and the captured assertion messages."
+    ],
+    "figure_method": "no figures; test runs and failure messages were captured from real executions",
+    "citations_verified": 11,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed: a five-test pytest file (5 passed in 0.31s) covering assert_series_equal, an expected dtype failure inspected with pytest.raises, assert_frame_equal, an index mismatch and float tolerance; plus captured messages for element-wise == on a nullable Series, bool() raising ValueError, the dtype-mismatch header 'Attribute \"dtype\" are different', the value-mismatch header showing 50.0 % differing, and 'DataFrame.index are different'; and the knob matrix (check_like ignores row and column order, check_dtype, check_names, rtol).",
+      "Environment: pytest 9.2.0 installed, hypothesis missing."
+    ],
+    "omissions": [
+      "The book's tests use unittest.TestCase with a manual TestSuite; pytest is installed here and is used instead, with the difference stated rather than hidden.",
+      "hypothesis is not installed, so property-based testing is named as the next step and not demonstrated.",
+      "No CI configuration is included; the lesson tests the functions, not a pipeline runner.",
+      "The book's doctest-style 'There's more' section is summarised rather than reproduced test by test."
+    ]
   }
 }

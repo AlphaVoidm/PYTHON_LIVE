@@ -3816,10 +3816,10 @@
   "L35": {
    "title": "Testing data code",
    "unit": "11 · Performance and craft",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L35-testing-data-code.md",
+   "status": "References verified",
+   "citations_verified": 11,
    "sections": [
     {
      "book": "PCB",

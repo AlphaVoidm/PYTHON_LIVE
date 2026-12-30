@@ -117,7 +117,7 @@ export const DATA_RAIL: RailUnit[] = [
     short: "Performance and craft",
     lessons: [
       { id: "L34", title: "Performance: memory, dtypes, and cutting loops", written: true, optional: false },
-      { id: "L35", title: "Testing data code", written: false, optional: false },
+      { id: "L35", title: "Testing data code", written: true, optional: false },
       { id: "L36", title: "From DataFrame to model: statsmodels and scikit-learn", written: false, optional: false },
     ],
   },
