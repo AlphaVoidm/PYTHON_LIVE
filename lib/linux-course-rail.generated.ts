@@ -50,7 +50,7 @@ export const LINUX_RAIL: RailUnit[] = [
     lessons: [
       { id: "L14", title: "Permissions: mode bits, chmod, umask, special bits", written: true, optional: false },
       { id: "L15", title: "Users, groups and becoming root", written: true, optional: false },
-      { id: "L16", title: "Processes: what runs, what ps shows, and signals", written: false, optional: false },
+      { id: "L16", title: "Processes: what runs, what ps shows, and signals", written: true, optional: false },
       { id: "L17", title: "Resource use: CPU time, load, memory, I/O, priorities", written: false, optional: false },
       { id: "L18", title: "Devices and mounts: /dev, /sys, dd, and what attaches where", written: false, optional: false },
       { id: "L19", title: "Disks and filesystems: partitions, inodes, swap", written: false, optional: false },

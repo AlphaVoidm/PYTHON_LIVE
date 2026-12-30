@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 15
-- Citations verified across written lessons: 545
+- Lessons written: 16
+- Citations verified across written lessons: 586
 
 ## Coverage by lesson
 
@@ -45,7 +45,7 @@ its PDF page is the citation.
 | L13 | Finding files: locate, find and the paths they search | yes | References verified | 24 | 25 | 1 |
 | L14 | Permissions: mode bits, chmod, umask, special bits | yes | References verified | 30 | 15 | 8 |
 | L15 | Users, groups and becoming root | yes | References verified | 51 | 12 | 40 |
-| L16 | Processes: what runs, what ps shows, and signals | no | planned | 0 | 24 | 9 |
+| L16 | Processes: what runs, what ps shows, and signals | yes | References verified | 41 | 24 | 9 |
 | L17 | Resource use: CPU time, load, memory, I/O, priorities | no | planned | 0 | 0 | 39 |
 | L18 | Devices and mounts: /dev, /sys, dd, and what attaches where | no | planned | 0 | 23 | 46 |
 | L19 | Disks and filesystems: partitions, inodes, swap | no | planned | 0 | 7 | 65 |

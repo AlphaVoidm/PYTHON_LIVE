@@ -1,478 +1,511 @@
 {
- "_note": "Honest per-lesson status. Written by hand only after the lesson passes its checks; scripts/linux/build-audit-doc.py merges this into LEDGER.json and AUDIT.md and never infers a status on its own.",
- "_vocabulary": [
-  "Not examined",
-  "Partially examined",
-  "Examined",
-  "Integrated",
-  "Depth verified",
-  "References verified",
-  "Intentionally excluded"
- ],
- "L01": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. xxvi-xxx (PDF 28-32)",
-   "TLC printed pp. 3-6 (PDF 35-38)",
-   "HLW PDF pp. 23-25"
+  "_note": "Honest per-lesson status. Written by hand only after the lesson passes its checks; scripts/linux/build-audit-doc.py merges this into LEDGER.json and AUDIT.md and never infers a status on its own.",
+  "_vocabulary": [
+    "Not examined",
+    "Partially examined",
+    "Examined",
+    "Integrated",
+    "Depth verified",
+    "References verified",
+    "Intentionally excluded"
   ],
-  "figures": [
-   "HLW Figure 2-1 is not on the assigned pages; no figures cited."
-  ],
-  "figure_method": "page rendered and looked at, not caption-only",
-  "citations_verified": 25,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L01": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. xxvi-xxx (PDF 28-32)",
+      "TLC printed pp. 3-6 (PDF 35-38)",
+      "HLW PDF pp. 23-25"
+    ],
+    "figures": [
+      "HLW Figure 2-1 is not on the assigned pages; no figures cited."
+    ],
+    "figure_method": "page rendered and looked at, not caption-only",
+    "citations_verified": 25,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "TLC's introduction continues into book-wide reading advice (pp. xxviii-xxx), restated only where it bears on this lesson.",
+      "HLW 2.2.3 continues on PDF p. 26 (standard error); that material belongs to L07 by the inventory.",
+      "The shell's expansion rules are named here and taught in L09; the process model is named and taught in L16."
+    ]
   },
-  "omissions": [
-   "TLC's introduction continues into book-wide reading advice (pp. xxviii-xxx), restated only where it bears on this lesson.",
-   "HLW 2.2.3 continues on PDF p. 26 (standard error); that material belongs to L07 by the inventory.",
-   "The shell's expansion rules are named here and taught in L09; the process model is named and taught in L16."
-  ]
- },
- "L02": {
-  "status": "References verified",
-  "sources_read": [
-   "HLW PDF pp. 10-21 (chapter 1, sections 1.1-1.6)",
-   "TLC printed p. xxix (PDF 31)"
-  ],
-  "figures": [
-   "HLW Figure 1-1 (PDF 12) — the three-level diagram, looked at, not restated",
-   "HLW Figure 1-2 (PDF 18) — fork/exec flow, reproduced as a runnable C program instead of copied",
-   "HLW Figure 1-3 (PDF 19) — user-space service levels, left to lesson 21"
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 35,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L02": {
+    "status": "References verified",
+    "sources_read": [
+      "HLW PDF pp. 10-21 (chapter 1, sections 1.1-1.6)",
+      "TLC printed p. xxix (PDF 31)"
+    ],
+    "figures": [
+      "HLW Figure 1-1 (PDF 12) — the three-level diagram, looked at, not restated",
+      "HLW Figure 1-2 (PDF 18) — fork/exec flow, reproduced as a runnable C program instead of copied",
+      "HLW Figure 1-3 (PDF 19) — user-space service levels, left to lesson 21"
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 35,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Figure 1-3's six-component service-level diagram is described only as far as it bears on this lesson; the concrete services are lesson 21's material.",
+      "HLW 1.3.1's seven-step context-switch walk-through is compressed to the two facts a user needs: the timer interrupt and the saved CPU state.",
+      "TLC p. xxix is cited as corroboration outside the section span the inventory assigns to this lesson (the Introduction belongs to L01).",
+      "Namespaces and containers are named as a limit, not taught: they are not in either book at this level of detail."
+    ]
   },
-  "omissions": [
-   "Figure 1-3's six-component service-level diagram is described only as far as it bears on this lesson; the concrete services are lesson 21's material.",
-   "HLW 1.3.1's seven-step context-switch walk-through is compressed to the two facts a user needs: the timer interrupt and the saved CPU state.",
-   "TLC p. xxix is cited as corroboration outside the section span the inventory assigns to this lesson (the Introduction belongs to L01).",
-   "Namespaces and containers are named as a limit, not taught: they are not in either book at this level of detail."
-  ]
- },
- "L03": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 7-12 (PDF 39-44)",
-   "HLW PDF pp. 28-30 (2.4)",
-   "HLW PDF pp. 59-62 (2.19)"
-  ],
-  "figures": [
-   "TLC Figure 2-1 (p. 10) — the GUI tree view, described, not copied",
-   "HLW Figure 2-2 (PDF 60) — the hierarchy overview, looked at and cross-checked against ls -ld /bin"
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 48,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L03": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 7-12 (PDF 39-44)",
+      "HLW PDF pp. 28-30 (2.4)",
+      "HLW PDF pp. 59-62 (2.19)"
+    ],
+    "figures": [
+      "TLC Figure 2-1 (p. 10) — the GUI tree view, described, not copied",
+      "HLW Figure 2-2 (PDF 60) — the hierarchy overview, looked at and cross-checked against ls -ld /bin"
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 48,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "HLW 2.4's pwd/du/df neighbours belong to other lessons; only cd, mkdir, rmdir and globbing are taken from 2.4.",
+      "TLC Table 2-1's cd ~user shortcut is named but not exercised, because no other account is reachable from this sandbox.",
+      "The usrmerge exception and the missing /vmlinuz are this machine's facts, not the books', and are labelled as such.",
+      "Filename punctuation advice in TLC p. 11 is summarised; the full bullet list is not reproduced."
+    ]
   },
-  "omissions": [
-   "HLW 2.4's pwd/du/df neighbours belong to other lessons; only cd, mkdir, rmdir and globbing are taken from 2.4.",
-   "TLC Table 2-1's cd ~user shortcut is named but not exercised, because no other account is reachable from this sandbox.",
-   "The usrmerge exception and the missing /vmlinuz are this machine's facts, not the books', and are labelled as such.",
-   "Filename punctuation advice in TLC p. 11 is summarised; the full bullet list is not reproduced."
-  ]
- },
- "L04": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 13-17 (PDF 45-49)",
-   "TLC printed pp. 21-22 (PDF 53-54)",
-   "HLW PDF pp. 26-27 (2.3, 2.3.1)"
-  ],
-  "figures": [
-   "No figures on the assigned pages; TLC Table 3-2 is a table, reproduced as a markdown table with its fields explained."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 25,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L04": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 13-17 (PDF 45-49)",
+      "TLC printed pp. 21-22 (PDF 53-54)",
+      "HLW PDF pp. 26-27 (2.3, 2.3.1)"
+    ],
+    "figures": [
+      "No figures on the assigned pages; TLC Table 3-2 is a table, reproduced as a markdown table with its fields explained."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 25,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "TLC's guided tour of /bin, /usr, /var (pp. 18-21) is represented by the FHS coverage in L03 and not re-walked here.",
+      "HLW 2.3.2-2.3.6 (cp, mv, touch, rm, echo) moved to L05 by the inventory, so this lesson does not teach the file verbs.",
+      "file(1) is not installed in this environment; the lesson says so and shows the magic-byte method instead of a fake transcript.",
+      "Hard-link creation is shown with ln, whose full treatment (and symlink flags) is L05's."
+    ]
   },
-  "omissions": [
-   "TLC's guided tour of /bin, /usr, /var (pp. 18-21) is represented by the FHS coverage in L03 and not re-walked here.",
-   "HLW 2.3.2-2.3.6 (cp, mv, touch, rm, echo) moved to L05 by the inventory, so this lesson does not teach the file verbs.",
-   "file(1) is not installed in this environment; the lesson says so and shows the magic-byte method instead of a fake transcript.",
-   "Hard-link creation is shown with ln, whose full treatment (and symlink flags) is L05's."
-  ]
- },
- "L05": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 23-37 (PDF 55-69)",
-   "HLW PDF pp. 27-29 (2.3.2-2.3.6)"
-  ],
-  "figures": [
-   "No figures on the assigned pages; TLC Tables 4-1 to 4-9 are reproduced as runnable patterns and transcripts rather than copied as tables."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 55,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L05": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 23-37 (PDF 55-69)",
+      "HLW PDF pp. 27-29 (2.3.2-2.3.6)"
+    ],
+    "figures": [
+      "No figures on the assigned pages; TLC Tables 4-1 to 4-9 are reproduced as runnable patterns and transcripts rather than copied as tables."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 55,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "TLC's GUI symlink notes (p. 37) are not restated; the level is command-line only.",
+      "The `rm * .html` disaster is demonstrated with `echo`, never executed: the lesson shows the expansion rm would receive.",
+      "HLW 2.5 (grep, less, diff, head, sort, find) was reassigned by the inventory to L10, L11 and L13.",
+      "mkdir -p is named and used but not given a separate demonstration; it is exercised in L24's script."
+    ]
   },
-  "omissions": [
-   "TLC's GUI symlink notes (p. 37) are not restated; the level is command-line only.",
-   "The `rm * .html` disaster is demonstrated with `echo`, never executed: the lesson shows the expansion rm would receive.",
-   "HLW 2.5 (grep, less, diff, head, sort, find) was reassigned by the inventory to L10, L11 and L13.",
-   "mkdir -p is named and used but not given a separate demonstration; it is exercised in L24's script."
-  ]
- },
- "L06": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 40-48 (PDF 72-80)",
-   "TLC printed pp. 74-80 (PDF 106-112)",
-   "HLW PDF pp. 36-39 (2.9-2.11)",
-   "HLW PDF pp. 41-42 (2.13)"
-  ],
-  "figures": [
-   "HLW Table 2-1 (special characters, PDF 38) and Table 2-2 (keystrokes, PDF 39) are reproduced in prose only where this lesson uses them."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 41,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L06": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 40-48 (PDF 72-80)",
+      "TLC printed pp. 74-80 (PDF 106-112)",
+      "HLW PDF pp. 36-39 (2.9-2.11)",
+      "HLW PDF pp. 41-42 (2.13)"
+    ],
+    "figures": [
+      "HLW Table 2-1 (special characters, PDF 38) and Table 2-2 (keystrokes, PDF 39) are reproduced in prose only where this lesson uses them."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 41,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "man, apropos, whatis and info are absent from this image (/usr/share/man/man1 holds zero pages); the lesson says so and marks the section book-derived, showing --help and help as what actually runs.",
+      "TLC 8's Readline tables are summarised to the five keystrokes worth learning; the arrow/alt variants are not enumerated.",
+      "Programmable completion is named but not explored; it is implemented with shell functions (L26).",
+      "HLW 2.10's full special-character table is not repeated: quoting is L09's subject."
+    ]
   },
-  "omissions": [
-   "man, apropos, whatis and info are absent from this image (/usr/share/man/man1 holds zero pages); the lesson says so and marks the section book-derived, showing --help and help as what actually runs.",
-   "TLC 8's Readline tables are summarised to the five keystrokes worth learning; the arrow/alt variants are not enumerated.",
-   "Programmable completion is named but not explored; it is implemented with shell functions (L26).",
-   "HLW 2.10's full special-character table is not repeated: quoting is L09's subject."
-  ]
- },
- "L07": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 50-55 (PDF 82-87)",
-   "HLW PDF pp. 43-47 (2.14-2.15.2)"
-  ],
-  "figures": [
-   "No figures on the assigned pages."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 33,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L07": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 50-55 (PDF 82-87)",
+      "HLW PDF pp. 43-47 (2.14-2.15.2)"
+    ],
+    "figures": [
+      "No figures on the assigned pages."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 33,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "TLC's keyboard/ctrl-D demonstration of cat is shown via a pipe, because this session has no terminal; the code path is identical and the lesson says which form was run.",
+      "HLW 2.15.2's error list is summarised to the five strings that recur, not transcribed whole.",
+      "Warnings-vs-errors is quoted but not demonstrated: the sandbox has no program handy that emits a warning and continues.",
+      "File-descriptor arithmetic beyond 0-3 (exec 4..9, process substitution) is deferred to L32."
+    ]
   },
-  "omissions": [
-   "TLC's keyboard/ctrl-D demonstration of cat is shown via a pipe, because this session has no terminal; the code path is identical and the lesson says which form was run.",
-   "HLW 2.15.2's error list is summarised to the five strings that recur, not transcribed whole.",
-   "Warnings-vs-errors is quoted but not demonstrated: the sandbox has no program handy that emits a warning and continues.",
-   "File-descriptor arithmetic beyond 0-3 (exec 4..9, process substitution) is deferred to L32."
-  ]
- },
- "L08": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 55-60 (PDF 87-92)",
-   "HLW PDF p. 43 (2.14)"
-  ],
-  "figures": [
-   "No figures on the assigned pages."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 23,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L08": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 55-60 (PDF 87-92)",
+      "HLW PDF p. 43 (2.14)"
+    ],
+    "figures": [
+      "No figures on the assigned pages."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 23,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "tail -f is quoted from both books but not demonstrated: following a live file needs a second writer and a long-running process, so the demonstration is deferred to L22 where a log is written.",
+      "The reader's `ls > less` disaster is reproduced safely on a scratch file; the lesson says so and does not pretend to have rerun it in /usr/bin.",
+      "Regular expressions inside grep are explicitly deferred to L10; only literal matching and -i/-v appear here.",
+      "HLW 2.14's pipe example is quoted (head | tr) but the tr lesson belongs to L11, so tr itself is not taught here."
+    ]
   },
-  "omissions": [
-   "tail -f is quoted from both books but not demonstrated: following a live file needs a second writer and a long-running process, so the demonstration is deferred to L22 where a log is written.",
-   "The reader's `ls > less` disaster is reproduced safely on a scratch file; the lesson says so and does not pretend to have rerun it in /usr/bin.",
-   "Regular expressions inside grep are explicitly deferred to L10; only literal matching and -i/-v appear here.",
-   "HLW 2.14's pipe example is quoted (head | tr) but the tr lesson belongs to L11, so tr itself is not taught here."
-  ]
- },
- "L09": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 61-72 (PDF 93-104), chapter 7 complete"
-  ],
-  "figures": [
-   "Table 7-1 arithmetic operators and Table 7-2 backslash escapes (pp. 64, 70) are text tables, reproduced as commands rather than pasted as images."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 42,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L09": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 61-72 (PDF 93-104), chapter 7 complete"
+    ],
+    "figures": [
+      "Table 7-1 arithmetic operators and Table 7-2 backslash escapes (pp. 64, 70) are text tables, reproduced as commands rather than pasted as images."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 42,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "HLW has no chapter on expansion or quoting beyond 2.10 Special Characters, which L06 already used; this lesson is therefore TLC-only and the gate note says so.",
+      "The book's `file $(ls -d /usr/bin/*zip | grep zip)` example is replaced by ls on the same pipeline because file(1) is absent in this sandbox (established in L04).",
+      "Modern bash does not include . and .. in `.*`; the divergence from the book's 2019 output is shown and explained rather than reproduced.",
+      "cal(1) is not installed, so the book's 38-argument demonstration is reproduced with printf, which has the same word-splitting behaviour.",
+      "Parameter expansion modifiers (${x:-default}, ${x%pat}) are deferred to L25 and L31 as the curriculum assigns."
+    ]
   },
-  "omissions": [
-   "HLW has no chapter on expansion or quoting beyond 2.10 Special Characters, which L06 already used; this lesson is therefore TLC-only and the gate note says so.",
-   "The book's `file $(ls -d /usr/bin/*zip | grep zip)` example is replaced by ls on the same pipeline because file(1) is absent in this sandbox (established in L04).",
-   "Modern bash does not include . and .. in `.*`; the divergence from the book's 2019 output is shown and explained rather than reproduced.",
-   "cal(1) is not installed, so the book's 38-argument demonstration is reproduced with printf, which has the same word-splitting behaviour.",
-   "Parameter expansion modifiers (${x:-default}, ${x%pat}) are deferred to L25 and L31 as the curriculum assigns."
-  ]
- },
- "L10": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 226-244 (PDF 258-276), chapter 19",
-   "HLW PDF pp. 30-31 (2.10 tail, 2.5.1 grep)"
-  ],
-  "figures": [
-   "Tables 19-1 (grep options, pp. 226-227), 19-2 (POSIX classes, p. 233) and 19-3 ({n,m} forms, p. 238) are text tables, reproduced as real tables and exercised with commands."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 36,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L10": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 226-244 (PDF 258-276), chapter 19",
+      "HLW PDF pp. 30-31 (2.10 tail, 2.5.1 grep)"
+    ],
+    "figures": [
+      "Tables 19-1 (grep options, pp. 226-227), 19-2 (POSIX classes, p. 233) and 19-3 ({n,m} forms, p. 238) are text tables, reproduced as real tables and exercised with commands."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 36,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The book's /usr/share/dict/words crossword demo: the directory exists but holds no word list on this machine, so the same pattern is run against a typed fixture and the absence is stated.",
+      "The [A-Z] locale-collation surprise cannot be reproduced here: LANG is empty, locale -a shows only C/C.utf8/POSIX, and en_US.UTF-8 cannot be set. The book's explanation is cited and the machine output shown instead.",
+      "locate(1) is not installed, so TLC p. 241 stays book-derived.",
+      "zgrep is present but /usr/share/man/man1 is empty (documented in L06), so the chapter's closing zgrep demo could only be shown as a version check.",
+      "find -regex, less /pattern and vim searches are described and cited, but each is demonstrated in its own lesson (L13, L04, L12) rather than here.",
+      "Back references are named as deferred to L12 (sed), exactly as the book defers them to its next chapter."
+    ]
   },
-  "omissions": [
-   "The book's /usr/share/dict/words crossword demo: the directory exists but holds no word list on this machine, so the same pattern is run against a typed fixture and the absence is stated.",
-   "The [A-Z] locale-collation surprise cannot be reproduced here: LANG is empty, locale -a shows only C/C.utf8/POSIX, and en_US.UTF-8 cannot be set. The book's explanation is cited and the machine output shown instead.",
-   "locate(1) is not installed, so TLC p. 241 stays book-derived.",
-   "zgrep is present but /usr/share/man/man1 is empty (documented in L06), so the chapter's closing zgrep demo could only be shown as a version check.",
-   "find -regex, less /pattern and vim searches are described and cited, but each is demonstrated in its own lesson (L13, L04, L12) rather than here.",
-   "Back references are named as deferred to L12 (sed), exactly as the book defers them to its next chapter."
-  ]
- },
- "L11": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 246-265 (PDF 278-297), chapter 20",
-   "HLW PDF pp. 31-34 (2.5 intro, 2.5.2 less, 2.5.4 diff, 2.5.7 head/tail, 2.5.8 sort)"
-  ],
-  "figures": [
-   "Tables 20-1 (sort options, p. 249), 20-2 (uniq options, p. 255), 20-3 (cut selections, p. 256), 20-4/20-5/20-6 (diff formats, pp. 263-265) are text tables; the option sets are summarised in prose and exercised by commands."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 37,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L11": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 246-265 (PDF 278-297), chapter 20",
+      "HLW PDF pp. 31-34 (2.5 intro, 2.5.2 less, 2.5.4 diff, 2.5.7 head/tail, 2.5.8 sort)"
+    ],
+    "figures": [
+      "Tables 20-1 (sort options, p. 249), 20-2 (uniq options, p. 255), 20-3 (cut selections, p. 256), 20-4/20-5/20-6 (diff formats, pp. 263-265) are text tables; the option sets are summarised in prose and exercised by commands."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 37,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "aspell is not installed, so the chapter's spellchecker appears only in the list of tools, not as a demo.",
+      "column(1) is absent, so the book's formatted-table examples are not reproduced; the tabs are shown with cat -A instead.",
+      "The distros.txt fixture is my transcription of the book's own data table (16 rows, tab-separated), not this machine's data; the lesson says the file was typed in.",
+      "TLC's xargs/find and locate sections belong to L13 and are cross-referenced rather than repeated.",
+      "diff -r, diff on directories, and patch --dry-run are described but only the single-file round trip is demonstrated.",
+      "HLW's `tail +n` form is shown to work but the deprecated status is stated; both forms produce identical output here."
+    ]
   },
-  "omissions": [
-   "aspell is not installed, so the chapter's spellchecker appears only in the list of tools, not as a demo.",
-   "column(1) is absent, so the book's formatted-table examples are not reproduced; the tabs are shown with cat -A instead.",
-   "The distros.txt fixture is my transcription of the book's own data table (16 rows, tab-separated), not this machine's data; the lesson says the file was typed in.",
-   "TLC's xargs/find and locate sections belong to L13 and are cross-referenced rather than repeated.",
-   "diff -r, diff on directories, and patch --dry-run are described but only the single-file round trip is demonstrated.",
-   "HLW's `tail +n` form is shown to work but the deprecated status is stated; both forms produce identical output here."
-  ]
- },
- "L12": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 266-297 (PDF 298-329): 20 Editing on the fly, 21 Formatting Output"
-  ],
-  "figures": [
-   "Tables 20-7 (sed addresses), 20-8 (sed commands), 21-1/21-2 (nl), 21-3 (fmt), 21-4/21-5/21-6 (printf) are text tables; each is summarised in prose and the interesting rows are executed."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 40,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L12": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 266-297 (PDF 298-329): 20 Editing on the fly, 21 Formatting Output"
+    ],
+    "figures": [
+      "Tables 20-7 (sed addresses), 20-8 (sed commands), 21-1/21-2 (nl), 21-3 (fmt), 21-4/21-5/21-6 (printf) are text tables; each is summarised in prose and the interesting rows are executed."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 40,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "HLW has no chapter on sed/awk; its 2.5 tool list is already consumed by L11, so this lesson is TLC-only and says so rather than forcing a second voice.",
+      "awk is given one sourced paragraph (TLC p. 275) and then an explicitly labelled machine demonstration; the book states awk is out of scope, and the curriculum's title promises more than the book delivers.",
+      "aspell is not installed, so the chapter's interactive spellchecking is described from the book only; the -i.bak convention it shares with sed is demonstrated instead.",
+      "groff/troff/nroff/tbl/eqn are absent and the man tree is empty, so the zcat man-page -> groff demonstration stays book-derived (as established in L06).",
+      "The book's full distros.sed / distros-nl.sed scripts are described and their effect reproduced by command-line -e forms; writing the multi-line i\\ script is left as an exercise because backslash-continuation transcription is fragile.",
+      "printf's Table 21-6 row for %5s is a typo in the book (abcedfghijk); the real output is shown and the discrepancy is called out."
+    ]
   },
-  "omissions": [
-   "HLW has no chapter on sed/awk; its 2.5 tool list is already consumed by L11, so this lesson is TLC-only and says so rather than forcing a second voice.",
-   "awk is given one sourced paragraph (TLC p. 275) and then an explicitly labelled machine demonstration; the book states awk is out of scope, and the curriculum's title promises more than the book delivers.",
-   "aspell is not installed, so the chapter's interactive spellchecking is described from the book only; the -i.bak convention it shares with sed is demonstrated instead.",
-   "groff/troff/nroff/tbl/eqn are absent and the man tree is empty, so the zcat man-page -> groff demonstration stays book-derived (as established in L06).",
-   "The book's full distros.sed / distros-nl.sed scripts are described and their effect reproduced by command-line -e forms; writing the multi-line i\\ script is left as an exercise because backslash-continuation transcription is fragile.",
-   "printf's Table 21-6 row for %5s is a typo in the book (abcedfghijk); the real output is shown and the discrepancy is called out."
-  ]
- },
- "L13": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 196-208 (PDF 228-240), chapter 17",
-   "HLW PDF pp. 33-34 (2.5.6 find and locate)"
-  ],
-  "figures": [
-   "Tables 17-1 (file types), 17-2 (size units), 17-3 (tests), 17-4 (operators), 17-5 (AND/OR logic), 17-6 (actions), 17-7 (options) are text tables; each is summarised and the interesting rows are executed."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 24,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L13": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 196-208 (PDF 228-240), chapter 17",
+      "HLW PDF pp. 33-34 (2.5.6 find and locate)"
+    ],
+    "figures": [
+      "Tables 17-1 (file types), 17-2 (size units), 17-3 (tests), 17-4 (operators), 17-5 (AND/OR logic), 17-6 (actions), 17-7 (options) are text tables; each is summarised and the interesting rows are executed."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 24,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "locate and updatedb are not installed, so both locate transcripts are the book's and are labelled book-derived; the mechanism is quoted from both books instead.",
+      "The -ok interactive prompt is described from the book only: the sandbox cannot answer a per-file prompt without a terminal.",
+      "-mount and -depth are described and cited but not benchmarked; there is no second filesystem of interest in the sandbox.",
+      "The book's -newer/backup and -mtime examples are reproduced on the playground; a real incremental backup belongs to L34 and is only referenced.",
+      "find -regex (whole-path matching) stays cross-referenced to L10 rather than re-demonstrated here."
+    ]
   },
-  "omissions": [
-   "locate and updatedb are not installed, so both locate transcripts are the book's and are labelled book-derived; the mechanism is quoted from both books instead.",
-   "The -ok interactive prompt is described from the book only: the sandbox cannot answer a per-file prompt without a terminal.",
-   "-mount and -depth are described and cited but not benchmarked; there is no second filesystem of interest in the sandbox.",
-   "The book's -newer/backup and -mtime examples are reproduced on the playground; a real incremental backup belongs to L34 and is only referenced.",
-   "find -regex (whole-path matching) stays cross-referenced to L10 rather than re-demonstrated here."
-  ]
- },
- "L14": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 82-90 (PDF 114-122), chapter 9 to the start of special permissions",
-   "HLW PDF pp. 51-54 (2.17-2.17.1 file modes and permissions)"
-  ],
-  "figures": [
-   "Figure 9-1 (GNOME permissions dialog, p. 89) and HLW Figure 2-1 (pieces of a file mode, PDF p. 51) are diagrams; the mode string is redrawn as an annotated block and every other table (9-1 to 9-6, HLW 2-4) is exercised with real chmod runs."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 30,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L14": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 82-90 (PDF 114-122), chapter 9 to the start of special permissions",
+      "HLW PDF pp. 51-54 (2.17-2.17.1 file modes and permissions)"
+    ],
+    "figures": [
+      "Figure 9-1 (GNOME permissions dialog, p. 89) and HLW Figure 2-1 (pieces of a file mode, PDF p. 51) are diagrams; the mode string is redrawn as an annotated block and every other table (9-1 to 9-6, HLW 2-4) is exercised with real chmod runs."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 30,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "setgid (2000) and the sticky bit (1000) are explained in TLC pp. 90-91, which the inventory assigns to L15; here only setuid is cited and the /tmp 1777 mode is shown as a machine fact with a forward pointer.",
+      "chown/chgrp/passwd/su/sudo are listed and the chown failure is demonstrated, but their mechanics belong to L15 (TLC pp. 91-93).",
+      "The GUI permissions dialogs (Figure 9-1) and the octal/hex primer (pp. 85-86) are read but not reproduced: there is no desktop here and the number systems are already covered by printf in L12.",
+      "ACLs, SELinux/AppArmor labels and mount options (nosuid/noexec) are named in Limits and deferred; none is in the assigned pages.",
+      "The setuid demonstration uses a copy of /bin/true owned by the invoking user, so it shows the mode string only: becoming root to demonstrate a real privilege escalation is out of scope for a lesson that runs as an unprivileged user."
+    ]
   },
-  "omissions": [
-   "setgid (2000) and the sticky bit (1000) are explained in TLC pp. 90-91, which the inventory assigns to L15; here only setuid is cited and the /tmp 1777 mode is shown as a machine fact with a forward pointer.",
-   "chown/chgrp/passwd/su/sudo are listed and the chown failure is demonstrated, but their mechanics belong to L15 (TLC pp. 91-93).",
-   "The GUI permissions dialogs (Figure 9-1) and the octal/hex primer (pp. 85-86) are read but not reproduced: there is no desktop here and the number systems are already covered by printf in L12.",
-   "ACLs, SELinux/AppArmor labels and mount options (nosuid/noexec) are named in Limits and deferred; none is in the assigned pages.",
-   "The setuid demonstration uses a copy of /bin/true owned by the invoking user, so it shows the mode string only: becoming root to demonstrate a real privilege escalation is out of scope for a lesson that runs as an unprivileged user."
-  ]
- },
- "L15": {
-  "status": "References verified",
-  "sources_read": [
-   "TLC printed pp. 91-98 (PDF 123-130), rest of chapter 9",
-   "HLW PDF pp. 34-35 (2.6 password/shell), 62-63 (2.20 su/sudo/sudoers), 199-203 (7.3 user management files), 210-215 (7.8-7.10 UIDs, PAM)"
-  ],
-  "figures": [
-   "TLC Figure 9-2 (group dialog, p. 96), HLW Figures 7-1/7-2 (passwd and group field diagrams, PDF pp. 200, 203) are diagrams; the field layouts are reproduced as awk field dumps instead. TLC Table 9-7 (chown arguments) is exercised."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 51,
-  "verifier": "scripts/linux/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "both_books_used": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L15": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 91-98 (PDF 123-130), rest of chapter 9",
+      "HLW PDF pp. 34-35 (2.6 password/shell), 62-63 (2.20 su/sudo/sudoers), 199-203 (7.3 user management files), 210-215 (7.8-7.10 UIDs, PAM)"
+    ],
+    "figures": [
+      "TLC Figure 9-2 (group dialog, p. 96), HLW Figures 7-1/7-2 (passwd and group field diagrams, PDF pp. 200, 203) are diagrams; the field layouts are reproduced as awk field dumps instead. TLC Table 9-7 (chown arguments) is exercised."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 51,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The sandbox grants passwordless sudo (NOPASSWD: ALL), which is NOT a normal desktop configuration; every privileged transcript is labelled a sandbox convenience and the difference is stated in the prose.",
+      "su is never executed: it needs a tty and a password. Both su transcripts are the book's, quoted as such.",
+      "The second account (karen) was created with useradd and removed with userdel -r after the sticky-bit demonstration; the lesson says so, and the setuid copy of sleep was deleted immediately.",
+      "HLW 7.10 PAM is summarised and cited at the level the assigned pages allow; no PAM configuration lines are demonstrated because /etc/pam.d is not in the assigned range and editing it is out of scope.",
+      "useradd/adduser flag details, chage, visudo and /etc/login.defs are named but not demonstrated; the assigned pages only mention them in passing.",
+      "groups, newgrp and the login-time caching of group membership are described from behaviour because the sandbox has a single human user and no way to re-login as another account."
+    ]
   },
-  "omissions": [
-   "The sandbox grants passwordless sudo (NOPASSWD: ALL), which is NOT a normal desktop configuration; every privileged transcript is labelled a sandbox convenience and the difference is stated in the prose.",
-   "su is never executed: it needs a tty and a password. Both su transcripts are the book's, quoted as such.",
-   "The second account (karen) was created with useradd and removed with userdel -r after the sticky-bit demonstration; the lesson says so, and the setuid copy of sleep was deleted immediately.",
-   "HLW 7.10 PAM is summarised and cited at the level the assigned pages allow; no PAM configuration lines are demonstrated because /etc/pam.d is not in the assigned range and editing it is out of scope.",
-   "useradd/adduser flag details, chage, visudo and /etc/login.defs are named but not demonstrated; the assigned pages only mention them in passing.",
-   "groups, newgrp and the login-time caching of group membership are described from behaviour because the sandbox has a single human user and no way to re-login as another account."
-  ]
- }
+  "L16": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 100-112 (PDF 132-145), the whole of chapter 10",
+      "HLW PDF pp. 47-50 (2.16 listing and manipulating processes, incl. 2.16.1-2.16.4), 223 (8.1 tracking processes)"
+    ],
+    "figures": [
+      "Chapter 10 has no figures; TLC Tables 10-1 (process states), 10-2 (ps aux columns), 10-3 (top summary fields), 10-4 (signals), 10-5 (more signals) and 10-6 (resource tools) are all text tables and are reproduced as Markdown tables or explained field by field."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 41,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The book's guinea pig xlogo is not installed, so every job-control and signal demonstration uses sleep, a shell script with trap, and a Python fork; the substitution is stated in the prose.",
+      "ctrl-Z and ctrl-C are described from the book (HLW PDF pp. 48-49, TLC p. 105) and reproduced with kill -STOP/-TSTP and kill -INT, because this session has no terminal to type into; the lesson says so.",
+      "killall is not installed on this machine, so the TLC p. 109 transcript for it stays book-derived; pgrep and pkill are demonstrated instead as the available equivalents.",
+      "pstree (TLC p. 111) is not installed; the process tree is reconstructed with ps -eo pid,ppid,stat,comm and the absence is stated.",
+      "Shutdown, halt, reboot and poweroff are quoted from TLC p. 110 but deliberately NOT executed, because shutting this machine down would end the session; the reason is stated where the commands appear.",
+      "top is shown only in batch mode (top -b -n1) with the key commands h and q named but not typed, because the interactive screen cannot be captured in a transcript.",
+      "Transient SIGSEGV/SIGBUS diagnostics (HLW PDF p. 47) and the ctrl-C/shell job-notification nuances are summarised rather than reproduced; no crash was provoked to make a core dump."
+    ]
+  }
 }

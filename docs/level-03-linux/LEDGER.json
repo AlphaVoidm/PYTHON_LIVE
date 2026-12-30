@@ -5237,10 +5237,10 @@
   "L16": {
    "title": "Processes: what runs, what ps shows, and signals",
    "unit": "3 · The machine",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L16-processes-ps-and-signals.md",
+   "status": "References verified",
+   "citations_verified": 41,
    "sections": [
     {
      "book": "HLW",

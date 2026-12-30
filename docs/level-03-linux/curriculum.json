@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 15,
+  "written": 16,
   "units": 6
  },
  "units": [
@@ -997,7 +997,7 @@
   {
    "id": "L16",
    "slug": "processes-what-runs-what-ps-shows-and-signals",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L16-processes-ps-and-signals.md",
    "title": "Processes: what runs, what ps shows, and signals",
    "unit": "3 · The machine",
    "optional": false,
@@ -1061,7 +1061,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L17",
