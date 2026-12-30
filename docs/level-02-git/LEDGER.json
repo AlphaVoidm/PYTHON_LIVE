@@ -1,0 +1,1253 @@
+{
+ "generated_from": "inventory.json",
+ "status_vocabulary": [
+  "Not examined",
+  "Partially examined",
+  "Examined",
+  "Integrated",
+  "Depth verified",
+  "References verified",
+  "Intentionally excluded"
+ ],
+ "lessons": [
+  {
+   "id": "L01",
+   "unit": "1 · Foundations",
+   "title": "What version control is, and why distributed won",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "About Version Control",
+     "Local Version Control Systems",
+     "Centralized Version Control Systems",
+     "Distributed Version Control Systems"
+    ],
+    "LG": [
+     "What Is Git?"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L02",
+   "unit": "1 · Foundations",
+   "title": "Git's model: snapshots, integrity, append-only history",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Getting Started",
+     "A Short History of Git",
+     "What is Git?",
+     "Snapshots, Not Differences",
+     "Nearly Every Operation Is Local",
+     "Git Has Integrity",
+     "Git Generally Only Adds Data",
+     "The Three States"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L03",
+   "unit": "1 · Foundations",
+   "title": "The command line, installation, configuration and help",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "The Command Line",
+     "Installing Git",
+     "Installing on Linux",
+     "Installing on macOS",
+     "Installing on Windows",
+     "Installing from Source",
+     "Getting Help"
+    ],
+    "LG": [
+     "Git and the Command Line",
+     "The Graphical User Interface and the Command Line",
+     "Opening a Command Line Window",
+     "Executing Commands in the Command Line",
+     "Installing Git",
+     "Command Options and Arguments",
+     "Clearing the Command Line",
+     "Working with Directories",
+     "Closing the Command Line",
+     "Setting Git Configurations",
+     "Preparing a Text Editor",
+     "Integrated Terminals"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L04",
+   "unit": "1 · Foundations",
+   "title": "First repository: init, the first commit, reading the log",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "First-Time Git Setup",
+     "Your Identity",
+     "Your Editor",
+     "Your default branch name",
+     "Checking Your Settings",
+     "Getting a Git Repository",
+     "Initializing a Repository in an Existing Directory",
+     "Cloning an Existing Repository"
+    ],
+    "LG": [
+     "Local Repositories",
+     "Current Setup",
+     "Introducing Repositories",
+     "Initializing a Local Repository",
+     "Adding a File to a Git Project",
+     "Making a Commit",
+     "Current Setup",
+     "Why Do We Make Commits?",
+     "The Two Steps to Make a Commit",
+     "Viewing a List of Commits"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L05",
+   "unit": "2 · The local repository",
+   "title": "The three areas and what the index really is",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Recording Changes to the Repository",
+     "Checking the Status of Your Files",
+     "Tracking New Files",
+     "Staging Modified Files",
+     "Short Status",
+     "Ignoring Files"
+    ],
+    "LG": [
+     "The Areas of Git",
+     "Unmodified and Modified Files"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L06",
+   "unit": "2 · The local repository",
+   "title": "Recording changes: status, diff, staging, interactive staging",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Viewing Your Staged and Unstaged Changes",
+     "Interactive Staging",
+     "Staging and Unstaging Files",
+     "Staging Patches"
+    ],
+    "LG": [
+     "Unstaging and Staging Files"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L07",
+   "unit": "2 · The local repository",
+   "title": "Commits in depth: what is written, amend, messages",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Committing Your Changes",
+     "Skipping the Staging Area",
+     "Commit Guidelines",
+     "Changing the Last Commit"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L08",
+   "unit": "2 · The local repository",
+   "title": "Reading history: log, formats, filters, ranges",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Viewing the Commit History",
+     "Limiting Log Output"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L09",
+   "unit": "2 · The local repository",
+   "title": "Undoing things locally: restore, reset, checkout, rm",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Removing Files",
+     "Moving Files",
+     "Undoing Things",
+     "Unstaging a Staged File",
+     "Unmodifying a Modified File",
+     "Undoing things with git restore"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L10",
+   "unit": "2 · The local repository",
+   "title": "Remotes, tags and aliases: the rest of the day-to-day",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git Basics",
+     "Working with Remotes",
+     "Showing Your Remotes",
+     "Adding Remote Repositories",
+     "Fetching and Pulling from Your Remotes",
+     "Pushing to Your Remotes",
+     "Inspecting a Remote",
+     "Renaming and Removing Remotes",
+     "Tagging",
+     "Listing Your Tags",
+     "Creating Tags",
+     "Annotated Tags",
+     "Lightweight Tags",
+     "Tagging Later",
+     "Sharing Tags",
+     "Deleting Tags",
+     "Checking out Tags",
+     "Git Aliases"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L11",
+   "unit": "3 · Branching and merging",
+   "title": "Branches are pointers, and HEAD is where you are",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Branches in a Nutshell",
+     "Creating a New Branch",
+     "Switching Branches"
+    ],
+    "LG": [
+     "Branches",
+     "State of the Local Repository",
+     "Why Do We Use Branches?",
+     "Making Commits on a Branch",
+     "Creating a Branch",
+     "What Is HEAD?",
+     "Switching Branches",
+     "Working on a Separate Branch",
+     "Merging",
+     "State of the Local Repository",
+     "Checking Out Commits",
+     "Creating a Branch and Switching onto It in One Go"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L12",
+   "unit": "3 · Branching and merging",
+   "title": "Fast-forward merges: when history does not diverge",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Basic Branching and Merging",
+     "Basic Branching"
+    ],
+    "LG": [
+     "Introducing Merging",
+     "Types of Merges",
+     "Doing a Fast-Forward Merge"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L13",
+   "unit": "3 · Branching and merging",
+   "title": "Three-way merges: the common ancestor decides",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Basic Merging"
+    ],
+    "LG": [
+     "Three-Way Merges",
+     "State of the Local and Remote Repositories",
+     "Why Are Three-Way Merges Important?",
+     "Setting Up a Three-Way Merge Scenario",
+     "Defining Upstream Branches",
+     "Editing the Same File Multiple Times Between Commits",
+     "Working at the Same Time as Others on Different Files",
+     "Three-Way Merge in Practice",
+     "State of the Local and Remote Repositories"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L14",
+   "unit": "3 · Branching and merging",
+   "title": "Conflicts: markers, resolution strategy, abort, rerere",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Basic Merge Conflicts",
+     "Rerere"
+    ],
+    "LG": [
+     "Merge Conflicts",
+     "State of the Local and Remote Repositories",
+     "Introducing Merge Conflicts",
+     "How to Resolve Merge Conflicts",
+     "Setting Up a Merge Conflict Scenario",
+     "The Merge Conflict Resolution Process",
+     "Resolving Merge Conflicts in Practice",
+     "Syncing the Repositories",
+     "State of the Local and Remote Repositories"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L15",
+   "unit": "3 · Branching and merging",
+   "title": "Branch management, long-running branches, workflow shapes",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Branch Management",
+     "Changing a branch name",
+     "Branching Workflows",
+     "Long-Running Branches",
+     "Topic Branches"
+    ],
+    "LG": [
+     "Git Collaboration and Branches"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L16",
+   "unit": "3 · Branching and merging",
+   "title": "Remote-tracking branches: see what the server knows",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Remote Branches",
+     "Pushing",
+     "Tracking Branches",
+     "Pulling",
+     "Deleting Remote Branches"
+    ],
+    "LG": [
+     "Creating and Pushing to a Remote Repository",
+     "State of the Local Repository",
+     "The Two Ways to Start Work on a Git Project",
+     "The Interaction Between Local and Remote Repositories",
+     "Why Do We Use Remote Repositories?",
+     "Creating a Remote Repository with Data",
+     "Working on a Remote Repository Directly on a Hosting Service",
+     "Cloning and Fetching",
+     "State of the Local and Remote Repositories",
+     "Cloning a Remote Repository",
+     "Deleting Branches"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L17",
+   "unit": "4 · Rewriting history",
+   "title": "Rebase: replays, new hashes, the golden rule",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git Branching",
+     "Rebasing",
+     "The Basic Rebase",
+     "More Interesting Rebases",
+     "The Perils of Rebasing",
+     "Rebase When You Rebase",
+     "Rebase vs. Merge"
+    ],
+    "LG": [
+     "Rebasing",
+     "State of the Local and Remote Repositories",
+     "Integrating Changes in Git",
+     "Why Is Rebasing Helpful?",
+     "Setting Up the Rebasing Example",
+     "Preparing to Rebase",
+     "The Five Stages of the Rebase Process",
+     "Rebasing and Merge Conflicts",
+     "Rebasing a Branch in Practice",
+     "The Golden Rule of Rebasing",
+     "Syncing the Repositories",
+     "State of the Local and Remote Repositories"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L18",
+   "unit": "4 · Rewriting history",
+   "title": "Interactive rebase: squash, reword, drop, split, edit",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Rewriting History",
+     "Changing Multiple Commit Messages",
+     "Reordering Commits",
+     "Squashing Commits",
+     "Splitting a Commit",
+     "Deleting a commit",
+     "The Nuclear Option: filter-branch"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L19",
+   "unit": "4 · Rewriting history",
+   "title": "Cherry-pick, patch application and range-based work",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Applying Patches from Email",
+     "Checking Out Remote Branches",
+     "Determining What Is Introduced",
+     "Integrating Contributed Work"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L20",
+   "unit": "4 · Rewriting history",
+   "title": "Reset demystified: the three trees",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Reset Demystified",
+     "The Three Trees",
+     "The Workflow",
+     "The Role of Reset",
+     "Reset With a Path",
+     "Squashing",
+     "Check It Out"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L21",
+   "unit": "4 · Rewriting history",
+   "title": "Advanced merging: strategies, diff3, ours/theirs, subtrees",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Advanced Merging",
+     "Merge Conflicts",
+     "Undoing Merges",
+     "Other Types of Merges"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L22",
+   "unit": "4 · Rewriting history",
+   "title": "Debugging: bisect, blame, pickaxe, line history",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Searching",
+     "Git Grep",
+     "Git Log Searching",
+     "Debugging with Git",
+     "File Annotation",
+     "Binary Search"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L23",
+   "unit": "5 · Collaboration",
+   "title": "Protocols and servers: how a clone actually gets its data",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git on the Server",
+     "The Protocols",
+     "Local Protocol",
+     "The HTTP Protocols",
+     "The SSH Protocol",
+     "The Git Protocol",
+     "Getting Git on a Server",
+     "Putting the Bare Repository on a Server",
+     "Small Setups",
+     "Generating Your SSH Public Key",
+     "Setting Up the Server",
+     "Git Daemon",
+     "Smart HTTP"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L24",
+   "unit": "5 · Collaboration",
+   "title": "Distributed workflows: centralised, integration-manager, dictator",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Distributed Workflows",
+     "Centralized Workflow",
+     "Integration-Manager Workflow",
+     "Dictator and Lieutenants Workflow",
+     "Patterns for Managing Source Code Branches",
+     "Workflows Summary"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L25",
+   "unit": "5 · Collaboration",
+   "title": "Contributing well: commit hygiene, patch series, review",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Distributed Git",
+     "Contributing to a Project",
+     "Private Small Team",
+     "Private Managed Team",
+     "Forked Public Project",
+     "Public Project over Email",
+     "Maintaining a Project",
+     "Working in Topic Branches",
+     "Tagging Your Releases",
+     "Generating a Build Number",
+     "Preparing a Release",
+     "The Shortlog"
+    ],
+    "LG": [
+     "Pull Requests (Merge Requests)",
+     "State of the Local and Remote Repositories",
+     "Introducing Pull Requests",
+     "Hosting Service Specifics",
+     "Why Use Pull Requests?",
+     "Understanding How Pull Requests Are Merged",
+     "Preparing to Make a Pull Request",
+     "An Easier Way to Define Upstream Branches",
+     "Creating a Pull Request on a Hosting Service",
+     "Reviewing and Approving a Pull Request",
+     "Merging a Pull Request",
+     "Deleting Remote Branches",
+     "Syncing the Local Repositories and Cleaning Up",
+     "State of the Local and Remote Repositories"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L26",
+   "unit": "5 · Collaboration",
+   "title": "GitHub as a platform: accounts, forks, organisations, API",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "GitHub",
+     "Account Setup and Configuration",
+     "SSH Access",
+     "Your Avatar",
+     "Your Email Addresses",
+     "Two Factor Authentication",
+     "Contributing to a Project",
+     "Forking Projects",
+     "The GitHub Flow",
+     "Advanced Pull Requests",
+     "GitHub Flavored Markdown",
+     "Keep your GitHub public repository up-to-date",
+     "Maintaining a Project",
+     "Creating a New Repository",
+     "Adding Collaborators",
+     "Managing Pull Requests",
+     "Mentions and Notifications",
+     "Special Files",
+     "README",
+     "CONTRIBUTING",
+     "Project Administration",
+     "Managing an organization",
+     "Organization Basics",
+     "Teams",
+     "Audit Log",
+     "Scripting GitHub",
+     "Services and Hooks",
+     "The GitHub API",
+     "Basic Usage",
+     "Commenting on an Issue",
+     "Changing the Status of a Pull Request",
+     "Octokit"
+    ],
+    "LG": [
+     "Hosting Services and Authentication",
+     "Hosting Services and Remote Repositories",
+     "Setting Up a Hosting Service Account",
+     "Setting Up Authentication Credentials"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L27",
+   "unit": "5 · Collaboration",
+   "title": "Keeping clones in sync: fetch, pull, push under real load",
+   "status": "Not examined",
+   "sources": {
+    "PG": [],
+    "LG": [
+     "Incorporating Changes from the Remote Repository",
+     "Deleting Branches (Continued)",
+     "Pulling Changes from a Remote Repository",
+     "Staying Up to Date with a Remote Repository"
+    ]
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L28",
+   "unit": "6 · Tools and customisation",
+   "title": "Revision selection: the language of commit names",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Revision Selection",
+     "Single Revisions",
+     "Short SHA-1",
+     "Branch References",
+     "RefLog Shortnames",
+     "Ancestry References",
+     "Commit Ranges"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L29",
+   "unit": "6 · Tools and customisation",
+   "title": "Stash and clean: work in progress without fake commits",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Stashing and Cleaning",
+     "Stashing Your Work",
+     "Creative Stashing",
+     "Creating a Branch from a Stash",
+     "Cleaning your Working Directory"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L30",
+   "unit": "6 · Tools and customisation",
+   "title": "Signing: keys, signed commits, signed tags, verification",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Signing Your Work",
+     "GPG Introduction",
+     "Signing Tags",
+     "Verifying Tags",
+     "Signing Commits",
+     "Everyone Must Sign"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L31",
+   "unit": "6 · Tools and customisation",
+   "title": "Submodules, bundles, replace and archives",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git Tools",
+     "Submodules",
+     "Starting with Submodules",
+     "Cloning a Project with Submodules",
+     "Working on a Project with Submodules",
+     "Submodule Tips",
+     "Issues with Submodules",
+     "Bundling",
+     "Replace"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L32",
+   "unit": "6 · Tools and customisation",
+   "title": "Attributes, filters and configuration in depth",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Customizing Git",
+     "Git Configuration",
+     "Basic Client Configuration",
+     "Colors in Git",
+     "External Merge and Diff Tools",
+     "Formatting and Whitespace",
+     "Server Configuration",
+     "Git Attributes",
+     "Binary Files",
+     "Keyword Expansion",
+     "Exporting Your Repository",
+     "Merge Strategies"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L33",
+   "unit": "6 · Tools and customisation",
+   "title": "Hooks: client, server, and enforcing policy",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git Hooks",
+     "Installing a Hook",
+     "Client-Side Hooks",
+     "Server-Side Hooks",
+     "An Example Git-Enforced Policy",
+     "Server-Side Hook",
+     "Client-Side Hooks"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L34",
+   "unit": "6 · Tools and customisation",
+   "title": "Credentials, hosting and self-hosted options",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "GitWeb",
+     "GitLab",
+     "Installation",
+     "Administration",
+     "Basic Usage",
+     "Working Together",
+     "Third Party Hosted Options",
+     "Credential Storage",
+     "Under the Hood",
+     "A Custom Credential Cache"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L35",
+   "unit": "7 · Internals",
+   "title": "Plumbing and porcelain: the object database by hand",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Plumbing and Porcelain",
+     "Git Objects",
+     "Tree Objects",
+     "Commit Objects",
+     "Object Storage",
+     "Packfiles"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L36",
+   "unit": "7 · Internals",
+   "title": "References, the refspec, and transfer protocols",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git References",
+     "The HEAD",
+     "Tags",
+     "Remotes",
+     "The Refspec",
+     "Pushing Refspecs",
+     "Deleting References",
+     "Transfer Protocols",
+     "The Dumb Protocol",
+     "The Smart Protocol",
+     "Protocols Summary"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L37",
+   "unit": "7 · Internals",
+   "title": "Maintenance, data recovery and environment variables",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git Internals",
+     "Maintenance and Data Recovery",
+     "Maintenance",
+     "Data Recovery",
+     "Removing Objects",
+     "Environment Variables",
+     "Global Behavior",
+     "Repository Locations",
+     "Pathspecs",
+     "Committing",
+     "Networking",
+     "Diffing and Merging",
+     "Debugging",
+     "Miscellaneous"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  },
+  {
+   "id": "L38",
+   "unit": "7 · Internals",
+   "title": "Git in other environments, and migrating to Git",
+   "status": "Not examined",
+   "sources": {
+    "PG": [
+     "Git and Other Systems",
+     "Git as a Client",
+     "Git and Subversion",
+     "Git and Mercurial",
+     "Git and Perforce",
+     "Migrating to Git",
+     "Subversion",
+     "Mercurial",
+     "Perforce",
+     "A Custom Importer",
+     "Graphical Interfaces",
+     "gitk and git-gui",
+     "GitHub for macOS and Windows",
+     "Other GUIs"
+    ],
+    "LG": []
+   },
+   "gate": {
+    "sources_examined": false,
+    "concepts_found": false,
+    "explained_not_mentioned": false,
+    "details_preserved": false,
+    "both_books_used": false,
+    "commands_explained": false,
+    "citations_verified": false,
+    "omissions_listed": false,
+    "standalone": false
+   }
+  }
+ ]
+}
