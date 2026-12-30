@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 19,
+  "written": 20,
   "units": 6
  },
  "units": [
@@ -1287,7 +1287,7 @@
   {
    "id": "L20",
    "slug": "how-the-machine-boots",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L20-booting-kernel-grub-uefi.md",
    "title": "How the machine boots",
    "unit": "4 · The system",
    "optional": false,
@@ -1345,7 +1345,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L21",

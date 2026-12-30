@@ -606,5 +606,38 @@
       "ext4 internals beyond inodes (block bitmaps, journals, extent trees, superblock backups) are described and cited but not inspected, because the tools that expose them are not installed.",
       "The fdisk interactive transcript is TLC's, not this machine's, since no fdisk exists; the lesson labels it as the book's menu walkthrough."
     ]
+  },
+  "L20": {
+    "status": "References verified",
+    "sources_read": [
+      "HLW PDF pp. 128-147: chapter 5 in full (5.1 startup messages through 5.8.3 how GRUB works)",
+      "TLC printed p. 100 and p. 176 as the second book's account of init and boot-time fsck"
+    ],
+    "figures": [
+      "HLW Figures 5-1 (GRUB menu) and 5-2 (GRUB configuration editor) are screenshots and are described from the surrounding text, not reproduced; 4-1/4-2/4-3 belong to L19. No figure is claimed to have been inspected as an image here, and the lesson says the GRUB screens are unreachable in a container."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 49,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "There is no boot loader to inspect: /boot is empty, grub-mkconfig, grub-install, update-grub, efibootmgr and /usr/lib/grub are all missing, /etc/grub.d does not exist and /boot/efi does not exist. Every GRUB menu, grub> prompt and grub.cfg transcript in the lesson is the book's, labelled as such.",
+      "The boot recorded in dmesg was performed outside this container by a host whose /boot files are not visible here; the lesson states this plainly instead of implying the container booted itself.",
+      "systemd-analyze (and every bus-dependent tool) fails with 'Failed to connect to bus', so boot timing is taken from dmesg timestamps only.",
+      "journalctl cannot read kernel messages for this user (no adm or systemd-journal group), and /var/log/kern.log and /var/log/messages do not exist, so dmesg is the only working startup-message source.",
+      "UEFI, the ESP, secure boot and chainloading are described and cited but cannot be exercised: /sys/firmware/efi is absent, so this machine is BIOS-style and there is no ESP to list and no firmware entries to inspect.",
+      "No reboot, rescue boot or kernel-parameter edit is performed, because the machine serves this page; the lesson explains the GRUB prompt procedure from the book instead of demonstrating it.",
+      "The initramfs is absent here (no /boot, no Initramfs line in dmesg) because the virtio block driver is built in; the concept is cited from HLW 5.2 and 5.8.3 and the absence is explained."
+    ]
   }
 }

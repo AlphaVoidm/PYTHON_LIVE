@@ -5628,10 +5628,10 @@
   "L20": {
    "title": "How the machine boots",
    "unit": "4 · The system",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L20-booting-kernel-grub-uefi.md",
+   "status": "References verified",
+   "citations_verified": 49,
    "sections": [
     {
      "book": "HLW",

@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 19
-- Citations verified across written lessons: 762
+- Lessons written: 20
+- Citations verified across written lessons: 811
 
 ## Coverage by lesson
 
@@ -49,7 +49,7 @@ its PDF page is the citation.
 | L17 | Resource use: CPU time, load, memory, I/O, priorities | yes | References verified | 58 | 0 | 39 |
 | L18 | Devices and mounts: /dev, /sys, dd, and what attaches where | yes | References verified | 56 | 23 | 46 |
 | L19 | Disks and filesystems: partitions, inodes, swap | yes | References verified | 62 | 7 | 65 |
-| L20 | How the machine boots | no | planned | 0 | 0 | 38 |
+| L20 | How the machine boots | yes | References verified | 49 | 0 | 38 |
 | L21 | init, systemd and what a service is | no | planned | 0 | 0 | 99 |
 | L22 | Logs, time and scheduled jobs: journalctl, date, cron, at | no | planned | 0 | 0 | 23 |
 | L23 | The environment: variables, startup files, PATH and dot files | no | planned | 0 | 21 | 34 |
