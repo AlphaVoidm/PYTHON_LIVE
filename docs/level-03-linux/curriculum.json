@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 21,
+  "written": 22,
   "units": 6
  },
  "units": [
@@ -1428,7 +1428,7 @@
   {
    "id": "L22",
    "slug": "logs-time-and-scheduled-jobs-journalctl-date-cron-at",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L22-logging-time-and-scheduling.md",
    "title": "Logs, time and scheduled jobs: journalctl, date, cron, at",
    "unit": "4 · The system",
    "optional": false,
@@ -1476,7 +1476,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L23",

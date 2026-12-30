@@ -32,4 +32,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L19: () => import("@/docs/level-03-linux/lessons/L19-filesystems-inodes-df-du-fsck.md"),
   L20: () => import("@/docs/level-03-linux/lessons/L20-booting-kernel-grub-uefi.md"),
   L21: () => import("@/docs/level-03-linux/lessons/L21-user-space-init-units-and-services.md"),
+  L22: () => import("@/docs/level-03-linux/lessons/L22-logging-time-and-scheduling.md"),
 };

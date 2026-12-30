@@ -673,5 +673,38 @@
       "The six agetty processes and the getty-static.service conditions are analysed, but no login is attempted on a virtual terminal and no password prompt is shown (lesson 15 covers that).",
       "The network-service demonstration uses python3 -m http.server on 127.0.0.1:8080 with nc standing in for the absent telnet; the book's port-80 Wikipedia example is quoted, not reproduced."
     ]
+  },
+  "L22": {
+    "status": "References verified",
+    "sources_read": [
+      "HLW PDF pp. 195-209: 7.1 the structure of /etc, 7.2 system logging (7.2.1-7.2.2, facility/priority, extended syntax, troubleshooting, past and future), 7.5 setting the time (7.5.1 kernel time and zones, 7.5.2 network time), 7.6 cron (7.6.1-7.6.3) and 7.7 at; plus p. 204 for getty-to-login and pp. 210 and 222 skimmed for context",
+      "TLC printed p. 172 (tail -f /var/log/messages tip) as the second book's account of following logs"
+    ],
+    "figures": [
+      "HLW Figures 7-1/7-2 (passwd and group field diagrams, L15) and 7-3 (crontab field diagram) are diagrams; the crontab field layout is given as a table of field ranges with real and book example lines, and no figure is claimed to have been inspected."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 45,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "rsyslog is not installed at all: no rsyslogd, no /etc/rsyslog.conf, no /etc/rsyslog.d, no /var/log/syslog or messages or kern.log. Every rsyslog selector and action example is the book's, and the journal is used for the live demonstrations instead.",
+      "logrotate is missing; journald's own rotation (1 MiB active file, ~-suffixed archives, SystemMaxUse) is shown, but no rotation is triggered and no vacuum is run because it would destroy history other lessons depend on.",
+      "timedatectl and every D-Bus client fail with 'Failed to connect to bus', so time zone inspection is done with date, /etc/localtime, /usr/share/zoneinfo (71 entries) and TZ overrides.",
+      "hwclock is missing and there is no RTC in a container, so the RTC/UTC advice is quoted as advice for physical machines rather than demonstrated.",
+      "chronyc works (its own socket, not D-Bus) and reports a PHC0 stratum-1 source, which is the hypervisor's clock; no remote NTP server is reachable and none is configured, and the lesson says so.",
+      "cron, crontab, at, atq and atrm are all missing and /etc/crontab does not exist, so the crontab five-field format, /etc/crontab's extra user field and at scheduling are book material; systemd timers are presented as the local equivalent with a translation table.",
+      "The journal access restriction (no adm/systemd-journal group, so -k and system-wide queries return nothing) is demonstrated as an observed limitation rather than fixed, since changing groups would misrepresent a normal desktop."
+    ]
   }
 }

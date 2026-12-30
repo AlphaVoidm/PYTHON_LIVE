@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 21
-- Citations verified across written lessons: 880
+- Lessons written: 22
+- Citations verified across written lessons: 925
 
 ## Coverage by lesson
 
@@ -51,7 +51,7 @@ its PDF page is the citation.
 | L19 | Disks and filesystems: partitions, inodes, swap | yes | References verified | 62 | 7 | 65 |
 | L20 | How the machine boots | yes | References verified | 49 | 0 | 38 |
 | L21 | init, systemd and what a service is | yes | References verified | 69 | 0 | 99 |
-| L22 | Logs, time and scheduled jobs: journalctl, date, cron, at | no | planned | 0 | 0 | 23 |
+| L22 | Logs, time and scheduled jobs: journalctl, date, cron, at | yes | References verified | 45 | 0 | 23 |
 | L23 | The environment: variables, startup files, PATH and dot files | no | planned | 0 | 21 | 34 |
 | L24 | Your first script: shebang, executability, PATH | no | planned | 0 | 12 | 3 |
 | L25 | Variables, constants, substitution and here documents | no | planned | 0 | 11 | 17 |

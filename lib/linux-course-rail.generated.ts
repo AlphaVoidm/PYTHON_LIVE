@@ -62,7 +62,7 @@ export const LINUX_RAIL: RailUnit[] = [
     lessons: [
       { id: "L20", title: "How the machine boots", written: true, optional: false },
       { id: "L21", title: "init, systemd and what a service is", written: true, optional: false },
-      { id: "L22", title: "Logs, time and scheduled jobs: journalctl, date, cron, at", written: false, optional: false },
+      { id: "L22", title: "Logs, time and scheduled jobs: journalctl, date, cron, at", written: true, optional: false },
       { id: "L23", title: "The environment: variables, startup files, PATH and dot files", written: false, optional: false },
     ],
   },

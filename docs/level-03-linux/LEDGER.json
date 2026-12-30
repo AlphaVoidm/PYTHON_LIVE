@@ -5819,10 +5819,10 @@
   "L22": {
    "title": "Logs, time and scheduled jobs: journalctl, date, cron, at",
    "unit": "4 · The system",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L22-logging-time-and-scheduling.md",
+   "status": "References verified",
+   "citations_verified": 45,
    "sections": [
     {
      "book": "HLW",
