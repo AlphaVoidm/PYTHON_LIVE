@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 35,
+  "written": 36,
   "units": 12
  },
  "units": [
@@ -1718,7 +1718,7 @@
   {
    "id": "L36",
    "slug": "from-dataframe-to-model-statsmodels-and-scikit-learn",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L36-from-dataframe-to-model.md",
    "title": "From DataFrame to model: statsmodels and scikit-learn",
    "unit": "11 · Performance and craft",
    "optional": false,
@@ -1761,7 +1761,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L37",

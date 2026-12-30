@@ -3835,10 +3835,10 @@
   "L36": {
    "title": "From DataFrame to model: statsmodels and scikit-learn",
    "unit": "11 · Performance and craft",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L36-from-dataframe-to-model.md",
+   "status": "References verified",
+   "citations_verified": 12,
    "sections": [
     {
      "book": "PDA",

@@ -1214,5 +1214,39 @@
       "No CI configuration is included; the lesson tests the functions, not a pipeline runner.",
       "The book's doctest-style 'There's more' section is summarised rather than reproduced test by test."
     ]
+  },
+  "L36": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 405-422: the modelling-libraries introduction, pandas-to-NumPy boundary with to_numpy, dummy variables and their nuances, Patsy formula strings including I() and the DesignMatrix output, the statsmodels introduction and formula API, and the Titanic section with its missing-value counts and imputation discussion",
+      "PCB has no modelling chapter; its data-validation and exploration chapters were re-checked for the preparation-side overlap, and that absence is recorded as a gap"
+    ],
+    "figures": [
+      "No figures are used in this lesson; the assigned pages carry printed model summaries and design matrices, which are quoted as text excerpts rather than images."
+    ],
+    "figure_method": "pages rendered and looked at; the design-matrix and model-summary outputs are quoted text, not figures",
+    "citations_verified": 12,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed: import failures for statsmodels, sklearn and patsy; to_numpy dtype object for a mixed frame versus float64 for numeric-only; get_dummies producing bool columns; the design-matrix rank check (shape (5,5), rank 4) demonstrating the dummy-variable trap; an OLS fit via numpy.linalg.lstsq giving coefficients [-2.2385, 0.3541, 0.1508, 2.6207] and R2 0.3076; a 70/30 split with slope recovery 2.99 against a true 3.0 and test R2 0.9676, with surviving index labels [0, 1, 5, 10, 11]; label-versus-position addition; and the LinAlgError raised by a NaN in the design matrix.",
+      "Honest limitation: no statsmodels or scikit-learn call was executed anywhere in this lesson because neither package is installed."
+    ],
+    "omissions": [
+      "statsmodels, scikit-learn, patsy and scipy are not installed, so the model-fitting halves of sections 12.3-12.5 are described from the text and reproduced with numpy.linalg.lstsq instead of being run.",
+      "The Titanic dataset is not present in the repository and pandas-datareader/network access is unavailable; its missing-value counts are quoted from the book rather than recomputed.",
+      "No figure reproduces the residual or partial-dependence plots; the numeric results are the evidence.",
+      "Cross-validation and regularisation are named as the next steps but not demonstrated, since they belong to scikit-learn."
+    ]
   }
 }
