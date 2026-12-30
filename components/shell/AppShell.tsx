@@ -18,6 +18,8 @@ import {
 import { useThemeMotion } from "@/app/providers";
 import { PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
+import { GitRail } from "@/components/shell/GitRail";
+import { GIT_RAIL } from "@/lib/git-course-rail.generated";
 import { lessonId, rankFor, RANKS, resetProgress, useProgress } from "@/lib/progress";
 import { useProfile } from "@/lib/profile";
 import CharacterAvatar from "@/components/profile/CharacterAvatar";
@@ -49,6 +51,9 @@ export function TopBar() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const pct = Math.round((completed.length / ALL_LESSONS.length) * 100);
+  const onGitRoute = pathname === "/git" || pathname.startsWith("/git/");
+  const gitWritten = GIT_RAIL.flatMap((u) => u.lessons).filter((l) => l.written).length;
+  const gitTotal = GIT_RAIL.flatMap((u) => u.lessons).length;
   const lesson = ALL_LESSONS.find((l) => l.href === pathname);
   const mod = lesson ? MODULES.find((m) => m.slug === lesson.moduleSlug) : undefined;
 
@@ -132,6 +137,18 @@ export function TopBar() {
             <CharacterAvatar className="aspect-[169/342] h-8" />
             Lv {completed.length + 1}
           </button>
+          {onGitRoute ? (
+            <Link
+              href="/git/curriculum"
+              className="hidden lg:flex shrink-0 items-center gap-2 border-2 border-line bg-surface2 px-2.5 min-h-10 hover:bg-surface3"
+              title="Level 02 — written lessons out of the planned curriculum"
+            >
+              <span className="font-pixel text-[10px] tracking-wider text-accent">GIT</span>
+              <span className="text-xs font-display text-muted whitespace-nowrap">
+                {gitWritten}/{gitTotal} written
+              </span>
+            </Link>
+          ) : (
           <div
             className="hidden lg:flex shrink-0 items-center gap-2"
             title={`${completed.length} of ${ALL_LESSONS.length} lessons complete`}
@@ -153,6 +170,7 @@ export function TopBar() {
               {completed.length}/{ALL_LESSONS.length}
             </span>
           </div>
+          )}
           <button
             type="button"
             onClick={toggleMotion}
@@ -281,6 +299,7 @@ export function RailNav() {
   // belongs on the Python course routes.
   const onTrailRoute =
     pathname === "/" || pathname.startsWith("/levels");
+  const onGitRoute = pathname === "/git" || pathname.startsWith("/git/");
   const hideRail = onTrailRoute;
   const currentIdx = ALL_LESSONS.findIndex((l) => pathname === l.href);
   const pct =
@@ -290,6 +309,7 @@ export function RailNav() {
   const atTopRank = completed.length >= RANKS.length - 1;
 
   if (hideRail) return null;
+  if (onGitRoute) return <GitRail />;
 
   return (
     <nav
