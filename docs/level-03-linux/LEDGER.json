@@ -6238,10 +6238,10 @@
   "L27": {
    "title": "Branching: if, test, [[ ]] and exit status",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L27-conditionals-and-test.md",
+   "status": "References verified",
+   "citations_verified": 42,
    "sections": [
     {
      "book": "HLW",

@@ -833,5 +833,37 @@
       "`local` behaviour differences between bash and dash are asserted only for bash, with a pointer to lesson 24, because dash's local semantics were not probed in this container.",
       "The pipeline-subshell fix `shopt -s lastpipe` is named as an option but not demonstrated, to keep the transcript to the two-line reproduction that actually shows the bug."
     ]
+  },
+  "L27": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 350-362: if statements, exit status and the true/false builtins, using test (file, string and integer expressions, the quoting warning), the more modern [[ ]] with =~ and ==, (( )) for integers, combining expressions with -a/-o versus &&/||, the portability discussion, control operators && and ||, and the chapter summary",
+      "HLW PDF pp. 331-340: 11.4 exit codes, 11.5 conditionals (empty parameter lists, using other commands for tests, elif, && and ||, testing conditions with the file/string/arithmetic tables) and 11.5.6 case"
+    ],
+    "figures": [
+      "The assigned pages contain three tables (test file expressions, string and integer expressions, logical operators) and HLW's Tables 11-1 to 11-3, all reproduced as markdown tables from the page text; no pictorial figures are involved."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 42,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "HLW's claim that [ and test share an inode or a symlink is contradicted by this image: /usr/bin/[ and /usr/bin/test have different inodes, and the divergence is reported rather than smoothed over.",
+      "Only a subset of TLC's Table 27-1 file expressions is exercised; -b, -c, -p, -S, -u, -g, -k, -t and -s are listed from the table but not all tested, because creating device nodes, sockets, setuid files and sticky directories in this container would need root and would alter the image.",
+      "The `test` versus `[[ ]]` portability essay (TLC p. 361) is summarised to its verdict rather than reproduced in full.",
+      "The full sys_info_page report_home_space rewrite with id -u is quoted in the chapter summary but the assembled report is not re-run end to end here; the id -u idiom itself is demonstrated in lesson 21.",
+      "Loops (HLW 11.6, TLC chapter 29) are explicitly out of scope and only referenced forward.",
+      "No interactively-read conditionals are shown: read-driven validation from TLC chapter 28 is not part of the assigned pages, so all conditions here take arguments or piped input."
+    ]
   }
 }

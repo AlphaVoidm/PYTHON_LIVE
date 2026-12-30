@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 26
-- Citations verified across written lessons: 1134
+- Lessons written: 27
+- Citations verified across written lessons: 1176
 
 ## Coverage by lesson
 
@@ -56,7 +56,7 @@ its PDF page is the citation.
 | L24 | Your first script: shebang, executability, PATH | yes | References verified | 35 | 12 | 3 |
 | L25 | Variables, constants, substitution and here documents | yes | References verified | 74 | 11 | 17 |
 | L26 | Functions and top-down design | yes | References verified | 34 | 9 | 5 |
-| L27 | Branching: if, test, [[ ]] and exit status | no | planned | 0 | 19 | 19 |
+| L27 | Branching: if, test, [[ ]] and exit status | yes | References verified | 42 | 19 | 19 |
 | L28 | Loops: while, until and for | no | planned | 0 | 16 | 4 |
 | L29 | Reading input, menus and case | no | planned | 0 | 24 | 0 |
 | L30 | Positional parameters: turning a script into a tool | no | planned | 0 | 16 | 10 |

@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 26,
+  "written": 27,
   "units": 6
  },
  "units": [
@@ -1752,7 +1752,7 @@
   {
    "id": "L27",
    "slug": "branching-if-test-and-exit-status",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L27-conditionals-and-test.md",
    "title": "Branching: if, test, [[ ]] and exit status",
    "unit": "5 · Scripting",
    "optional": false,
@@ -1821,7 +1821,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L28",
