@@ -508,8 +508,8 @@
    "id": "L16",
    "unit": "3 · Branching and merging",
    "title": "Remote-tracking branches: see what the server knows",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 35,
    "sources": {
     "PG": [
      "Remote Branches",
@@ -548,8 +548,8 @@
    "id": "L17",
    "unit": "4 · Rewriting history",
    "title": "Rebase: replays, new hashes, the golden rule",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 41,
    "sources": {
     "PG": [
      "Git Branching",

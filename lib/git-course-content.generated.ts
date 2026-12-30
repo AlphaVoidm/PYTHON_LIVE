@@ -26,4 +26,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L13: () => import("@/docs/level-02-git/lessons/L13-three-way-merges-the-common-ancestor-decides.md"),
   L14: () => import("@/docs/level-02-git/lessons/L14-conflicts-markers-resolution-abort-rerere.md"),
   L15: () => import("@/docs/level-02-git/lessons/L15-branch-management-long-running-branches-and-workflow-shapes.md"),
+  L16: () => import("@/docs/level-02-git/lessons/L16-remote-tracking-branches-see-what-the-server-knows.md"),
+  L17: () => import("@/docs/level-02-git/lessons/L17-rebase-replays-new-hashes-the-golden-rule.md"),
 };

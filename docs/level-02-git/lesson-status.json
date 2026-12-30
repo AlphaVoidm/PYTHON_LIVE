@@ -470,5 +470,67 @@
       "The full master-to-main migration is summarised as PG's checklist; the commands are shown but not rehearsed.",
       "Remote branch deletion is shown only in its local-consequence sense; L16 owns remote-tracking branches."
     ]
+  },
+  "L16": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 85-94 (PDF 91-100)",
+      "LG PDF pp. 178-186, 217, 220-224, 228-241"
+    ],
+    "figures": [
+      "PG Figures 29-34 (history after merging topic branches, server and local after cloning, divergence, fetch moving the pointer, a second remote, teamone/master) reproduced with real clones and real refs",
+      "LG Visualize it 8-1 to 8-4 (clone, the feature switch, deleting remote and local branches) read as rendered diagrams and re-run against a bare origin"
+    ],
+    "figure_method": "diagrams read as rendered pages; then show-ref, branch -r, branch -vv, ls-remote, fetch and fetch --prune were run in /tmp/vc/rt so the ref namespaces and stale-ref behaviour are transcripts",
+    "citations_verified": 35,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Hosting-service account and authentication setup (LG ch. 6-7) is out of scope; only the ref model is taught.",
+      "Refspecs are introduced only in their colon form; L28 owns the full syntax.",
+      "Multiple-remote synchronisation strategies are deferred to L24/L25.",
+      "git clone's --depth/--single-branch are not covered."
+    ]
+  },
+  "L17": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 95-103 (PDF 101-109)",
+      "LG PDF pp. 384-406, 426-448, 453-458"
+    ],
+    "figures": [
+      "PG Figures 35-48 (divergent history, merging, rebasing C4 onto C3, the fast-forward, nested topic branches, --onto, the perils sequence with force-push and duplicate commits) read as rendered diagrams and reproduced as graph output",
+      "LG Figures 11-1 to 11-6 and Visualize it 11-10 to 11-15 (the five stages of a rebase) read as rendered pages; stage 3's detached HEAD was confirmed with cat .git/HEAD"
+    ],
+    "figure_method": "the diagrams were read and then reproduced: two divergent trees, git log --graph before and after, a clean rebase with new hashes, and a conflicting rebase taken through status, resolution, --continue and --abort",
+    "citations_verified": 41,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Interactive rebase (todo list, squash, reword, drop, edit) is deferred to L18.",
+      "The patch-id mechanics of pull --rebase are described from PG; the duplicate-commit scenario was not re-enacted with two authors.",
+      "git rebase --exec and autosquash are not covered; L18 covers the todo list they belong to.",
+      "Force-push safety (--force-with-lease) is named and deferred to L28."
+    ]
   }
 }

@@ -50,14 +50,14 @@ export const GIT_RAIL: RailUnit[] = [
       { id: "L13", title: "Three-way merges: the common ancestor decides", written: true, optional: false },
       { id: "L14", title: "Conflicts: markers, resolution strategy, abort, rerere", written: true, optional: false },
       { id: "L15", title: "Branch management, long-running branches, workflow shapes", written: true, optional: false },
-      { id: "L16", title: "Remote-tracking branches: see what the server knows", written: false, optional: false },
+      { id: "L16", title: "Remote-tracking branches: see what the server knows", written: true, optional: false },
     ],
   },
   {
     title: "4 · Rewriting history",
     short: "Rewriting history",
     lessons: [
-      { id: "L17", title: "Rebase: replays, new hashes, the golden rule", written: false, optional: false },
+      { id: "L17", title: "Rebase: replays, new hashes, the golden rule", written: true, optional: false },
       { id: "L18", title: "Interactive rebase: squash, reword, drop, split, edit", written: false, optional: false },
       { id: "L19", title: "Cherry-pick, patch application and range-based work", written: false, optional: false },
       { id: "L20", title: "Reset demystified: the three trees", written: false, optional: false },
