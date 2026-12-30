@@ -133,5 +133,35 @@
    "LG's Visualize It diagrams are described as state changes rather than reproduced; their informational content is in the status transcripts.",
    "Windows-specific config paths (PG p. 21) are summarised as 'needs admin rights' rather than listed, because they change between Windows versions."
   ]
+ },
+ "L05": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 28-32 (PDF 34-38)",
+   "LG PDF pp. 64-70, 102-104"
+  ],
+  "figures": [
+   "PG Figure 8 (p. 28, file lifecycle)",
+   "LG Visualize It 2-3 to 2-5 (PDF 66-71, described in prose)"
+  ],
+  "figure_method": "PG Figure 8 rendered and read arrow by arrow, including which transitions skip states; LG diagram pages read for their labels only",
+  "citations_verified": 38,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "PG's diff material (pp. 33-35) and commit-without-staging (commit -a) are L06 and L07 by the inventory.",
+   "git status --ignored and git check-ignore are demonstrated but are not in either book's cited pages; they are labelled as Git behaviour rather than sourced.",
+   "Advanced .gitignore topics (negation examples, core.excludesFile, per-directory ignore files) are not covered here."
+  ]
  }
 }

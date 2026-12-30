@@ -15,4 +15,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L02: () => import("@/docs/level-02-git/lessons/L02-gits-model-snapshots-integrity-append-only-history.md"),
   L03: () => import("@/docs/level-02-git/lessons/L03-the-command-line-installation-configuration-and-help.md"),
   L04: () => import("@/docs/level-02-git/lessons/L04-first-repository-init-the-first-commit-reading-the.md"),
+  L05: () => import("@/docs/level-02-git/lessons/L05-the-three-areas-and-what-the-index-really-is.md"),
 };

@@ -33,7 +33,7 @@ export const GIT_RAIL: RailUnit[] = [
     title: "2 · The local repository",
     short: "The local repository",
     lessons: [
-      { id: "L05", title: "The three areas and what the index really is", written: false, optional: false },
+      { id: "L05", title: "The three areas and what the index really is", written: true, optional: false },
       { id: "L06", title: "Recording changes: status, diff, staging, interactive staging", written: false, optional: false },
       { id: "L07", title: "Commits in depth: what is written, amend, messages", written: false, optional: false },
       { id: "L08", title: "Reading history: log, formats, filters, ranges", written: false, optional: false },
