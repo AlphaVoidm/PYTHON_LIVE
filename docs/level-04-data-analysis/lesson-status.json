@@ -1,87 +1,260 @@
 {
- "_note": "One entry per lesson, added as each lesson is written. The nine gate keys are the educational gate. Level 04 differs from level 03 in one key: `second_book_checked` replaces `both_books_used`, because the two source books do not cover the same ground — the Pandas Cookbook has nothing to say about NumPy arrays, and Python for Data Analysis has nothing to say about the pandas I/O system. The key is satisfied when the second book is used where it has material, and the absence is recorded in `omissions`. `citations_verified` must equal the number of rows in the lesson's claims table; scripts/data/build-audit-doc.py fails if it does not.",
- "_vocabulary": {
-  "status": [
-   "Planned",
-   "Drafted",
-   "References verified",
-   "Published"
-  ],
-  "verifier": "scripts/data/verify-lesson-citations.py",
-  "gate_keys": [
-   "sources_examined",
-   "concepts_found",
-   "explained_not_mentioned",
-   "details_preserved",
-   "second_book_checked",
-   "commands_explained",
-   "citations_verified",
-   "omissions_listed",
-   "standalone"
-  ]
- },
- "L01": {
-  "status": "References verified",
-  "sources_read": [
-   "PDA printed pp. 1-18: what the book is about, kinds of data, why Python, the essential libraries, installation and setup, community, how to navigate the book",
-   "PCB printed p. 2: importing pandas, and the definition of a Series as values paired with an index"
-  ],
-  "figures": [
-   "The assigned pages carry no figures; the only visual material is the transcript of a real pandas session."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 15,
-  "verifier": "scripts/data/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "second_book_checked": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "_note": "One entry per lesson, added as each lesson is written. The nine gate keys are the educational gate. Level 04 differs from level 03 in one key: `second_book_checked` replaces `both_books_used`, because the two source books do not cover the same ground — the Pandas Cookbook has nothing to say about NumPy arrays, and Python for Data Analysis has nothing to say about the pandas I/O system. The key is satisfied when the second book is used where it has material, and the absence is recorded in `omissions`. `citations_verified` must equal the number of rows in the lesson's claims table; scripts/data/build-audit-doc.py fails if it does not.",
+  "_vocabulary": {
+    "status": [
+      "Planned",
+      "Drafted",
+      "References verified",
+      "Published"
+    ],
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate_keys": [
+      "sources_examined",
+      "concepts_found",
+      "explained_not_mentioned",
+      "details_preserved",
+      "second_book_checked",
+      "commands_explained",
+      "citations_verified",
+      "omissions_listed",
+      "standalone"
+    ]
   },
-  "artifacts": [],
-  "omissions": [
-   "This lesson's transcripts run on pandas 3.1.2 and NumPy 2.4.6, while the book's run on pandas 1.4 and NumPy 1.21; the dtype output therefore differs (str instead of object) and that difference is shown in the lesson rather than smoothed over.",
-   "The book's own example datasets and Jupyter notebooks are not bundled here, so no book example is reproduced verbatim; the session in the lesson uses values written for it.",
-   "Jupyter is not installed in this sandbox, so the notebook workflow the chapter assumes is described and not run.",
-   "The pandas install used --user --break-system-packages because this is a disposable container; the lesson states that this is the wrong choice on a machine you depend on and shows the PEP 668 refusal first.",
-   "The chapter's community and conference sections (1.5) are read and mapped but carry no teachable claim, so they contribute reading rather than citations."
-  ]
- },
- "L02": {
-  "status": "References verified",
-  "sources_read": [
-   "PDA printed pp. 17-46: the Python interpreter, IPython basics (running files, tab completion, introspection, magics), Python language basics (semantics, objects, scalars, control flow), conclusion",
-   "PCB has no material for this topic: the cookbook assumes the reader already writes Python. The absence is recorded here rather than papered over with an unrelated quote."
-  ],
-  "figures": [
-   "Figures 2-1, 2-2 and 2-3 are screenshots of the Jupyter browser interface; the pages were rendered and looked at, and the lesson describes what they show without reproducing them."
-  ],
-  "figure_method": "pages rendered and looked at, not caption-only",
-  "citations_verified": 22,
-  "verifier": "scripts/data/verify-lesson-citations.py",
-  "gate": {
-   "sources_examined": true,
-   "concepts_found": true,
-   "explained_not_mentioned": true,
-   "details_preserved": true,
-   "second_book_checked": true,
-   "commands_explained": true,
-   "citations_verified": true,
-   "omissions_listed": true,
-   "standalone": true
+  "L01": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 1-18: what the book is about, kinds of data, why Python, the essential libraries, installation and setup, community, how to navigate the book",
+      "PCB printed p. 2: importing pandas, and the definition of a Series as values paired with an index"
+    ],
+    "figures": [
+      "The assigned pages carry no figures; the only visual material is the transcript of a real pandas session."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 15,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [],
+    "omissions": [
+      "This lesson's transcripts run on pandas 3.1.2 and NumPy 2.4.6, while the book's run on pandas 1.4 and NumPy 1.21; the dtype output therefore differs (str instead of object) and that difference is shown in the lesson rather than smoothed over.",
+      "The book's own example datasets and Jupyter notebooks are not bundled here, so no book example is reproduced verbatim; the session in the lesson uses values written for it.",
+      "Jupyter is not installed in this sandbox, so the notebook workflow the chapter assumes is described and not run.",
+      "The pandas install used --user --break-system-packages because this is a disposable container; the lesson states that this is the wrong choice on a machine you depend on and shows the PEP 668 refusal first.",
+      "The chapter's community and conference sections (1.5) are read and mapped but carry no teachable claim, so they contribute reading rather than citations."
+    ]
   },
-  "artifacts": [],
-  "omissions": [
-   "Tab completion and the interactive IPython prompt cannot be demonstrated without a tty, so those passages are quoted from the book and described rather than run.",
-   "Jupyter is not installed, so no notebook was created and no .ipynb file exists in this level.",
-   "The chapter is a survey: classes, decorators, generators and type hints are not covered here, and the lesson says so instead of compressing them in.",
-   "IPython 9.19.1 differs from the book's IPython 7.31 in prompt and magic formatting, and NumPy 2.4 has removed np.loads, which the book's wildcard example lists; both divergences are shown.",
-   "%timeit figures are machine-specific and are presented as such; they are not comparable with the book's or with your laptop's."
-  ]
- }
+  "L02": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 17-46: the Python interpreter, IPython basics (running files, tab completion, introspection, magics), Python language basics (semantics, objects, scalars, control flow), conclusion",
+      "PCB has no material for this topic: the cookbook assumes the reader already writes Python. The absence is recorded here rather than papered over with an unrelated quote."
+    ],
+    "figures": [
+      "Figures 2-1, 2-2 and 2-3 are screenshots of the Jupyter browser interface; the pages were rendered and looked at, and the lesson describes what they show without reproducing them."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 22,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [],
+    "omissions": [
+      "Tab completion and the interactive IPython prompt cannot be demonstrated without a tty, so those passages are quoted from the book and described rather than run.",
+      "Jupyter is not installed, so no notebook was created and no .ipynb file exists in this level.",
+      "The chapter is a survey: classes, decorators, generators and type hints are not covered here, and the lesson says so instead of compressing them in.",
+      "IPython 9.19.1 differs from the book's IPython 7.31 in prompt and magic formatting, and NumPy 2.4 has removed np.loads, which the book's wildcard example lists; both divergences are shown.",
+      "%timeit figures are machine-specific and are presented as such; they are not comparable with the book's or with your laptop's."
+    ]
+  },
+  "L03": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 47-65: tuples (p. 52), lists (pp. 52-56), dicts (pp. 56-59), sets (pp. 59-60), sequence functions (pp. 60-62), comprehensions (pp. 62-65)",
+      "PCB printed pp. 1-19: the cookbook's chapter 1 introduces Series/DataFrame construction from dicts and lists, which is the pandas inheritance half of this lesson."
+    ],
+    "figures": [
+      "Figure 3-1 (tuple conversion) and the sequence-function listings contain no figures that add information beyond the transcripts; no page images are reproduced."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 21,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for tuple immutability, list mutation costs, dict grouping via setdefault, set algebra and comprehension timing were run in the sandbox; the measured numbers appear in the lesson text and no script is committed.",
+      "Benchmarks recorded in the lesson: append 1.2 ms vs insert(0) 66.0 ms at 20,000 elements; extend 1.8 ms vs + 202.8 ms for 300 chunk concatenations; list membership 536.5 us vs set 1.1 us at 100,000 elements."
+    ],
+    "omissions": [
+      "The book's seq[::2] transcript prints [7, 3, 3, 0] because the book mutated seq earlier in the session; our run prints [7, 3, 5, 0]. The lesson explains the cause instead of quietly matching the book.",
+      "Sets are not hashable containers of unhashable types, so the lesson demonstrates hash((1, 2, [2, 3])) failing rather than showing a frozenset workaround the book does not give.",
+      "No pandas performance claims are made from the book: the pandas half of the lesson is structural (index from dict keys, integer row index), and measured timings are reserved for lesson 34.",
+      "Everything is CPython 3.11 with pandas 3.1; the book's Python 3.10 timings are not comparable and are not quoted as if they were."
+    ]
+  },
+  "L04": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 65-82: nested comprehensions, def and return, keyword arguments, namespaces and global, multiple return values, functions as objects, lambdas, generators, itertools.groupby, exceptions and finally, file objects (encoding, modes, read/seek/tell, writeln, bytes vs text), and the chapter 3 conclusion",
+      "PDA printed p. 516 (B.4) was consulted to establish that the os-module tour is in the appendix in this edition, not in the assigned pages."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 3-3 (file modes) and the file-method table are text tables and are reproduced as markdown tables."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 22,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for functions, closures-free namespaces, generators, itertools.groupby (sorted and unsorted), try/except/finally, file modes, text-vs-binary decoding and pathlib were run in the sandbox; transcripts appear in the lesson.",
+      "The 6-byte b'Sue\\xc3\\xb1a' demonstration and the UnicodeDecodeError from seeking to byte 4 were produced with a locally written segismundo.txt, not copied from the book."
+    ],
+    "omissions": [
+      "The os module proper (getcwd, listdir, os.path) lives in Appendix B.4 of this edition; the lesson says so and teaches the pathlib subset instead, leaving the full tour to the appendix lesson A2.",
+      "No notebook and no IPython magic output: Jupyter is not installed, so %run traceback formatting (PDA p. 76) is described rather than shown.",
+      "The book's writelines example writes to 'tmp.txt'; our transcript reproduces the filtering but the lesson names the file explicitly to avoid implying the book's filename.",
+      "Testing is out of scope here and is deferred to lesson 35; the lesson says so rather than showing an ad-hoc assert."
+    ]
+  },
+  "L05": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 83-103: ndarray creation, inference of shape and dtype, astype and integer ranges, vectorised arithmetic, indexing and slicing with views, two-dimensional indexing, Boolean indexing, fancy indexing, transposition, dot and swapaxes",
+      "PCB printed pp. 20-40: Series construction from ndarrays and the pandas .to_numpy() round trip, used for the inheritance section."
+    ],
+    "figures": [
+      "No figures in the assigned pages except Figure 4-1 and 4-2 (indexing and slicing diagrams); both were rendered and looked at, and the lesson's tables describe the same operations without reproducing the artwork."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 24,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for dtype inference, int8 overflow, astype truncation, view-vs-copy with .base, Boolean and fancy indexing, transpose, and numpy-vs-list-comprehension timing were run in the sandbox.",
+      "Measured: np.arange(1_000_000) * 2 in 5.46 ms against a list comprehension in 35.68 ms (7x), which differs from the book's 715 us vs 48.8 ms (68x); both figures appear in the lesson with the difference explained."
+    ],
+    "omissions": [
+      "NumPy 2.4 has removed np.string_, np.unicode_, np.float_ and np.NaN, all of which the book mentions; the lesson prints hasattr checks proving the removal instead of pretending the book's code runs.",
+      "Broadcasting is deliberately out of scope here: the book defers it to Appendix A (PDA p. 92) and so does this lesson, with the reference recorded.",
+      "The book's dtype='<U4' repr prints as <U4 in NumPy 2; the transcript shows the current spelling.",
+      "No memory measurements are included; %timeit and memory profiling belong to lesson 34.",
+      "No plots: Figure 4-3 belongs to lesson 6's grid example, and level 04 does not commit binary image assets."
+    ]
+  },
+  "L06": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 103-121: pseudorandom number generation and the default_rng convention, unary and binary ufuncs, modf, the out= argument, the vectorised grid example, np.where, array statistical methods and the axis argument, cumulative methods, Boolean coercion, sorting, unique and set logic, array file I/O, numpy.linalg, and the random-walk example",
+      "PCB printed pp. 41-60: pandas' .where/.mask/clip and Series.isin, which the lesson uses to show what the array versions become once an index is attached."
+    ],
+    "figures": [
+      "Figures 4-3 (image plot of a grid function) and 4-4 (a simple random walk) were rendered and looked at; neither is reproduced as an image, and the lesson states what they show."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 24,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for generator seeding and reproducibility, numpy-vs-loop sampling, ufunc out= dtype errors, meshgrid, np.where variants, axis reductions, cumsum/cumprod, Boolean sums, sorting, np.unique and set functions were run in the sandbox.",
+      "Measured: 100,000 normals via loop 66.3 ms vs NumPy 2.414 ms (27x); np.sqrt over 1,000,000 elements 1.95 ms vs a comprehension at 127.6 ms (65x); np.array * 2 came out at 7x. The spread is the lesson."
+    ],
+    "omissions": [
+      "np.in1d, which the book's Table 4-7 uses, was removed in NumPy 2; the lesson shows the AttributeError and the np.isin replacement.",
+      "The book writes np.random.seed(...) and np.random.standard_normal(...); the lesson translates to default_rng and says why, but keeps the legacy call in a transcript so the divergence is visible.",
+      "No matplotlib figure is committed for Figures 4-3 or 4-4; matplotlib is installed, but level 04 ships no binary plot assets.",
+      "np.select, np.ix_ and broadcasting are mentioned only in passing, because the books cover them in the appendix material assigned to A1.",
+      "The empty-array mean/nan behaviour is measured but the RuntimeWarning text is quoted rather than captured in a transcript."
+    ]
+  },
+  "L07": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 116-121: np.save/np.load, savez and lazy archives, savetxt/loadtxt, dot and the @ operator, matrix-vector products, numpy.linalg (inv, det, solve, eig, qr), X.T @ X, and the two random-walk implementations including the first-crossing-time and many-walks examples",
+      "PCB printed pp. 61-80: pandas' own persistence guidance (to_csv/read_csv as the interop format) was checked to state honestly why .npy is not an interchange format."
+    ],
+    "figures": [
+      "Figure 4-4 (a simple random walk) was rendered and looked at; the lesson does not re-plot it and says so."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 20,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for np.save/np.load round trips, savez laziness and compressed sizes, savetxt/loadtxt, dot/@/matmul agreement, inv/det/solve, singular-matrix LinAlgError, and the two random-walk implementations were run in the sandbox.",
+      "The 5,000-walk simulation reproduces the book's numbers exactly: max abs 120, hits30 3395, single-walk min/max -8/50, first crossing at step 155, and total runtime 6.91 s for the loop against 91.9 ms vectorised (75x)."
+    ],
+    "omissions": [
+      "scipy is not installed, so scipy.linalg and scipy.stats are unavailable; the lesson uses numpy.linalg and records the gap.",
+      "The chapter's matplotlib plot of the walk is not reproduced; level 04 does not commit binary plot assets, and the numeric summaries replace it.",
+      "The .npy endianness caveat is stated as a general property of the format rather than demonstrated, because the sandbox has a single architecture.",
+      "eig, svd, qr and pinv are listed from Table 4-8 but not exercised in transcripts; only dot, inv, det and solve are run.",
+      "The many-walks chunking advice points forward to lesson 15 and is not benchmarked here."
+    ]
+  }
 }

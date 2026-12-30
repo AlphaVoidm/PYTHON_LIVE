@@ -25,17 +25,17 @@ export const DATA_RAIL: RailUnit[] = [
     lessons: [
       { id: "L01", title: "What data analysis is, and how this level works", written: true, optional: false },
       { id: "L02", title: "IPython, Jupyter and the Python the books assume", written: true, optional: false },
-      { id: "L03", title: "Built-in data structures: tuples, lists, dicts, sets", written: false, optional: false },
-      { id: "L04", title: "Functions, files and the operating system", written: false, optional: false },
+      { id: "L03", title: "Built-in data structures: tuples, lists, dicts, sets", written: true, optional: false },
+      { id: "L04", title: "Functions, files and the operating system", written: true, optional: false },
     ],
   },
   {
     title: "2 · NumPy",
     short: "NumPy",
     lessons: [
-      { id: "L05", title: "The ndarray: shape, dtype, and vectorised arithmetic", written: false, optional: false },
-      { id: "L06", title: "Randomness, ufuncs and array-oriented thinking", written: false, optional: false },
-      { id: "L07", title: "Array files, linear algebra, and a random walk", written: false, optional: false },
+      { id: "L05", title: "The ndarray: shape, dtype, and vectorised arithmetic", written: true, optional: false },
+      { id: "L06", title: "Randomness, ufuncs and array-oriented thinking", written: true, optional: false },
+      { id: "L07", title: "Array files, linear algebra, and a random walk", written: true, optional: false },
     ],
   },
   {

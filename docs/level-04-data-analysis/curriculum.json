@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 2,
+  "written": 7,
   "units": 12
  },
  "units": [
@@ -253,7 +253,7 @@
   {
    "id": "L03",
    "slug": "built-in-data-structures-tuples-lists-dicts-sets",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L03-built-in-data-structures-tuples-lists-dicts-sets.md",
    "title": "Built-in data structures: tuples, lists, dicts, sets",
    "unit": "1 · Foundations",
    "optional": false,
@@ -276,12 +276,12 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L04",
    "slug": "functions-files-and-the-operating-system",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L04-functions-files-and-the-operating-system.md",
    "title": "Functions, files and the operating system",
    "unit": "1 · Foundations",
    "optional": false,
@@ -314,12 +314,12 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L05",
    "slug": "the-ndarray-shape-dtype-and-vectorised-arithmetic",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L05-the-ndarray-shape-dtype-and-vectorised-arithmetic.md",
    "title": "The ndarray: shape, dtype, and vectorised arithmetic",
    "unit": "2 · NumPy",
    "optional": false,
@@ -342,12 +342,12 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L06",
    "slug": "randomness-ufuncs-and-array-oriented-thinking",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L06-randomness-ufuncs-and-array-oriented-thinking.md",
    "title": "Randomness, ufuncs and array-oriented thinking",
    "unit": "2 · NumPy",
    "optional": false,
@@ -380,12 +380,12 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L07",
    "slug": "array-files-linear-algebra-and-a-random-walk",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L07-array-files-linear-algebra-and-a-random-walk.md",
    "title": "Array files, linear algebra, and a random walk",
    "unit": "2 · NumPy",
    "optional": false,
@@ -423,7 +423,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L08",

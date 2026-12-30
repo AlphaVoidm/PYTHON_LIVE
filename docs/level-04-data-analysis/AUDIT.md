@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 2
-- Citations verified across written lessons: 37
+- Lessons written: 7
+- Citations verified across written lessons: 148
 
 ## Coverage by lesson
 
@@ -31,11 +31,11 @@ roman in the front matter. A citation can also name a PDF page directly.
 | --- | --- | --- | --- | --- | --- | --- |
 | L01 | What data analysis is, and how this level works | yes | References verified | 15 | 36 | 1 |
 | L02 | IPython, Jupyter and the Python the books assume | yes | References verified | 22 | 55 | 0 |
-| L03 | Built-in data structures: tuples, lists, dicts, sets | no | planned | 0 | 35 | 0 |
-| L04 | Functions, files and the operating system | no | planned | 0 | 30 | 0 |
-| L05 | The ndarray: shape, dtype, and vectorised arithmetic | no | planned | 0 | 35 | 0 |
-| L06 | Randomness, ufuncs and array-oriented thinking | no | planned | 0 | 19 | 0 |
-| L07 | Array files, linear algebra, and a random walk | no | planned | 0 | 9 | 0 |
+| L03 | Built-in data structures: tuples, lists, dicts, sets | yes | References verified | 21 | 35 | 0 |
+| L04 | Functions, files and the operating system | yes | References verified | 22 | 30 | 0 |
+| L05 | The ndarray: shape, dtype, and vectorised arithmetic | yes | References verified | 24 | 35 | 0 |
+| L06 | Randomness, ufuncs and array-oriented thinking | yes | References verified | 24 | 19 | 0 |
+| L07 | Array files, linear algebra, and a random walk | yes | References verified | 20 | 9 | 0 |
 | L08 | Series and DataFrame: the three objects | no | planned | 0 | 28 | 9 |
 | L09 | Selection and assignment: loc, iloc, masks and filter | no | planned | 0 | 54 | 28 |
 | L10 | Summarising a column: describe, counts, correlation | no | planned | 0 | 15 | 0 |

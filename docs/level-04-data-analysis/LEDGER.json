@@ -2272,10 +2272,10 @@
   "L03": {
    "title": "Built-in data structures: tuples, lists, dicts, sets",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L03-built-in-data-structures-tuples-lists-dicts-sets.md",
+   "status": "References verified",
+   "citations_verified": 21,
    "sections": [
     {
      "book": "PDA",
@@ -2291,10 +2291,10 @@
   "L04": {
    "title": "Functions, files and the operating system",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L04-functions-files-and-the-operating-system.md",
+   "status": "References verified",
+   "citations_verified": 22,
    "sections": [
     {
      "book": "PDA",
@@ -2328,10 +2328,10 @@
   "L05": {
    "title": "The ndarray: shape, dtype, and vectorised arithmetic",
    "unit": "2 · NumPy",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L05-the-ndarray-shape-dtype-and-vectorised-arithmetic.md",
+   "status": "References verified",
+   "citations_verified": 24,
    "sections": [
     {
      "book": "PDA",
@@ -2347,10 +2347,10 @@
   "L06": {
    "title": "Randomness, ufuncs and array-oriented thinking",
    "unit": "2 · NumPy",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L06-randomness-ufuncs-and-array-oriented-thinking.md",
+   "status": "References verified",
+   "citations_verified": 24,
    "sections": [
     {
      "book": "PDA",
@@ -2384,10 +2384,10 @@
   "L07": {
    "title": "Array files, linear algebra, and a random walk",
    "unit": "2 · NumPy",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L07-array-files-linear-algebra-and-a-random-walk.md",
+   "status": "References verified",
+   "citations_verified": 20,
    "sections": [
     {
      "book": "PDA",

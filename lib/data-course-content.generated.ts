@@ -13,4 +13,9 @@ type MDXModule = { default: ComponentType<Record<string, unknown>> };
 export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L01: () => import("@/docs/level-04-data-analysis/lessons/L01-what-data-analysis-is-and-how-this-level-works.md"),
   L02: () => import("@/docs/level-04-data-analysis/lessons/L02-ipython-jupyter-and-the-python-the-books-assume.md"),
+  L03: () => import("@/docs/level-04-data-analysis/lessons/L03-built-in-data-structures-tuples-lists-dicts-sets.md"),
+  L04: () => import("@/docs/level-04-data-analysis/lessons/L04-functions-files-and-the-operating-system.md"),
+  L05: () => import("@/docs/level-04-data-analysis/lessons/L05-the-ndarray-shape-dtype-and-vectorised-arithmetic.md"),
+  L06: () => import("@/docs/level-04-data-analysis/lessons/L06-randomness-ufuncs-and-array-oriented-thinking.md"),
+  L07: () => import("@/docs/level-04-data-analysis/lessons/L07-array-files-linear-algebra-and-a-random-walk.md"),
 };
