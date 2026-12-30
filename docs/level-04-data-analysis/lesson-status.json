@@ -1316,5 +1316,39 @@
       "No large-dataset benchmark compares pandas with Dask or Polars, because none of the alternatives can be installed here.",
       "Cloud storage (S3/GCS) connectors are named in the chapter plan but not exercised, since no network credentials or clients are available."
     ]
+  },
+  "A1": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 473-495: the appendix introduction and default RNG, ndarray internals, reshape and reshaping without copies, combining and splitting arrays, fancy and Boolean indexing including put, broadcasting rules and the newaxis insertion examples, advanced ufunc usage with reduce/accumulate/outer and frompyfunc, and structured and nested record dtypes",
+      "PCB has no NumPy appendix; its foundation chapter says only that pandas is built on NumPy, which is recorded as a gap rather than treated as coverage"
+    ],
+    "figures": [
+      "No figures are needed here; the appendix works with printed array output, and every array in this lesson was executed and printed rather than illustrated."
+    ],
+    "figure_method": "no figures carry the argument; all arrays were constructed and inspected",
+    "citations_verified": 10,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed with NumPy 2.4.6: shape/strides/itemsize/ndim and OWNDATA for a 3-D int32 array, transposed-stride reversal with shares_memory True, reshape(-1,6), ravel sharing versus flatten not sharing, swapaxes, concatenate/vstack/hstack/column_stack/stack shapes, split along an axis, repeat versus tile with equal shapes and different data, take versus fancy indexing, Boolean indexing flattens to 1-D with a mask sum of 3, np.where, broadcasting success (3,1)+(4,) and the failure message for (2,3)+(4,), column-mean centring, add.reduce/accumulate/outer, frompyfunc returning object values, a two-field structured array sorted by field, nested dtype field access, argsort/lexsort/unique/isin, and datetime64 day differences.",
+      "Measured: strides are (48, 16, 4) for a (2,3,4) int32 array; the transpose reverses them to (4, 16, 48) while sharing memory."
+    ],
+    "omissions": [
+      "numba is not installed, so section A.7's JIT discussion is out of scope for this lesson and only named.",
+      "Advanced array I/O (section A.8) is deferred to the I/O and ecosystem lessons rather than repeated here.",
+      "The linear-algebra appendix material is not reproduced; it belongs with lesson 36's model boundary.",
+      "No performance comparison of strided versus contiguous operations is included here; lesson 34 covers that measurement."
+    ]
   }
 }

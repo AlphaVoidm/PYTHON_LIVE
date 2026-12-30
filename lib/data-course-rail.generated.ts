@@ -133,7 +133,7 @@ export const DATA_RAIL: RailUnit[] = [
     title: "Appendix A · Optional",
     short: "Appendix A · optional extension",
     lessons: [
-      { id: "A1", title: "Advanced NumPy: internals, broadcasting, structured arrays", written: false, optional: true },
+      { id: "A1", title: "Advanced NumPy: internals, broadcasting, structured arrays", written: true, optional: true },
       { id: "A2", title: "IPython in depth: magics, history and the debugger", written: false, optional: true },
     ],
   },

@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 38,
+  "written": 39,
   "units": 12
  },
  "units": [
@@ -1908,7 +1908,7 @@
   {
    "id": "A1",
    "slug": "advanced-numpy-internals-broadcasting-structured",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/A1-advanced-numpy.md",
    "title": "Advanced NumPy: internals, broadcasting, structured arrays",
    "unit": "Appendix A · Optional",
    "optional": true,
@@ -1966,7 +1966,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "A2",

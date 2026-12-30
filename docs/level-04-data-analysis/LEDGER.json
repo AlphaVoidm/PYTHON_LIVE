@@ -4081,10 +4081,10 @@
   "A1": {
    "title": "Advanced NumPy: internals, broadcasting, structured arrays",
    "unit": "Appendix A · Optional",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/A1-advanced-numpy.md",
+   "status": "References verified",
+   "citations_verified": 10,
    "sections": [
     {
      "book": "PDA",
