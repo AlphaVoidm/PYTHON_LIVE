@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, BookMarked, Flag, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, BookMarked, BookOpen, Flag, Layers, Sparkles } from "lucide-react";
 import TrailMap, { type TrailRegion } from "@/components/world/TrailMap";
 import { LEVELS, LIVE_LEVEL, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
 import { ALL_LESSONS } from "@/lib/curriculum";
 
 export const metadata = {
-  title: "The Trail — full-stack AI engineer",
+  title: "ASCENT — the full-stack AI engineer trail",
   description:
-    "One journey, 44 levels, from Python to a deployed AI product. Every level is a region of the map; the first one is live.",
+    "Forty-four levels from Python to a deployed AI product. Every level starts with what the thing is and why it exists, then the ground it stands on, then the deep dive.",
 };
 
 function regions(): TrailRegion[] {
@@ -23,8 +23,9 @@ function regions(): TrailRegion[] {
       phase: l.phase,
       status: l.status,
       href: levelHref(l),
-      book: l.book.title,
+      book: `${l.book.title} — ${l.book.author}`,
       why: l.why,
+      introTitle: l.intro.title,
       lessons: l.lessons,
     })),
   }));
@@ -32,100 +33,135 @@ function regions(): TrailRegion[] {
 
 export default function TrailPage() {
   const liveCount = LEVELS.filter((l) => l.status === "live").length;
+  const builtLessons = LIVE_LEVEL.lessons ?? 0;
+
   return (
-    <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-8 sm:py-10">
-      <header className="relative overflow-hidden border-2 border-line bg-surface p-5 sm:p-8">
+    <div className="mx-auto max-w-[1400px] px-4 py-7 sm:px-6 sm:py-9">
+      <header className="relative overflow-hidden border-2 border-line bg-surface">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
           style={{
             backgroundImage:
               "repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px 24px), repeating-linear-gradient(to bottom, var(--color-line) 0 1px, transparent 1px 24px)",
           }}
         />
-        <div className="relative">
-          <p className="font-pixel text-[11px] tracking-[0.25em] text-accent">THE FULL-STACK AI ENGINEER TRAIL</p>
-          <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.08] sm:text-5xl">
-            Forty-four levels. One journey.{" "}
-            <span className="text-good">Level 01 — Python — is already open.</span>
-          </h1>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
-            Every level is a skill you will need to ship an AI product end to end: from syntax and SQL to
-            Spark, PyTorch, retrieval, evaluation and production. Each one is taught from whole books, read
-            page by page, with runnable code — the way level 01 already works.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            <Link
-              href={levelHref(LIVE_LEVEL)}
-              prefetch
-              className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
-            >
-              <Sparkles size={15} aria-hidden /> Enter Python Live · {ALL_LESSONS.length} lessons
-            </Link>
-            {NEXT_LEVEL ? (
+        <div className="relative flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 font-pixel text-[11px] tracking-[0.22em] text-accent">
+              <img
+                src="/assets/bundle/green-dino.webp"
+                alt=""
+                className="h-5 w-5 object-contain"
+                style={{ imageRendering: "pixelated" }}
+              />
+              THE FULL-STACK AI ENGINEER TRAIL
+            </p>
+            <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
+              Forty-four levels. One journey.{" "}
+              <span className="text-good">Level 01 — Python — is already open.</span>
+            </h1>
+            <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
+              Each skill is a level on this map, and each level is built in three chapters: what the thing
+              is and why it exists, the ground it stands on, then the deep dive. No videos, no time
+              estimates — a level ends when you can build its artefact.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <Link
-                href={`/levels/${NEXT_LEVEL.num}`}
-                className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
+                href={levelHref(LIVE_LEVEL)}
+                prefetch
+                className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
               >
-                <Flag size={15} aria-hidden /> Next level: {NEXT_LEVEL.title}
+                <Sparkles size={15} aria-hidden /> Enter Python Live · {ALL_LESSONS.length} lessons
               </Link>
-            ) : null}
-            <Link
-              href="/levels"
-              className="inline-flex items-center gap-2 border-2 border-line px-4 py-2 font-display text-sm font-bold hover:border-accent"
-            >
-              <Layers size={15} aria-hidden /> All 44 levels
-            </Link>
+              {NEXT_LEVEL ? (
+                <Link
+                  href={`/levels/${NEXT_LEVEL.num}`}
+                  className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
+                >
+                  <Flag size={15} aria-hidden /> Next: {NEXT_LEVEL.title}
+                </Link>
+              ) : null}
+              <Link
+                href="/levels"
+                className="inline-flex items-center gap-2 border-2 border-line px-4 py-2 font-display text-sm font-bold hover:border-accent"
+              >
+                <Layers size={15} aria-hidden /> The list view
+              </Link>
+            </div>
           </div>
-          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+
+          <dl className="grid shrink-0 grid-cols-2 gap-2.5 sm:grid-cols-4 lg:w-[420px]">
             {[
-              ["44", "levels"],
-              ["5", "regions"],
+              [`${LEVELS.length}`, "levels"],
+              [`${PHASES.length}`, "regions"],
               [`${liveCount}`, "live now"],
-              ["10", "books read"],
+              [`${builtLessons}`, "lessons built"],
             ].map(([value, label]) => (
               <div key={label} className="border-2 border-line bg-surface2 px-3 py-2">
                 <dt className="font-display text-xl font-black">{value}</dt>
-                <dd className="text-[11px] uppercase tracking-wider text-muted">{label}</dd>
+                <dd className="text-[10.5px] uppercase tracking-wider text-muted">{label}</dd>
               </div>
             ))}
           </dl>
         </div>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-5">
         <TrailMap regions={regions()} />
       </div>
 
-      <section className="mt-12 border-2 border-line bg-surface p-5 sm:p-7" aria-labelledby="how">
+      <section className="mt-8 border-2 border-line bg-surface p-5 sm:p-6" aria-labelledby="how">
         <h2 id="how" className="font-display text-2xl font-black">
-          How a level gets built
+          How a level is designed
         </h2>
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+          The roadmap&apos;s topic list is the starting point of a level, never the whole of it: it names
+          what you want to learn, not what the skill contains. Every level is built in this order.
+        </p>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["You send the books", "One canonical book per skill from the roadmap (more where one is not enough)."],
-            ["I read them whole", "Every page, start to finish, with the corpus scanned into a page index."],
-            ["I build the curriculum", "Chapters → lessons, each with page-cited insights and runnable code."],
-            ["Level goes live", "The node turns green on this map and its lessons open, exactly like Python's."],
+            [
+              "Chapter 0 · Orientation",
+              "What the thing is, why it exists, what it is used for, and where it sits in the product you are building — before any technique.",
+            ],
+            [
+              "Chapter 1 · The ground",
+              "The prerequisites the roadmap skips: databases and schema design before SELECT, memory and cost before data structures, metrics before models.",
+            ],
+            [
+              "Chapter 2 · The deep dive",
+              "The roadmap's topics, expanded and ordered, plus everything around them the level needs to be complete beginner→advanced.",
+            ],
+            [
+              "Books, then proof",
+              "Every level is built from whole books read page by page, and it ends with an artefact — the thing that proves you can use it.",
+            ],
           ].map(([title, body], i) => (
             <li key={title} className="border-2 border-line bg-surface2 p-3.5">
-              <span className="font-pixel text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-1 font-display font-bold">{title}</p>
-              <p className="mt-1 text-[13px] leading-snug text-muted">{body}</p>
+              <span className="font-pixel text-[10px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <p className="mt-1 font-display font-bold leading-tight">{title}</p>
+              <p className="mt-1 text-[12.5px] leading-snug text-muted">{body}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-4 flex items-start gap-2 text-[13px] text-muted">
-          <BookMarked size={15} aria-hidden className="mt-0.5 shrink-0" />
-          No videos and no time estimates: the roadmap&apos;s day counts are generated guesses, and each level
-          here is measured by what you can build, not by how long it took.
+        <p className="mt-4 flex items-start gap-2 text-[12.5px] text-muted">
+          <BookMarked size={14} aria-hidden className="mt-0.5 shrink-0" />
+          A level opens when its books arrive. Send one or several per skill; they are combined, and every
+          claim on the finished level traces back to a page.
         </p>
-        <div className="mt-4">
+        <div className="mt-3 flex flex-wrap gap-4">
           <Link
             href="/levels/2"
             className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent hover:text-pyyellow"
           >
             See what level 02 needs <ArrowRight size={14} aria-hidden />
+          </Link>
+          <Link
+            href="/python"
+            className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-muted hover:text-accent"
+          >
+            <BookOpen size={14} aria-hidden /> What a finished level looks like <ArrowRight size={14} aria-hidden />
           </Link>
         </div>
       </section>

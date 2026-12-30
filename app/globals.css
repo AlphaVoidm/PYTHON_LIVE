@@ -243,7 +243,17 @@ body {
 }
 .animate-trail-step-up { animation: trail-step-up 0.55s steps(2, end) infinite; }
 
+
+/* The map's walker: a small bob that never fights the sprite's positioning transform. */
+@keyframes trail-bob {
+  0%   { transform: translateY(0) rotate(-2deg); }
+  50%  { transform: translateY(-4px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(-2deg); }
+}
+.animate-trail-bob { animation: trail-bob 0.6s steps(2, end) infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-trail-bob,
   .animate-trail-step,
   .animate-trail-step-up { animation: none; }
 }

@@ -11,6 +11,8 @@
  * shown because the roadmap's day counts are machine-generated guesses.
  */
 
+import { LEVEL_ARC } from "./world-arc";
+
 export type PhaseId = "foundation" | "swe" | "de" | "ml" | "spec";
 
 export interface WorldPhase {
@@ -28,9 +30,13 @@ export interface WorldLevel {
   slug: string;
   title: string;
   phase: PhaseId;
-  /** The roadmap's "What you learn" paragraph. */
+  /** The roadmap's "What you learn" paragraph (a wishlist, not the syllabus). */
   what: string;
-  /** The same paragraph split into checkable topics. */
+  /** Chapter 0 — what the skill is, why it exists, where it fits (see world-arc.ts). */
+  intro: { title: string; body: string };
+  /** Chapter 1 — the ground the roadmap does not list but the level needs. */
+  musts: string[];
+  /** Chapter 2 — the same paragraph split into checkable deep-dive topics. */
   topics: string[];
   /** Why this level matters in an end-to-end AI product. */
   why: string;
@@ -51,7 +57,9 @@ export const PHASES: WorldPhase[] = [
   { id: "spec", title: "Specialisation", tagline: "Scale, serve, specialise", roadmapWindow: "Weeks 47\u201357", accent: "#b197fc" },
 ];
 
-export const LEVELS: WorldLevel[] = [
+type LevelSeed = Omit<WorldLevel, "intro" | "musts">;
+
+const LEVEL_SEEDS: LevelSeed[] = [
   {
     num: 1,
     slug: "python-programming",
@@ -1241,6 +1249,17 @@ export const LEVELS: WorldLevel[] = [
     status: "locked",
   },
 ];
+
+/**
+ * The published level list: the roadmap seeds joined with the authored curriculum arc.
+ * A level is designed in three chapters — orientation, ground, deep dive — so the site
+ * never opens with a technique before it has said what the thing is and why it exists.
+ */
+export const LEVELS: WorldLevel[] = LEVEL_SEEDS.map((seed) => {
+  const arc = LEVEL_ARC[seed.num];
+  if (!arc) throw new Error(`Level ${seed.num} (${seed.slug}) has no curriculum arc`);
+  return { ...seed, intro: arc.intro, musts: arc.musts };
+});
 
 export const LEVEL_COUNT = LEVELS.length;
 export const LIVE_LEVEL = LEVELS.find((l) => l.status === "live")!;

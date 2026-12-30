@@ -1,4 +1,4 @@
-# PYTHON_LIVE — the full-stack AI engineer trail
+# ASCENT — the full-stack AI engineer trail
 
 A personal, interactive platform for becoming an engineer who can build an AI
 product end to end — idea, model, data, service, deployment, business. It is a
@@ -6,16 +6,20 @@ pixel-art **trail of 44 levels**; each level is one skill, and each level is
 taught to textbook depth (not a summary), verified against the books it is built
 from, and experienced through a hands-on code laboratory.
 
-**Level 01 — Python — is finished and live.** The other 43 levels are planned on
-the map and get built one at a time, when their books arrive.
+**Level 01 — Python Live — is finished and live.** The other 43 levels are
+planned on the map and get built one at a time, when their books arrive.
+
+The name changed in round 54: the site is no longer "Python Live" (that is now
+the name of level 01 only). `ASCENT` is the platform; the Python course keeps its
+identity inside level 01.
 
 ## The trail
 
 | Route | What it is |
 | --- | --- |
-| `/` | The trail map: 5 regions, 44 levels, a character that walks the path, live progress on level 01 |
+| `/` | The trail map: 5 skyline bands, 44 nodes on a dotted path, a walking dino on the live node, and a spotlight panel for the node you point at |
 | `/levels` | The same 44 levels as a plain list, grouped by region |
-| `/levels/[num]` | One page per level: why it exists, its topic checklist, the book that teaches it, the artefact that proves it is finished, and what still has to happen before it opens |
+| `/levels/[num]` | One page per level: Chapter 0 orientation → Chapter 1 the ground → Chapter 2 the deep dive → the artefact that proves it is finished → the book, and what still has to happen before it opens |
 | `/python` | Level 01 itself — the 48-lesson Python course described below |
 
 The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 5
@@ -25,13 +29,34 @@ from the user's 44-skill roadmap; the "What you learn" paragraph is carried over
 verbatim so it doubles as a per-level checklist; `why` and `project` are written
 per level here, because a level is only "done" when you can build its artefact.
 
+### How a level is designed (round 54 rule)
+
+The roadmap's topic list is a **wishlist, not a syllabus**. It starts SQL at
+`SELECT` and never says what SQL is, what a database is, or why a table has keys —
+so every level is now designed in three chapters, in this order, and the level
+page renders exactly that order:
+
+| Chapter | What it answers | Where it comes from |
+| --- | --- | --- |
+| **0 · Orientation** | What is this thing, why does it exist, what is it used for, where does it sit in the product I am building? | authored in [`lib/world-arc.ts`](lib/world-arc.ts) |
+| **1 · The ground** | The prerequisites and neighbours the roadmap skips: databases and schema design before `SELECT`, memory and cost before data structures, metrics before models | authored in [`lib/world-arc.ts`](lib/world-arc.ts) |
+| **2 · The deep dive** | The roadmap's topics — expanded, ordered, and surrounded by everything else the books cover | roadmap text, per level |
+
+So level 02 opens with *"What SQL is, and what a database is before it is a
+query"*, then *what a database / DBMS / relational model are, schema design,
+normalisation, how a table is stored, transactions* — and only then
+`SELECT … EXPLAIN`. Level 01 got the same treatment: its missing
+"libraries used for data analysis" ground (NumPy/pandas) is declared on the level
+page, not quietly ignored.
+
 **How a level gets built** (and why most are still locked): a level needs its
 book(s) first. Every page is read start to finish, the corpus is indexed, the
-usual way the topic is taught is researched, chapters are designed to cover
-everything beginner→advanced, and every claim stays traceable to the uploaded
-books. One book is rarely enough for a level this size, so several are combined.
-Video and course resources are deliberately excluded from this site — the
-curriculum is books-only — and there are no study-time estimates anywhere.
+usual way the topic is taught is researched, the three chapters are designed to
+cover everything beginner→advanced, and every claim stays traceable to the
+uploaded books. One book is rarely enough for a level this size — a database book
+sits beside a SQL book exactly as ten Python books sit behind level 01 — so
+several are combined. Video and course resources are deliberately excluded, and
+there are no study-time estimates anywhere.
 
 ## Status
 

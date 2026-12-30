@@ -26,14 +26,14 @@ import { cn } from "@/lib/utils";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="The trail — home">
+    <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="ASCENT — the trail, home">
       <img src="/assets/bundle/green-dino.webp" alt="" className="h-11 w-auto shrink-0" style={{ imageRendering: "pixelated" }} />
       <span className="leading-none">
         <span className="block font-pixel text-[15px] tracking-wide whitespace-nowrap">
-          PYTHON<span className="text-[#4ade80]">LIVE</span>
+          ASCENT
         </span>
         <span className="hidden sm:block text-[11px] text-muted mt-1 font-display whitespace-nowrap">
-          the full-stack AI trail · level 01
+          the full-stack AI engineer trail
         </span>
       </span>
     </Link>

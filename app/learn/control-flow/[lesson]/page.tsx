@@ -28,7 +28,7 @@ export async function generateMetadata({
   const { lesson } = await params;
   const meta = getLesson("control-flow", lesson);
   if (!meta) return {};
-  return { title: `${meta.title} — Python Live`, description: meta.summary };
+  return { title: `${meta.title} — ASCENT`, description: meta.summary };
 }
 
 export default async function LessonPage({

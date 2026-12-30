@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import CurriculumList from "@/components/curriculum/CurriculumList";
 
 export const metadata: Metadata = {
-  title: "Learning path — Python Live",
+  title: "Learning path — ASCENT",
   description:
-    "The Python Live curriculum as a world path: modules as districts, lessons as nodes, prerequisites as roads.",
+    "The ASCENT Python curriculum as a world path: modules as districts, lessons as nodes, prerequisites as roads.",
 };
 
 export default function CurriculumPage() {

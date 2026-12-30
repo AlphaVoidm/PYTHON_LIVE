@@ -7,7 +7,7 @@ import { MODULES } from "@/lib/curriculum";
 import HomeReveal from "@/components/home/HomeReveal";
 
 export const metadata = {
-  title: "Python Live — level 01 of the trail",
+  title: "Python Live — level 01 of ASCENT",
   description:
     "The whole Python language as 48 verified lessons: names and objects, collections, control flow, functions, errors, files, modules, OOP, iteration, testing, plus algorithms, tooling and the web layer.",
 };
@@ -16,6 +16,17 @@ export default function PythonLiveHub() {
   const mod = MODULES[0];
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-[12px] text-muted">
+        <Link href="/" className="hover:text-accent">
+          Trail
+        </Link>
+        <span aria-hidden>/</span>
+        <Link href="/levels/1" className="hover:text-accent">
+          Level 01
+        </Link>
+        <span aria-hidden>/</span>
+        <span className="text-text">Python Live</span>
+      </nav>
       <section
         data-reveal
         aria-label="Python Live in a pixel night landscape"

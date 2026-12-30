@@ -1,6 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, Building2, CheckCircle2, Flag, Lock, Play, Target } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Building2,
+  Compass,
+  Flag,
+  Layers,
+  Lock,
+  Play,
+  Target,
+  Wrench,
+} from "lucide-react";
 import { LEVELS, levelByNum, phaseById, levelsInPhase } from "@/lib/world";
 import { MODULES } from "@/lib/curriculum";
 
@@ -14,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ num: stri
   if (!level) return {};
   return {
     title: `Level ${String(level.num).padStart(2, "0")} — ${level.title}`,
-    description: level.why,
+    description: `${level.intro.title}. ${level.why}`,
   };
 }
 
@@ -23,19 +35,19 @@ const STATUS = {
     label: "LIVE",
     chip: "border-good/70 bg-good/10 text-good",
     Icon: Play,
-    blurb: "This level is built and open. Lessons run real code.",
+    blurb: "Built and open. Every lesson runs real code in the browser.",
   },
   next: {
     label: "NEXT TO BUILD",
     chip: "border-gold/70 bg-gold/10 text-gold",
     Icon: Flag,
-    blurb: "This is the level queued to be built next — it needs its books.",
+    blurb: "Queued as the next level. It opens when its books arrive.",
   },
   locked: {
     label: "QUEUED",
     chip: "border-line bg-surface2 text-muted",
     Icon: Lock,
-    blurb: "Planned on the trail. It opens when its books arrive and its curriculum is built.",
+    blurb: "Planned on the trail; its books have not been sent yet.",
   },
 } as const;
 
@@ -53,10 +65,14 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
   const StatusIcon = status.Icon;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 sm:px-6 py-8 sm:py-10">
+    <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[12px] text-muted">
         <Link href="/" className="hover:text-accent">
           Trail
+        </Link>
+        <span aria-hidden>/</span>
+        <Link href="/levels" className="hover:text-accent">
+          Levels
         </Link>
         <span aria-hidden>/</span>
         <span style={{ color: phase.accent }}>{phase.title}</span>
@@ -69,10 +85,14 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
           <span className="inline-flex h-10 w-12 items-center justify-center border-2 border-line font-pixel text-sm">
             {String(level.num).padStart(2, "0")}
           </span>
-          <span className={`inline-flex items-center gap-1.5 border-2 px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider ${status.chip}`}>
+          <span
+            className={`inline-flex items-center gap-1.5 border-2 px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider ${status.chip}`}
+          >
             <StatusIcon size={12} aria-hidden /> {status.label}
           </span>
-          <span className="text-[12px] text-muted">{phase.title} · {level.topics.length} topics</span>
+          <span className="text-[12px] text-muted">
+            {phase.title} · {level.topics.length} deep-dive topics
+          </span>
         </div>
         <h1 className="mt-3 font-display text-3xl font-black leading-tight sm:text-4xl">{level.title}</h1>
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{level.why}</p>
@@ -90,7 +110,7 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
               href="/levels"
               className="inline-flex items-center gap-2 border-2 border-gold/70 bg-gold/10 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/20"
             >
-              <BookOpen size={14} aria-hidden /> See all 44 levels
+              <Layers size={14} aria-hidden /> See all 44 levels
             </Link>
           )}
           <Link
@@ -103,54 +123,110 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
         <p className="mt-3 text-[12.5px] text-muted">{status.blurb}</p>
       </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-6">
-          <section className="border-2 border-line bg-surface p-5" aria-labelledby="teaches">
-            <h2 id="teaches" className="font-display text-xl font-black">What this level teaches</h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted">{level.what}</p>
-            <h3 className="mt-4 font-display text-[13px] font-bold uppercase tracking-wider text-muted">
-              Topic checklist
-            </h3>
-            <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
-              {level.topics.map((topic) => (
-                <li key={topic} className="flex items-start gap-2 text-[13.5px] leading-snug">
-                  <CheckCircle2 size={14} aria-hidden className="mt-0.5 shrink-0 text-accent" />
-                  <span>{topic}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+      {/* The three chapters, in the order a level is actually taught. */}
+      <section className="mt-6 border-2 border-line bg-surface" aria-labelledby="ch0">
+        <header className="flex items-center gap-2 border-b-2 border-line bg-surface2 px-4 py-2.5">
+          <Compass size={14} aria-hidden style={{ color: phase.accent }} />
+          <p className="font-pixel text-[10px] tracking-[0.18em]" style={{ color: phase.accent }}>
+            CHAPTER 0 · ORIENTATION
+          </p>
+        </header>
+        <div className="p-5">
+          <h2 id="ch0" className="font-display text-xl font-black leading-tight sm:text-2xl">
+            {level.intro.title}
+          </h2>
+          <p className="mt-2.5 max-w-3xl text-[14.5px] leading-relaxed text-muted">{level.intro.body}</p>
+          <p className="mt-3 text-[12.5px] text-muted">
+            A level never opens with a technique. First: what this is, why it exists, what it is used for,
+            and where it sits in the product you are building — then the ground it stands on, then the deep
+            dive.
+          </p>
+        </div>
+      </section>
 
-          <section className="border-2 border-line bg-surface p-5" aria-labelledby="prove">
-            <h2 id="prove" className="font-display text-xl font-black">What proves you finished it</h2>
-            <p className="mt-2 flex items-start gap-2 text-[14px] leading-relaxed">
-              <Target size={16} aria-hidden className="mt-0.5 shrink-0 text-good" />
-              {level.project}
-            </p>
-            <p className="mt-3 text-[13px] leading-relaxed text-muted">
-              Every lesson on this site ends in running code, a deliberate-error challenge and a
-              &ldquo;common mistakes&rdquo; table — so a level is finished when you can build the artefact
-              above without the notes, not when a timer runs out.
-            </p>
-          </section>
+      <section className="mt-4 border-2 border-line bg-surface" aria-labelledby="ch1">
+        <header className="flex items-center gap-2 border-b-2 border-line bg-surface2 px-4 py-2.5">
+          <Wrench size={14} aria-hidden style={{ color: phase.accent }} />
+          <p className="font-pixel text-[10px] tracking-[0.18em]" style={{ color: phase.accent }}>
+            CHAPTER 1 · THE GROUND IT STANDS ON
+          </p>
+        </header>
+        <div className="p-5">
+          <h2 id="ch1" className="font-display text-xl font-black">
+            What the roadmap skips — and this level cannot
+          </h2>
+          <p className="mt-1.5 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+            The roadmap lists the topics you want to learn; it does not list the ground underneath them.
+            These come first, because the deep dive is guesswork without them.
+          </p>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            {level.musts.map((item) => (
+              <li key={item} className="flex items-start gap-2 text-[13.5px] leading-snug">
+                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0" style={{ background: phase.accent }} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
+      <section className="mt-4 border-2 border-line bg-surface" aria-labelledby="ch2">
+        <header className="flex items-center gap-2 border-b-2 border-line bg-surface2 px-4 py-2.5">
+          <Target size={14} aria-hidden style={{ color: phase.accent }} />
+          <p className="font-pixel text-[10px] tracking-[0.18em]" style={{ color: phase.accent }}>
+            CHAPTER 2 · THE DEEP DIVE
+          </p>
+        </header>
+        <div className="p-5">
+          <h2 id="ch2" className="font-display text-xl font-black">
+            {level.topics.length} topics, expanded
+          </h2>
+          <p className="mt-1.5 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+            The roadmap&apos;s list below is the minimum this level must cover, not the whole of it. Each
+            topic is taught inside its context, with the surrounding material the books cover — so the level
+            ends at the standard of the book, not at the size of a list.
+          </p>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            {level.topics.map((topic) => (
+              <li key={topic} className="flex items-start gap-2 text-[13.5px] leading-snug">
+                <span className="font-pixel text-[10px] text-muted">{String(level.topics.indexOf(topic) + 1).padStart(2, "0")}</span>
+                <span>{topic}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <section className="border-2 border-line bg-surface p-5" aria-labelledby="prove">
+          <h2 id="prove" className="font-display text-xl font-black">
+            What proves the level is finished
+          </h2>
+          <p className="mt-2 flex items-start gap-2 text-[14px] leading-relaxed">
+            <Target size={16} aria-hidden className="mt-0.5 shrink-0 text-good" />
+            {level.project}
+          </p>
+          <p className="mt-3 text-[13px] leading-relaxed text-muted">
+            Every lesson ends in running code, a deliberate-error challenge and a common-mistakes table. A
+            level is finished when you can build that artefact without the notes — not when a timer runs out.
+          </p>
           {level.status === "live" ? (
-            <section className="border-2 border-line bg-surface p-5" aria-labelledby="modules">
-              <h2 id="modules" className="font-display text-xl font-black">
-                The {MODULES.length} modules of this level
-              </h2>
-              <ol className="mt-3 space-y-1.5">
+            <>
+              <h3 className="mt-5 font-display text-[13px] font-bold uppercase tracking-wider text-muted">
+                The {MODULES.length} modules already built
+              </h3>
+              <ol className="mt-2 grid gap-1 sm:grid-cols-2">
                 {MODULES.map((m) => (
-                  <li key={m.slug} className="flex items-baseline gap-2 text-[13.5px]">
+                  <li key={m.slug} className="flex items-baseline gap-2 text-[13px]">
                     <span className="font-pixel text-[10px] text-muted">{String(m.order).padStart(2, "0")}</span>
                     <span className="font-display font-bold">{m.title}</span>
-                    <span className="text-muted">· {m.lessons.length} lessons</span>
+                    <span className="text-muted">· {m.lessons.length}</span>
                   </li>
                 ))}
               </ol>
-            </section>
+            </>
           ) : null}
-        </div>
+        </section>
 
         <aside className="space-y-4">
           <section className="border-2 border-line bg-surface p-4" aria-labelledby="book">
@@ -164,8 +240,9 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
             </p>
             <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{level.book.why}</p>
             <p className="mt-3 border-t-2 border-line pt-2 text-[11.5px] leading-snug text-muted">
-              The roadmap also lists a free and a paid course. They are intentionally not part of this
-              site: the curriculum is built from books, read whole, with page-level citations.
+              One book is rarely enough for a level: a database book sits beside a SQL book here, exactly as
+              several Python books sit behind level 01. The roadmap&apos;s free/paid courses are deliberately
+              not used — the curriculum is books only.
             </p>
           </section>
 
@@ -174,17 +251,17 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
               What unlocks it
             </h2>
             <ul className="mt-2 space-y-1.5 text-[12.5px] leading-snug text-muted">
-              <li>1. The book above (PDF/EPUB), plus any second book you want for depth.</li>
+              <li>1. Send the book(s) for this skill — one or more, any format.</li>
               <li>2. I read every page and index the corpus.</li>
-              <li>3. Research how the topic is taught, then design the chapters.</li>
-              <li>4. Lessons written with page-cited insights and executed code.</li>
+              <li>3. I design the three chapters above, beginner→advanced, nothing skipped.</li>
+              <li>4. Lessons are written with page-cited insights and executed code.</li>
             </ul>
-            <p className="mt-2 text-[12px] text-muted">
-              One book is rarely enough for a level this size — send more and they are combined.
-            </p>
           </section>
 
-          <nav className="flex items-center justify-between gap-2 border-2 border-line bg-surface p-3 text-[12.5px]" aria-label="Adjacent levels">
+          <nav
+            className="flex items-center justify-between gap-2 border-2 border-line bg-surface p-3 text-[12.5px]"
+            aria-label="Adjacent levels"
+          >
             {prev ? (
               <Link href={`/levels/${prev.num}`} className="inline-flex items-center gap-1 hover:text-accent">
                 <ArrowLeft size={13} aria-hidden /> {String(prev.num).padStart(2, "0")} {prev.title}
@@ -200,6 +277,13 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
               <span className="text-muted">End of the trail</span>
             )}
           </nav>
+
+          <Link
+            href="/levels"
+            className="flex items-center justify-center gap-1.5 border-2 border-line bg-surface px-3 py-2 font-display text-[12.5px] font-bold hover:border-accent"
+          >
+            <BookOpen size={13} aria-hidden /> All 44 levels
+          </Link>
         </aside>
       </div>
     </div>

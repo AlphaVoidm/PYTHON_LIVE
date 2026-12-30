@@ -46,6 +46,10 @@ export default function LevelsIndex() {
                         ) : null}
                       </span>
                       <span className="mt-0.5 block text-[12.5px] leading-snug text-muted">{level.why}</span>
+                      <span className="mt-1 block text-[12px] leading-snug text-muted/90">
+                        <span className="font-pixel text-[9px] tracking-wider text-accent">CH.0 </span>
+                        {level.intro.title}
+                      </span>
                       <span className="mt-1 inline-flex items-center gap-1.5 text-[11.5px] text-muted">
                         <BookOpen size={11} aria-hidden /> {level.book.title}
                       </span>
