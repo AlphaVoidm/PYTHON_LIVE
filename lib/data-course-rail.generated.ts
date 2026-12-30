@@ -88,9 +88,9 @@ export const DATA_RAIL: RailUnit[] = [
     title: "8 · Aggregation",
     short: "Aggregation",
     lessons: [
-      { id: "L24", title: "GroupBy mechanics and aggregation", written: false, optional: false },
-      { id: "L25", title: "apply, transform and window operations", written: false, optional: false },
-      { id: "L26", title: "Pivot tables and cross-tabulation", written: false, optional: false },
+      { id: "L24", title: "GroupBy mechanics and aggregation", written: true, optional: false },
+      { id: "L25", title: "apply, transform and window operations", written: true, optional: false },
+      { id: "L26", title: "Pivot tables and cross-tabulation", written: true, optional: false },
     ],
   },
   {

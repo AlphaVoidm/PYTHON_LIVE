@@ -3337,10 +3337,10 @@
   "L24": {
    "title": "GroupBy mechanics and aggregation",
    "unit": "8 · Aggregation",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L24-groupby-mechanics-and-aggregation.md",
+   "status": "References verified",
+   "citations_verified": 18,
    "sections": [
     {
      "book": "PCB",
@@ -3383,10 +3383,10 @@
   "L25": {
    "title": "apply, transform and window operations",
    "unit": "8 · Aggregation",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L25-apply-transform-and-windows.md",
+   "status": "References verified",
+   "citations_verified": 12,
    "sections": [
     {
      "book": "PCB",
@@ -3429,10 +3429,10 @@
   "L26": {
    "title": "Pivot tables and cross-tabulation",
    "unit": "8 · Aggregation",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L26-pivot-tables-and-crosstab.md",
+   "status": "References verified",
+   "citations_verified": 12,
    "sections": [
     {
      "book": "PDA",

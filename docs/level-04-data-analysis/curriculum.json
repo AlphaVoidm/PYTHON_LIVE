@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 23,
+  "written": 26,
   "units": 12
  },
  "units": [
@@ -1224,7 +1224,7 @@
   {
    "id": "L24",
    "slug": "groupby-mechanics-and-aggregation",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L24-groupby-mechanics-and-aggregation.md",
    "title": "GroupBy mechanics and aggregation",
    "unit": "8 · Aggregation",
    "optional": false,
@@ -1263,12 +1263,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L25",
    "slug": "apply-transform-and-window-operations",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L25-apply-transform-and-windows.md",
    "title": "apply, transform and window operations",
    "unit": "8 · Aggregation",
    "optional": false,
@@ -1307,12 +1307,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L26",
    "slug": "pivot-tables-and-cross-tabulation",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L26-pivot-tables-and-crosstab.md",
    "title": "Pivot tables and cross-tabulation",
    "unit": "8 · Aggregation",
    "optional": false,
@@ -1340,7 +1340,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L27",

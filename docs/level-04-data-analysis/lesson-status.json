@@ -807,5 +807,107 @@
       "wide_to_long's suffix default is demonstrated by its failure rather than by reading the docstring.",
       "No figure or large-scale reshape performance comparison is measured."
     ]
+  },
+  "L24": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 320-334: split-apply-combine, the tableau of key forms, GroupBy objects computing nothing, arrays as keys, size versus count, dropna=False, two-key grouping and iteration, column subsetting on a GroupBy, Table 10-1, grouping by level, describe on a GroupBy, per-column agg, named aggregation tuples and hierarchical columns",
+      "PCB printed pp. 262-268: groupby basics, transform's like-index guarantee, the method/agg/transform equivalence, and pd.NamedAgg for renamed outputs"
+    ],
+    "figures": [
+      "PDA Figure 10-1 (the split-apply-combine illustration) is on p. 321 and was looked at; it is described in prose, not reproduced."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 18,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: a frame with NaN keys grouped with and without dropna=False, size versus count shapes, two-key groupby with iteration, groupby(level=), as_index=False versus reset_index, numeric_only TypeError, agg with a function list, named tuples, per-column dicts and NamedAgg, a lambda aggregation, describe and nlargest inside groupby, observed=True/False on a categorical key, and reproduction of the book's tips tip_pct means to six decimals."
+    ],
+    "omissions": [
+      "groupby().mean() on text columns now raises TypeError; the lesson shows the error and numeric_only=True rather than the book's silent drop.",
+      "Table 10-1 is summarised, not reproduced in full.",
+      "Grouping by a callable or a mapping is listed but only column/array/level keys are exercised.",
+      "The book's `describe` output is shown by shape rather than reproduced as a 24-column frame.",
+      "No performance measurement of groupby on a large frame is included."
+    ]
+  },
+  "L25": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 335-350: aggregated data without row indexes, the top-n per group apply, suppressing group keys, cut output as a group key, group-wise regression as a pattern, transform's same-shape contract and string aliases, and the normalize example",
+      "PCB printed pp. 135-138: transforms composing with aggregations, transform's like-index guarantee and % of group, and the mixed-dtype argument for apply"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the tool comparison table is written for this lesson."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 12,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: apply returning scalars, Series and DataFrames (three shapes), the include_groups=True ValueError, columns visible inside an apply function, group_keys behaviour, transform('mean') aligned output and % of group, transform with lambdas including a rolling window, the SeriesGroupBy.transform list NotImplementedError, rolling(3) with and without min_periods, expanding and ewm on the same series, groupby().rolling() shape versus transform, and a fillna-by-group-mean transform."
+    ],
+    "omissions": [
+      "Grouping columns are excluded from apply in pandas 3 and include_groups=True raises; the book's examples that read the key column inside the function are documented as broken, with three replacements.",
+      "SeriesGroupBy.transform with a list of functions raises NotImplementedError; the two-call workaround is described.",
+      "The statsmodels group-wise regression example cannot be executed because statsmodels is not installed; it is described as a pattern.",
+      "The book's moving-window section (11.7) is deferred to the time-series unit.",
+      "No timing benchmark of agg versus apply is measured, only the ranking explained."
+    ]
+  },
+  "L26": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 351-354: pivot_table as a convenience over groupby, the day/smoker example, margins and All labels, the full options table (Table 10-2), and the cross-tabulation material; PDA printed pp. 304-305 were also read for the crosstab definition and the tips party-size example",
+      "The Cookbook has no pivot_table recipe in its reshaping chapter, which is recorded as a gap; PCB pp. 249-253 (pivot) were consulted for contrast"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the tool-selection table is written for this lesson."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 12,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: pivot_table with two index levels, the ValueError when values= is omitted on a frame with text columns, the time/day/smoker margins table reproducing the book's values to six decimals, margins_name, aggfunc as list and as dict, fill_value=0, crosstab with margins and with all three normalize modes, the groupby().unstack() equivalence check under .equals, observed=True/False, and dropna=False."
+    ],
+    "omissions": [
+      "pivot_table without values= raises TypeError in pandas 3 where the book's pandas aggregated the numeric columns silently; the lesson documents this as the primary divergence.",
+      "Table 10-2 is summarised as markdown rather than reproduced row by row.",
+      "The book's categorical-day example (21 rows) is not reproduced; observed= is demonstrated on a small frame.",
+      "crosstab with values=/aggfunc is mentioned but not exercised.",
+      "No figure or Excel export of a pivot table is produced."
+    ]
   }
 }
