@@ -428,5 +428,75 @@
       "No imputation is evaluated for bias with a model; that discussion points forward to lessons 29 and 35.",
       "The datetime unit prints as datetime64[us] rather than the book's [ns]; the lesson flags it and leaves the explanation to lesson 19."
     ]
+  },
+  "L13": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 223-244: the get_dummies speed caveat, categorical background and dictionary encoding, take, astype('category'), Categorical construction and from_codes, ordered categoricals, qcut with labels, cat accessor methods, set_categories, remove_unused_categories and Table 7-7",
+      "PCB printed pp. 56-59: the cookbook's Categorical types recipe, including the domain-value contract, the setitem TypeError, codes and categories as int8/Index, and the missing-value gap that reintroduces np.nan."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 7-7 is summarised as a markdown table."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 21,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for dictionary encoding, pd.unique versus value_counts, Categorical construction three ways, default category sorting, ordered categoricals and min/max, code -1 for missing, rename/add/remove/set categories, cut versus qcut on 1,000 seeded draws, qcut labels and groupby, observed=True/False, get_dummies dtype and memory on the tips day column were run in the sandbox.",
+      "qcut with seed 12345 reproduces the book's codes[:10] = [0, 3, 0, 1, 1, 0, 0, 2, 2, 0] exactly; the labels groupby gives four groups of 250 with means -1.294, -0.304, 0.344, 1.288."
+    ],
+    "omissions": [
+      "The book's ten-million-row memory comparison is quoted as the book's measurement, not reproduced; the lesson reports our own 2,878 -> 422 bytes on 244 rows and says the ratio is what travels.",
+      "pd.qcut on a NumPy array returns a bare Categorical in pandas 3, so .cat is unavailable; the lesson shows the .categories/.codes route and flags the change.",
+      "get_dummies returns bool in pandas 3 where the book's examples imply uint8; the divergence is shown.",
+      "MultiIndex and pivot_table uses of categoricals are deferred to lessons 21 and 26.",
+      "Ordered comparisons between different categorical dtypes are described but not exercised."
+    ]
+  },
+  "L14": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 357-374: what a time series is, fixed versus irregular frequency, the datetime module types, Timestamp and timedelta arithmetic, to_datetime and NaT, the DatetimeIndex, partial-string indexing, date_range and Table 11-3 aliases, frequencies as base+multiplier, anchored offsets, shifting and lagging, date offsets with Timestamp, and rollforward as a groupby key",
+      "PCB printed pp. 60-70 (datetime and timedelta recipes, temporal PyArrow types) was checked for the tz-aware and unit questions that the book's pandas 1.4 era does not raise."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 11-1, Table 11-2 (strftime directives) and Table 11-3 (frequency aliases) are summarised as markdown tables, and the strftime table is not reproduced in full."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 19,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes for datetime/Timestamp construction and attributes, Timestamp arithmetic with Timedelta, mixed-format to_datetime errors, ISO8601/mixed/explicit-format escapes, dayfirst, NaT and isna, DatetimeIndex construction and partial-string slicing, date_range at D/h/5h/B/MS/ME/W-MON, the removal of freq='M', MonthEnd/BDay/Hour arithmetic, rollforward/rollback, shift with and without freq, diff, pct_change, the .dt accessor, and tz_localize/tz_convert were run in the sandbox."
+    ],
+    "omissions": [
+      "pandas 3 rejects mixed-format strings in to_datetime where the book inferred them; the lesson shows the ValueError and the three escapes rather than reproducing the book's permissive example.",
+      "freq='M' now raises ValueError (split into MS/ME) and 'H' became 'h'; both are shown as divergences.",
+      "Timestamp.dayofweek emits a Pandas4Warning pointing at day_of_week; the lesson notes the rename.",
+      "The dtype unit prints as datetime64[us] where the book prints [ns]; the lesson flags it and leaves the resolution to lesson 19's coverage of parsing options.",
+      "Time zones get one section and a forward pointer to lesson 27; section 11.4 is not covered here.",
+      "strftime/strptime directive tables are referenced, not reproduced or exercised."
+    ]
   }
 }

@@ -2759,10 +2759,10 @@
   "L13": {
    "title": "Categorical data",
    "unit": "4 · Types",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L13-categorical-data.md",
+   "status": "References verified",
+   "citations_verified": 21,
    "sections": [
     {
      "book": "PCB",
@@ -2787,10 +2787,10 @@
   "L14": {
    "title": "Time types: Timestamp, Timedelta, DateOffset",
    "unit": "4 · Types",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L14-time-types-timestamp-timedelta-dateoffset.md",
+   "status": "References verified",
+   "citations_verified": 19,
    "sections": [
     {
      "book": "PCB",

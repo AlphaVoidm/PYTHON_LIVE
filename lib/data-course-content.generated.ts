@@ -23,4 +23,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L10: () => import("@/docs/level-04-data-analysis/lessons/L10-summarising-a-column-describe-counts-correlation.md"),
   L11: () => import("@/docs/level-04-data-analysis/lessons/L11-data-types-numpy-dtypes-nullable-types-arrow-strings.md"),
   L12: () => import("@/docs/level-04-data-analysis/lessons/L12-missing-data-nan-na-nat-and-what-to-do-about-them.md"),
+  L13: () => import("@/docs/level-04-data-analysis/lessons/L13-categorical-data.md"),
+  L14: () => import("@/docs/level-04-data-analysis/lessons/L14-time-types-timestamp-timedelta-dateoffset.md"),
 };

@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 12,
+  "written": 14,
   "units": 12
  },
  "units": [
@@ -702,7 +702,7 @@
   {
    "id": "L13",
    "slug": "categorical-data",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L13-categorical-data.md",
    "title": "Categorical data",
    "unit": "4 · Types",
    "optional": false,
@@ -731,12 +731,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L14",
    "slug": "time-types-timestamp-timedelta-dateoffset",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L14-time-types-timestamp-timedelta-dateoffset.md",
    "title": "Time types: Timestamp, Timedelta, DateOffset",
    "unit": "4 · Types",
    "optional": false,
@@ -775,7 +775,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L15",
