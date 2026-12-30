@@ -4,7 +4,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 11,
+  "written": 13,
   "units": 7
  },
  "units": [
@@ -1120,7 +1120,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L13",
@@ -1207,7 +1207,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L14",

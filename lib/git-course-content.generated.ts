@@ -22,4 +22,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L09: () => import("@/docs/level-02-git/lessons/L09-undoing-things-locally-restore-reset-checkout-rm.md"),
   L10: () => import("@/docs/level-02-git/lessons/L10-remotes-tags-and-aliases-the-rest-of-the-day-to-day.md"),
   L11: () => import("@/docs/level-02-git/lessons/L11-branches-are-pointers-and-head-is-where-you-are.md"),
+  L12: () => import("@/docs/level-02-git/lessons/L12-fast-forward-merges-when-history-does-not-diverge.md"),
+  L13: () => import("@/docs/level-02-git/lessons/L13-three-way-merges-the-common-ancestor-decides.md"),
 };

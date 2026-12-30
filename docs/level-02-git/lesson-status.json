@@ -347,5 +347,67 @@
       "Remote-tracking branches (LG pp. 100, ch. 6) are deferred to L16.",
       "Branch naming conventions beyond 'no spaces' are deferred to L20/L21."
     ]
+  },
+  "L12": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 70-78 (PDF 76-84)",
+      "LG PDF pp. 127-158"
+    ],
+    "figures": [
+      "PG Figures 18-23 (simple history, new branch pointer, branch moved forward, hotfix branch, master fast-forwarded, work continues on iss53) reproduced with real commits rather than described",
+      "LG Figure 5-1 to 5-6 (the Book-project fast-forward and three-way examples) and Visualize it 5-1 to 5-6 read as rendered diagrams, then re-run as commands (refs/heads files, merge output, log --graph)"
+    ],
+    "figure_method": "every figure in range was read as rendered page content and then reproduced on this machine: a branch was created, committed on, merged, and the resulting refs/heads files were cat'ed to prove the pointer move",
+    "citations_verified": 30,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Three-way merges are named and handed to L13; conflicts to L14.",
+      "git merge --no-ff and strategy selection are deferred to L19 (the --ff-only refusal is shown as the limit of this case).",
+      "Stashing, PG's alternative to committing before a switch, is deferred to L30.",
+      "Branch deletion refusal for unmerged branches is shown as an exercise only; L14 prints the message."
+    ]
+  },
+  "L13": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed p. 75 (PDF 81)",
+      "LG PDF pp. 267-326, 335-337, and pp. 129-139 re-read for the three-way naming"
+    ],
+    "figures": [
+      "PG Figures 24-25 (the three snapshots of a merge, and the merge commit) reproduced with cat-file -p showing two parent lines",
+      "LG Figures 9-1 to 9-6 and Visualize it 9-1 to 9-13, 9-15 (the collaboration simulation and the M1 merge commit) read as rendered diagrams and re-run against two clones of a bare repository"
+    ],
+    "figure_method": "diagrams read as rendered pages; the mechanics were then reproduced: merge-base computed before the merge, the merge commit's parents read with cat-file -p and rev-list --parents, and a diverged pull re-run to capture the modern 'divergent branches' hint",
+    "citations_verified": 28,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Conflict resolution is deferred to L14, which owns markers, abort and rerere.",
+      "Upstream branches are shown only as the precondition for divergence; L16 owns remote-tracking refs in full.",
+      "The pull.rebase decision is named and deferred to L17.",
+      "Fast-forward merges are not re-taught; L12 owns them."
+    ]
   }
 }

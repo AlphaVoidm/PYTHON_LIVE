@@ -46,8 +46,8 @@ export const GIT_RAIL: RailUnit[] = [
     short: "Branching and merging",
     lessons: [
       { id: "L11", title: "Branches are pointers, and HEAD is where you are", written: true, optional: false },
-      { id: "L12", title: "Fast-forward merges: when history does not diverge", written: false, optional: false },
-      { id: "L13", title: "Three-way merges: the common ancestor decides", written: false, optional: false },
+      { id: "L12", title: "Fast-forward merges: when history does not diverge", written: true, optional: false },
+      { id: "L13", title: "Three-way merges: the common ancestor decides", written: true, optional: false },
       { id: "L14", title: "Conflicts: markers, resolution strategy, abort, rerere", written: false, optional: false },
       { id: "L15", title: "Branch management, long-running branches, workflow shapes", written: false, optional: false },
       { id: "L16", title: "Remote-tracking branches: see what the server knows", written: false, optional: false },
