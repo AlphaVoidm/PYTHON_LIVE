@@ -27,4 +27,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L14: () => import("@/docs/level-03-linux/lessons/L14-permissions-mode-bits-chmod-umask.md"),
   L15: () => import("@/docs/level-03-linux/lessons/L15-users-groups-and-becoming-root.md"),
   L16: () => import("@/docs/level-03-linux/lessons/L16-processes-ps-and-signals.md"),
+  L17: () => import("@/docs/level-03-linux/lessons/L17-resources-load-memory-and-threads.md"),
 };

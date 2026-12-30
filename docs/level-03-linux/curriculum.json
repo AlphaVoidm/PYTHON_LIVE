@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 16,
+  "written": 17,
   "units": 6
  },
  "units": [
@@ -1066,7 +1066,7 @@
   {
    "id": "L17",
    "slug": "resource-use-cpu-time-load-memory-i-o-priorities",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L17-resources-load-memory-and-threads.md",
    "title": "Resource use: CPU time, load, memory, I/O, priorities",
    "unit": "3 · The machine",
    "optional": false,
@@ -1144,7 +1144,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L18",

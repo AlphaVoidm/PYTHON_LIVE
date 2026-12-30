@@ -5328,10 +5328,10 @@
   "L17": {
    "title": "Resource use: CPU time, load, memory, I/O, priorities",
    "unit": "3 · The machine",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L17-resources-load-memory-and-threads.md",
+   "status": "References verified",
+   "citations_verified": 58,
    "sections": [
     {
      "book": "HLW",

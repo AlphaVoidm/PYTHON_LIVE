@@ -507,5 +507,38 @@
       "top is shown only in batch mode (top -b -n1) with the key commands h and q named but not typed, because the interactive screen cannot be captured in a transcript.",
       "Transient SIGSEGV/SIGBUS diagnostics (HLW PDF p. 47) and the ctrl-C/shell job-notification nuances are summarised rather than reproduced; no crash was provoked to make a core dump."
     ]
+  },
+  "L17": {
+    "status": "References verified",
+    "sources_read": [
+      "HLW PDF pp. 223-245, the whole of chapter 8 (8.1 tracking processes through 8.13 further topics), except that pp. 231-233 top/ps output samples were read as book output rather than reproduced",
+      "TLC printed pp. 102-104 and 111 (top, load average, vmstat/xload rows) as the second book's account of the same tools"
+    ],
+    "figures": [
+      "Chapter 8 has no figures; the material is tables and command output (top's field list on PDF p. 224, the vmstat column header on p. 239, Example 8-1/8-2/8-3 transcripts on pp. 230-231 and 239-240). The book transcripts are quoted as the book's where the tool is absent here; the real transcripts are this machine's."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 58,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "lsof, strace, ltrace, iostat, iotop, pidstat, sar, /usr/bin/time and pstree are all missing on this machine and could not be installed (no package mirror route). The lesson states this in a table, substitutes /proc/PID/fd, /proc/PID/io, /proc/PID/syscall, ps -o wchan and vmstat -d, and fabricates no book-tool transcript.",
+      "Swap is zero (SwapTotal 0 kB), so thrashing, si/so activity and swap-related vmstat behaviour could not be demonstrated; they are quoted and labelled as the book's description.",
+      "top is used only in batch mode (top -b -n1 and top -H -b -n1); its interactive keys (f, u, M, T, P, H) are named from HLW PDF p. 224 but not replayed, because a full-screen display cannot be transcribed.",
+      "The 200 MiB page-fault measurement (MINFL 52047) is from a Python bytearray, not from the book's /usr/bin/time example, because /usr/bin/time is absent; the shell builtin time was used and its lack of page-fault output is stated.",
+      "renice to a negative nice value is shown with the sandbox's passwordless sudo, labelled as a sandbox convenience and not a normal desktop; the unprivileged refusal is shown first.",
+      "pidstat's per-process timeseries is replaced by a ps-and-sleep loop that is described rather than run to a captured transcript, and sar's historical recording has no /proc equivalent — both gaps are stated in prose.",
+      "Network resource monitoring (HLW p. 245) and the sar/acct/quota follow-ups are named and cited but not demonstrated; they belong to later lessons."
+    ]
   }
 }
