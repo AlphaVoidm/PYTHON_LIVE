@@ -5883,10 +5883,10 @@
   "L23": {
    "title": "The environment: variables, startup files, PATH and dot files",
    "unit": "4 · The system",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L23-environment-variables-and-startup-files.md",
+   "status": "References verified",
+   "citations_verified": 66,
    "sections": [
     {
      "book": "HLW",

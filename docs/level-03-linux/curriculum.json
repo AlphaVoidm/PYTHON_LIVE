@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 22,
+  "written": 23,
   "units": 6
  },
  "units": [
@@ -1481,7 +1481,7 @@
   {
    "id": "L23",
    "slug": "the-environment-variables-startup-files-path-and",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L23-environment-variables-and-startup-files.md",
    "title": "The environment: variables, startup files, PATH and dot files",
    "unit": "4 · The system",
    "optional": false,
@@ -1565,7 +1565,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L24",

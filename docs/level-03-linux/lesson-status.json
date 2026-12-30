@@ -706,5 +706,38 @@
       "cron, crontab, at, atq and atrm are all missing and /etc/crontab does not exist, so the crontab five-field format, /etc/crontab's extra user field and at scheduling are book material; systemd timers are presented as the local equivalent with a translation table.",
       "The journal access restriction (no adm/systemd-journal group, so -k and system-wide queries return nothing) is demonstrated as an observed limitation rather than fixed, since changing groups would misrepresent a normal desktop."
     ]
+  },
+  "L23": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 116-125: what is stored in the environment, examining it (printenv/set/alias), interesting variables table, how the environment is established (login and non-login shell tables), what is in a startup file (the PATH/export example and parameter expansion), modifying it (.bash_profile vs .bashrc), text editors and nano, activating changes with source",
+      "HLW PDF p. 35 (2.7 dot files, 2.8 environment and shell variables) and PDF pp. 370-382: guidelines, when to alter startup files, the command path, dot in the path, MANPATH, the prompt, aliases, the permissions mask, startup file order for bash (login/non-login, consequences, example .bashrc, login/interactive tests), tcsh, default user settings (shell, editor, pager), pitfalls and further topics"
+    ],
+    "figures": [
+      "The assigned pages contain no figures; the chapters are prose, tables and code listings, and all of them are transcribed as text."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 66,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "No text editor is demonstrated: nano, vi/vim and emacs are all missing from this image, so the chapter's editor material is summarised and the editing is done with printf/python instead of an interactive editor; no backup copy of a real startup file was made because none of them was edited.",
+      "The user's own ~/.bashrc and ~/.profile were read but deliberately not modified; all experiments ran against synthetic homes under /tmp (/tmp/envhome, /tmp/envhome2, /tmp/envhome3) so the real session's environment stayed intact.",
+      "/etc/profile was read but not changed; the duplicate-sourcing of ~/.profile it causes is reported as an observed defect with a suggested fix, not fixed.",
+      "tcsh is not installed, so the tcsh section (13.4.2) and the example .cshrc are described from the book only; chsh is present but changing the login shell would end the session.",
+      "The graphical-session material (display managers, .xsession/.xinitrc, GUI startup files, the gdm/DISPLAY discussion) is out of scope for a headless container and is only named once in the limits, not developed.",
+      "The prompt is shown as the string /etc/profile installs ('\\w $ ') rather than as a rendered interactive prompt, since this shell has no terminal and TERM is empty; the \\u/\\h/\\w/\\!/\\$ substitutions are quoted from the book rather than demonstrated in colour.",
+      "SHLVL is reported with its observed inconsistency (1 in the parent, 1 in a ( ) subshell, 2 in a pipeline child, 1 in a plain bash -c in the same run) instead of being given a clean rule it does not obey."
+    ]
   }
 }
