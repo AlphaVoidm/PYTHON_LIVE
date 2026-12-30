@@ -74,7 +74,7 @@ export const GIT_RAIL: RailUnit[] = [
       { id: "L25", title: "Contributing to projects and pull requests", written: true, optional: false },
       { id: "L26", title: "Maintaining projects and managing contributions", written: true, optional: false },
       { id: "L27", title: "GitHub as a platform: accounts, forks, organisations, API", written: true, optional: false },
-      { id: "L28", title: "Keeping clones in sync: fetch, pull, push under real load", written: false, optional: false },
+      { id: "L28", title: "Keeping clones in sync: fetch, pull, push under real load", written: true, optional: false },
     ],
   },
   {

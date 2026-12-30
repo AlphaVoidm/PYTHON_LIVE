@@ -933,8 +933,8 @@
    "id": "L28",
    "unit": "5 · Collaboration",
    "title": "Keeping clones in sync: fetch, pull, push under real load",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 47,
    "sources": {
     "PG": [],
     "LG": [

@@ -864,5 +864,41 @@
    "PG's webhook handler in Ruby is summarised, not reproduced.",
    "Screenshots of settings pages are not reproduced, per PG's own warning that they drift."
   ]
+ },
+ "L28": {
+  "status": "References verified",
+  "sources_read": [
+   "LG PDF pp. 253-265",
+   "LG PDF pp. 327-334",
+   "LG PDF pp. 374-379"
+  ],
+  "figures": [
+   "LG Visualize it 8-7 (state after a fetch: origin/main moved, main did not) reproduced as git log --all --decorate plus git branch -vv showing behind 1",
+   "LG Visualize it 8-8 (state after merging origin/main) reproduced as a fast-forward with the decorations collapsing",
+   "LG Visualize it 8-9 (state after deleting the local and remote-tracking feature branch) reproduced with fetch -p and branch -d/-D side by side",
+   "LG Figure 9-7 (pull as fetch plus merge or rebase) reproduced twice from one diverged state: pull --no-rebase and pull --rebase, with the differing graphs quoted",
+   "LG Visualize it 9-14 and 10-7 (pull outputs and the three repositories in sync) reproduced as a pull whose output shows the fetch half and the Fast-forward half"
+  ],
+  "figure_method": "everything quoted was produced in /tmp/vc/sync: remote.git with seed/rainbow for fetch, merge, prune and branch deletion, and remote2.git with div1/div2 for the diverged-pull comparison. The duplicate-commit collision in section 6 emerged from running both strategies against the same remote.",
+  "citations_verified": 47,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L28 no PG pages. PG's fetch/pull/push material is distributed across its remotes chapter, which L05 covered; this lesson is LG's two-step model and its real-load consequences.",
+  "omissions": [
+   "pull.ff and pull.rebase configuration is named as the persistent form of the choice but not set up step by step.",
+   "LG's own transcripts use SSH remotes against GitHub; the reproductions use local paths, which is noted in the text.",
+   "git fetch --dry-run and git pull --autostash are not covered.",
+   "Refspec detail for fetch is deferred to L37, and reflog-based recovery to L38."
+  ]
  }
 }
