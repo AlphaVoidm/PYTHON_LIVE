@@ -1096,5 +1096,40 @@
       "The inetd/xinetd and TCP wrappers sections are summarised from HLW without configuration examples, since those daemons are not present and are largely historical.",
       "HLW's security chapter (10.7) is used for its rules of thumb only; the full attack taxonomy is out of scope for a networking-tools lesson."
     ]
+  },
+  "L35": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 185-188: networking review (netstat -r), transporting files over a network, ftp and Table 16-1 interactive ftp commands, lftp, and wget",
+      "HLW PDF p. 315: RPC and the port-mapping service",
+      "HLW PDF pp. 351-359: moving files across the network (quick copy with Python's HTTP server, rsync basics, exact copies, the trailing slash, excludes, integrity checks, compression, bandwidth limits, pulling, batch mode and backups)",
+      "HLW PDF pp. 359-369: introduction to file sharing, Samba (server, access control, passwords, starting, diagnostics, shares, home directories, printers, client, CIFS mount) and NFS clients, plus further network file service options"
+    ],
+    "figures": [
+      "HLW PDF pp. 354-355 carry Figures 12-1 and 12-2 (normal rsync copy versus trailing-slash copy). They were rendered and looked at, and their content is reproduced as the transcript of the cp -a analogue plus prose."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 45,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "rsync is not installed in this image, so the whole of HLW 12.2 is explained from the book with no transcript; the trailing-slash semantics are demonstrated with a clearly labelled cp -a analogue instead, and tar-over-ssh, diff -r and find/cmp are offered as the substitutes that exist here.",
+      "ftp, lftp, smbd, nmbd, smbclient, mount.cifs and sshfs are all absent, so the ftp and Samba sections are description only; sftp from lesson 34 is recommended as the ftp replacement.",
+      "The NFS client tools exist (/sbin/mount.nfs, rpc.statd, /etc/nfs.conf) but there is no NFS server, and a mount attempt through sudo -n blocked waiting for a server; it was killed rather than shown as a transcript, and the hang is described instead.",
+      "python3 -m http.server is used as the Python 3 spelling of HLW's SimpleHTTPServer, and that substitution is stated in the text.",
+      "The wget mirror was run against the local Next.js site with -l 1 -np and the downloaded tree was deleted afterwards; no external site was mirrored.",
+      "HLW's Samba printer-sharing and password-database subsections are summarised rather than configured, since neither Samba nor CUPS administration is available here.",
+      "RPC is mentioned only for its role in NFS and in explaining rpcbind on port 111; the mechanism itself is out of scope for a file-moving lesson."
+    ]
   }
 }

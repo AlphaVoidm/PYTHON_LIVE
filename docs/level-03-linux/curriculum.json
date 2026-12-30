@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 34,
+  "written": 35,
   "units": 6
  },
  "units": [
@@ -2381,7 +2381,7 @@
   {
    "id": "L35",
    "slug": "moving-files-scp-rsync-nfs-and-samba",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L35-moving-files-quick-copies-wget-rsync-nfs-and-samba.md",
    "title": "Moving files: scp, rsync, NFS and Samba",
    "unit": "6 · Network and operations",
    "optional": false,
@@ -2440,7 +2440,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L36",

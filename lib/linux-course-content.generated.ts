@@ -45,4 +45,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L32: () => import("@/docs/level-03-linux/lessons/L32-debugging-groups-traps-and-pipes.md"),
   L33: () => import("@/docs/level-03-linux/lessons/L33-examining-and-monitoring-a-network.md"),
   L34: () => import("@/docs/level-03-linux/lessons/L34-secure-remote-access-ssh-scp-sftp.md"),
+  L35: () => import("@/docs/level-03-linux/lessons/L35-moving-files-quick-copies-wget-rsync-nfs-and-samba.md"),
 };

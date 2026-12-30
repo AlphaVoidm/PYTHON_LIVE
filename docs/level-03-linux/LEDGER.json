@@ -7110,10 +7110,10 @@
   "L35": {
    "title": "Moving files: scp, rsync, NFS and Samba",
    "unit": "6 · Network and operations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L35-moving-files-quick-copies-wget-rsync-nfs-and-samba.md",
+   "status": "References verified",
+   "citations_verified": 45,
    "sections": [
     {
      "book": "HLW",
