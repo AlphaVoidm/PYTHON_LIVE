@@ -1,0 +1,4246 @@
+{
+ "generated": "2026-12-30",
+ "books": {
+  "PDA": {
+   "file": "Data Analysis/Python-for-Data-Analysis.pdf",
+   "pages": 582,
+   "printed_offset": 18,
+   "chapters": 22,
+   "sections": 92,
+   "subsections": 192,
+   "cited_by": "printed page"
+  },
+  "PCB": {
+   "file": "Data Analysis/Pandas Cookbook -- William Ayd Matthew Harrison.pdf",
+   "pages": 405,
+   "printed_offset": 19,
+   "chapters": 20,
+   "sections": 101,
+   "subsections": 13,
+   "cited_by": "printed page"
+  }
+ },
+ "sections": {
+  "PDA": [
+   {
+    "title": "Section 1. Conventions Used in This Book",
+    "pdf": [
+     13,
+     13
+    ],
+    "printed": "xi",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Section 2. Using Code Examples",
+    "pdf": [
+     14,
+     14
+    ],
+    "printed": "xii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Section 3. O’Reilly Online Learning",
+    "pdf": [
+     15,
+     15
+    ],
+    "printed": "xiii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Section 4. How to Contact Us",
+    "pdf": [
+     15,
+     15
+    ],
+    "printed": "xiii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Section 5. Acknowledgments",
+    "pdf": [
+     16,
+     18
+    ],
+    "printed": "xiv",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "1.1 What Is This Book About?",
+    "pdf": [
+     19,
+     19
+    ],
+    "printed": 1,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.2 Why Python for Data Analysis?",
+    "pdf": [
+     20,
+     21
+    ],
+    "printed": 2,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.3 Essential Python Libraries",
+    "pdf": [
+     22,
+     26
+    ],
+    "printed": 4,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.4 Installation and Setup",
+    "pdf": [
+     27,
+     30
+    ],
+    "printed": 9,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.5 Community and Conferences",
+    "pdf": [
+     31,
+     31
+    ],
+    "printed": 13,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "1.6 Navigating This Book",
+    "pdf": [
+     32,
+     34
+    ],
+    "printed": 14,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.1 The Python Interpreter",
+    "pdf": [
+     36,
+     36
+    ],
+    "printed": 18,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.2 IPython Basics",
+    "pdf": [
+     37,
+     43
+    ],
+    "printed": 19,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.3 Python Language Basics",
+    "pdf": [
+     44,
+     62
+    ],
+    "printed": 26,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "2.4 Conclusion",
+    "pdf": [
+     63,
+     64
+    ],
+    "printed": 45,
+    "lesson": "L02",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.1 Data Structures and Sequences",
+    "pdf": [
+     65,
+     82
+    ],
+    "printed": 47,
+    "lesson": "L03",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.2 Functions",
+    "pdf": [
+     83,
+     93
+    ],
+    "printed": 65,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.3 Files and the Operating System",
+    "pdf": [
+     94,
+     99
+    ],
+    "printed": 76,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "3.4 Conclusion",
+    "pdf": [
+     100,
+     100
+    ],
+    "printed": 82,
+    "lesson": "L04",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.1 The NumPy ndarray: A Multidimensional Array Object",
+    "pdf": [
+     103,
+     120
+    ],
+    "printed": 85,
+    "lesson": "L05",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.2 Pseudorandom Number Generation",
+    "pdf": [
+     121,
+     122
+    ],
+    "printed": 103,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.3 Universal Functions: Fast Element-Wise Array Functions",
+    "pdf": [
+     123,
+     125
+    ],
+    "printed": 105,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.4 Array-Oriented Programming with Arrays",
+    "pdf": [
+     126,
+     133
+    ],
+    "printed": 108,
+    "lesson": "L06",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.5 File Input and Output with Arrays",
+    "pdf": [
+     134,
+     134
+    ],
+    "printed": 116,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.6 Linear Algebra",
+    "pdf": [
+     134,
+     135
+    ],
+    "printed": 116,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.7 Example: Random Walks",
+    "pdf": [
+     136,
+     138
+    ],
+    "printed": 118,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "4.8 Conclusion",
+    "pdf": [
+     139,
+     140
+    ],
+    "printed": 121,
+    "lesson": "L07",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.1 Introduction to pandas Data Structures",
+    "pdf": [
+     142,
+     155
+    ],
+    "printed": 124,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.2 Essential Functionality",
+    "pdf": [
+     156,
+     182
+    ],
+    "printed": 138,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.3 Summarizing and Computing Descriptive Statistics",
+    "pdf": [
+     183,
+     190
+    ],
+    "printed": 165,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "5.4 Conclusion",
+    "pdf": [
+     191,
+     192
+    ],
+    "printed": 173,
+    "lesson": "L10",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.1 Reading and Writing Data in Text Format",
+    "pdf": [
+     193,
+     210
+    ],
+    "printed": 175,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.2 Binary Data Formats",
+    "pdf": [
+     211,
+     214
+    ],
+    "printed": 193,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.3 Interacting with Web APIs",
+    "pdf": [
+     215,
+     216
+    ],
+    "printed": 197,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.4 Interacting with Databases",
+    "pdf": [
+     217,
+     218
+    ],
+    "printed": 199,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "6.5 Conclusion",
+    "pdf": [
+     219,
+     220
+    ],
+    "printed": 201,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.1 Handling Missing Data",
+    "pdf": [
+     221,
+     226
+    ],
+    "printed": 203,
+    "lesson": "L12",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.2 Data Transformation",
+    "pdf": [
+     227,
+     241
+    ],
+    "printed": 209,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.3 Extension Data Types",
+    "pdf": [
+     242,
+     244
+    ],
+    "printed": 224,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.4 String Manipulation",
+    "pdf": [
+     245,
+     252
+    ],
+    "printed": 227,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.5 Categorical Data",
+    "pdf": [
+     253,
+     262
+    ],
+    "printed": 235,
+    "lesson": "L13",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "7.6 Conclusion",
+    "pdf": [
+     263,
+     264
+    ],
+    "printed": 245,
+    "lesson": "L20",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.1 Hierarchical Indexing",
+    "pdf": [
+     265,
+     270
+    ],
+    "printed": 247,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.2 Combining and Merging Datasets",
+    "pdf": [
+     271,
+     287
+    ],
+    "printed": 253,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.3 Reshaping and Pivoting",
+    "pdf": [
+     288,
+     296
+    ],
+    "printed": 270,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "8.4 Conclusion",
+    "pdf": [
+     297,
+     298
+    ],
+    "printed": 279,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.1 A Brief matplotlib API Primer",
+    "pdf": [
+     300,
+     315
+    ],
+    "printed": 282,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.2 Plotting with pandas and seaborn",
+    "pdf": [
+     316,
+     334
+    ],
+    "printed": 298,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.3 Other Python Visualization Tools",
+    "pdf": [
+     335,
+     335
+    ],
+    "printed": 317,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "9.4 Conclusion",
+    "pdf": [
+     335,
+     336
+    ],
+    "printed": 317,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.1 How to Think About Group Operations",
+    "pdf": [
+     338,
+     346
+    ],
+    "printed": 320,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.2 Data Aggregation",
+    "pdf": [
+     347,
+     352
+    ],
+    "printed": 329,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.3 Apply: General split-apply-combine",
+    "pdf": [
+     353,
+     364
+    ],
+    "printed": 335,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.4 Group Transforms and “Unwrapped” GroupBys",
+    "pdf": [
+     365,
+     368
+    ],
+    "printed": 347,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.5 Pivot Tables and Cross-Tabulation",
+    "pdf": [
+     369,
+     372
+    ],
+    "printed": 351,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "10.6 Conclusion",
+    "pdf": [
+     373,
+     374
+    ],
+    "printed": 355,
+    "lesson": "L26",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.1 Date and Time Data Types and Tools",
+    "pdf": [
+     376,
+     378
+    ],
+    "printed": 358,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.2 Time Series Basics",
+    "pdf": [
+     379,
+     383
+    ],
+    "printed": 361,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.3 Date Ranges, Frequencies, and Shifting",
+    "pdf": [
+     384,
+     391
+    ],
+    "printed": 366,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.4 Time Zone Handling",
+    "pdf": [
+     392,
+     396
+    ],
+    "printed": 374,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.5 Periods and Period Arithmetic",
+    "pdf": [
+     397,
+     404
+    ],
+    "printed": 379,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.6 Resampling and Frequency Conversion",
+    "pdf": [
+     405,
+     413
+    ],
+    "printed": 387,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.7 Moving Window Functions",
+    "pdf": [
+     414,
+     420
+    ],
+    "printed": 396,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "11.8 Conclusion",
+    "pdf": [
+     421,
+     422
+    ],
+    "printed": 403,
+    "lesson": "L30",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.1 Interfacing Between pandas and Model Code",
+    "pdf": [
+     423,
+     425
+    ],
+    "printed": 405,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.2 Creating Model Descriptions with Patsy",
+    "pdf": [
+     426,
+     432
+    ],
+    "printed": 408,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.3 Introduction to statsmodels",
+    "pdf": [
+     433,
+     437
+    ],
+    "printed": 415,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.4 Introduction to scikit-learn",
+    "pdf": [
+     438,
+     440
+    ],
+    "printed": 420,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "12.5 Conclusion",
+    "pdf": [
+     441,
+     442
+    ],
+    "printed": 423,
+    "lesson": "L36",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.1 Bitly Data from 1.USA.gov",
+    "pdf": [
+     443,
+     452
+    ],
+    "printed": 425,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.2 MovieLens 1M Dataset",
+    "pdf": [
+     453,
+     460
+    ],
+    "printed": 435,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.3 US Baby Names 1880–2010",
+    "pdf": [
+     461,
+     474
+    ],
+    "printed": 443,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.4 USDA Food Database",
+    "pdf": [
+     475,
+     480
+    ],
+    "printed": 457,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.5 2012 Federal Election Commission Database",
+    "pdf": [
+     481,
+     489
+    ],
+    "printed": 463,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "13.6 Conclusion",
+    "pdf": [
+     490,
+     490
+    ],
+    "printed": 472,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.1 ndarray Object Internals",
+    "pdf": [
+     491,
+     493
+    ],
+    "printed": 473,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.2 Advanced Array Manipulation",
+    "pdf": [
+     494,
+     501
+    ],
+    "printed": 476,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.3 Broadcasting",
+    "pdf": [
+     502,
+     507
+    ],
+    "printed": 484,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.4 Advanced ufunc Usage",
+    "pdf": [
+     508,
+     510
+    ],
+    "printed": 490,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.5 Structured and Record Arrays",
+    "pdf": [
+     511,
+     512
+    ],
+    "printed": 493,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.6 More About Sorting",
+    "pdf": [
+     513,
+     518
+    ],
+    "printed": 495,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.7 Writing Fast NumPy Functions with Numba",
+    "pdf": [
+     519,
+     520
+    ],
+    "printed": 501,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.8 Advanced Array Input and Output",
+    "pdf": [
+     521,
+     522
+    ],
+    "printed": 503,
+    "lesson": "A1",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "A.9 Performance Tips",
+    "pdf": [
+     523,
+     526
+    ],
+    "printed": 505,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.1 Terminal Keyboard Shortcuts",
+    "pdf": [
+     527,
+     527
+    ],
+    "printed": 509,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.2 About Magic Commands",
+    "pdf": [
+     528,
+     531
+    ],
+    "printed": 510,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.3 Using the Command History",
+    "pdf": [
+     532,
+     533
+    ],
+    "printed": 514,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.4 Interacting with the Operating System",
+    "pdf": [
+     534,
+     536
+    ],
+    "printed": 516,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.5 Software Development Tools",
+    "pdf": [
+     537,
+     546
+    ],
+    "printed": 519,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.6 Tips for Productive Code Development Using IPython",
+    "pdf": [
+     547,
+     549
+    ],
+    "printed": 529,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.7 Advanced IPython Features",
+    "pdf": [
+     550,
+     550
+    ],
+    "printed": 532,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "B.8 Conclusion",
+    "pdf": [
+     551,
+     552
+    ],
+    "printed": 533,
+    "lesson": "A2",
+    "status": "assigned",
+    "reason": null
+   }
+  ],
+  "PCB": [
+   {
+    "title": "Importing pandas",
+    "pdf": [
+     21,
+     21
+    ],
+    "printed": 2,
+    "lesson": "L01",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Series",
+    "pdf": [
+     21,
+     21
+    ],
+    "printed": 2,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "DataFrame",
+    "pdf": [
+     22,
+     23
+    ],
+    "printed": 3,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Index",
+    "pdf": [
+     24,
+     24
+    ],
+    "printed": 5,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Series attributes",
+    "pdf": [
+     25,
+     26
+    ],
+    "printed": 6,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "DataFrame attributes",
+    "pdf": [
+     27,
+     29
+    ],
+    "printed": 8,
+    "lesson": "L08",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Basic selection from a Series",
+    "pdf": [
+     31,
+     34
+    ],
+    "printed": 12,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Basic selection from a DataFrame",
+    "pdf": [
+     35,
+     35
+    ],
+    "printed": 16,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Position-based selection of a Series",
+    "pdf": [
+     36,
+     37
+    ],
+    "printed": 17,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Position-based selection of a DataFrame",
+    "pdf": [
+     38,
+     39
+    ],
+    "printed": 19,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Label-based selection from a Series",
+    "pdf": [
+     40,
+     42
+    ],
+    "printed": 21,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Label-based selection from a DataFrame",
+    "pdf": [
+     43,
+     43
+    ],
+    "printed": 24,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Mixing position-based and label-based selection",
+    "pdf": [
+     44,
+     46
+    ],
+    "printed": 25,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "DataFrame.filter",
+    "pdf": [
+     47,
+     47
+    ],
+    "printed": 28,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selection by data type",
+    "pdf": [
+     48,
+     48
+    ],
+    "printed": 29,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selection/filtering via Boolean arrays",
+    "pdf": [
+     49,
+     51
+    ],
+    "printed": 30,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selection with a MultiIndex – A single level",
+    "pdf": [
+     52,
+     52
+    ],
+    "printed": 33,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selection with a MultiIndex – Multiple levels",
+    "pdf": [
+     53,
+     55
+    ],
+    "printed": 34,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selection with a MultiIndex – a DataFrame",
+    "pdf": [
+     56,
+     56
+    ],
+    "printed": 37,
+    "lesson": "L21",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Item assignment with .loc and .iloc",
+    "pdf": [
+     57,
+     57
+    ],
+    "printed": 38,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "DataFrame column assignment",
+    "pdf": [
+     58,
+     63
+    ],
+    "printed": 39,
+    "lesson": "L09",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Integral types",
+    "pdf": [
+     65,
+     66
+    ],
+    "printed": 46,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Floating point types",
+    "pdf": [
+     67,
+     68
+    ],
+    "printed": 48,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Boolean types",
+    "pdf": [
+     69,
+     69
+    ],
+    "printed": 50,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "String types",
+    "pdf": [
+     70,
+     71
+    ],
+    "printed": 51,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Missing value handling",
+    "pdf": [
+     72,
+     74
+    ],
+    "printed": 53,
+    "lesson": "L12",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Categorical types",
+    "pdf": [
+     75,
+     78
+    ],
+    "printed": 56,
+    "lesson": "L13",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Temporal types – datetime",
+    "pdf": [
+     79,
+     83
+    ],
+    "printed": 60,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Temporal types – timedelta",
+    "pdf": [
+     84,
+     85
+    ],
+    "printed": 65,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Temporal PyArrow types",
+    "pdf": [
+     86,
+     86
+    ],
+    "printed": 67,
+    "lesson": "L14",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "PyArrow List types",
+    "pdf": [
+     87,
+     88
+    ],
+    "printed": 68,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "PyArrow decimal types",
+    "pdf": [
+     89,
+     90
+    ],
+    "printed": 70,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "NumPy type system, the object type, and pitfalls",
+    "pdf": [
+     91,
+     97
+    ],
+    "printed": 72,
+    "lesson": "L11",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "CSV – basic reading/writing",
+    "pdf": [
+     99,
+     102
+    ],
+    "printed": 80,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "CSV – strategies for reading large files",
+    "pdf": [
+     103,
+     110
+    ],
+    "printed": 84,
+    "lesson": "L15",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Microsoft Excel – basic reading/writing",
+    "pdf": [
+     111,
+     112
+    ],
+    "printed": 92,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Microsoft Excel – finding tables in non-default locations",
+    "pdf": [
+     113,
+     115
+    ],
+    "printed": 94,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Microsoft Excel – hierarchical data",
+    "pdf": [
+     116,
+     116
+    ],
+    "printed": 97,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "SQL using SQLAlchemy",
+    "pdf": [
+     117,
+     119
+    ],
+    "printed": 98,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "SQL using ADBC",
+    "pdf": [
+     120,
+     122
+    ],
+    "printed": 101,
+    "lesson": "L18",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Apache Parquet",
+    "pdf": [
+     123,
+     125
+    ],
+    "printed": 104,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "JSON",
+    "pdf": [
+     126,
+     133
+    ],
+    "printed": 107,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "HTML",
+    "pdf": [
+     134,
+     136
+    ],
+    "printed": 115,
+    "lesson": "L16",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Pickle",
+    "pdf": [
+     137,
+     138
+    ],
+    "printed": 118,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Third-party I/O libraries",
+    "pdf": [
+     139,
+     139
+    ],
+    "printed": 120,
+    "lesson": "L17",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Basic pd.Series arithmetic",
+    "pdf": [
+     141,
+     145
+    ],
+    "printed": 122,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Basic pd.DataFrame arithmetic",
+    "pdf": [
+     146,
+     148
+    ],
+    "printed": 127,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Aggregations",
+    "pdf": [
+     149,
+     152
+    ],
+    "printed": 130,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Transformations",
+    "pdf": [
+     153,
+     153
+    ],
+    "printed": 134,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Map",
+    "pdf": [
+     154,
+     156
+    ],
+    "printed": 135,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Apply",
+    "pdf": [
+     157,
+     158
+    ],
+    "printed": 138,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Summary statistics",
+    "pdf": [
+     159,
+     159
+    ],
+    "printed": 140,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Binning algorithms",
+    "pdf": [
+     160,
+     164
+    ],
+    "printed": 141,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "One-hot encoding with pd.get_dummies",
+    "pdf": [
+     165,
+     165
+    ],
+    "printed": 146,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Chaining with .pipe",
+    "pdf": [
+     166,
+     168
+    ],
+    "printed": 147,
+    "lesson": "L19",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selecting the lowest-budget movies from the top 100",
+    "pdf": [
+     169,
+     171
+    ],
+    "printed": 150,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Calculating a trailing stop order price",
+    "pdf": [
+     172,
+     175
+    ],
+    "printed": 153,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Finding the baseball players best at…",
+    "pdf": [
+     176,
+     177
+    ],
+    "printed": 157,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Understanding which position scores the most per team",
+    "pdf": [
+     178,
+     181
+    ],
+    "printed": 159,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Creating charts from aggregated data",
+    "pdf": [
+     183,
+     198
+    ],
+    "printed": 164,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Plotting distributions of non-aggregated data",
+    "pdf": [
+     199,
+     205
+    ],
+    "printed": 180,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Further plot customization with Matplotlib",
+    "pdf": [
+     206,
+     209
+    ],
+    "printed": 187,
+    "lesson": "L31",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Exploring scatter plots",
+    "pdf": [
+     210,
+     218
+    ],
+    "printed": 191,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Exploring categorical data",
+    "pdf": [
+     219,
+     225
+    ],
+    "printed": 200,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Exploring continuous data",
+    "pdf": [
+     226,
+     230
+    ],
+    "printed": 207,
+    "lesson": "L33",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Using seaborn for advanced plots",
+    "pdf": [
+     231,
+     241
+    ],
+    "printed": 212,
+    "lesson": "L32",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Concatenating pd.DataFrame objects",
+    "pdf": [
+     243,
+     247
+    ],
+    "printed": 224,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Merging DataFrames with pd.merge",
+    "pdf": [
+     248,
+     256
+    ],
+    "printed": 229,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Joining DataFrames with pd.DataFrame.join",
+    "pdf": [
+     257,
+     258
+    ],
+    "printed": 238,
+    "lesson": "L22",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reshaping with pd.DataFrame.stack and pd.DataFrame.unstack",
+    "pdf": [
+     259,
+     262
+    ],
+    "printed": 240,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reshaping with pd.DataFrame.melt",
+    "pdf": [
+     263,
+     265
+    ],
+    "printed": 244,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reshaping with pd.wide_to_long",
+    "pdf": [
+     266,
+     267
+    ],
+    "printed": 247,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reshaping with pd.DataFrame.pivot and pd.pivot_table",
+    "pdf": [
+     268,
+     272
+    ],
+    "printed": 249,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Reshaping with pd.DataFrame.explode",
+    "pdf": [
+     273,
+     276
+    ],
+    "printed": 254,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Transposing with pd.DataFrame.T",
+    "pdf": [
+     277,
+     279
+    ],
+    "printed": 258,
+    "lesson": "L23",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Group by basics",
+    "pdf": [
+     281,
+     284
+    ],
+    "printed": 262,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Grouping and calculating multiple columns",
+    "pdf": [
+     285,
+     289
+    ],
+    "printed": 266,
+    "lesson": "L24",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Group by apply",
+    "pdf": [
+     290,
+     292
+    ],
+    "printed": 271,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Window operations",
+    "pdf": [
+     293,
+     300
+    ],
+    "printed": 274,
+    "lesson": "L25",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Selecting the highest rated movies by year",
+    "pdf": [
+     301,
+     304
+    ],
+    "printed": 282,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Comparing the best hitter in baseball across years",
+    "pdf": [
+     305,
+     315
+    ],
+    "printed": 286,
+    "lesson": "L37",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Timezone handling",
+    "pdf": [
+     317,
+     319
+    ],
+    "printed": 298,
+    "lesson": "L28",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "DateOffsets",
+    "pdf": [
+     320,
+     323
+    ],
+    "printed": 301,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Datetime selection",
+    "pdf": [
+     324,
+     326
+    ],
+    "printed": 305,
+    "lesson": "L27",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Resampling",
+    "pdf": [
+     327,
+     331
+    ],
+    "printed": 308,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Aggregating weekly crime and traffic accidents",
+    "pdf": [
+     332,
+     334
+    ],
+    "printed": 313,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Calculating year-over-year changes in crime by category",
+    "pdf": [
+     335,
+     338
+    ],
+    "printed": 316,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Accurately measuring sensor-collected events with missing values",
+    "pdf": [
+     339,
+     349
+    ],
+    "printed": 320,
+    "lesson": "L29",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Avoid dtype=object",
+    "pdf": [
+     350,
+     353
+    ],
+    "printed": 331,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Be cognizant of data sizes",
+    "pdf": [
+     354,
+     355
+    ],
+    "printed": 335,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Use vectorized functions instead of loops",
+    "pdf": [
+     356,
+     357
+    ],
+    "printed": 337,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Avoid mutating data",
+    "pdf": [
+     358,
+     358
+    ],
+    "printed": 339,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Dictionary-encode low cardinality data",
+    "pdf": [
+     359,
+     359
+    ],
+    "printed": 340,
+    "lesson": "L34",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Test-driven development features",
+    "pdf": [
+     359,
+     365
+    ],
+    "printed": 340,
+    "lesson": "L35",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Foundational libraries",
+    "pdf": [
+     367,
+     368
+    ],
+    "printed": 348,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Exploratory data analysis",
+    "pdf": [
+     369,
+     371
+    ],
+    "printed": 350,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Data validation",
+    "pdf": [
+     372,
+     375
+    ],
+    "printed": 353,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Visualization",
+    "pdf": [
+     376,
+     378
+    ],
+    "printed": 357,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Data science",
+    "pdf": [
+     379,
+     381
+    ],
+    "printed": 360,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Databases",
+    "pdf": [
+     382,
+     383
+    ],
+    "printed": 363,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   },
+   {
+    "title": "Other DataFrame libraries",
+    "pdf": [
+     384,
+     391
+    ],
+    "printed": 365,
+    "lesson": "L38",
+    "status": "assigned",
+    "reason": null
+   }
+  ]
+ },
+ "lessons": {
+  "L01": {
+   "title": "What data analysis is, and how this level works",
+   "unit": "1 · Foundations",
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L01-what-data-analysis-is-and-how-this-level-works.md",
+   "status": "References verified",
+   "citations_verified": 15,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Importing pandas",
+     "printed": 2,
+     "pdf": [
+      21,
+      21
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "1.1 What Is This Book About?",
+     "printed": 1,
+     "pdf": [
+      19,
+      19
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "1.2 Why Python for Data Analysis?",
+     "printed": 2,
+     "pdf": [
+      20,
+      21
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "1.3 Essential Python Libraries",
+     "printed": 4,
+     "pdf": [
+      22,
+      26
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "1.4 Installation and Setup",
+     "printed": 9,
+     "pdf": [
+      27,
+      30
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "1.5 Community and Conferences",
+     "printed": 13,
+     "pdf": [
+      31,
+      31
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "1.6 Navigating This Book",
+     "printed": 14,
+     "pdf": [
+      32,
+      34
+     ]
+    }
+   ]
+  },
+  "L02": {
+   "title": "IPython, Jupyter and the Python the books assume",
+   "unit": "1 · Foundations",
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L02-ipython-jupyter-and-the-python-the-books-assume.md",
+   "status": "References verified",
+   "citations_verified": 22,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "2.1 The Python Interpreter",
+     "printed": 18,
+     "pdf": [
+      36,
+      36
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "2.2 IPython Basics",
+     "printed": 19,
+     "pdf": [
+      37,
+      43
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "2.3 Python Language Basics",
+     "printed": 26,
+     "pdf": [
+      44,
+      62
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "2.4 Conclusion",
+     "printed": 45,
+     "pdf": [
+      63,
+      64
+     ]
+    }
+   ]
+  },
+  "L03": {
+   "title": "Built-in data structures: tuples, lists, dicts, sets",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "3.1 Data Structures and Sequences",
+     "printed": 47,
+     "pdf": [
+      65,
+      82
+     ]
+    }
+   ]
+  },
+  "L04": {
+   "title": "Functions, files and the operating system",
+   "unit": "1 · Foundations",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "3.2 Functions",
+     "printed": 65,
+     "pdf": [
+      83,
+      93
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "3.3 Files and the Operating System",
+     "printed": 76,
+     "pdf": [
+      94,
+      99
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "3.4 Conclusion",
+     "printed": 82,
+     "pdf": [
+      100,
+      100
+     ]
+    }
+   ]
+  },
+  "L05": {
+   "title": "The ndarray: shape, dtype, and vectorised arithmetic",
+   "unit": "2 · NumPy",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "4.1 The NumPy ndarray: A Multidimensional Array Object",
+     "printed": 85,
+     "pdf": [
+      103,
+      120
+     ]
+    }
+   ]
+  },
+  "L06": {
+   "title": "Randomness, ufuncs and array-oriented thinking",
+   "unit": "2 · NumPy",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "4.2 Pseudorandom Number Generation",
+     "printed": 103,
+     "pdf": [
+      121,
+      122
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "4.3 Universal Functions: Fast Element-Wise Array Functions",
+     "printed": 105,
+     "pdf": [
+      123,
+      125
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "4.4 Array-Oriented Programming with Arrays",
+     "printed": 108,
+     "pdf": [
+      126,
+      133
+     ]
+    }
+   ]
+  },
+  "L07": {
+   "title": "Array files, linear algebra, and a random walk",
+   "unit": "2 · NumPy",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "4.5 File Input and Output with Arrays",
+     "printed": 116,
+     "pdf": [
+      134,
+      134
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "4.6 Linear Algebra",
+     "printed": 116,
+     "pdf": [
+      134,
+      135
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "4.7 Example: Random Walks",
+     "printed": 118,
+     "pdf": [
+      136,
+      138
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "4.8 Conclusion",
+     "printed": 121,
+     "pdf": [
+      139,
+      140
+     ]
+    }
+   ]
+  },
+  "L08": {
+   "title": "Series and DataFrame: the three objects",
+   "unit": "3 · pandas core",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Series",
+     "printed": 2,
+     "pdf": [
+      21,
+      21
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "DataFrame",
+     "printed": 3,
+     "pdf": [
+      22,
+      23
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Index",
+     "printed": 5,
+     "pdf": [
+      24,
+      24
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Series attributes",
+     "printed": 6,
+     "pdf": [
+      25,
+      26
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "DataFrame attributes",
+     "printed": 8,
+     "pdf": [
+      27,
+      29
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "5.1 Introduction to pandas Data Structures",
+     "printed": 124,
+     "pdf": [
+      142,
+      155
+     ]
+    }
+   ]
+  },
+  "L09": {
+   "title": "Selection and assignment: loc, iloc, masks and filter",
+   "unit": "3 · pandas core",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Basic selection from a Series",
+     "printed": 12,
+     "pdf": [
+      31,
+      34
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Basic selection from a DataFrame",
+     "printed": 16,
+     "pdf": [
+      35,
+      35
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Position-based selection of a Series",
+     "printed": 17,
+     "pdf": [
+      36,
+      37
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Position-based selection of a DataFrame",
+     "printed": 19,
+     "pdf": [
+      38,
+      39
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Label-based selection from a Series",
+     "printed": 21,
+     "pdf": [
+      40,
+      42
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Label-based selection from a DataFrame",
+     "printed": 24,
+     "pdf": [
+      43,
+      43
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Mixing position-based and label-based selection",
+     "printed": 25,
+     "pdf": [
+      44,
+      46
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "DataFrame.filter",
+     "printed": 28,
+     "pdf": [
+      47,
+      47
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Selection by data type",
+     "printed": 29,
+     "pdf": [
+      48,
+      48
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Selection/filtering via Boolean arrays",
+     "printed": 30,
+     "pdf": [
+      49,
+      51
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Item assignment with .loc and .iloc",
+     "printed": 38,
+     "pdf": [
+      57,
+      57
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "DataFrame column assignment",
+     "printed": 39,
+     "pdf": [
+      58,
+      63
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "5.2 Essential Functionality",
+     "printed": 138,
+     "pdf": [
+      156,
+      182
+     ]
+    }
+   ]
+  },
+  "L10": {
+   "title": "Summarising a column: describe, counts, correlation",
+   "unit": "3 · pandas core",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "5.3 Summarizing and Computing Descriptive Statistics",
+     "printed": 165,
+     "pdf": [
+      183,
+      190
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "5.4 Conclusion",
+     "printed": 173,
+     "pdf": [
+      191,
+      192
+     ]
+    }
+   ]
+  },
+  "L11": {
+   "title": "Data types: numpy dtypes, nullable types, Arrow, strings",
+   "unit": "4 · Types",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Integral types",
+     "printed": 46,
+     "pdf": [
+      65,
+      66
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Floating point types",
+     "printed": 48,
+     "pdf": [
+      67,
+      68
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Boolean types",
+     "printed": 50,
+     "pdf": [
+      69,
+      69
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "String types",
+     "printed": 51,
+     "pdf": [
+      70,
+      71
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "PyArrow List types",
+     "printed": 68,
+     "pdf": [
+      87,
+      88
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "PyArrow decimal types",
+     "printed": 70,
+     "pdf": [
+      89,
+      90
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "NumPy type system, the object type, and pitfalls",
+     "printed": 72,
+     "pdf": [
+      91,
+      97
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "7.3 Extension Data Types",
+     "printed": 224,
+     "pdf": [
+      242,
+      244
+     ]
+    }
+   ]
+  },
+  "L12": {
+   "title": "Missing data: NaN, NA, NaT and what to do about them",
+   "unit": "4 · Types",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Missing value handling",
+     "printed": 53,
+     "pdf": [
+      72,
+      74
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "7.1 Handling Missing Data",
+     "printed": 203,
+     "pdf": [
+      221,
+      226
+     ]
+    }
+   ]
+  },
+  "L13": {
+   "title": "Categorical data",
+   "unit": "4 · Types",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Categorical types",
+     "printed": 56,
+     "pdf": [
+      75,
+      78
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "7.5 Categorical Data",
+     "printed": 235,
+     "pdf": [
+      253,
+      262
+     ]
+    }
+   ]
+  },
+  "L14": {
+   "title": "Time types: Timestamp, Timedelta, DateOffset",
+   "unit": "4 · Types",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Temporal types – datetime",
+     "printed": 60,
+     "pdf": [
+      79,
+      83
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Temporal types – timedelta",
+     "printed": 65,
+     "pdf": [
+      84,
+      85
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Temporal PyArrow types",
+     "printed": 67,
+     "pdf": [
+      86,
+      86
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.1 Date and Time Data Types and Tools",
+     "printed": 358,
+     "pdf": [
+      376,
+      378
+     ]
+    }
+   ]
+  },
+  "L15": {
+   "title": "Text and CSV: reading it without lying to yourself",
+   "unit": "5 · Data in and out",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "CSV – basic reading/writing",
+     "printed": 80,
+     "pdf": [
+      99,
+      102
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "CSV – strategies for reading large files",
+     "printed": 84,
+     "pdf": [
+      103,
+      110
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "6.1 Reading and Writing Data in Text Format",
+     "printed": 175,
+     "pdf": [
+      193,
+      210
+     ]
+    }
+   ]
+  },
+  "L16": {
+   "title": "Spreadsheets, JSON and HTML tables",
+   "unit": "5 · Data in and out",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Microsoft Excel – basic reading/writing",
+     "printed": 92,
+     "pdf": [
+      111,
+      112
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Microsoft Excel – finding tables in non-default locations",
+     "printed": 94,
+     "pdf": [
+      113,
+      115
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Microsoft Excel – hierarchical data",
+     "printed": 97,
+     "pdf": [
+      116,
+      116
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "JSON",
+     "printed": 107,
+     "pdf": [
+      126,
+      133
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "HTML",
+     "printed": 115,
+     "pdf": [
+      134,
+      136
+     ]
+    }
+   ]
+  },
+  "L17": {
+   "title": "Binary formats: pickle, HDF5, Parquet and Arrow",
+   "unit": "5 · Data in and out",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Apache Parquet",
+     "printed": 104,
+     "pdf": [
+      123,
+      125
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Pickle",
+     "printed": 118,
+     "pdf": [
+      137,
+      138
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Third-party I/O libraries",
+     "printed": 120,
+     "pdf": [
+      139,
+      139
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "6.2 Binary Data Formats",
+     "printed": 193,
+     "pdf": [
+      211,
+      214
+     ]
+    }
+   ]
+  },
+  "L18": {
+   "title": "Web APIs and SQL databases",
+   "unit": "5 · Data in and out",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "SQL using SQLAlchemy",
+     "printed": 98,
+     "pdf": [
+      117,
+      119
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "SQL using ADBC",
+     "printed": 101,
+     "pdf": [
+      120,
+      122
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "6.3 Interacting with Web APIs",
+     "printed": 197,
+     "pdf": [
+      215,
+      216
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "6.4 Interacting with Databases",
+     "printed": 199,
+     "pdf": [
+      217,
+      218
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "6.5 Conclusion",
+     "printed": 201,
+     "pdf": [
+      219,
+      220
+     ]
+    }
+   ]
+  },
+  "L19": {
+   "title": "Transforming columns: map, replace, binning, dummies",
+   "unit": "6 · Cleaning",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Basic pd.Series arithmetic",
+     "printed": 122,
+     "pdf": [
+      141,
+      145
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Basic pd.DataFrame arithmetic",
+     "printed": 127,
+     "pdf": [
+      146,
+      148
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Aggregations",
+     "printed": 130,
+     "pdf": [
+      149,
+      152
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Transformations",
+     "printed": 134,
+     "pdf": [
+      153,
+      153
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Map",
+     "printed": 135,
+     "pdf": [
+      154,
+      156
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Apply",
+     "printed": 138,
+     "pdf": [
+      157,
+      158
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Summary statistics",
+     "printed": 140,
+     "pdf": [
+      159,
+      159
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Binning algorithms",
+     "printed": 141,
+     "pdf": [
+      160,
+      164
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "One-hot encoding with pd.get_dummies",
+     "printed": 146,
+     "pdf": [
+      165,
+      165
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Chaining with .pipe",
+     "printed": 147,
+     "pdf": [
+      166,
+      168
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "7.2 Data Transformation",
+     "printed": 209,
+     "pdf": [
+      227,
+      241
+     ]
+    }
+   ]
+  },
+  "L20": {
+   "title": "String manipulation with .str",
+   "unit": "6 · Cleaning",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "7.4 String Manipulation",
+     "printed": 227,
+     "pdf": [
+      245,
+      252
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "7.6 Conclusion",
+     "printed": 245,
+     "pdf": [
+      263,
+      264
+     ]
+    }
+   ]
+  },
+  "L21": {
+   "title": "Hierarchical indexing: MultiIndex",
+   "unit": "7 · Wrangling",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Selection with a MultiIndex – A single level",
+     "printed": 33,
+     "pdf": [
+      52,
+      52
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Selection with a MultiIndex – Multiple levels",
+     "printed": 34,
+     "pdf": [
+      53,
+      55
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Selection with a MultiIndex – a DataFrame",
+     "printed": 37,
+     "pdf": [
+      56,
+      56
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "8.1 Hierarchical Indexing",
+     "printed": 247,
+     "pdf": [
+      265,
+      270
+     ]
+    }
+   ]
+  },
+  "L22": {
+   "title": "Merging and joining datasets",
+   "unit": "7 · Wrangling",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Merging DataFrames with pd.merge",
+     "printed": 229,
+     "pdf": [
+      248,
+      256
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Joining DataFrames with pd.DataFrame.join",
+     "printed": 238,
+     "pdf": [
+      257,
+      258
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "8.2 Combining and Merging Datasets",
+     "printed": 253,
+     "pdf": [
+      271,
+      287
+     ]
+    }
+   ]
+  },
+  "L23": {
+   "title": "Concat, stack, melt, pivot and explode",
+   "unit": "7 · Wrangling",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Concatenating pd.DataFrame objects",
+     "printed": 224,
+     "pdf": [
+      243,
+      247
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Reshaping with pd.DataFrame.stack and pd.DataFrame.unstack",
+     "printed": 240,
+     "pdf": [
+      259,
+      262
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Reshaping with pd.DataFrame.melt",
+     "printed": 244,
+     "pdf": [
+      263,
+      265
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Reshaping with pd.wide_to_long",
+     "printed": 247,
+     "pdf": [
+      266,
+      267
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Reshaping with pd.DataFrame.pivot and pd.pivot_table",
+     "printed": 249,
+     "pdf": [
+      268,
+      272
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Reshaping with pd.DataFrame.explode",
+     "printed": 254,
+     "pdf": [
+      273,
+      276
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Transposing with pd.DataFrame.T",
+     "printed": 258,
+     "pdf": [
+      277,
+      279
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "8.3 Reshaping and Pivoting",
+     "printed": 270,
+     "pdf": [
+      288,
+      296
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "8.4 Conclusion",
+     "printed": 279,
+     "pdf": [
+      297,
+      298
+     ]
+    }
+   ]
+  },
+  "L24": {
+   "title": "GroupBy mechanics and aggregation",
+   "unit": "8 · Aggregation",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Group by basics",
+     "printed": 262,
+     "pdf": [
+      281,
+      284
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Grouping and calculating multiple columns",
+     "printed": 266,
+     "pdf": [
+      285,
+      289
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "10.1 How to Think About Group Operations",
+     "printed": 320,
+     "pdf": [
+      338,
+      346
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "10.2 Data Aggregation",
+     "printed": 329,
+     "pdf": [
+      347,
+      352
+     ]
+    }
+   ]
+  },
+  "L25": {
+   "title": "apply, transform and window operations",
+   "unit": "8 · Aggregation",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Group by apply",
+     "printed": 271,
+     "pdf": [
+      290,
+      292
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Window operations",
+     "printed": 274,
+     "pdf": [
+      293,
+      300
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "10.3 Apply: General split-apply-combine",
+     "printed": 335,
+     "pdf": [
+      353,
+      364
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "10.4 Group Transforms and “Unwrapped” GroupBys",
+     "printed": 347,
+     "pdf": [
+      365,
+      368
+     ]
+    }
+   ]
+  },
+  "L26": {
+   "title": "Pivot tables and cross-tabulation",
+   "unit": "8 · Aggregation",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "10.5 Pivot Tables and Cross-Tabulation",
+     "printed": 351,
+     "pdf": [
+      369,
+      372
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "10.6 Conclusion",
+     "printed": 355,
+     "pdf": [
+      373,
+      374
+     ]
+    }
+   ]
+  },
+  "L27": {
+   "title": "Date ranges, frequencies and shifting",
+   "unit": "9 · Time series",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "DateOffsets",
+     "printed": 301,
+     "pdf": [
+      320,
+      323
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Datetime selection",
+     "printed": 305,
+     "pdf": [
+      324,
+      326
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.2 Time Series Basics",
+     "printed": 361,
+     "pdf": [
+      379,
+      383
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.3 Date Ranges, Frequencies, and Shifting",
+     "printed": 366,
+     "pdf": [
+      384,
+      391
+     ]
+    }
+   ]
+  },
+  "L28": {
+   "title": "Time zones and period arithmetic",
+   "unit": "9 · Time series",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Timezone handling",
+     "printed": 298,
+     "pdf": [
+      317,
+      319
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.4 Time Zone Handling",
+     "printed": 374,
+     "pdf": [
+      392,
+      396
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.5 Periods and Period Arithmetic",
+     "printed": 379,
+     "pdf": [
+      397,
+      404
+     ]
+    }
+   ]
+  },
+  "L29": {
+   "title": "Resampling and frequency conversion",
+   "unit": "9 · Time series",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Resampling",
+     "printed": 308,
+     "pdf": [
+      327,
+      331
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Aggregating weekly crime and traffic accidents",
+     "printed": 313,
+     "pdf": [
+      332,
+      334
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Calculating year-over-year changes in crime by category",
+     "printed": 316,
+     "pdf": [
+      335,
+      338
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Accurately measuring sensor-collected events with missing values",
+     "printed": 320,
+     "pdf": [
+      339,
+      349
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.6 Resampling and Frequency Conversion",
+     "printed": 387,
+     "pdf": [
+      405,
+      413
+     ]
+    }
+   ]
+  },
+  "L30": {
+   "title": "Moving windows: rolling, expanding, exponentially weighted",
+   "unit": "9 · Time series",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "11.7 Moving Window Functions",
+     "printed": 396,
+     "pdf": [
+      414,
+      420
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "11.8 Conclusion",
+     "printed": 403,
+     "pdf": [
+      421,
+      422
+     ]
+    }
+   ]
+  },
+  "L31": {
+   "title": "The matplotlib object model",
+   "unit": "10 · Visualisation",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Further plot customization with Matplotlib",
+     "printed": 187,
+     "pdf": [
+      206,
+      209
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "9.1 A Brief matplotlib API Primer",
+     "printed": 282,
+     "pdf": [
+      300,
+      315
+     ]
+    }
+   ]
+  },
+  "L32": {
+   "title": "Plotting from pandas and seaborn",
+   "unit": "10 · Visualisation",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Using seaborn for advanced plots",
+     "printed": 212,
+     "pdf": [
+      231,
+      241
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "9.2 Plotting with pandas and seaborn",
+     "printed": 298,
+     "pdf": [
+      316,
+      334
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "9.3 Other Python Visualization Tools",
+     "printed": 317,
+     "pdf": [
+      335,
+      335
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "9.4 Conclusion",
+     "printed": 317,
+     "pdf": [
+      335,
+      336
+     ]
+    }
+   ]
+  },
+  "L33": {
+   "title": "Exploring data visually: distributions, scatter, categories",
+   "unit": "10 · Visualisation",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Creating charts from aggregated data",
+     "printed": 164,
+     "pdf": [
+      183,
+      198
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Plotting distributions of non-aggregated data",
+     "printed": 180,
+     "pdf": [
+      199,
+      205
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Exploring scatter plots",
+     "printed": 191,
+     "pdf": [
+      210,
+      218
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Exploring categorical data",
+     "printed": 200,
+     "pdf": [
+      219,
+      225
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Exploring continuous data",
+     "printed": 207,
+     "pdf": [
+      226,
+      230
+     ]
+    }
+   ]
+  },
+  "L34": {
+   "title": "Performance: memory, dtypes, and cutting loops",
+   "unit": "11 · Performance and craft",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Avoid dtype=object",
+     "printed": 331,
+     "pdf": [
+      350,
+      353
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Be cognizant of data sizes",
+     "printed": 335,
+     "pdf": [
+      354,
+      355
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Use vectorized functions instead of loops",
+     "printed": 337,
+     "pdf": [
+      356,
+      357
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Avoid mutating data",
+     "printed": 339,
+     "pdf": [
+      358,
+      358
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Dictionary-encode low cardinality data",
+     "printed": 340,
+     "pdf": [
+      359,
+      359
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.9 Performance Tips",
+     "printed": 505,
+     "pdf": [
+      523,
+      526
+     ]
+    }
+   ]
+  },
+  "L35": {
+   "title": "Testing data code",
+   "unit": "11 · Performance and craft",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Test-driven development features",
+     "printed": 340,
+     "pdf": [
+      359,
+      365
+     ]
+    }
+   ]
+  },
+  "L36": {
+   "title": "From DataFrame to model: statsmodels and scikit-learn",
+   "unit": "11 · Performance and craft",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "12.1 Interfacing Between pandas and Model Code",
+     "printed": 405,
+     "pdf": [
+      423,
+      425
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "12.2 Creating Model Descriptions with Patsy",
+     "printed": 408,
+     "pdf": [
+      426,
+      432
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "12.3 Introduction to statsmodels",
+     "printed": 415,
+     "pdf": [
+      433,
+      437
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "12.4 Introduction to scikit-learn",
+     "printed": 420,
+     "pdf": [
+      438,
+      440
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "12.5 Conclusion",
+     "printed": 423,
+     "pdf": [
+      441,
+      442
+     ]
+    }
+   ]
+  },
+  "L37": {
+   "title": "An end-to-end analysis, from raw file to answer",
+   "unit": "12 · Capstone",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Selecting the lowest-budget movies from the top 100",
+     "printed": 150,
+     "pdf": [
+      169,
+      171
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Calculating a trailing stop order price",
+     "printed": 153,
+     "pdf": [
+      172,
+      175
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Finding the baseball players best at…",
+     "printed": 157,
+     "pdf": [
+      176,
+      177
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Understanding which position scores the most per team",
+     "printed": 159,
+     "pdf": [
+      178,
+      181
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Selecting the highest rated movies by year",
+     "printed": 282,
+     "pdf": [
+      301,
+      304
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Comparing the best hitter in baseball across years",
+     "printed": 286,
+     "pdf": [
+      305,
+      315
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "13.1 Bitly Data from 1.USA.gov",
+     "printed": 425,
+     "pdf": [
+      443,
+      452
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "13.2 MovieLens 1M Dataset",
+     "printed": 435,
+     "pdf": [
+      453,
+      460
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "13.3 US Baby Names 1880–2010",
+     "printed": 443,
+     "pdf": [
+      461,
+      474
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "13.4 USDA Food Database",
+     "printed": 457,
+     "pdf": [
+      475,
+      480
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "13.5 2012 Federal Election Commission Database",
+     "printed": 463,
+     "pdf": [
+      481,
+      489
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "13.6 Conclusion",
+     "printed": 472,
+     "pdf": [
+      490,
+      490
+     ]
+    }
+   ]
+  },
+  "L38": {
+   "title": "The pandas ecosystem: what to reach for next",
+   "unit": "12 · Capstone",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PCB",
+     "title": "Foundational libraries",
+     "printed": 348,
+     "pdf": [
+      367,
+      368
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Exploratory data analysis",
+     "printed": 350,
+     "pdf": [
+      369,
+      371
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Data validation",
+     "printed": 353,
+     "pdf": [
+      372,
+      375
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Visualization",
+     "printed": 357,
+     "pdf": [
+      376,
+      378
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Data science",
+     "printed": 360,
+     "pdf": [
+      379,
+      381
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Databases",
+     "printed": 363,
+     "pdf": [
+      382,
+      383
+     ]
+    },
+    {
+     "book": "PCB",
+     "title": "Other DataFrame libraries",
+     "printed": 365,
+     "pdf": [
+      384,
+      391
+     ]
+    }
+   ]
+  },
+  "A1": {
+   "title": "Advanced NumPy: internals, broadcasting, structured arrays",
+   "unit": "Appendix A · Optional",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "A.1 ndarray Object Internals",
+     "printed": 473,
+     "pdf": [
+      491,
+      493
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.2 Advanced Array Manipulation",
+     "printed": 476,
+     "pdf": [
+      494,
+      501
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.3 Broadcasting",
+     "printed": 484,
+     "pdf": [
+      502,
+      507
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.4 Advanced ufunc Usage",
+     "printed": 490,
+     "pdf": [
+      508,
+      510
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.5 Structured and Record Arrays",
+     "printed": 493,
+     "pdf": [
+      511,
+      512
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.6 More About Sorting",
+     "printed": 495,
+     "pdf": [
+      513,
+      518
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.7 Writing Fast NumPy Functions with Numba",
+     "printed": 501,
+     "pdf": [
+      519,
+      520
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "A.8 Advanced Array Input and Output",
+     "printed": 503,
+     "pdf": [
+      521,
+      522
+     ]
+    }
+   ]
+  },
+  "A2": {
+   "title": "IPython in depth: magics, history and the debugger",
+   "unit": "Appendix A · Optional",
+   "written": false,
+   "file": null,
+   "status": "planned",
+   "citations_verified": 0,
+   "sections": [
+    {
+     "book": "PDA",
+     "title": "B.1 Terminal Keyboard Shortcuts",
+     "printed": 509,
+     "pdf": [
+      527,
+      527
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.2 About Magic Commands",
+     "printed": 510,
+     "pdf": [
+      528,
+      531
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.3 Using the Command History",
+     "printed": 514,
+     "pdf": [
+      532,
+      533
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.4 Interacting with the Operating System",
+     "printed": 516,
+     "pdf": [
+      534,
+      536
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.5 Software Development Tools",
+     "printed": 519,
+     "pdf": [
+      537,
+      546
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.6 Tips for Productive Code Development Using IPython",
+     "printed": 529,
+     "pdf": [
+      547,
+      549
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.7 Advanced IPython Features",
+     "printed": 532,
+     "pdf": [
+      550,
+      550
+     ]
+    },
+    {
+     "book": "PDA",
+     "title": "B.8 Conclusion",
+     "printed": 533,
+     "pdf": [
+      551,
+      552
+     ]
+    }
+   ]
+  }
+ }
+}

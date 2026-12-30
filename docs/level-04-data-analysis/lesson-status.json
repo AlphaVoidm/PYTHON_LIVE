@@ -1,0 +1,87 @@
+{
+ "_note": "One entry per lesson, added as each lesson is written. The nine gate keys are the educational gate. Level 04 differs from level 03 in one key: `second_book_checked` replaces `both_books_used`, because the two source books do not cover the same ground — the Pandas Cookbook has nothing to say about NumPy arrays, and Python for Data Analysis has nothing to say about the pandas I/O system. The key is satisfied when the second book is used where it has material, and the absence is recorded in `omissions`. `citations_verified` must equal the number of rows in the lesson's claims table; scripts/data/build-audit-doc.py fails if it does not.",
+ "_vocabulary": {
+  "status": [
+   "Planned",
+   "Drafted",
+   "References verified",
+   "Published"
+  ],
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate_keys": [
+   "sources_examined",
+   "concepts_found",
+   "explained_not_mentioned",
+   "details_preserved",
+   "second_book_checked",
+   "commands_explained",
+   "citations_verified",
+   "omissions_listed",
+   "standalone"
+  ]
+ },
+ "L01": {
+  "status": "References verified",
+  "sources_read": [
+   "PDA printed pp. 1-18: what the book is about, kinds of data, why Python, the essential libraries, installation and setup, community, how to navigate the book",
+   "PCB printed p. 2: importing pandas, and the definition of a Series as values paired with an index"
+  ],
+  "figures": [
+   "The assigned pages carry no figures; the only visual material is the transcript of a real pandas session."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 15,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [],
+  "omissions": [
+   "This lesson's transcripts run on pandas 3.1.2 and NumPy 2.4.6, while the book's run on pandas 1.4 and NumPy 1.21; the dtype output therefore differs (str instead of object) and that difference is shown in the lesson rather than smoothed over.",
+   "The book's own example datasets and Jupyter notebooks are not bundled here, so no book example is reproduced verbatim; the session in the lesson uses values written for it.",
+   "Jupyter is not installed in this sandbox, so the notebook workflow the chapter assumes is described and not run.",
+   "The pandas install used --user --break-system-packages because this is a disposable container; the lesson states that this is the wrong choice on a machine you depend on and shows the PEP 668 refusal first.",
+   "The chapter's community and conference sections (1.5) are read and mapped but carry no teachable claim, so they contribute reading rather than citations."
+  ]
+ },
+ "L02": {
+  "status": "References verified",
+  "sources_read": [
+   "PDA printed pp. 17-46: the Python interpreter, IPython basics (running files, tab completion, introspection, magics), Python language basics (semantics, objects, scalars, control flow), conclusion",
+   "PCB has no material for this topic: the cookbook assumes the reader already writes Python. The absence is recorded here rather than papered over with an unrelated quote."
+  ],
+  "figures": [
+   "Figures 2-1, 2-2 and 2-3 are screenshots of the Jupyter browser interface; the pages were rendered and looked at, and the lesson describes what they show without reproducing them."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 22,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [],
+  "omissions": [
+   "Tab completion and the interactive IPython prompt cannot be demonstrated without a tty, so those passages are quoted from the book and described rather than run.",
+   "Jupyter is not installed, so no notebook was created and no .ipynb file exists in this level.",
+   "The chapter is a survey: classes, decorators, generators and type hints are not covered here, and the lesson says so instead of compressing them in.",
+   "IPython 9.19.1 differs from the book's IPython 7.31 in prompt and magic formatting, and NumPy 2.4 has removed np.loads, which the book's wildcard example lists; both divergences are shown.",
+   "%timeit figures are machine-specific and are presented as such; they are not comparable with the book's or with your laptop's."
+  ]
+ }
+}

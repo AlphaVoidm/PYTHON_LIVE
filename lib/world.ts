@@ -319,6 +319,8 @@ const LEVEL_SEEDS: LevelSeed[] = [
     ],
     market: "Python is required by 59% of AI-engineer postings, and pandas/NumPy are assumed in every data-handling interview question (390-posting analysis, July 2026).",
     status: "next",
+    href: "/data",
+    lessons: 40,
   },
   {
     num: 5,

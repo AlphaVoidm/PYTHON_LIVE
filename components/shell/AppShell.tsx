@@ -20,6 +20,7 @@ import { PixelSidebarScene } from "@/components/art/PixelArt";
 import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { GitRail } from "@/components/shell/GitRail";
 import { LinuxRail } from "@/components/shell/LinuxRail";
+import { DataRail } from "@/components/shell/DataRail";
 import { GIT_RAIL } from "@/lib/git-course-rail.generated";
 import { lessonId, rankFor, RANKS, resetProgress, useProgress } from "@/lib/progress";
 import { useProfile } from "@/lib/profile";
@@ -86,6 +87,12 @@ export function TopBar() {
             className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
           >
             Linux
+          </Link>
+          <Link
+            href="/data"
+            className="px-3 py-2 font-display text-sm font-semibold hover:bg-surface2 border-2 border-transparent hover:border-line"
+          >
+            Data
           </Link>
           <Link
             href="/curriculum"
@@ -308,6 +315,7 @@ export function RailNav() {
     pathname === "/" || pathname.startsWith("/levels");
   const onGitRoute = pathname === "/git" || pathname.startsWith("/git/");
   const onLinuxRoute = pathname === "/linux" || pathname.startsWith("/linux/");
+  const onDataRoute = pathname === "/data" || pathname.startsWith("/data/");
   const hideRail = onTrailRoute;
   const currentIdx = ALL_LESSONS.findIndex((l) => pathname === l.href);
   const pct =
@@ -319,6 +327,7 @@ export function RailNav() {
   if (hideRail) return null;
   if (onGitRoute) return <GitRail />;
   if (onLinuxRoute) return <LinuxRail />;
+  if (onDataRoute) return <DataRail />;
 
   return (
     <nav

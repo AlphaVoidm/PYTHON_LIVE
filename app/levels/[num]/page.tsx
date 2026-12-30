@@ -41,7 +41,7 @@ const STATUS = {
     label: "NEXT TO BUILD",
     chip: "border-gold/70 bg-gold/10 text-gold",
     Icon: Flag,
-    blurb: "Queued as the next level. It opens when its books arrive.",
+    blurb: "Being written now. Lessons appear here as each one is finished.",
   },
   locked: {
     label: "QUEUED",
@@ -98,7 +98,7 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{level.why}</p>
 
         <div className="mt-5 flex flex-wrap gap-2.5">
-          {level.status === "live" && level.href ? (
+          {level.href ? (
             <Link
               href={level.href}
               className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"

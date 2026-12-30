@@ -1,0 +1,198 @@
+"""Build the site-facing curriculum for level 04 from the source inventory.
+
+Two artefacts, both generated — never hand-edited:
+
+  docs/level-04-data-analysis/curriculum.json        units, lessons, sources, status (data)
+  lib/data-course-content.generated.ts      static import map of the lesson files that exist
+  lib/data-course-rail.generated.ts         the sidebar's compact copy
+
+The Markdown lessons under docs/level-04-data-analysis/lessons/ are the authoritative
+educational content. This script does not touch their text: it only notices
+which ones exist, derives their slugs, and publishes the curriculum metadata
+that the Next.js pages render.
+
+Run from the repo root:  python3 scripts/data/build-curriculum.py
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+DOCS = ROOT / "docs/level-04-data-analysis"
+LESSONS = DOCS / "lessons"
+GENERATED_TS = ROOT / "lib/data-course-content.generated.ts"
+RAIL_TS = ROOT / "lib/data-course-rail.generated.ts"
+
+UNIT_TITLES = {
+    "1 · Foundations": "Foundations",
+    "2 · NumPy": "NumPy",
+    "3 · pandas core": "pandas core",
+    "4 · Types": "Types",
+    "5 · Data in and out": "Data in and out",
+    "6 · Cleaning": "Cleaning",
+    "7 · Wrangling": "Wrangling",
+    "8 · Aggregation": "Aggregation",
+    "9 · Time series": "Time series",
+    "10 · Visualisation": "Visualisation",
+    "11 · Performance and craft": "Performance and craft",
+    "12 · Capstone": "Capstone",
+    "Appendix A · Optional": "Appendix A · optional extension",
+}
+
+BOOK_NAMES = {"PDA": "Python for Data Analysis (3rd ed.)", "PCB": "Pandas Cookbook"}
+
+
+def slugify(text: str, limit: int = 52) -> str:
+    text = text.lower().replace("'", "")
+    text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit("-", 1)[0].rstrip("-")
+
+
+def ref(row: dict) -> str:
+    """How one inventory row is cited: the book's own printed page in both books.
+
+    Both PDFs carry printed page labels (arabic body, roman front matter), so the
+    citation resolves through the file instead of an arithmetic guess.
+    """
+    if row["label"]:
+        return f"p. {row['label']}"
+    a = row["printed_from"]
+    b = a + row["pdf_to"] - row["pdf_from"]
+    return f"p. {a}" if a == b else f"pp. {a}–{b}"
+
+
+def main() -> None:
+    inv = json.loads((DOCS / "inventory.json").read_text())
+    rows = inv["rows"]
+
+    by_lesson: dict[str, list[dict]] = {}
+    for row in rows:
+        if row["status"] == "assigned":
+            by_lesson.setdefault(row["lesson"], []).append(row)
+
+    existing = {p.stem for p in sorted(LESSONS.glob("*.md"))} if LESSONS.exists() else set()
+    by_id: dict[str, str] = {}
+    for stem in existing:
+        by_id[stem.split("-", 1)[0]] = stem
+
+    lessons = []
+    for item in inv["curriculum"]:
+        lid = item["id"]
+        stem = by_id.get(lid)
+        sources: dict[str, list[dict]] = {"PDA": [], "PCB": []}
+        for row in sorted(by_lesson.get(lid, []), key=lambda r: (r["book"], r["pdf_from"])):
+            if row["tier"] != "section":
+                continue
+            sources[row["book"]].append({"title": row["title"], "ref": ref(row), "tier": row["tier"]})
+        lessons.append({
+            "id": lid,
+            "slug": slugify(item["title"]),
+            "file": f"docs/level-04-data-analysis/lessons/{stem}.md" if stem else None,
+            "title": item["title"],
+            "unit": item["unit"],
+            "optional": item["optional"],
+            "summary": item["why"],
+            "volume": item["volume"],
+            "sources": sources,
+            "written": stem is not None,
+        })
+
+    units: list[dict] = []
+    for lesson in lessons:
+        if not units or units[-1]["title"] != lesson["unit"]:
+            units.append({"title": lesson["unit"],
+                          "short": UNIT_TITLES.get(lesson["unit"], lesson["unit"]),
+                          "lessons": []})
+        units[-1]["lessons"].append(lesson["id"])
+
+    curriculum = {
+        "generated_from": "docs/level-04-data-analysis/inventory.json",
+        "authoritative_source": "docs/level-04-data-analysis/lessons/*.md",
+        "books": {code: {"name": BOOK_NAMES[code], **{k: v for k, v in info.items() if k != "file"}}
+                  for code, info in inv["books"].items()},
+        "counts": {
+            "lessons": len([x for x in lessons if not x["optional"]]),
+            "optional": len([x for x in lessons if x["optional"]]),
+            "written": len([x for x in lessons if x["written"]]),
+            "units": len([u for u in units if u["title"] != "Appendix A · Optional"]),
+        },
+        "units": units,
+        "lessons": lessons,
+    }
+    (DOCS / "curriculum.json").write_text(json.dumps(curriculum, indent=1, ensure_ascii=False))
+
+    lines = [
+        "/**",
+        " * GENERATED by scripts/data/build-curriculum.py — do not edit by hand.",
+        " *",
+        " * A static import map, one entry per lesson Markdown file that exists under",
+        " * docs/level-04-data-analysis/lessons/. Next needs static specifiers to prerender a route,",
+        " * so the map is generated from the directory rather than hand-maintained.",
+        " */",
+        "",
+        'import type { ComponentType } from "react";',
+        "",
+        "type MDXModule = { default: ComponentType<Record<string, unknown>> };",
+        "",
+        "export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {",
+    ]
+    for lesson in lessons:
+        if lesson["written"]:
+            spec = lesson["file"].removeprefix("docs/level-04-data-analysis/lessons/")
+            lines.append(f'  {lesson["id"]}: () => import("@/docs/level-04-data-analysis/lessons/{spec}"),')
+    lines += ["};", ""]
+    GENERATED_TS.write_text("\n".join(lines))
+
+    rail = [
+        "/**",
+        " * GENERATED by scripts/data/build-curriculum.py — do not edit by hand.",
+        " *",
+        " * The sidebar's view of the curriculum: identifiers, titles, status. Kept separate",
+        " * from curriculum.json so the client bundle carries kilobytes, not the full source map.",
+        " */",
+        "",
+        "export interface RailLesson {",
+        "  id: string;",
+        "  title: string;",
+        "  written: boolean;",
+        "  optional: boolean;",
+        "}",
+        "",
+        "export interface RailUnit {",
+        "  title: string;",
+        "  short: string;",
+        "  lessons: RailLesson[];",
+        "}",
+        "",
+        "export const DATA_RAIL: RailUnit[] = [",
+    ]
+    for unit in units:
+        rail.append("  {")
+        rail.append(f'    title: {json.dumps(unit["title"], ensure_ascii=False)},')
+        rail.append(f'    short: {json.dumps(unit["short"], ensure_ascii=False)},')
+        rail.append("    lessons: [")
+        for lid in unit["lessons"]:
+            lesson = next(x for x in lessons if x["id"] == lid)
+            rail.append(
+                f'      {{ id: "{lesson["id"]}", title: {json.dumps(lesson["title"], ensure_ascii=False)}, '
+                f'written: {str(lesson["written"]).lower()}, optional: {str(lesson["optional"]).lower()} }},'
+            )
+        rail.append("    ],")
+        rail.append("  },")
+    rail += ["];", ""]
+    RAIL_TS.write_text("\n".join(rail))
+
+    print(f"lessons: {len(lessons)} ({curriculum['counts']['written']} written, "
+          f"{len(units)} units)")
+    print("wrote", DOCS / "curriculum.json")
+    print("wrote", GENERATED_TS)
+    print("wrote", RAIL_TS)
+
+
+if __name__ == "__main__":
+    main()

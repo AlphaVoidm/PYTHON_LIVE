@@ -1,0 +1,2035 @@
+{
+ "generated_from": "docs/level-04-data-analysis/inventory.json",
+ "authoritative_source": "docs/level-04-data-analysis/lessons/*.md",
+ "books": {
+  "PDA": {
+   "name": "Python for Data Analysis (3rd ed.)",
+   "pages": 582,
+   "printed_offset": 18,
+   "chapters": 22,
+   "sections": 92,
+   "subsections": 192,
+   "cited_by": "printed page"
+  },
+  "PCB": {
+   "name": "Pandas Cookbook",
+   "pages": 405,
+   "printed_offset": 19,
+   "chapters": 20,
+   "sections": 101,
+   "subsections": 13,
+   "cited_by": "printed page"
+  }
+ },
+ "counts": {
+  "lessons": 38,
+  "optional": 2,
+  "written": 2,
+  "units": 12
+ },
+ "units": [
+  {
+   "title": "1 · Foundations",
+   "short": "Foundations",
+   "lessons": [
+    "L01",
+    "L02",
+    "L03",
+    "L04"
+   ]
+  },
+  {
+   "title": "2 · NumPy",
+   "short": "NumPy",
+   "lessons": [
+    "L05",
+    "L06",
+    "L07"
+   ]
+  },
+  {
+   "title": "3 · pandas core",
+   "short": "pandas core",
+   "lessons": [
+    "L08",
+    "L09",
+    "L10"
+   ]
+  },
+  {
+   "title": "4 · Types",
+   "short": "Types",
+   "lessons": [
+    "L11",
+    "L12",
+    "L13",
+    "L14"
+   ]
+  },
+  {
+   "title": "5 · Data in and out",
+   "short": "Data in and out",
+   "lessons": [
+    "L15",
+    "L16",
+    "L17",
+    "L18"
+   ]
+  },
+  {
+   "title": "6 · Cleaning",
+   "short": "Cleaning",
+   "lessons": [
+    "L19",
+    "L20"
+   ]
+  },
+  {
+   "title": "7 · Wrangling",
+   "short": "Wrangling",
+   "lessons": [
+    "L21",
+    "L22",
+    "L23"
+   ]
+  },
+  {
+   "title": "8 · Aggregation",
+   "short": "Aggregation",
+   "lessons": [
+    "L24",
+    "L25",
+    "L26"
+   ]
+  },
+  {
+   "title": "9 · Time series",
+   "short": "Time series",
+   "lessons": [
+    "L27",
+    "L28",
+    "L29",
+    "L30"
+   ]
+  },
+  {
+   "title": "10 · Visualisation",
+   "short": "Visualisation",
+   "lessons": [
+    "L31",
+    "L32",
+    "L33"
+   ]
+  },
+  {
+   "title": "11 · Performance and craft",
+   "short": "Performance and craft",
+   "lessons": [
+    "L34",
+    "L35",
+    "L36"
+   ]
+  },
+  {
+   "title": "12 · Capstone",
+   "short": "Capstone",
+   "lessons": [
+    "L37",
+    "L38"
+   ]
+  },
+  {
+   "title": "Appendix A · Optional",
+   "short": "Appendix A · optional extension",
+   "lessons": [
+    "A1",
+    "A2"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L01",
+   "slug": "what-data-analysis-is-and-how-this-level-works",
+   "file": "docs/level-04-data-analysis/lessons/L01-what-data-analysis-is-and-how-this-level-works.md",
+   "title": "What data analysis is, and how this level works",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "The workflow every later lesson follows — load, inspect, clean, reshape, aggregate, model, report — and why pandas exists at all.",
+   "volume": {
+    "pages_pda": 36,
+    "pages_pcb": 1,
+    "chars": 80132,
+    "commands": 14,
+    "figrefs": 0,
+    "images": 7
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "1.1 What Is This Book About?",
+      "ref": "p. 1",
+      "tier": "section"
+     },
+     {
+      "title": "1.2 Why Python for Data Analysis?",
+      "ref": "pp. 2–3",
+      "tier": "section"
+     },
+     {
+      "title": "1.3 Essential Python Libraries",
+      "ref": "pp. 4–8",
+      "tier": "section"
+     },
+     {
+      "title": "1.4 Installation and Setup",
+      "ref": "pp. 9–12",
+      "tier": "section"
+     },
+     {
+      "title": "1.5 Community and Conferences",
+      "ref": "p. 13",
+      "tier": "section"
+     },
+     {
+      "title": "1.6 Navigating This Book",
+      "ref": "pp. 14–16",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Importing pandas",
+      "ref": "p. 2",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": true
+  },
+  {
+   "id": "L02",
+   "slug": "ipython-jupyter-and-the-python-the-books-assume",
+   "file": "docs/level-04-data-analysis/lessons/L02-ipython-jupyter-and-the-python-the-books-assume.md",
+   "title": "IPython, Jupyter and the Python the books assume",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "The interactive loop the books are written in, plus the language features data code leans on every day.",
+   "volume": {
+    "pages_pda": 55,
+    "pages_pcb": 0,
+    "chars": 81213,
+    "commands": 8,
+    "figrefs": 20,
+    "images": 16
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "2.1 The Python Interpreter",
+      "ref": "p. 18",
+      "tier": "section"
+     },
+     {
+      "title": "2.2 IPython Basics",
+      "ref": "pp. 19–25",
+      "tier": "section"
+     },
+     {
+      "title": "2.3 Python Language Basics",
+      "ref": "pp. 26–44",
+      "tier": "section"
+     },
+     {
+      "title": "2.4 Conclusion",
+      "ref": "pp. 45–46",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": true
+  },
+  {
+   "id": "L03",
+   "slug": "built-in-data-structures-tuples-lists-dicts-sets",
+   "file": null,
+   "title": "Built-in data structures: tuples, lists, dicts, sets",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "A DataFrame is built out of these; knowing their costs and semantics explains pandas' behaviour.",
+   "volume": {
+    "pages_pda": 35,
+    "pages_pcb": 0,
+    "chars": 51389,
+    "commands": 0,
+    "figrefs": 4,
+    "images": 6
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "3.1 Data Structures and Sequences",
+      "ref": "pp. 47–64",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L04",
+   "slug": "functions-files-and-the-operating-system",
+   "file": null,
+   "title": "Functions, files and the operating system",
+   "unit": "1 · Foundations",
+   "optional": false,
+   "summary": "The function shapes that map, apply and agg demand, and the file system the data arrives from.",
+   "volume": {
+    "pages_pda": 30,
+    "pages_pcb": 0,
+    "chars": 50536,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 4
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "3.2 Functions",
+      "ref": "pp. 65–75",
+      "tier": "section"
+     },
+     {
+      "title": "3.3 Files and the Operating System",
+      "ref": "pp. 76–81",
+      "tier": "section"
+     },
+     {
+      "title": "3.4 Conclusion",
+      "ref": "p. 82",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L05",
+   "slug": "the-ndarray-shape-dtype-and-vectorised-arithmetic",
+   "file": null,
+   "title": "The ndarray: shape, dtype, and vectorised arithmetic",
+   "unit": "2 · NumPy",
+   "optional": false,
+   "summary": "pandas columns are ndarrays; the dtype and the shape explain every later performance and correctness surprise.",
+   "volume": {
+    "pages_pda": 35,
+    "pages_pcb": 0,
+    "chars": 53038,
+    "commands": 0,
+    "figrefs": 8,
+    "images": 17
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "4.1 The NumPy ndarray: A Multidimensional Array Object",
+      "ref": "pp. 85–102",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L06",
+   "slug": "randomness-ufuncs-and-array-oriented-thinking",
+   "file": null,
+   "title": "Randomness, ufuncs and array-oriented thinking",
+   "unit": "2 · NumPy",
+   "optional": false,
+   "summary": "Replace loops with whole-array expressions, and generate reproducible random data to test with.",
+   "volume": {
+    "pages_pda": 19,
+    "pages_pcb": 0,
+    "chars": 31902,
+    "commands": 0,
+    "figrefs": 2,
+    "images": 3
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "4.2 Pseudorandom Number Generation",
+      "ref": "pp. 103–104",
+      "tier": "section"
+     },
+     {
+      "title": "4.3 Universal Functions: Fast Element-Wise Array Functions",
+      "ref": "pp. 105–107",
+      "tier": "section"
+     },
+     {
+      "title": "4.4 Array-Oriented Programming with Arrays",
+      "ref": "pp. 108–115",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L07",
+   "slug": "array-files-linear-algebra-and-a-random-walk",
+   "file": null,
+   "title": "Array files, linear algebra, and a random walk",
+   "unit": "2 · NumPy",
+   "optional": false,
+   "summary": "Getting arrays to and from disk, the algebra pandas hides, and a simulation that shows why vectorising pays.",
+   "volume": {
+    "pages_pda": 9,
+    "pages_pcb": 0,
+    "chars": 13205,
+    "commands": 0,
+    "figrefs": 2,
+    "images": 2
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "4.5 File Input and Output with Arrays",
+      "ref": "p. 116",
+      "tier": "section"
+     },
+     {
+      "title": "4.6 Linear Algebra",
+      "ref": "pp. 116–117",
+      "tier": "section"
+     },
+     {
+      "title": "4.7 Example: Random Walks",
+      "ref": "pp. 118–120",
+      "tier": "section"
+     },
+     {
+      "title": "4.8 Conclusion",
+      "ref": "pp. 121–122",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L08",
+   "slug": "series-and-dataframe-the-three-objects",
+   "file": null,
+   "title": "Series and DataFrame: the three objects",
+   "unit": "3 · pandas core",
+   "optional": false,
+   "summary": "Series, DataFrame and Index, built by hand and by pandas, and what each one actually is.",
+   "volume": {
+    "pages_pda": 28,
+    "pages_pcb": 9,
+    "chars": 50636,
+    "commands": 0,
+    "figrefs": 6,
+    "images": 9
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "5.1 Introduction to pandas Data Structures",
+      "ref": "pp. 124–137",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Series",
+      "ref": "p. 2",
+      "tier": "section"
+     },
+     {
+      "title": "DataFrame",
+      "ref": "pp. 3–4",
+      "tier": "section"
+     },
+     {
+      "title": "Index",
+      "ref": "p. 5",
+      "tier": "section"
+     },
+     {
+      "title": "Series attributes",
+      "ref": "pp. 6–7",
+      "tier": "section"
+     },
+     {
+      "title": "DataFrame attributes",
+      "ref": "pp. 8–10",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L09",
+   "slug": "selection-and-assignment-loc-iloc-masks-and-filter",
+   "file": null,
+   "title": "Selection and assignment: loc, iloc, masks and filter",
+   "unit": "3 · pandas core",
+   "optional": false,
+   "summary": "The one skill that causes the most silent bugs: which rows and columns an expression really returns, and whether it is a view.",
+   "volume": {
+    "pages_pda": 54,
+    "pages_pcb": 28,
+    "chars": 114376,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 4
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "5.2 Essential Functionality",
+      "ref": "pp. 138–164",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Basic selection from a Series",
+      "ref": "pp. 12–15",
+      "tier": "section"
+     },
+     {
+      "title": "Basic selection from a DataFrame",
+      "ref": "p. 16",
+      "tier": "section"
+     },
+     {
+      "title": "Position-based selection of a Series",
+      "ref": "pp. 17–18",
+      "tier": "section"
+     },
+     {
+      "title": "Position-based selection of a DataFrame",
+      "ref": "pp. 19–20",
+      "tier": "section"
+     },
+     {
+      "title": "Label-based selection from a Series",
+      "ref": "pp. 21–23",
+      "tier": "section"
+     },
+     {
+      "title": "Label-based selection from a DataFrame",
+      "ref": "p. 24",
+      "tier": "section"
+     },
+     {
+      "title": "Mixing position-based and label-based selection",
+      "ref": "pp. 25–27",
+      "tier": "section"
+     },
+     {
+      "title": "DataFrame.filter",
+      "ref": "p. 28",
+      "tier": "section"
+     },
+     {
+      "title": "Selection by data type",
+      "ref": "p. 29",
+      "tier": "section"
+     },
+     {
+      "title": "Selection/filtering via Boolean arrays",
+      "ref": "pp. 30–32",
+      "tier": "section"
+     },
+     {
+      "title": "Item assignment with .loc and .iloc",
+      "ref": "p. 38",
+      "tier": "section"
+     },
+     {
+      "title": "DataFrame column assignment",
+      "ref": "pp. 39–44",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L10",
+   "slug": "summarising-a-column-describe-counts-correlation",
+   "file": null,
+   "title": "Summarising a column: describe, counts, correlation",
+   "unit": "3 · pandas core",
+   "optional": false,
+   "summary": "What a single number about a column means, which ones are robust, and how to ask a DataFrame 'what is in you?'",
+   "volume": {
+    "pages_pda": 15,
+    "pages_pcb": 0,
+    "chars": 20505,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "5.3 Summarizing and Computing Descriptive Statistics",
+      "ref": "pp. 165–172",
+      "tier": "section"
+     },
+     {
+      "title": "5.4 Conclusion",
+      "ref": "pp. 173–174",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L11",
+   "slug": "data-types-numpy-dtypes-nullable-types-arrow-strings",
+   "file": null,
+   "title": "Data types: numpy dtypes, nullable types, Arrow, strings",
+   "unit": "4 · Types",
+   "optional": false,
+   "summary": "dtype=object is the root of most slowness and half the bugs; pandas 3's type system is the fix.",
+   "volume": {
+    "pages_pda": 3,
+    "pages_pcb": 18,
+    "chars": 31536,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "7.3 Extension Data Types",
+      "ref": "pp. 224–226",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Integral types",
+      "ref": "pp. 46–47",
+      "tier": "section"
+     },
+     {
+      "title": "Floating point types",
+      "ref": "pp. 48–49",
+      "tier": "section"
+     },
+     {
+      "title": "Boolean types",
+      "ref": "p. 50",
+      "tier": "section"
+     },
+     {
+      "title": "String types",
+      "ref": "pp. 51–52",
+      "tier": "section"
+     },
+     {
+      "title": "PyArrow List types",
+      "ref": "pp. 68–69",
+      "tier": "section"
+     },
+     {
+      "title": "PyArrow decimal types",
+      "ref": "pp. 70–71",
+      "tier": "section"
+     },
+     {
+      "title": "NumPy type system, the object type, and pitfalls",
+      "ref": "pp. 72–78",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L12",
+   "slug": "missing-data-nan-na-nat-and-what-to-do-about-them",
+   "file": null,
+   "title": "Missing data: NaN, NA, NaT and what to do about them",
+   "unit": "4 · Types",
+   "optional": false,
+   "summary": "Three different nothings, three different behaviours, and the difference between dropping and lying.",
+   "volume": {
+    "pages_pda": 10,
+    "pages_pcb": 3,
+    "chars": 20521,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "7.1 Handling Missing Data",
+      "ref": "pp. 203–208",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Missing value handling",
+      "ref": "pp. 53–55",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L13",
+   "slug": "categorical-data",
+   "file": null,
+   "title": "Categorical data",
+   "unit": "4 · Types",
+   "optional": false,
+   "summary": "Strings repeated a million times are a dictionary waiting to happen.",
+   "volume": {
+    "pages_pda": 19,
+    "pages_pcb": 4,
+    "chars": 36790,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "7.5 Categorical Data",
+      "ref": "pp. 235–244",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Categorical types",
+      "ref": "pp. 56–59",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L14",
+   "slug": "time-types-timestamp-timedelta-dateoffset",
+   "file": null,
+   "title": "Time types: Timestamp, Timedelta, DateOffset",
+   "unit": "4 · Types",
+   "optional": false,
+   "summary": "The three temporal types, what each resolves, and the arithmetic that is legal between them.",
+   "volume": {
+    "pages_pda": 5,
+    "pages_pcb": 8,
+    "chars": 21780,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "11.1 Date and Time Data Types and Tools",
+      "ref": "pp. 358–360",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Temporal types – datetime",
+      "ref": "pp. 60–64",
+      "tier": "section"
+     },
+     {
+      "title": "Temporal types – timedelta",
+      "ref": "pp. 65–66",
+      "tier": "section"
+     },
+     {
+      "title": "Temporal PyArrow types",
+      "ref": "p. 67",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L15",
+   "slug": "text-and-csv-reading-it-without-lying-to-yourself",
+   "file": null,
+   "title": "Text and CSV: reading it without lying to yourself",
+   "unit": "5 · Data in and out",
+   "optional": false,
+   "summary": "dtype inference, NA sentinels, thousands separators and chunking — the four ways a CSV lies.",
+   "volume": {
+    "pages_pda": 29,
+    "pages_pcb": 12,
+    "chars": 77923,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 2
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "6.1 Reading and Writing Data in Text Format",
+      "ref": "pp. 175–192",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "CSV – basic reading/writing",
+      "ref": "pp. 80–83",
+      "tier": "section"
+     },
+     {
+      "title": "CSV – strategies for reading large files",
+      "ref": "pp. 84–91",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L16",
+   "slug": "spreadsheets-json-and-html-tables",
+   "file": null,
+   "title": "Spreadsheets, JSON and HTML tables",
+   "unit": "5 · Data in and out",
+   "optional": false,
+   "summary": "The three formats data actually arrives in from other people, and the bookkeeping they demand.",
+   "volume": {
+    "pages_pda": 0,
+    "pages_pcb": 17,
+    "chars": 27736,
+    "commands": 0,
+    "figrefs": 6,
+    "images": 4
+   },
+   "sources": {
+    "PDA": [],
+    "PCB": [
+     {
+      "title": "Microsoft Excel – basic reading/writing",
+      "ref": "pp. 92–93",
+      "tier": "section"
+     },
+     {
+      "title": "Microsoft Excel – finding tables in non-default locations",
+      "ref": "pp. 94–96",
+      "tier": "section"
+     },
+     {
+      "title": "Microsoft Excel – hierarchical data",
+      "ref": "p. 97",
+      "tier": "section"
+     },
+     {
+      "title": "JSON",
+      "ref": "pp. 107–114",
+      "tier": "section"
+     },
+     {
+      "title": "HTML",
+      "ref": "pp. 115–117",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L17",
+   "slug": "binary-formats-pickle-hdf5-parquet-and-arrow",
+   "file": null,
+   "title": "Binary formats: pickle, HDF5, Parquet and Arrow",
+   "unit": "5 · Data in and out",
+   "optional": false,
+   "summary": "Why a columnar file beats a CSV, what pickle costs you, and how to keep dtypes across a round trip.",
+   "volume": {
+    "pages_pda": 7,
+    "pages_pcb": 6,
+    "chars": 21574,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "6.2 Binary Data Formats",
+      "ref": "pp. 193–196",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Apache Parquet",
+      "ref": "pp. 104–106",
+      "tier": "section"
+     },
+     {
+      "title": "Pickle",
+      "ref": "pp. 118–119",
+      "tier": "section"
+     },
+     {
+      "title": "Third-party I/O libraries",
+      "ref": "p. 120",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L18",
+   "slug": "web-apis-and-sql-databases",
+   "file": null,
+   "title": "Web APIs and SQL databases",
+   "unit": "5 · Data in and out",
+   "optional": false,
+   "summary": "Data that lives behind HTTP or a database, and the pandas calls that pull it into a DataFrame.",
+   "volume": {
+    "pages_pda": 6,
+    "pages_pcb": 6,
+    "chars": 21262,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 2
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "6.3 Interacting with Web APIs",
+      "ref": "pp. 197–198",
+      "tier": "section"
+     },
+     {
+      "title": "6.4 Interacting with Databases",
+      "ref": "pp. 199–200",
+      "tier": "section"
+     },
+     {
+      "title": "6.5 Conclusion",
+      "ref": "pp. 201–202",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "SQL using SQLAlchemy",
+      "ref": "pp. 98–100",
+      "tier": "section"
+     },
+     {
+      "title": "SQL using ADBC",
+      "ref": "pp. 101–103",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L19",
+   "slug": "transforming-columns-map-replace-binning-dummies",
+   "file": null,
+   "title": "Transforming columns: map, replace, binning, dummies",
+   "unit": "6 · Cleaning",
+   "optional": false,
+   "summary": "Turning messy values into analysable ones without a Python loop, and without changing the original by accident.",
+   "volume": {
+    "pages_pda": 30,
+    "pages_pcb": 28,
+    "chars": 91474,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "7.2 Data Transformation",
+      "ref": "pp. 209–223",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Basic pd.Series arithmetic",
+      "ref": "pp. 122–126",
+      "tier": "section"
+     },
+     {
+      "title": "Basic pd.DataFrame arithmetic",
+      "ref": "pp. 127–129",
+      "tier": "section"
+     },
+     {
+      "title": "Aggregations",
+      "ref": "pp. 130–133",
+      "tier": "section"
+     },
+     {
+      "title": "Transformations",
+      "ref": "p. 134",
+      "tier": "section"
+     },
+     {
+      "title": "Map",
+      "ref": "pp. 135–137",
+      "tier": "section"
+     },
+     {
+      "title": "Apply",
+      "ref": "pp. 138–139",
+      "tier": "section"
+     },
+     {
+      "title": "Summary statistics",
+      "ref": "p. 140",
+      "tier": "section"
+     },
+     {
+      "title": "Binning algorithms",
+      "ref": "pp. 141–145",
+      "tier": "section"
+     },
+     {
+      "title": "One-hot encoding with pd.get_dummies",
+      "ref": "p. 146",
+      "tier": "section"
+     },
+     {
+      "title": "Chaining with .pipe",
+      "ref": "pp. 147–149",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L20",
+   "slug": "string-manipulation-with-str",
+   "file": null,
+   "title": "String manipulation with .str",
+   "unit": "6 · Cleaning",
+   "optional": false,
+   "summary": "Text is data: splitting, extracting, regex and the vectorised string methods that keep it fast.",
+   "volume": {
+    "pages_pda": 18,
+    "pages_pcb": 0,
+    "chars": 29022,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 2
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "7.4 String Manipulation",
+      "ref": "pp. 227–234",
+      "tier": "section"
+     },
+     {
+      "title": "7.6 Conclusion",
+      "ref": "pp. 245–246",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L21",
+   "slug": "hierarchical-indexing-multiindex",
+   "file": null,
+   "title": "Hierarchical indexing: MultiIndex",
+   "unit": "7 · Wrangling",
+   "optional": false,
+   "summary": "Two-level indexes, how to select into them, and when they save you a merge.",
+   "volume": {
+    "pages_pda": 12,
+    "pages_pcb": 5,
+    "chars": 23456,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 4
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "8.1 Hierarchical Indexing",
+      "ref": "pp. 247–252",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Selection with a MultiIndex – A single level",
+      "ref": "p. 33",
+      "tier": "section"
+     },
+     {
+      "title": "Selection with a MultiIndex – Multiple levels",
+      "ref": "pp. 34–36",
+      "tier": "section"
+     },
+     {
+      "title": "Selection with a MultiIndex – a DataFrame",
+      "ref": "p. 37",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L22",
+   "slug": "merging-and-joining-datasets",
+   "file": null,
+   "title": "Merging and joining datasets",
+   "unit": "7 · Wrangling",
+   "optional": false,
+   "summary": "The database join, its how= modes, its key pathologies, and its suffixes.",
+   "volume": {
+    "pages_pda": 33,
+    "pages_pcb": 11,
+    "chars": 72561,
+    "commands": 0,
+    "figrefs": 1,
+    "images": 5
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "8.2 Combining and Merging Datasets",
+      "ref": "pp. 253–269",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Merging DataFrames with pd.merge",
+      "ref": "pp. 229–237",
+      "tier": "section"
+     },
+     {
+      "title": "Joining DataFrames with pd.DataFrame.join",
+      "ref": "pp. 238–239",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L23",
+   "slug": "concat-stack-melt-pivot-and-explode",
+   "file": null,
+   "title": "Concat, stack, melt, pivot and explode",
+   "unit": "7 · Wrangling",
+   "optional": false,
+   "summary": "Long versus wide is the single most common reshaping question, and pandas gives you six answers.",
+   "volume": {
+    "pages_pda": 17,
+    "pages_pcb": 26,
+    "chars": 64691,
+    "commands": 0,
+    "figrefs": 7,
+    "images": 7
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "8.3 Reshaping and Pivoting",
+      "ref": "pp. 270–278",
+      "tier": "section"
+     },
+     {
+      "title": "8.4 Conclusion",
+      "ref": "pp. 279–280",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Concatenating pd.DataFrame objects",
+      "ref": "pp. 224–228",
+      "tier": "section"
+     },
+     {
+      "title": "Reshaping with pd.DataFrame.stack and pd.DataFrame.unstack",
+      "ref": "pp. 240–243",
+      "tier": "section"
+     },
+     {
+      "title": "Reshaping with pd.DataFrame.melt",
+      "ref": "pp. 244–246",
+      "tier": "section"
+     },
+     {
+      "title": "Reshaping with pd.wide_to_long",
+      "ref": "pp. 247–248",
+      "tier": "section"
+     },
+     {
+      "title": "Reshaping with pd.DataFrame.pivot and pd.pivot_table",
+      "ref": "pp. 249–253",
+      "tier": "section"
+     },
+     {
+      "title": "Reshaping with pd.DataFrame.explode",
+      "ref": "pp. 254–257",
+      "tier": "section"
+     },
+     {
+      "title": "Transposing with pd.DataFrame.T",
+      "ref": "pp. 258–260",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L24",
+   "slug": "groupby-mechanics-and-aggregation",
+   "file": null,
+   "title": "GroupBy mechanics and aggregation",
+   "unit": "8 · Aggregation",
+   "optional": false,
+   "summary": "Split-apply-combine, the object that does nothing until you ask, and the agg vocabulary.",
+   "volume": {
+    "pages_pda": 26,
+    "pages_pcb": 9,
+    "chars": 61567,
+    "commands": 0,
+    "figrefs": 4,
+    "images": 4
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "10.1 How to Think About Group Operations",
+      "ref": "pp. 320–328",
+      "tier": "section"
+     },
+     {
+      "title": "10.2 Data Aggregation",
+      "ref": "pp. 329–334",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Group by basics",
+      "ref": "pp. 262–265",
+      "tier": "section"
+     },
+     {
+      "title": "Grouping and calculating multiple columns",
+      "ref": "pp. 266–270",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L25",
+   "slug": "apply-transform-and-window-operations",
+   "file": null,
+   "title": "apply, transform and window operations",
+   "unit": "8 · Aggregation",
+   "optional": false,
+   "summary": "Three ways to compute per group and get three different shapes back — the shape is the point.",
+   "volume": {
+    "pages_pda": 27,
+    "pages_pcb": 11,
+    "chars": 58203,
+    "commands": 0,
+    "figrefs": 2,
+    "images": 5
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "10.3 Apply: General split-apply-combine",
+      "ref": "pp. 335–346",
+      "tier": "section"
+     },
+     {
+      "title": "10.4 Group Transforms and “Unwrapped” GroupBys",
+      "ref": "pp. 347–350",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Group by apply",
+      "ref": "pp. 271–273",
+      "tier": "section"
+     },
+     {
+      "title": "Window operations",
+      "ref": "pp. 274–281",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L26",
+   "slug": "pivot-tables-and-cross-tabulation",
+   "file": null,
+   "title": "Pivot tables and cross-tabulation",
+   "unit": "8 · Aggregation",
+   "optional": false,
+   "summary": "The spreadsheet pivot rebuilt in pandas, and the honest two-way table behind it.",
+   "volume": {
+    "pages_pda": 7,
+    "pages_pcb": 0,
+    "chars": 11960,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "10.5 Pivot Tables and Cross-Tabulation",
+      "ref": "pp. 351–354",
+      "tier": "section"
+     },
+     {
+      "title": "10.6 Conclusion",
+      "ref": "pp. 355–356",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L27",
+   "slug": "date-ranges-frequencies-and-shifting",
+   "file": null,
+   "title": "Date ranges, frequencies and shifting",
+   "unit": "9 · Time series",
+   "optional": false,
+   "summary": "Regular time indexes, the frequency vocabulary, and what shifting does (and does not) mean.",
+   "volume": {
+    "pages_pda": 23,
+    "pages_pcb": 7,
+    "chars": 51722,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 3
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "11.2 Time Series Basics",
+      "ref": "pp. 361–365",
+      "tier": "section"
+     },
+     {
+      "title": "11.3 Date Ranges, Frequencies, and Shifting",
+      "ref": "pp. 366–373",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "DateOffsets",
+      "ref": "pp. 301–304",
+      "tier": "section"
+     },
+     {
+      "title": "Datetime selection",
+      "ref": "pp. 305–307",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L28",
+   "slug": "time-zones-and-period-arithmetic",
+   "file": null,
+   "title": "Time zones and period arithmetic",
+   "unit": "9 · Time series",
+   "optional": false,
+   "summary": "Localisation versus conversion, DST's missing hour, and the difference between a timestamp and a period.",
+   "volume": {
+    "pages_pda": 24,
+    "pages_pcb": 3,
+    "chars": 43029,
+    "commands": 0,
+    "figrefs": 8,
+    "images": 6
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "11.4 Time Zone Handling",
+      "ref": "pp. 374–378",
+      "tier": "section"
+     },
+     {
+      "title": "11.5 Periods and Period Arithmetic",
+      "ref": "pp. 379–386",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Timezone handling",
+      "ref": "pp. 298–300",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L29",
+   "slug": "resampling-and-frequency-conversion",
+   "file": null,
+   "title": "Resampling and frequency conversion",
+   "unit": "9 · Time series",
+   "optional": false,
+   "summary": "Downsampling, upsampling and the aggregation that decides what the number means.",
+   "volume": {
+    "pages_pda": 17,
+    "pages_pcb": 23,
+    "chars": 65504,
+    "commands": 0,
+    "figrefs": 4,
+    "images": 11
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "11.6 Resampling and Frequency Conversion",
+      "ref": "pp. 387–395",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Resampling",
+      "ref": "pp. 308–312",
+      "tier": "section"
+     },
+     {
+      "title": "Aggregating weekly crime and traffic accidents",
+      "ref": "pp. 313–315",
+      "tier": "section"
+     },
+     {
+      "title": "Calculating year-over-year changes in crime by category",
+      "ref": "pp. 316–319",
+      "tier": "section"
+     },
+     {
+      "title": "Accurately measuring sensor-collected events with missing values",
+      "ref": "pp. 320–330",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L30",
+   "slug": "moving-windows-rolling-expanding-exponentially",
+   "file": null,
+   "title": "Moving windows: rolling, expanding, exponentially weighted",
+   "unit": "9 · Time series",
+   "optional": false,
+   "summary": "Smoothed series, the window that leaks the future, and how to state what a moving average is.",
+   "volume": {
+    "pages_pda": 13,
+    "pages_pcb": 0,
+    "chars": 12938,
+    "commands": 0,
+    "figrefs": 22,
+    "images": 11
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "11.7 Moving Window Functions",
+      "ref": "pp. 396–402",
+      "tier": "section"
+     },
+     {
+      "title": "11.8 Conclusion",
+      "ref": "pp. 403–404",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L31",
+   "slug": "the-matplotlib-object-model",
+   "file": null,
+   "title": "The matplotlib object model",
+   "unit": "10 · Visualisation",
+   "optional": false,
+   "summary": "Figures, axes and artists: the three objects that explain every plotting call you will ever write.",
+   "volume": {
+    "pages_pda": 31,
+    "pages_pcb": 4,
+    "chars": 39717,
+    "commands": 0,
+    "figrefs": 46,
+    "images": 32
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "9.1 A Brief matplotlib API Primer",
+      "ref": "pp. 282–297",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Further plot customization with Matplotlib",
+      "ref": "pp. 187–190",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L32",
+   "slug": "plotting-from-pandas-and-seaborn",
+   "file": null,
+   "title": "Plotting from pandas and seaborn",
+   "unit": "10 · Visualisation",
+   "optional": false,
+   "summary": "The one-liner plots, what they choose for you, and where seaborn's statistical defaults help or mislead.",
+   "volume": {
+    "pages_pda": 41,
+    "pages_pcb": 11,
+    "chars": 47195,
+    "commands": 0,
+    "figrefs": 64,
+    "images": 42
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "9.2 Plotting with pandas and seaborn",
+      "ref": "pp. 298–316",
+      "tier": "section"
+     },
+     {
+      "title": "9.3 Other Python Visualization Tools",
+      "ref": "p. 317",
+      "tier": "section"
+     },
+     {
+      "title": "9.4 Conclusion",
+      "ref": "pp. 317–318",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Using seaborn for advanced plots",
+      "ref": "pp. 212–222",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L33",
+   "slug": "exploring-data-visually-distributions-scatter",
+   "file": null,
+   "title": "Exploring data visually: distributions, scatter, categories",
+   "unit": "10 · Visualisation",
+   "optional": false,
+   "summary": "Choosing a chart from the question, not from the API, and reading it honestly.",
+   "volume": {
+    "pages_pda": 0,
+    "pages_pcb": 44,
+    "chars": 40434,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 41
+   },
+   "sources": {
+    "PDA": [],
+    "PCB": [
+     {
+      "title": "Creating charts from aggregated data",
+      "ref": "pp. 164–179",
+      "tier": "section"
+     },
+     {
+      "title": "Plotting distributions of non-aggregated data",
+      "ref": "pp. 180–186",
+      "tier": "section"
+     },
+     {
+      "title": "Exploring scatter plots",
+      "ref": "pp. 191–199",
+      "tier": "section"
+     },
+     {
+      "title": "Exploring categorical data",
+      "ref": "pp. 200–206",
+      "tier": "section"
+     },
+     {
+      "title": "Exploring continuous data",
+      "ref": "pp. 207–211",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L34",
+   "slug": "performance-memory-dtypes-and-cutting-loops",
+   "file": null,
+   "title": "Performance: memory, dtypes, and cutting loops",
+   "unit": "11 · Performance and craft",
+   "optional": false,
+   "summary": "Measure first, then change the dtype or the algorithm — the two levers that actually matter.",
+   "volume": {
+    "pages_pda": 8,
+    "pages_pcb": 10,
+    "chars": 25171,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "A.9 Performance Tips",
+      "ref": "pp. 505–508",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Avoid dtype=object",
+      "ref": "pp. 331–334",
+      "tier": "section"
+     },
+     {
+      "title": "Be cognizant of data sizes",
+      "ref": "pp. 335–336",
+      "tier": "section"
+     },
+     {
+      "title": "Use vectorized functions instead of loops",
+      "ref": "pp. 337–338",
+      "tier": "section"
+     },
+     {
+      "title": "Avoid mutating data",
+      "ref": "p. 339",
+      "tier": "section"
+     },
+     {
+      "title": "Dictionary-encode low cardinality data",
+      "ref": "p. 340",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L35",
+   "slug": "testing-data-code",
+   "file": null,
+   "title": "Testing data code",
+   "unit": "11 · Performance and craft",
+   "optional": false,
+   "summary": "Assertions on frames, fixtures for data, and why a pipeline without tests is a rumour.",
+   "volume": {
+    "pages_pda": 0,
+    "pages_pcb": 7,
+    "chars": 10570,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [],
+    "PCB": [
+     {
+      "title": "Test-driven development features",
+      "ref": "pp. 340–346",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L36",
+   "slug": "from-dataframe-to-model-statsmodels-and-scikit-learn",
+   "file": null,
+   "title": "From DataFrame to model: statsmodels and scikit-learn",
+   "unit": "11 · Performance and craft",
+   "optional": false,
+   "summary": "The boundary between pandas and modelling code, design matrices, and what each library expects.",
+   "volume": {
+    "pages_pda": 30,
+    "pages_pcb": 0,
+    "chars": 49877,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "12.1 Interfacing Between pandas and Model Code",
+      "ref": "pp. 405–407",
+      "tier": "section"
+     },
+     {
+      "title": "12.2 Creating Model Descriptions with Patsy",
+      "ref": "pp. 408–414",
+      "tier": "section"
+     },
+     {
+      "title": "12.3 Introduction to statsmodels",
+      "ref": "pp. 415–419",
+      "tier": "section"
+     },
+     {
+      "title": "12.4 Introduction to scikit-learn",
+      "ref": "pp. 420–422",
+      "tier": "section"
+     },
+     {
+      "title": "12.5 Conclusion",
+      "ref": "pp. 423–424",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "L37",
+   "slug": "an-end-to-end-analysis-from-raw-file-to-answer",
+   "file": null,
+   "title": "An end-to-end analysis, from raw file to answer",
+   "unit": "12 · Capstone",
+   "optional": false,
+   "summary": "The level's artefact: one dataset, one reproducible script, and a written answer with its evidence.",
+   "volume": {
+    "pages_pda": 76,
+    "pages_pcb": 28,
+    "chars": 171853,
+    "commands": 0,
+    "figrefs": 47,
+    "images": 27
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "13.1 Bitly Data from 1.USA.gov",
+      "ref": "pp. 425–434",
+      "tier": "section"
+     },
+     {
+      "title": "13.2 MovieLens 1M Dataset",
+      "ref": "pp. 435–442",
+      "tier": "section"
+     },
+     {
+      "title": "13.3 US Baby Names 1880–2010",
+      "ref": "pp. 443–456",
+      "tier": "section"
+     },
+     {
+      "title": "13.4 USDA Food Database",
+      "ref": "pp. 457–462",
+      "tier": "section"
+     },
+     {
+      "title": "13.5 2012 Federal Election Commission Database",
+      "ref": "pp. 463–471",
+      "tier": "section"
+     },
+     {
+      "title": "13.6 Conclusion",
+      "ref": "p. 472",
+      "tier": "section"
+     }
+    ],
+    "PCB": [
+     {
+      "title": "Selecting the lowest-budget movies from the top 100",
+      "ref": "pp. 150–152",
+      "tier": "section"
+     },
+     {
+      "title": "Calculating a trailing stop order price",
+      "ref": "pp. 153–156",
+      "tier": "section"
+     },
+     {
+      "title": "Finding the baseball players best at…",
+      "ref": "pp. 157–158",
+      "tier": "section"
+     },
+     {
+      "title": "Understanding which position scores the most per team",
+      "ref": "pp. 159–162",
+      "tier": "section"
+     },
+     {
+      "title": "Selecting the highest rated movies by year",
+      "ref": "pp. 282–285",
+      "tier": "section"
+     },
+     {
+      "title": "Comparing the best hitter in baseball across years",
+      "ref": "pp. 286–296",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "L38",
+   "slug": "the-pandas-ecosystem-what-to-reach-for-next",
+   "file": null,
+   "title": "The pandas ecosystem: what to reach for next",
+   "unit": "12 · Capstone",
+   "optional": false,
+   "summary": "Where pandas ends: validation, plotting, other DataFrames, and the tools that fill the gaps.",
+   "volume": {
+    "pages_pda": 0,
+    "pages_pcb": 51,
+    "chars": 74847,
+    "commands": 0,
+    "figrefs": 14,
+    "images": 14
+   },
+   "sources": {
+    "PDA": [],
+    "PCB": [
+     {
+      "title": "Foundational libraries",
+      "ref": "pp. 348–349",
+      "tier": "section"
+     },
+     {
+      "title": "Exploratory data analysis",
+      "ref": "pp. 350–352",
+      "tier": "section"
+     },
+     {
+      "title": "Data validation",
+      "ref": "pp. 353–356",
+      "tier": "section"
+     },
+     {
+      "title": "Visualization",
+      "ref": "pp. 357–359",
+      "tier": "section"
+     },
+     {
+      "title": "Data science",
+      "ref": "pp. 360–362",
+      "tier": "section"
+     },
+     {
+      "title": "Databases",
+      "ref": "pp. 363–364",
+      "tier": "section"
+     },
+     {
+      "title": "Other DataFrame libraries",
+      "ref": "pp. 365–372",
+      "tier": "section"
+     }
+    ]
+   },
+   "written": false
+  },
+  {
+   "id": "A1",
+   "slug": "advanced-numpy-internals-broadcasting-structured",
+   "file": null,
+   "title": "Advanced NumPy: internals, broadcasting, structured arrays",
+   "unit": "Appendix A · Optional",
+   "optional": true,
+   "summary": "Optional: what an ndarray is in memory, and the operations that make the rest of the ecosystem fast.",
+   "volume": {
+    "pages_pda": 58,
+    "pages_pcb": 0,
+    "chars": 90686,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 14
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "A.1 ndarray Object Internals",
+      "ref": "pp. 473–475",
+      "tier": "section"
+     },
+     {
+      "title": "A.2 Advanced Array Manipulation",
+      "ref": "pp. 476–483",
+      "tier": "section"
+     },
+     {
+      "title": "A.3 Broadcasting",
+      "ref": "pp. 484–489",
+      "tier": "section"
+     },
+     {
+      "title": "A.4 Advanced ufunc Usage",
+      "ref": "pp. 490–492",
+      "tier": "section"
+     },
+     {
+      "title": "A.5 Structured and Record Arrays",
+      "ref": "pp. 493–494",
+      "tier": "section"
+     },
+     {
+      "title": "A.6 More About Sorting",
+      "ref": "pp. 495–500",
+      "tier": "section"
+     },
+     {
+      "title": "A.7 Writing Fast NumPy Functions with Numba",
+      "ref": "pp. 501–502",
+      "tier": "section"
+     },
+     {
+      "title": "A.8 Advanced Array Input and Output",
+      "ref": "pp. 503–504",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  },
+  {
+   "id": "A2",
+   "slug": "ipython-in-depth-magics-history-and-the-debugger",
+   "file": null,
+   "title": "IPython in depth: magics, history and the debugger",
+   "unit": "Appendix A · Optional",
+   "optional": true,
+   "summary": "Optional: the interactive environment's own tooling, which the books use and rarely explain.",
+   "volume": {
+    "pages_pda": 46,
+    "pages_pcb": 0,
+    "chars": 90226,
+    "commands": 4,
+    "figrefs": 0,
+    "images": 8
+   },
+   "sources": {
+    "PDA": [
+     {
+      "title": "B.1 Terminal Keyboard Shortcuts",
+      "ref": "p. 509",
+      "tier": "section"
+     },
+     {
+      "title": "B.2 About Magic Commands",
+      "ref": "pp. 510–513",
+      "tier": "section"
+     },
+     {
+      "title": "B.3 Using the Command History",
+      "ref": "pp. 514–515",
+      "tier": "section"
+     },
+     {
+      "title": "B.4 Interacting with the Operating System",
+      "ref": "pp. 516–518",
+      "tier": "section"
+     },
+     {
+      "title": "B.5 Software Development Tools",
+      "ref": "pp. 519–528",
+      "tier": "section"
+     },
+     {
+      "title": "B.6 Tips for Productive Code Development Using IPython",
+      "ref": "pp. 529–531",
+      "tier": "section"
+     },
+     {
+      "title": "B.7 Advanced IPython Features",
+      "ref": "p. 532",
+      "tier": "section"
+     },
+     {
+      "title": "B.8 Conclusion",
+      "ref": "pp. 533–534",
+      "tier": "section"
+     }
+    ],
+    "PCB": []
+   },
+   "written": false
+  }
+ ]
+}
