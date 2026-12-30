@@ -865,5 +865,38 @@
       "Loops (HLW 11.6, TLC chapter 29) are explicitly out of scope and only referenced forward.",
       "No interactively-read conditionals are shown: read-driven validation from TLC chapter 28 is not part of the assigned pages, so all conditions here take arguments or piped input."
     ]
+  },
+  "L28": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 376-381: looping, while, the menu loop, break and continue, until, reading files with loops (both redirect and pipe forms) and the subshell warning, plus the chapter summary",
+      "TLC printed pp. 413-418: for in the traditional shell form (word lists from literals, brace expansion, pathname expansion and command substitution, the unmatched-glob precaution, the longest-word example, the positional-parameter form and the 'why i' digression), the C language form, and the report_home_space rewrite",
+      "HLW PDF p. 342-343: 11.8 temporary file management (mktemp, templates, and the trap handler)"
+    ],
+    "figures": [
+      "No figures on the assigned pages; prose, code listings and console transcripts only, transcribed as text."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 27,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The interactive menu programs (while-menu, while-menu2) are described from the book but not run: they call clear, sleep and read from a terminal this environment does not provide. The loop mechanics they demonstrate are reproduced with non-interactive equivalents.",
+      "TLC's longest-word example uses the external strings program; strings exists here but the script itself is not run, because its interesting line is the deliberately unquoted command substitution, which is quoted and explained rather than executed.",
+      "The report_home_space rewrite with printf formatting is quoted from TLC p. 418 and its structure explained, but the full sys_info_page report is not assembled in this lesson.",
+      "trap is shown as the mechanism for cleaning up temporary files and the INT handler is quoted, but no signal is actually delivered to a running script here (no interactive terminal to interrupt), so the handler's behaviour is described rather than observed.",
+      "Nested loops, labelled breaks and the `break 2` syntax are named in passing and not demonstrated.",
+      "HLW 11.6's while-loop example that appends to a file until tail no longer matches is not run; it needs a sleep-driven loop and belongs to no other lesson's tests."
+    ]
   }
 }

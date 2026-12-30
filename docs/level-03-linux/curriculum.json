@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 27,
+  "written": 28,
   "units": 6
  },
  "units": [
@@ -1826,7 +1826,7 @@
   {
    "id": "L28",
    "slug": "loops-while-until-and-for",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L28-loops.md",
    "title": "Loops: while, until and for",
    "unit": "5 · Scripting",
    "optional": false,
@@ -1890,7 +1890,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L29",

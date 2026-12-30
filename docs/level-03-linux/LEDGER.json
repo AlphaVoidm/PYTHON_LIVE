@@ -6338,10 +6338,10 @@
   "L28": {
    "title": "Loops: while, until and for",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L28-loops.md",
+   "status": "References verified",
+   "citations_verified": 27,
    "sections": [
     {
      "book": "HLW",
