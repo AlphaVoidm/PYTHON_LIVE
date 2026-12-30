@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 10,
+  "written": 11,
   "units": 6
  },
  "units": [
@@ -749,7 +749,7 @@
   {
    "id": "L11",
    "slug": "text-processing-sorting-slicing-joining-comparing",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L11-text-processing-sort-cut-join-compare.md",
    "title": "Text processing: sorting, slicing, joining, comparing",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -798,7 +798,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L12",

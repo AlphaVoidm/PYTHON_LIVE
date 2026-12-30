@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 10
-- Citations verified across written lessons: 363
+- Lessons written: 11
+- Citations verified across written lessons: 400
 
 ## Coverage by lesson
 
@@ -40,7 +40,7 @@ its PDF page is the citation.
 | L08 | Pipes and filters: a command line is a pipeline | yes | References verified | 23 | 12 | 0 |
 | L09 | Expansion and quoting: what the shell does before the command runs | yes | References verified | 42 | 22 | 0 |
 | L10 | Regular expressions and grep | yes | References verified | 36 | 31 | 1 |
-| L11 | Text processing: sorting, slicing, joining, comparing | no | planned | 0 | 45 | 7 |
+| L11 | Text processing: sorting, slicing, joining, comparing | yes | References verified | 37 | 45 | 7 |
 | L12 | Editing on the fly: sed, awk and formatted output | no | planned | 0 | 56 | 0 |
 | L13 | Finding files: locate, find and the paths they search | no | planned | 0 | 25 | 1 |
 | L14 | Permissions: mode bits, chmod, umask, special bits | no | planned | 0 | 15 | 8 |

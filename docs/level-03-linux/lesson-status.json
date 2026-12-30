@@ -317,5 +317,37 @@
    "find -regex, less /pattern and vim searches are described and cited, but each is demonstrated in its own lesson (L13, L04, L12) rather than here.",
    "Back references are named as deferred to L12 (sed), exactly as the book defers them to its next chapter."
   ]
+ },
+ "L11": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 246-265 (PDF 278-297), chapter 20",
+   "HLW PDF pp. 31-34 (2.5 intro, 2.5.2 less, 2.5.4 diff, 2.5.7 head/tail, 2.5.8 sort)"
+  ],
+  "figures": [
+   "Tables 20-1 (sort options, p. 249), 20-2 (uniq options, p. 255), 20-3 (cut selections, p. 256), 20-4/20-5/20-6 (diff formats, pp. 263-265) are text tables; the option sets are summarised in prose and exercised by commands."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 37,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "aspell is not installed, so the chapter's spellchecker appears only in the list of tools, not as a demo.",
+   "column(1) is absent, so the book's formatted-table examples are not reproduced; the tabs are shown with cat -A instead.",
+   "The distros.txt fixture is my transcription of the book's own data table (16 rows, tab-separated), not this machine's data; the lesson says the file was typed in.",
+   "TLC's xargs/find and locate sections belong to L13 and are cross-referenced rather than repeated.",
+   "diff -r, diff on directories, and patch --dry-run are described but only the single-file round trip is demonstrated.",
+   "HLW's `tail +n` form is shown to work but the deprecated status is stated; both forms produce identical output here."
+  ]
  }
 }

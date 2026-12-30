@@ -4953,10 +4953,10 @@
   "L11": {
    "title": "Text processing: sorting, slicing, joining, comparing",
    "unit": "2 · Streams and text",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L11-text-processing-sort-cut-join-compare.md",
+   "status": "References verified",
+   "citations_verified": 37,
    "sections": [
     {
      "book": "HLW",
