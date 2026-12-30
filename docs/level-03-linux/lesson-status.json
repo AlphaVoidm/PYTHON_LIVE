@@ -1202,5 +1202,40 @@
       "java and javac are absent, so the Java bytecode section is a summary of HLW's page rather than a demonstration.",
       "The shared-library section demonstrates rpath's sibling LD_LIBRARY_PATH but does not install into /etc/ld.so.conf or run ldconfig, which needs root and would alter the image."
     ]
+  },
+  "L38": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed p. 278: the closing summary of the text-processing chapter, on how the text tools pay off in shell scripting",
+      "HLW PDF pp. 441-446: building on the basics (web servers and applications, databases and their two forms, virtualization and hypervisors, distributed and on-demand computing, embedded systems, and final remarks)"
+    ],
+    "figures": [
+      "The assigned pages carry no figures; the only visual material in the lesson is the script itself and its transcripts."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 12,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "docs/level-03-linux/artefacts/deploy.sh"
+    ],
+    "omissions": [
+      "This is the level's artefact lesson, so its sources are deliberately thin (TLC p. 278 and HLW pp. 441-446): the substance is the deploy script, which was written and exercised in this environment rather than quoted from a book.",
+      "The deployed application is python3 -m http.server rather than a real web application server, because no systemd D-Bus session and no application runtime beyond Python are available here; the mapping to systemctl/Apache is stated explicitly in a table.",
+      "The privileged production steps (writing to /srv, systemctl restart, logrotate) are described in the mapping table and not executed; no sudo was used for this lesson.",
+      "Database rollback is discussed as a limitation and not demonstrated: no database server is installed, and the point is precisely that a file-level rollback cannot undo a migration.",
+      "The zero-downtime variant (two ports behind a proxy) is described in an exercise rather than implemented, since the sandbox has no reverse proxy.",
+      "Virtualization, containers, cloud/IaaS and embedded systems are used only as context for where a deploy script sits; HLW's chapter 17 is a survey and this lesson does not attempt to reproduce it."
+    ]
   }
 }

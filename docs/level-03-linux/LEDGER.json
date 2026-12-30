@@ -7446,10 +7446,10 @@
   "L38": {
    "title": "The deploy script: provision, run, roll back",
    "unit": "6 · Network and operations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L38-the-deploy-script-provision-run-roll-back.md",
+   "status": "References verified",
+   "citations_verified": 12,
    "sections": [
     {
      "book": "HLW",

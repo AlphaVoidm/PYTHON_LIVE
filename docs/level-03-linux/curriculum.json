@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 37,
+  "written": 38,
   "units": 6
  },
  "units": [
@@ -2623,7 +2623,7 @@
   {
    "id": "L38",
    "slug": "the-deploy-script-provision-run-roll-back",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L38-the-deploy-script-provision-run-roll-back.md",
    "title": "The deploy script: provision, run, roll back",
    "unit": "6 · Network and operations",
    "optional": false,
@@ -2677,7 +2677,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "A1",

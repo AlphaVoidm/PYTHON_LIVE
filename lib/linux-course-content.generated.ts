@@ -48,4 +48,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L35: () => import("@/docs/level-03-linux/lessons/L35-moving-files-quick-copies-wget-rsync-nfs-and-samba.md"),
   L36: () => import("@/docs/level-03-linux/lessons/L36-archiving-and-compression-tar-gzip-xz-zip.md"),
   L37: () => import("@/docs/level-03-linux/lessons/L37-packages-and-building-from-source.md"),
+  L38: () => import("@/docs/level-03-linux/lessons/L38-the-deploy-script-provision-run-roll-back.md"),
 };
