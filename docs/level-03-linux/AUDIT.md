@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 5
-- Citations verified across written lessons: 188
+- Lessons written: 6
+- Citations verified across written lessons: 229
 
 ## Coverage by lesson
 
@@ -35,7 +35,7 @@ its PDF page is the citation.
 | L03 | Navigation and the filesystem tree | yes | References verified | 48 | 11 | 15 |
 | L04 | What a file is: ls in long format, file, less, links | yes | References verified | 25 | 13 | 4 |
 | L05 | Manipulating files: wildcards, mkdir, cp, mv, rm, ln | yes | References verified | 55 | 28 | 5 |
-| L06 | Commands are programs: types, help, aliases, history, editing | no | planned | 0 | 33 | 7 |
+| L06 | Commands are programs: types, help, aliases, history, editing | yes | References verified | 41 | 33 | 7 |
 | L07 | Redirection: three streams, files, and /dev/null | no | planned | 0 | 10 | 15 |
 | L08 | Pipes and filters: a command line is a pipeline | no | planned | 0 | 12 | 0 |
 | L09 | Expansion and quoting: what the shell does before the command runs | no | planned | 0 | 22 | 0 |

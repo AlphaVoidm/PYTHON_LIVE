@@ -4579,10 +4579,10 @@
   "L06": {
    "title": "Commands are programs: types, help, aliases, history, editing",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L06-commands-are-programs-types-help-aliases-history-editing.md",
+   "status": "References verified",
+   "citations_verified": 41,
    "sections": [
     {
      "book": "HLW",

@@ -163,5 +163,37 @@
    "HLW 2.5 (grep, less, diff, head, sort, find) was reassigned by the inventory to L10, L11 and L13.",
    "mkdir -p is named and used but not given a separate demonstration; it is exercised in L24's script."
   ]
+ },
+ "L06": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 40-48 (PDF 72-80)",
+   "TLC printed pp. 74-80 (PDF 106-112)",
+   "HLW PDF pp. 36-39 (2.9-2.11)",
+   "HLW PDF pp. 41-42 (2.13)"
+  ],
+  "figures": [
+   "HLW Table 2-1 (special characters, PDF 38) and Table 2-2 (keystrokes, PDF 39) are reproduced in prose only where this lesson uses them."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 41,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "man, apropos, whatis and info are absent from this image (/usr/share/man/man1 holds zero pages); the lesson says so and marks the section book-derived, showing --help and help as what actually runs.",
+   "TLC 8's Readline tables are summarised to the five keystrokes worth learning; the arrow/alt variants are not enumerated.",
+   "Programmable completion is named but not explored; it is implemented with shell functions (L26).",
+   "HLW 2.10's full special-character table is not repeated: quoting is L09's subject."
+  ]
  }
 }

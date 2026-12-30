@@ -16,4 +16,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L03: () => import("@/docs/level-03-linux/lessons/L03-navigation-and-the-filesystem-tree.md"),
   L04: () => import("@/docs/level-03-linux/lessons/L04-what-a-file-is-ls-long-format-file-less-links.md"),
   L05: () => import("@/docs/level-03-linux/lessons/L05-manipulating-files-wildcards-mkdir-cp-mv-rm-ln.md"),
+  L06: () => import("@/docs/level-03-linux/lessons/L06-commands-are-programs-types-help-aliases-history-editing.md"),
 };

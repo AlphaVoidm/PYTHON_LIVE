@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 5,
+  "written": 6,
   "units": 6
  },
  "units": [
@@ -452,7 +452,7 @@
   {
    "id": "L06",
    "slug": "commands-are-programs-types-help-aliases-history",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L06-commands-are-programs-types-help-aliases-history-editing.md",
    "title": "Commands are programs: types, help, aliases, history, editing",
    "unit": "1 · Foundations",
    "optional": false,
@@ -536,7 +536,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L07",
