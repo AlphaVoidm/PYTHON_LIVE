@@ -61,10 +61,10 @@ export const DATA_RAIL: RailUnit[] = [
     title: "5 · Data in and out",
     short: "Data in and out",
     lessons: [
-      { id: "L15", title: "Text and CSV: reading it without lying to yourself", written: false, optional: false },
-      { id: "L16", title: "Spreadsheets, JSON and HTML tables", written: false, optional: false },
-      { id: "L17", title: "Binary formats: pickle, HDF5, Parquet and Arrow", written: false, optional: false },
-      { id: "L18", title: "Web APIs and SQL databases", written: false, optional: false },
+      { id: "L15", title: "Text and CSV: reading it without lying to yourself", written: true, optional: false },
+      { id: "L16", title: "Spreadsheets, JSON and HTML tables", written: true, optional: false },
+      { id: "L17", title: "Binary formats: pickle, HDF5, Parquet and Arrow", written: true, optional: false },
+      { id: "L18", title: "Web APIs and SQL databases", written: true, optional: false },
     ],
   },
   {

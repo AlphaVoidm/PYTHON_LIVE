@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 14,
+  "written": 18,
   "units": 12
  },
  "units": [
@@ -780,7 +780,7 @@
   {
    "id": "L15",
    "slug": "text-and-csv-reading-it-without-lying-to-yourself",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L15-text-and-csv-reading-it-without-lying-to-yourself.md",
    "title": "Text and CSV: reading it without lying to yourself",
    "unit": "5 · Data in and out",
    "optional": false,
@@ -814,12 +814,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L16",
    "slug": "spreadsheets-json-and-html-tables",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L16-excel-json-html-containers-that-arent-csv.md",
    "title": "Spreadsheets, JSON and HTML tables",
    "unit": "5 · Data in and out",
    "optional": false,
@@ -862,12 +862,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L17",
    "slug": "binary-formats-pickle-hdf5-parquet-and-arrow",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L17-formats-that-keep-their-types-parquet-hdf5-feather.md",
    "title": "Binary formats: pickle, HDF5, Parquet and Arrow",
    "unit": "5 · Data in and out",
    "optional": false,
@@ -906,12 +906,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L18",
    "slug": "web-apis-and-sql-databases",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L18-databases-and-the-web-where-the-schema-lives.md",
    "title": "Web APIs and SQL databases",
    "unit": "5 · Data in and out",
    "optional": false,
@@ -955,7 +955,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L19",

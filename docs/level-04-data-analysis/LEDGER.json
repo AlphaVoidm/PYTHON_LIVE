@@ -2833,10 +2833,10 @@
   "L15": {
    "title": "Text and CSV: reading it without lying to yourself",
    "unit": "5 · Data in and out",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L15-text-and-csv-reading-it-without-lying-to-yourself.md",
+   "status": "References verified",
+   "citations_verified": 16,
    "sections": [
     {
      "book": "PCB",
@@ -2870,10 +2870,10 @@
   "L16": {
    "title": "Spreadsheets, JSON and HTML tables",
    "unit": "5 · Data in and out",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L16-excel-json-html-containers-that-arent-csv.md",
+   "status": "References verified",
+   "citations_verified": 15,
    "sections": [
     {
      "book": "PCB",
@@ -2925,10 +2925,10 @@
   "L17": {
    "title": "Binary formats: pickle, HDF5, Parquet and Arrow",
    "unit": "5 · Data in and out",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L17-formats-that-keep-their-types-parquet-hdf5-feather.md",
+   "status": "References verified",
+   "citations_verified": 14,
    "sections": [
     {
      "book": "PCB",
@@ -2971,10 +2971,10 @@
   "L18": {
    "title": "Web APIs and SQL databases",
    "unit": "5 · Data in and out",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L18-databases-and-the-web-where-the-schema-lives.md",
+   "status": "References verified",
+   "citations_verified": 14,
    "sections": [
     {
      "book": "PCB",

@@ -25,4 +25,8 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L12: () => import("@/docs/level-04-data-analysis/lessons/L12-missing-data-nan-na-nat-and-what-to-do-about-them.md"),
   L13: () => import("@/docs/level-04-data-analysis/lessons/L13-categorical-data.md"),
   L14: () => import("@/docs/level-04-data-analysis/lessons/L14-time-types-timestamp-timedelta-dateoffset.md"),
+  L15: () => import("@/docs/level-04-data-analysis/lessons/L15-text-and-csv-reading-it-without-lying-to-yourself.md"),
+  L16: () => import("@/docs/level-04-data-analysis/lessons/L16-excel-json-html-containers-that-arent-csv.md"),
+  L17: () => import("@/docs/level-04-data-analysis/lessons/L17-formats-that-keep-their-types-parquet-hdf5-feather.md"),
+  L18: () => import("@/docs/level-04-data-analysis/lessons/L18-databases-and-the-web-where-the-schema-lives.md"),
 };

@@ -498,5 +498,144 @@
       "Time zones get one section and a forward pointer to lesson 27; section 11.4 is not covered here.",
       "strftime/strptime directive tables are referenced, not reproduced or exercised."
     ]
+  },
+  "L15": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 176-187: Table 6-1 readers, type inference and why formats differ, read_csv on ex1/ex2/ex3/ex5/ex6, index_col, header, na_values and keep_default_na, Table 6-2 argument list, nrows, chunksize and TextFileReader.get_chunk, to_csv defaults and column subsets, reading arbitrary delimiters",
+      "PCB printed pp. 80-87: the no-standard framing of CSV, the Unnamed: 0 artefact, quoting commas, gzip size trade-off, and the large-file recipe with dtype= and nrows="
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 6-2 and the dtype argument list are summarised as markdown tables."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes against the book's own ex1.csv, ex2.csv, ex3.txt, ex5.csv, ex6.csv and csv_mindex.csv: default reads and dtypes, header=None, names/index_col, NA sentinels and per-column na_values, leading-zero destruction and the dtype='string' fix, thousands= and parse_dates, nrows/usecols/skiprows/dtype, chunksize iteration and get_chunk, gzip round trip, BadGzipFile from a mislabelled extension, on_bad_lines='skip' padding a short row, and to_csv with index=False, na_rep and columns.",
+      "Measured sizes and shapes: ex6.csv is 626,863 bytes, 10,000 rows; 2,500-row chunks sum to 10,000; the tricky.csv id column becomes 007 -> 7 and back to '007' with dtype='string'."
+    ],
+    "omissions": [
+      "low_memory=False and the sample-based inference caveat are described, not measured across differing sample positions.",
+      "The memory-table comparison in the book's figures is not reproduced; the lesson states its own byte counts instead.",
+      "read_fwf and the python engine are mentioned only in passing.",
+      "Encoding issues (latin-1 vs utf-8) are named as an argument but not exercised with a mis-encoded file.",
+      "Table 6-2's full argument list is summarised, not quoted row by row."
+    ]
+  },
+  "L16": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 188-195: JSON via the json module, DataFrame from a list of dicts, read_json defaults, to_json orients, read_html and its extras, the FDIC table example, lxml/objectify and read_xml, pickle and its Python-only limitation, Excel engines, the Unnamed: 0 excerpt, ExcelWriter",
+      "PCB printed pp. 96, 104-110: the skiprows/usecols Excel recipe for offset tables, Parquet as the best generic format, Parquet metadata, and the JSON orient discussion"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the format decision table is written for this lesson."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 15,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: json.loads plus the DataFrame constructor and json_normalize with and without record_path, read_json on the book's example.json, all four to_json orients, NDJSON with lines=True and the Trailing data ValueError, ExcelWriter with two sheets, ExcelFile.sheet_names, sheet_name=None, usecols='A:B', the Unnamed: 0 round trip and its index_col=0 fix, to_pickle/read_pickle equality, and the real read_html ImportError (no lxml)."
+    ],
+    "omissions": [
+      "read_html is not exercised at all: lxml, beautifulsoup4 and html5lib are all absent from the sandbox, so the lesson shows the genuine ImportError and marks the whole HTML section as unexecuted. Installation is the documented fix.",
+      "xlrd is absent, so legacy .xls files are described but not read.",
+      "The FDIC bank-failures page and the MTA XML dataset are not fetched or parsed; read_xml is referenced from the book's pointer only.",
+      "Excel formulas, merged cells and serial dates are described as limitations but no workbook with them is constructed.",
+      "pickle version incompatibility across pandas majors is stated from knowledge of the format, not demonstrated with a foreign pickle."
+    ]
+  },
+  "L17": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 193-197: pickle, Parquet and pyarrow, the Excel engines, HDF5 as a hierarchical format, HDFStore dictionary API, fixed versus table schemas, read_hdf with where=, and the I/O-bound argument with the 'not a database' caveat",
+      "PCB printed pp. 82-83, 104-107: the Unnamed: 0 explanation, Parquet metadata and the five advertised properties, dtype_backend not needed for Parquet, and reading a partitioned directory"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the format comparison table is built from our own measurements."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 14,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: a four-extra-column version of ex6.csv written to Parquet and read back with a full dtype diff, byte sizes for CSV, gzipped CSV and Parquet, a two-column partitioned dataset with a hive-style tree and a filters= read, HDFStore put/select with where=, to_hdf with key= (after reproducing the positional TypeError), pd.read_hdf with where=, the track_times and PickleSecurityWarning output, and a Feather round trip.",
+      "Measured: CSV 626,863 B, gzip CSV 336,649 B, Parquet 138,625 B on 10,000 rows; HDF5 store 175,966 B for two objects."
+    ],
+    "omissions": [
+      "fastparquet is absent, so only the pyarrow engine is exercised.",
+      "The Cookbook's diamonds-based memory arithmetic (85 KB per 1,000 rows, 85 GB per billion) is quoted, not reproduced.",
+      "Parquet predicate pushdown is demonstrated through filters= behaviour, not measured as an I/O difference.",
+      "HDF5 concurrency and corruption are stated as properties of the format, not induced.",
+      "The PyTables where= expression grammar is summarised rather than enumerated."
+    ]
+  },
+  "L18": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 198-201: requests and raise_for_status, live-data non-reproducibility, DataFrame from API JSON with nested labels, sqlite3 create/insert/select, cursor.fetchall and cursor.description, the SQLAlchemy engine and read_sql, and the chapter conclusion",
+      "PCB printed pp. 99-101: why SQLite is the demo database, SQLAlchemy setup, to_sql and the existing-table error with if_exists, and the ADBC alternative"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the file-versus-database table is written for this lesson."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 14,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: sqlite3 CREATE/executemany/SELECT returning tuples, the 7-tuple cursor.description, a DataFrame built from those two, SQLAlchemy create_engine plus read_sql and its dtypes, a parameterised query with sa.text and params, to_sql with the duplicate-table ValueError, if_exists='replace', and a live three-item read of the pandas GitHub issues API via urllib.request.",
+      "The API probe returned issues 73405, 73404 and 73403 at the time of writing, which is exactly why the book warns that live output differs."
+    ],
+    "omissions": [
+      "requests is not installed in this sandbox, so the web example uses urllib.request from the standard library; the lesson says so in the text rather than pretending it ran on requests.",
+      "ADBC is not installed, so the Cookbook's Arrow-native database path is described, not executed; same for duckdb and any Postgres target.",
+      "No pagination, authentication, rate-limit or retry handling is exercised; the demo is a single three-item request saved to nothing.",
+      "Concurrency, transactions and indexes are described as database properties without a demonstration.",
+      "The FDIC/labels flattening path from the book is shown as book output only, not reproduced against the live API (the current labels schema differs)."
+    ]
   }
 }

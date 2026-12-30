@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 14
-- Citations verified across written lessons: 283
+- Lessons written: 18
+- Citations verified across written lessons: 342
 
 ## Coverage by lesson
 
@@ -43,10 +43,10 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L12 | Missing data: NaN, NA, NaT and what to do about them | yes | References verified | 15 | 10 | 3 |
 | L13 | Categorical data | yes | References verified | 21 | 19 | 4 |
 | L14 | Time types: Timestamp, Timedelta, DateOffset | yes | References verified | 19 | 5 | 8 |
-| L15 | Text and CSV: reading it without lying to yourself | no | planned | 0 | 29 | 12 |
-| L16 | Spreadsheets, JSON and HTML tables | no | planned | 0 | 0 | 17 |
-| L17 | Binary formats: pickle, HDF5, Parquet and Arrow | no | planned | 0 | 7 | 6 |
-| L18 | Web APIs and SQL databases | no | planned | 0 | 6 | 6 |
+| L15 | Text and CSV: reading it without lying to yourself | yes | References verified | 16 | 29 | 12 |
+| L16 | Spreadsheets, JSON and HTML tables | yes | References verified | 15 | 0 | 17 |
+| L17 | Binary formats: pickle, HDF5, Parquet and Arrow | yes | References verified | 14 | 7 | 6 |
+| L18 | Web APIs and SQL databases | yes | References verified | 14 | 6 | 6 |
 | L19 | Transforming columns: map, replace, binning, dummies | no | planned | 0 | 30 | 28 |
 | L20 | String manipulation with .str | no | planned | 0 | 18 | 0 |
 | L21 | Hierarchical indexing: MultiIndex | no | planned | 0 | 12 | 5 |
