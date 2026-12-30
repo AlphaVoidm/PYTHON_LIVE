@@ -1245,5 +1245,47 @@
    "ssh:// transport is traced only indirectly, through git:// and file://; no sshd is available here.",
    "Alternates (objects/info/alternates) are named in passing but not demonstrated."
   ]
+ },
+ "L38": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 440-458 (PDF 446-464)"
+  ],
+  "figures": [
+   "PG's auto gc description reproduced: a threshold-lowered gc.auto firing on 303 loose objects, the background message, and count-objects showing only the three reachable objects packed",
+   "PG's packed-refs example reproduced exactly: four loose refs before gc, none after, a packed-refs file with the peeled ^ line for the annotated tag, and a later commit writing a loose ref that overrides the stale packed value",
+   "PG's data-recovery sequence reproduced: five commits, a hard reset to the third, the reflog and git log -g naming the lost commit, and git branch recover-branch restoring it",
+   "PG's fsck recovery reproduced: .git/logs deleted, git reflog empty, git fsck --full reporting the dangling commit, plus git fsck --lost-found writing it to .git/lost-found/commit",
+   "PG's five-megabyte mistake reproduced with /dev/urandom: size-pack 4886 KB, verify-pack sorting exposing the 5000000-byte blob, rev-list --objects naming git.tgz, filter-branch --index-filter rewriting both commits, and refs/original plus the reflog identified as the things that still hold it",
+   "PG's prune step reproduced: count 4 / size 4896 after gc, then git prune --expire now taking count and size to zero with no git.tgz left anywhere in history",
+   "PG's environment-variable groups each exercised: GIT_DIR/GIT_WORK_TREE/GIT_CEILING_DIRECTORIES/GIT_INDEX_FILE/GIT_OBJECT_DIRECTORY/GIT_ALTERNATE_OBJECT_DIRECTORIES, the four pathspec variables, the author/committer/EMAIL variables, GIT_CURL_VERBOSE and GIT_HTTP_USER_AGENT over the dumb protocol, GIT_DIFF_OPTS, GIT_EXTERNAL_DIFF with its counters, GIT_MERGE_VERBOSITY on the recursive strategy, GIT_SSH_COMMAND against a fake ssh, GIT_ASKPASS through git credential fill, GIT_NAMESPACE against git upload-pack, and GIT_REFLOG_ACTION",
+   "PG's five tracing variables reproduced: GIT_TRACE alias expansion (the lga trace), trace-to-file, GIT_TRACE_PACK_ACCESS offsets, GIT_TRACE_PACKET over file://, GIT_TRACE_PERFORMANCE sub-command timings and GIT_TRACE_SETUP",
+   "The appendix's graphical-interface argument reproduced where it is pure Git: git log --graph --all --decorate as what gitk draws, git add -p as git-gui hunk staging with git diff / git diff --cached showing the split, and the Sync button reproduced twice - a successful git pull --rebase then git push, and a conflicting rebase aborted in favour of git pull --no-rebase",
+   "The six book figures (gitk, git-gui, GitHub Desktop for macOS and Windows, and the two create-branch controls) could not be screenshotted here; each is described from the book text and paired with the command that produces its data"
+  ],
+  "figure_method": "scratch repositories under /tmp/vc/maint (repo, packtest, autogc2, big, env, paths, diff, merge, stage2, sync, sync2, nohome) with HOME=/tmp/vc/home except the identity test which used an empty HOME; python3 -m http.server on 8083 for the curl traces; script(1) for the two pty cases (pager and terminal-width behaviour)",
+  "citations_verified": 134,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L38 no LG pages. LG's maintenance material is operational (gc and fsck as user tasks) and adds nothing to the internals this lesson covers.",
+  "omissions": [
+   "gitk and git-gui cannot start here (this Git is built without Tk) and GitHub Desktop runs only on Windows and macOS, so figures 177-182 are described rather than captured; the commands behind them were run instead.",
+   "GIT_CONFIG_NOSYSTEM has nothing to switch off on this machine (no /etc/gitconfig), so its effect is stated but not shown.",
+   "GIT_SSL_NO_VERIFY and GIT_HTTP_LOW_SPEED_LIMIT/TIME need a TLS endpoint and a throttled server; both are left as book statements.",
+   "GIT_FLUSH changes timing rather than output, which a transcript cannot show.",
+   "PREFIX (the $PREFIX/etc/gitconfig search path) is described but not exercised, since there is no system config to relocate.",
+   "git filter-repo is not installed, so the removal section uses filter-branch with its deprecation noted.",
+   "The appendix continues past p. 458 with Visual Studio's Git tooling, which is outside the inventory's range for this lesson."
+  ]
  }
 }

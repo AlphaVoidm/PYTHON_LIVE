@@ -1241,8 +1241,8 @@
    "id": "L38",
    "unit": "7 · Internals",
    "title": "Maintenance, data recovery and environment variables",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 134,
    "sources": {
     "PG": [
      "Git Internals",
