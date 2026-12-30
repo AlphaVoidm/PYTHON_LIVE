@@ -637,5 +637,73 @@
       "Concurrency, transactions and indexes are described as database properties without a demonstration.",
       "The FDIC/labels flattening path from the book is shown as book output only, not reproduced against the live API (the current labels schema differs)."
     ]
+  },
+  "L19": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 211-223: transformation by function or mapping, the meat/animal map example, replace for sentinel values, replacing whole values versus strings, renaming axis indexes, discretization with cut and its interval notation, right=False, custom labels, precision, outlier detection with abs/any and np.sign, permutation and take, sample without replacement, get_dummies, multiple membership, and combining cut with get_dummies",
+      "PCB printed pp. 134-148: transformations versus aggregations, the shape-preserving contract, the map-is-element-wise guidance, get_dummies over a string Series, and the pipe/pipeline recipe"
+    ],
+    "figures": [
+      "No figures in the assigned pages; the tool-comparison table is assembled from the book's prose and our probes."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 18,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: dict and function map with missing keys, smoker to bool, the applymap AttributeError and the DataFrame.map replacement, replace in all four spellings with the float upcast, index.map and rename, cut with fixed edges plus value_counts on intervals, right=False, labels, precision, include_lowest, the abs/any outlier filter, np.sign, default_rng permutation with take, sample with n/frac/random_state/weights, get_dummies with prefix and drop_first, the tips cut+get_dummies counts 17/130/65/32, str.get_dummies on pipe-separated genres, and a three-step pipe chain computing tip_pct by day."
+    ],
+    "omissions": [
+      "pd.value_counts is removed in pandas 3, so all bin counts use Series.value_counts; the book's pd.value_counts(categories) spelling is shown only inside a quotation.",
+      "applymap is removed; the lesson shows the AttributeError and DataFrame.map rather than the book's text.",
+      "get_dummies returns bool here where the book's output is 0/1; the dtype difference is called out.",
+      "The MovieLens dataset is not downloaded, so the book's genres loop is described and replaced by str.get_dummies on a three-row example.",
+      "No timing comparison of map versus apply versus vectorised operations is measured."
+    ]
+  },
+  "L20": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 227-234: why pandas handles strings with missing data, Python built-in string methods and Table 7-4, regular expressions with re.split/findall/search/match/sub and Table 7-5, the str.contains example and its object dtype, the string extension type, findall with get, slicing, and str.extract with named groups, plus p. 226 on StringDtype memory and pyarrow",
+      "PCB printed pp. 146-147 (get_dummies over a string Series) was checked for the string dtype question; the cookbook has no dedicated string chapter, which is recorded as a gap."
+    ],
+    "figures": [
+      "No figures in the assigned pages; Table 7-4 and Table 7-5 are summarised as markdown tables, not reproduced in full."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: scalar split/join/in/index/find/count/replace, re.split versus re.findall on whitespace, findall/finditer/sub with three groups, the map-on-NA TypeError, str.contains under the str dtype (bool, missing becomes False) versus the string dtype (boolean with NA), na=False and na=True, findall/extract/slice/split-get/len on email data, the full str method sweep on a string Series (strip/lower/len/startswith/match/fullmatch/zfill/cat/count), named-group extract on a date, the .str-on-integers AttributeError, and str.get_dummies."
+    ],
+    "omissions": [
+      "The book's object dtype result for str.contains no longer occurs; the lesson documents the bool/False behaviour in the default str dtype as the main divergence, with na= and astype('string') as the escapes.",
+      "str.replace now defaults to regex=False where the book's pandas defaulted to True; stated as a divergence, exercised in exercises only.",
+      "Table 7-6 (pandas string methods) is referenced but not reproduced; the lesson's own vocabulary table covers the methods actually exercised.",
+      "Unicode normalisation, locale-aware case folding and Unicode property classes are described as limits, not exercised.",
+      "Regex performance is described qualitatively; no timing of a pathological pattern is included."
+    ]
   }
 }

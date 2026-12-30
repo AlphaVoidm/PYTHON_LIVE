@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 18,
+  "written": 20,
   "units": 12
  },
  "units": [
@@ -960,7 +960,7 @@
   {
    "id": "L19",
    "slug": "transforming-columns-map-replace-binning-dummies",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L19-transforming-columns-map-replace-binning-dummies.md",
    "title": "Transforming columns: map, replace, binning, dummies",
    "unit": "6 · Cleaning",
    "optional": false,
@@ -1034,12 +1034,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L20",
    "slug": "string-manipulation-with-str",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L20-string-manipulation-with-str.md",
    "title": "String manipulation with .str",
    "unit": "6 · Cleaning",
    "optional": false,
@@ -1067,7 +1067,7 @@
     ],
     "PCB": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L21",

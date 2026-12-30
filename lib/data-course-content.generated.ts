@@ -29,4 +29,6 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L16: () => import("@/docs/level-04-data-analysis/lessons/L16-excel-json-html-containers-that-arent-csv.md"),
   L17: () => import("@/docs/level-04-data-analysis/lessons/L17-formats-that-keep-their-types-parquet-hdf5-feather.md"),
   L18: () => import("@/docs/level-04-data-analysis/lessons/L18-databases-and-the-web-where-the-schema-lives.md"),
+  L19: () => import("@/docs/level-04-data-analysis/lessons/L19-transforming-columns-map-replace-binning-dummies.md"),
+  L20: () => import("@/docs/level-04-data-analysis/lessons/L20-string-manipulation-with-str.md"),
 };

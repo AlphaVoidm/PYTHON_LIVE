@@ -3026,10 +3026,10 @@
   "L19": {
    "title": "Transforming columns: map, replace, binning, dummies",
    "unit": "6 · Cleaning",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L19-transforming-columns-map-replace-binning-dummies.md",
+   "status": "References verified",
+   "citations_verified": 18,
    "sections": [
     {
      "book": "PCB",
@@ -3135,10 +3135,10 @@
   "L20": {
    "title": "String manipulation with .str",
    "unit": "6 · Cleaning",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L20-string-manipulation-with-str.md",
+   "status": "References verified",
+   "citations_verified": 16,
    "sections": [
     {
      "book": "PDA",

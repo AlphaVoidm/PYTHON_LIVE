@@ -71,8 +71,8 @@ export const DATA_RAIL: RailUnit[] = [
     title: "6 · Cleaning",
     short: "Cleaning",
     lessons: [
-      { id: "L19", title: "Transforming columns: map, replace, binning, dummies", written: false, optional: false },
-      { id: "L20", title: "String manipulation with .str", written: false, optional: false },
+      { id: "L19", title: "Transforming columns: map, replace, binning, dummies", written: true, optional: false },
+      { id: "L20", title: "String manipulation with .str", written: true, optional: false },
     ],
   },
   {

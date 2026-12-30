@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 18
-- Citations verified across written lessons: 342
+- Lessons written: 20
+- Citations verified across written lessons: 376
 
 ## Coverage by lesson
 
@@ -47,8 +47,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L16 | Spreadsheets, JSON and HTML tables | yes | References verified | 15 | 0 | 17 |
 | L17 | Binary formats: pickle, HDF5, Parquet and Arrow | yes | References verified | 14 | 7 | 6 |
 | L18 | Web APIs and SQL databases | yes | References verified | 14 | 6 | 6 |
-| L19 | Transforming columns: map, replace, binning, dummies | no | planned | 0 | 30 | 28 |
-| L20 | String manipulation with .str | no | planned | 0 | 18 | 0 |
+| L19 | Transforming columns: map, replace, binning, dummies | yes | References verified | 18 | 30 | 28 |
+| L20 | String manipulation with .str | yes | References verified | 16 | 18 | 0 |
 | L21 | Hierarchical indexing: MultiIndex | no | planned | 0 | 12 | 5 |
 | L22 | Merging and joining datasets | no | planned | 0 | 33 | 11 |
 | L23 | Concat, stack, melt, pivot and explode | no | planned | 0 | 17 | 26 |
