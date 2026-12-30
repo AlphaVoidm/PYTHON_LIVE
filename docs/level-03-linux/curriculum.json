@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 9,
+  "written": 10,
   "units": 6
  },
  "units": [
@@ -666,7 +666,7 @@
   {
    "id": "L10",
    "slug": "regular-expressions-and-grep",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L10-regular-expressions-and-grep.md",
    "title": "Regular expressions and grep",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -744,7 +744,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L11",

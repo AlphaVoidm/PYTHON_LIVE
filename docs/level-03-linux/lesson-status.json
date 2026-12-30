@@ -285,5 +285,37 @@
    "cal(1) is not installed, so the book's 38-argument demonstration is reproduced with printf, which has the same word-splitting behaviour.",
    "Parameter expansion modifiers (${x:-default}, ${x%pat}) are deferred to L25 and L31 as the curriculum assigns."
   ]
+ },
+ "L10": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 226-244 (PDF 258-276), chapter 19",
+   "HLW PDF pp. 30-31 (2.10 tail, 2.5.1 grep)"
+  ],
+  "figures": [
+   "Tables 19-1 (grep options, pp. 226-227), 19-2 (POSIX classes, p. 233) and 19-3 ({n,m} forms, p. 238) are text tables, reproduced as real tables and exercised with commands."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 36,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "The book's /usr/share/dict/words crossword demo: the directory exists but holds no word list on this machine, so the same pattern is run against a typed fixture and the absence is stated.",
+   "The [A-Z] locale-collation surprise cannot be reproduced here: LANG is empty, locale -a shows only C/C.utf8/POSIX, and en_US.UTF-8 cannot be set. The book's explanation is cited and the machine output shown instead.",
+   "locate(1) is not installed, so TLC p. 241 stays book-derived.",
+   "zgrep is present but /usr/share/man/man1 is empty (documented in L06), so the chapter's closing zgrep demo could only be shown as a version check.",
+   "find -regex, less /pattern and vim searches are described and cited, but each is demonstrated in its own lesson (L13, L04, L12) rather than here.",
+   "Back references are named as deferred to L12 (sed), exactly as the book defers them to its next chapter."
+  ]
  }
 }
