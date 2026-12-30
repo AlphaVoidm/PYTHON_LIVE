@@ -1089,5 +1089,45 @@
    "includeIf conditional includes are named from PG's note but not demonstrated.",
    "receive.fsckObjects is quoted but not measured; the lesson does not claim a performance figure."
   ]
+ },
+ "L34": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 354-365 (PDF 360-371)"
+  ],
+  "figures": [
+   "PG's hooks directory listing reproduced as the thirteen .sample files git init installs",
+   "PG's claim that client hooks are not copied reproduced by cloning the policed server: the clone holds samples only",
+   "PG's pre-commit description reproduced as a whitespace gate that refuses a commit, with --no-verify bypassing it",
+   "PG's prepare-commit-msg argument contract reproduced: the hook prefixes the branch name when the source is empty and stays out of the way for -F and message sources",
+   "PG's commit-msg rule reproduced, including the [POLICY] message that the server hook later reuses",
+   "PG's pre-rebase guard reproduced: rebasing published commits is refused with exit 128, rebasing local-only commits succeeds",
+   "PG's pre-receive/update/post-receive split measured on one push of two refs: pre-receive once, update twice, post-receive afterwards",
+   "PG's enforced-policy update hook reproduced in Python 3 (Ruby is unavailable), including rev-list, cat-file, the blank-line message rule and the ACL walk",
+   "PG's rejection transcripts reproduced: Enforcing Policies, the ref and abbreviated hashes, [POLICY] Your message is not formatted correctly, hook declined, and remote rejected",
+   "PG's ACL reproduced with the same four lines, including the open-access rule with no path and the per-user denial on doc/",
+   "PG's client-side mirror reproduced as the two documented differences: the .git/acl path and diff-index --cached --name-only HEAD instead of the log form"
+  ],
+  "figure_method": "everything ran in /tmp/vc/hooks (client, srv.git with hooks and acl, push, cl) with shell and python3 hooks; the Ruby originals are described in the text and replaced with equivalents that produce the same output and exit codes",
+  "citations_verified": 59,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L34 no LG pages, and LG has no hooks chapter.",
+  "omissions": [
+   "The Ruby scripts from PG's example are shown in Python 3 and shell; the lesson says so and keeps the documented arguments and exit codes.",
+   "The email-workflow hooks (applypatch-msg, pre-applypatch, post-applypatch) are described from PG's text but not exercised; L26 covers git am.",
+   "post-checkout and post-merge are named but not demonstrated.",
+   "core.hooksPath is mentioned as the modern way to distribute hooks; it is not in PG's pages."
+  ]
  }
 }

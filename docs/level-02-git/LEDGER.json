@@ -1115,8 +1115,8 @@
    "id": "L34",
    "unit": "6 · Tools and customisation",
    "title": "Hooks: client, server, and enforcing policy",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 59,
    "sources": {
     "PG": [
      "Git Hooks",
