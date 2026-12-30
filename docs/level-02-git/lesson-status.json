@@ -900,5 +900,37 @@
    "git fetch --dry-run and git pull --autostash are not covered.",
    "Refspec detail for fetch is deferred to L37, and reflog-based recovery to L38."
   ]
+ },
+ "L29": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 218-226 (PDF 224-232)"
+  ],
+  "figures": [
+   "PG Figure 136 (example history for range selection) rebuilt as A with experiment carrying C and D and master carrying E and F, so master..experiment yields D C, experiment..master yields F E and the triple dot yields F E D C as printed",
+   "PG's ancestry figure (the graph printed on p. 222) reproduced as a merge with main work and topic work, so HEAD^ resolves to the first parent and HEAD^2 to the merged branch",
+   "PG's shorthand-for-pushes example reproduced as origin/main..HEAD"
+  ],
+  "figure_method": "the graph was built to match PG's letters so that the transcripts are comparable line for line; every notation in the lesson was executed in /tmp/vc/rev (base, clone) including the reflog queries, with the surviving commits printed via --format='%h %s'",
+  "citations_verified": 47,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L29 no LG pages. LG introduces branch and remote-tracking names operationally but has no revision-syntax chapter.",
+  "omissions": [
+   "@{push} and @{upstream} shorthands are named only in exercises, since PG's range covers @{n} and date forms.",
+   "git rev-parse --short and --abbrev-ref are mentioned in exercises but not demonstrated in the text.",
+   "Reflog expiry times are not quoted because PG only says a few months.",
+   "The SHA-1 collision aside is summarised; the full probability discussion is left in the book."
+  ]
  }
 }

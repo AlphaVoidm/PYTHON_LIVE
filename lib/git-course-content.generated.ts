@@ -39,4 +39,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L26: () => import("@/docs/level-02-git/lessons/L26-maintaining-projects-and-managing-contributions.md"),
   L27: () => import("@/docs/level-02-git/lessons/L27-github-as-a-platform-accounts-forks-organisations.md"),
   L28: () => import("@/docs/level-02-git/lessons/L28-keeping-clones-in-sync-fetch-pull-push-under-real.md"),
+  L29: () => import("@/docs/level-02-git/lessons/L29-revision-selection-the-language-of-commit-names.md"),
 };

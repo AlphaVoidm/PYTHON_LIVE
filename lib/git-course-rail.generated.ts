@@ -81,7 +81,7 @@ export const GIT_RAIL: RailUnit[] = [
     title: "6 · Tools and customisation",
     short: "Tools and customisation",
     lessons: [
-      { id: "L29", title: "Revision selection: the language of commit names", written: false, optional: false },
+      { id: "L29", title: "Revision selection: the language of commit names", written: true, optional: false },
       { id: "L30", title: "Stash and clean: work in progress without fake commits", written: false, optional: false },
       { id: "L31", title: "Signing: keys, signed commits, signed tags, verification", written: false, optional: false },
       { id: "L32", title: "Submodules, bundles, replace and archives", written: false, optional: false },
