@@ -3890,10 +3890,10 @@
   "L37": {
    "title": "An end-to-end analysis, from raw file to answer",
    "unit": "12 · Capstone",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L37-end-to-end-analysis.md",
+   "status": "References verified",
+   "citations_verified": 13,
    "sections": [
     {
      "book": "PCB",

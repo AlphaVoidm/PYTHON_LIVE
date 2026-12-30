@@ -47,4 +47,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L34: () => import("@/docs/level-04-data-analysis/lessons/L34-performance-memory-dtypes-and-loops.md"),
   L35: () => import("@/docs/level-04-data-analysis/lessons/L35-testing-data-code.md"),
   L36: () => import("@/docs/level-04-data-analysis/lessons/L36-from-dataframe-to-model.md"),
+  L37: () => import("@/docs/level-04-data-analysis/lessons/L37-end-to-end-analysis.md"),
 };

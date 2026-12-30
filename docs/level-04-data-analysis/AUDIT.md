@@ -22,8 +22,8 @@ roman in the front matter. A citation can also name a PDF page directly.
 - Excluded, with a reason: 5
 - Unassigned: 0
 - Lessons planned: 38 (+2 optional)
-- Lessons written: 36
-- Citations verified across written lessons: 616
+- Lessons written: 37
+- Citations verified across written lessons: 629
 
 ## Coverage by lesson
 
@@ -65,7 +65,7 @@ roman in the front matter. A citation can also name a PDF page directly.
 | L34 | Performance: memory, dtypes, and cutting loops | yes | References verified | 16 | 8 | 10 |
 | L35 | Testing data code | yes | References verified | 11 | 0 | 7 |
 | L36 | From DataFrame to model: statsmodels and scikit-learn | yes | References verified | 12 | 30 | 0 |
-| L37 | An end-to-end analysis, from raw file to answer | no | planned | 0 | 76 | 28 |
+| L37 | An end-to-end analysis, from raw file to answer | yes | References verified | 13 | 76 | 28 |
 | L38 | The pandas ecosystem: what to reach for next | no | planned | 0 | 0 | 51 |
 | A1 | Advanced NumPy: internals, broadcasting, structured arrays | no | planned | 0 | 58 | 0 |
 | A2 | IPython in depth: magics, history and the debugger | no | planned | 0 | 46 | 0 |

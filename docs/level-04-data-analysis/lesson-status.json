@@ -1248,5 +1248,39 @@
       "No figure reproduces the residual or partial-dependence plots; the numeric results are the evidence.",
       "Cross-validation and regularisation are named as the next steps but not demonstrated, since they belong to scikit-learn."
     ]
+  },
+  "L37": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 405-406 and 425-453: the modelling-libraries framing, the aggregation-as-feature-engineering remark, the chapter 13 introduction, the Bitly case study's missing and empty time zone fields and their labelling, the MovieLens label-file parsing and per-title mean ratings by gender, and the baby-names case study's file-per-year structure and groupwise proportion",
+      "PCB printed pp. 150-159 was re-checked for the aggregation patterns it shares with these case studies; it does not contain an end-to-end chapter, and that absence is recorded"
+    ],
+    "figures": [
+      "No figures are reproduced from chapter 13; the case studies' charts are not the argument, and every number quoted in this lesson is printed output from an executed pipeline over the book's own tips.csv and macrodata.csv."
+    ],
+    "figure_method": "pages rendered and looked at; the lesson's evidence is executed tabular output, not figures",
+    "citations_verified": 13,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed end to end on the book's downloaded files (copied into docs/level-04-data-analysis/data/ for reproducibility): tips.csv shape (244, 6) with dtypes, zero missing and one duplicate, the derived tip_pct ratio with the tip>bill check (1 row), describe showing max 2.452, the day-by-time mean pivot with NaN for empty cells, the matching size pivot with fill_value=0, per-cell bootstrap 95 percent intervals over 2000 resamples including the degenerate one-observation Thursday dinner cell, and an overall mean of 0.2021; then macrodata.csv shape (203, 14), a PeriodIndex built with from_fields, monotonicity and uniqueness assertions, GDP growth head and extremes (1980Q2 -2.05, 1978Q2 3.93), annual resample means 2762.5 to 12939.1 over 51 years, inflation by decade, a 4-quarter rolling max of 9.6, and the infl-unemp correlation of 0.065.",
+      "The two source CSVs were added to the repository so every transcript above can be re-run exactly."
+    ],
+    "omissions": [
+      "The Bitly, MovieLens and US baby-names datasets are not available (no network for those mirrors and no local copies), so those case studies are described with their method quotes instead of being executed; tips.csv and macrodata.csv are executed in full.",
+      "No charts are produced for this lesson; the deliverable is a paragraph of answer plus its tables and intervals.",
+      "Time-zone heavy analysis from the Bitly chapter is summarised, since lesson 28 already covers the timezone mechanics.",
+      "No statistical test beyond bootstrap intervals is applied; p-values are deliberately not used with these sample sizes."
+    ]
   }
 }

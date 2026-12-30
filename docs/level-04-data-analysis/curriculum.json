@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 36,
+  "written": 37,
   "units": 12
  },
  "units": [
@@ -1766,7 +1766,7 @@
   {
    "id": "L37",
    "slug": "an-end-to-end-analysis-from-raw-file-to-answer",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L37-end-to-end-analysis.md",
    "title": "An end-to-end analysis, from raw file to answer",
    "unit": "12 · Capstone",
    "optional": false,
@@ -1845,7 +1845,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L38",

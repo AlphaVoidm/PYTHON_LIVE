@@ -125,7 +125,7 @@ export const DATA_RAIL: RailUnit[] = [
     title: "12 · Capstone",
     short: "Capstone",
     lessons: [
-      { id: "L37", title: "An end-to-end analysis, from raw file to answer", written: false, optional: false },
+      { id: "L37", title: "An end-to-end analysis, from raw file to answer", written: true, optional: false },
       { id: "L38", title: "The pandas ecosystem: what to reach for next", written: false, optional: false },
     ],
   },
