@@ -1,0 +1,108 @@
+# The index: the file that decides what your commit contains
+
+The staging area has a real name and a real file. `Pro Git` names it the index (PDF p. 23), shows it
+being written with `update-index` and read back with `read-tree` and `write-tree` (pp. 425–426), explains
+what `--amend` actually does — replace the commit rather than edit it (p. 53) — and warns about the
+amend-pushed-commits problem on the same page. *Learning Git* (PDF p. 82) adds the point that a working
+session does not have to become one commit.
+
+<BigIdea>
+The index is a snapshot in progress, stored as one file at <code>.git/index</code>. Everything that
+edits what "the next commit" means — <code>add</code>, <code>restore --staged</code>,
+<code>--amend</code> — is editing that file. A commit does not visit your working tree at all.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| The staging area is technically the **index**, a file generally inside the Git directory | PG p. 23 | It is inspectable and manipulable, not a metaphor |
+| `git update-index --add --cacheinfo <mode> <hash> <name>` writes index entries by hand | PG p. 425 | The index stores mode, hash and path |
+| `git write-tree` turns the index into a tree object; `git read-tree` loads a tree into it | PG pp. 425–426 | Commits are made *from* the index, never from the working tree |
+| `git commit --amend` **replaces** the last commit with a new one; the old commit is pushed aside | PG p. 53 | New hash, and the "oops" commit disappears from history |
+| Amend only commits that are **still local and unpushed** | PG p. 53 | Amending shared history breaks everyone else's branches |
+| A working session can produce **several commits**, because files need not be saved together | LG p. 82 | Commit granularity is a choice you make deliberately |
+
+## The index is three columns of state
+
+```bash
+mkdir index && cd index && git init
+git config user.name "you"; git config user.email "you@example.com"
+
+printf 'alpha\n' > a.txt
+printf 'beta\n'  > b.txt
+git add a.txt
+git ls-files --stage          # 100644 <blob-hash> 0	a.txt
+git cat-file -p :a.txt        # the index's own copy of the file
+```
+
+`git ls-files --stage` shows exactly what PG p. 425 builds by hand: mode, blob hash, stage number and
+path. There is no entry for `b.txt` — it is untracked, so the commit cannot contain it however many times
+you save it.
+
+```bash
+git commit -m "add a"
+git show --stat HEAD          # one file, even though two exist in the directory
+```
+
+## Amend: replacing the last commit
+
+```bash
+git add b.txt
+git commit --amend            # keeps the message editor open, swaps in the new content
+git show --stat HEAD          # now both files, one commit
+git log --oneline             # still a single commit, with a new hash
+```
+
+Two consequences, both stated on PG p. 53: the old commit is no longer in the branch's history (it is
+still in the reflog for a while — lesson 12), and anything that had the old hash is now stale. That is
+why amending a pushed commit requires a force push and breaks collaborators.
+
+```bash
+# unstage without touching the file
+git restore --staged b.txt
+# put the index back to HEAD for one path (older spelling)
+git reset HEAD -- b.txt
+```
+
+## What a commit refuses to store
+
+```bash
+mkdir empty_dir            # Git does not track directories, only files
+ln -s a.txt link.txt       # symlinks are tracked: mode 120000
+chmod +x a.txt             # executable bit is tracked: mode 100755
+git add -A && git status --short
+```
+
+Directories exist in trees only as containers for entries; an empty directory therefore cannot be
+committed (PG p. 425 lists the only three file modes that exist). If a directory must exist, commit a
+placeholder file such as `.gitkeep`.
+
+## Where people get hurt
+
+- **Amending after pushing.** New commit, old hash gone, everyone's next push rejected (PG p. 53).
+- **Believing `git add .` stages deletions of tracked files in old Git versions.** Current Git does, but
+  `git add -A` is the unambiguous form; check `git status` rather than guessing.
+- **Losing a message on amend.** `--amend` reopens the previous message by default; `-m` replaces it.
+- **Assuming the index is empty after a commit.** It is reset to the new HEAD's tree, not cleared.
+
+<CheckExercise
+  prompt="You committed, then amended the message only. What changed in the repository?"
+  options={[
+    { id: "a", label: "The commit was edited in place; the hash is unchanged" },
+    { id: "b", label: "A new commit object was written; the branch now points at the new hash" },
+    { id: "c", label: "A second commit was appended with the corrected message" },
+  ]}
+  correctId="b"
+  explanation="Objects are immutable. Amend writes a new commit (same tree, new message) and moves the branch ref; the previous commit remains reachable only through the reflog until it is pruned."
+  correctExplanation="Objects are immutable. Amend writes a new commit (same tree, new message) and moves the branch ref; the previous commit remains reachable only through the reflog until it is pruned."
+/>
+
+## Practice
+
+1. Inspect `.git/index` with `git ls-files --stage` and identify mode, hash and stage columns.
+2. Stage two files, commit, then amend to include a third without creating a second commit.
+3. Unstage a file with `git restore --staged` and prove the working-tree content survived.
+4. Try to commit an empty directory, watch it fail, and commit a `.gitkeep` instead.
+5. Amend a commit that you have already pushed to a scratch remote, then explain what a collaborator
+   would see.

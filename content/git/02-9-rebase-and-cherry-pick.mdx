@@ -1,0 +1,117 @@
+# Rebase, cherry-pick and the cost of rewriting history
+
+Merge preserves history; rebase tidies it. *Pro Git* states the two ways to integrate work (PDF p. 101),
+walks the basic rebase, then the perils of rebasing shared branches (pp. 104–107), the interactive rebase
+with squash, reword, drop and split (pp. 249–255), and cherry-pick workflows (p. 150). *Learning Git*
+gives the same idea in five explicit stages across pp. 384–470, and states the golden rule plainly on
+pp. 453–454.
+
+<BigIdea>
+Rebase replays your commits onto a new base. Replayed commits are <strong>new objects with new
+hashes</strong>, so the old ones are gone from the branch — which is fine on your own branch and rude on a
+shared one. The golden rule exists because other people's branches point at the old hashes.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| There are two main ways to integrate changes: **merge** and **rebase** | PG p. 101; LG p. 384 | Same goal, different resulting history |
+| Rebase takes your commits and **reapplies them on another base**, producing new commits | PG p. 101; LG p. 391–400 | New base means new parent, therefore new hash |
+| After a rebase the branch looks as if it had been developed on top of the new base all along | PG p. 102 | Linear history, at the cost of truth about when work happened |
+| Rebasing rewrites history, and rewriting history causes trouble with collaborators | LG p. 453 | The mechanism behind the golden rule |
+| **The golden rule: do not rebase a branch that other people may have based work on** — if it is pushed, treat it as public | LG p. 454 | Only rebase what only you have |
+| `rebase -i` can squash, reword, drop, edit and reorder commits, and split one into several | PG pp. 249–255 | The tool that turns a messy branch into reviewable commits |
+| Cherry-pick applies the change from one specific commit onto the current branch | PG p. 150 | Useful for hotfixes; it duplicates rather than merges |
+| `git rebase --abort` exists for when the replay goes wrong | PG p. 255 | Rebase is recoverable mid-flight |
+
+## The mechanics of a rebase
+
+```bash
+git init rebase && cd rebase
+git config user.name "you"; git config user.email "you@example.com"
+printf 'base\n' > f.txt && git add . && git commit -m base
+
+git switch -c feature
+printf 'feature 1\n' > one.txt && git add . && git commit -m "feature one"
+git switch main
+printf 'main moved\n' > two.txt && git add . && git commit -m "main work"
+git switch feature
+
+git log --oneline --graph --all        # two divergent lines
+git rebase main                        # replay feature's commits onto main
+git log --oneline --graph              # a single straight line
+```
+
+The feature commit has a new hash after the replay, because its parent changed. That is the whole
+mechanism, and it is why a rebase is invisible in the graph afterwards — plus why anything referencing the
+old hash is now stale.
+
+```bash
+git rebase --continue     # after resolving a conflict during the replay
+git rebase --skip         # drop the commit that cannot apply
+git rebase --abort        # back to where you started
+```
+
+During a conflict, HEAD is detached and the replayed commit is pending (LG p. 448 shows exactly this
+state). Resolve, `git add`, `--continue`.
+
+## Interactive rebase: making a branch reviewable
+
+```bash
+git rebase -i HEAD~4
+```
+
+```text
+pick   a1b2c3d  add parser skeleton
+squash d4e5f6a  fix typo
+reword 7g8h9i0  add tests
+drop   0j1k2l3  debug print
+
+# Commands: pick, reword, edit, squash, fixup, drop, exec, break
+```
+
+Squashing collapses several commits into one with a combined message; `fixup` does the same and throws the
+later message away; `drop` deletes a commit; `edit` stops so you can change the commit's content (PG
+pp. 249–255). The rule from PG p. 255: if a commit in the list has already been pushed to a shared branch,
+do not rewrite it.
+
+## Cherry-pick: apply one commit elsewhere
+
+```bash
+git switch main
+git cherry-pick a1b2c3d        # applies that commit's change as a new commit on main
+```
+
+The result is a *copy* with a new hash, not a link — so the same change can exist twice in the graph.
+That is acceptable for a hotfix landing on two release branches and a bad idea as a habit, because your
+history stops explaining itself.
+
+## Where people get hurt
+
+- **Rebasing a pushed branch.** Everyone else's commits become orphaned copies; the next push is rejected
+  and needs a force (PG pp. 104–107, LG p. 454).
+- **Losing conflict resolutions during a rebase.** Enable `rerere` (lesson 08) before the second replay.
+- **Squashing away the reasoning.** One giant commit hides why decisions were made; keep reviewable units.
+- **Cherry-picking instead of merging.** Repeated cherry-picks make a "did this land?" audit impossible.
+
+<CheckExercise
+  prompt="You rebase your local feature branch onto main and push. A colleague had been working from your old feature commits. What happens?"
+  options={[
+    { id: "a", label: "Nothing — Git tracks the commits across the rewrite" },
+    { id: "b", label: "Their branch still points at the old hashes, so the rewrite duplicates work and their push diverges" },
+    { id: "c", label: "Git automatically rebases their branch too" },
+  ]}
+  correctId="b"
+  explanation="Rebasing creates new commits; the old ones remain on your colleague's branch. Their history and yours now disagree, which is exactly what the golden rule in Learning Git p. 454 exists to prevent."
+  correctExplanation="Rebasing creates new commits; the old ones remain on your colleague's branch. Their history and yours now disagree, which is exactly what the golden rule exists to prevent."
+/>
+
+## Practice
+
+1. Rebase a two-commit feature branch onto an advanced main and record the hashes before and after.
+2. Explain, in one sentence, why the hashes changed.
+3. Use `rebase -i` to squash three commits into one and reword the result.
+4. Cherry-pick one commit onto another branch and confirm the same change exists twice with different
+   hashes.
+5. Rebase a branch that other people have pulled, and describe the mess in terms of the golden rule.

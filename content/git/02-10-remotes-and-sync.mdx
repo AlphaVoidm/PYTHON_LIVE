@@ -1,0 +1,119 @@
+# Remotes: fetch, pull, push and tracking branches
+
+A remote is a name for a URL, and everything else follows. *Pro Git* defines remotes and the clone
+defaults (PDF pp. 58–60), states that `fetch` downloads without touching your work while `pull` fetches
+*and* merges (p. 59), warns that modern Git nags unless `pull.rebase` is configured (p. 59), explains
+tracking branches and `git remote show origin` (p. 60), and covers pushing, tags and deletion
+(pp. 66–67). *Learning Git* spends chapters 7–8 (pp. 178–266) on exactly this, and p. 204 introduces
+remote branches and remote-tracking branches as "bookmarks".
+
+<BigIdea>
+Your clone has <strong>local branches</strong> and <strong>remote-tracking branches</strong>. The
+remote-tracking ones (<code>origin/main</code>) are bookmarks of where the server's branches were at the
+last fetch. They move only when you fetch — which is why <code>fetch</code> is always safe and
+<code>pull</code> is not.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `git clone` creates the repository, checks out the default branch and records the remote as `origin` | PG pp. 35–36 | Tracking is set up for you from the first moment |
+| `git fetch` downloads data and updates remote-tracking refs, but **does not merge or change your work** | PG p. 59 | The safe operation: inspect before integrating |
+| `git pull` fetches **and then merges** the tracked remote branch into your current one | PG p. 59 | The operation that creates surprise merge commits |
+| From Git 2.27 onward, `pull` warns until you set `pull.rebase` explicitly | PG p. 59 | You must choose a policy: merge or rebase on pull |
+| `git remote show origin` lists the URL, tracking relationships and which branches are tracked | PG p. 60 | The fastest way to answer "is this branch tracking anything" |
+| A **remote branch** lives on the server; a **remote-tracking branch** is a local bookmark of its last known position | LG p. 204 | Explains why `origin/main` can be stale while `main` is current |
+| Remote-tracking refs update only on network operations — never when you commit locally | LG p. 204 | "Why doesn't origin/main move?" has one answer |
+
+## The five commands, and what each moves
+
+```bash
+git remote -v                     # names and URLs
+git remote show origin            # tracking relationships, in plain English
+git fetch origin                  # updates origin/* bookmarks; touches nothing else
+git merge origin/main             # integrate deliberately (what pull does for you)
+git pull --ff-only                # fetch + fast-forward, or fail loudly
+git push -u origin feature        # publish, and set upstream for next time
+```
+
+```bash
+git switch -c feature
+printf 'work\n' > new.txt && git add . && git commit -m "feature work"
+git push -u origin feature        # branch now tracks origin/feature
+git status -sb                    # ## feature...origin/feature
+```
+
+`-u` (`--set-upstream`) is what makes later bare `git push` and `git status` meaningful; PG p. 60 shows
+the same relationship from the other direction with `git remote show`.
+
+## A rejected push, decoded
+
+```bash
+git push origin main
+#  ! [rejected]        main -> main (fetch first)
+# error: failed to push some refs
+```
+
+The server's `main` has commits you do not have. Two honest options:
+
+```bash
+git pull --rebase origin main    # replay your commits on top of theirs, then push
+git pull --no-rebase origin main # merge theirs into yours, then push
+```
+
+And one dishonest option that people reach for:
+
+```bash
+git push --force origin main     # overwrites their commits on the server
+```
+
+`--force` on a shared branch deletes other people's work from the ref. If you must force your own feature
+branch, `--force-with-lease` is the safe form: it refuses when the remote moved since your last fetch.
+That flag is not in either book, but it is the modern replacement for the pattern described on PG
+pp. 104–107.
+
+## Tags travel separately
+
+```bash
+git tag -a v1.0.0 -m "release"    # annotated tag object
+git push origin v1.0.0            # tags are not pushed by a normal push
+git push --tags                   # or push them all at once
+```
+
+## Keep the bookmarks honest
+
+```bash
+git fetch --prune                 # delete origin/* refs for branches deleted on the server
+git branch -vv                    # local branches, their upstreams, ahead/behind counts
+git remote set-url origin <url>   # move to a new host without touching history
+```
+
+## Where people get hurt
+
+- **`git pull` with uncommitted changes.** It either refuses or mixes your edits into a merge; commit or
+  stash first.
+- **Assuming `origin/main` is current.** It is a bookmark from your last fetch (LG p. 204).
+- **Force-pushing to shared branches.** The rewrite is delivered to everyone else as a rejection.
+- **Pushing tags by accident with `--tags`.** Every local tag becomes public.
+
+<CheckExercise
+  prompt="After `git fetch`, what has changed in your local repository?"
+  options={[
+    { id: "a", label: "Your current branch has been updated with the new commits" },
+    { id: "b", label: "The remote-tracking refs (origin/*) moved; your branches and working tree did not" },
+    { id: "c", label: "A merge commit was created automatically" },
+  ]}
+  correctId="b"
+  explanation="Fetch only downloads objects and updates remote-tracking refs. It never merges, and it never touches your working tree — that is why it is the safe half of pull."
+  correctExplanation="Fetch only downloads objects and updates remote-tracking refs. It never merges, and it never touches your working tree — that is why it is the safe half of pull."
+/>
+
+## Practice
+
+1. Clone a scratch repository, make a commit on the clone, and observe `origin/main` before and after a
+   fetch.
+2. Reproduce a rejected push, then fix it once with `pull --rebase` and once with `pull --no-rebase`, and
+   compare the graphs.
+3. Set an upstream with `-u`, then read `git branch -vv` and `git status -sb` and explain every field.
+4. Push an annotated tag, then delete a branch on the remote and run `fetch --prune`.

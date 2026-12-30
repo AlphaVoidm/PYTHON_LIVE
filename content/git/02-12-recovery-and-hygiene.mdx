@@ -1,0 +1,139 @@
+# Recovery and hygiene: reflog, bisect, hooks, force-with-lease
+
+Everything in this lesson exists because history is not fragile — but only if you know where the safety
+nets are. *Pro Git* documents the reflog and `@{n}` references (PDF pp. 226–227), `bisect` for finding the
+commit that broke something (pp. 301–304), `rerere` (p. 168), client-side hooks and the fact that they are
+**not cloned** (p. 361), `clean -fd` refusing to delete nested repositories (p. 241), and stash as a stack
+(pp. 237–238). *Learning Git* contributes the golden rule for why shared history must not be rewritten
+(pp. 453–454).
+
+<BigIdea>
+A "lost" commit is almost never lost: the reflog records every position HEAD and each branch has held for
+the last few months. Recovery is one <code>git reset</code> or <code>git branch</code> away — and
+prevention is one hook and one flag (<code>--force-with-lease</code>) away.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Git keeps a **reflog**: where HEAD and branch tips have pointed, for the last few months | PG p. 226 | The undo history behind the history |
+| `HEAD@{5}` / `main@{1}` refer to previous positions; `git rev-parse` resolves them | PG pp. 226–227 | Recoverable by name, not by memory |
+| `git bisect` finds the commit that introduced a break by binary search between a good and a bad commit | PG pp. 301–304 | log2(n) tests instead of reading the whole log |
+| `rerere` records conflict resolutions and replays them on identical conflicts | PG p. 168 | Makes repeated rebases tolerable |
+| Client-side hooks (`pre-commit`, `commit-msg`, `pre-push`) are **not copied on clone** | PG p. 361 | Policy that matters must be server-side or CI |
+| `git clean -fd` refuses to delete nested Git repositories without a second `-f` | PG p. 241 | Protects submodules and vendored clones |
+| Stash is a **stack**: `stash`, `stash list`, `stash apply`, `stash drop` | PG pp. 237–238 | Work in progress without fake commits |
+| Do not rebase or rewrite a branch others may have based work on | LG pp. 453–454 | The rule that keeps shared history consistent |
+
+## The reflog: undo the undo
+
+```bash
+git reset --hard HEAD~3      # three commits "gone"
+git reflog                   # HEAD@{0}, HEAD@{1}, ... with reasons
+git reset --hard HEAD@{1}    # back to where you were
+```
+
+```bash
+# a deleted branch: its commits are still in the reflog
+git branch -D feature
+git reflog | grep feature
+git switch -c feature <hash-from-reflog>
+```
+
+The reflog is local and expires (90 days by default for reachable entries, 30 for unreachable ones), which
+is why "I deleted the branch last week" is usually still fixable and "I deleted it last quarter" usually
+is not.
+
+## Bisect: find the breaking commit
+
+```bash
+git bisect start
+git bisect bad                 # current commit is broken
+git bisect good v1.4.0         # this tag was fine
+# Git checks out the midpoint; test it, then:
+git bisect good     # or: git bisect bad
+git bisect reset               # back to where you started
+```
+
+```bash
+# unattended, with a script that exits 0 for good and 1 for bad
+git bisect run pytest tests/test_regression.py -x
+```
+
+PG pp. 301–304 walks the same flow; the automated form is the one worth practising, because it turns an
+afternoon of guessing into a few minutes of compute (and level 18 will run it in CI).
+
+## Revert versus reset, on history that is shared
+
+```bash
+git reset --hard HEAD~1        # moves the branch; the commit is "unwritten" (local only)
+git revert <hash>              # writes a NEW commit that undoes that change
+```
+
+`reset` rewrites your branch; `revert` adds to it. On anything pushed, `revert` is the only option that
+does not force a rewrite on everyone else — including for a bad merge:
+
+```bash
+git revert -m 1 <merge-commit>   # undo a merge, keeping parent 1's line
+```
+
+## Prevention: hooks and the lease
+
+```bash
+cat > .git/hooks/pre-commit <<'SH'
+#!/bin/sh
+git diff --cached --check || { echo "whitespace errors"; exit 1; }
+SH
+chmod +x .git/hooks/pre-commit
+```
+
+Local hooks are fast feedback; they are not enforcement, because they are not cloned (PG p. 361). Real
+enforcement lives in CI (level 18). For the one dangerous flag:
+
+```bash
+git push --force-with-lease origin feature   # refuses if the remote moved since your fetch
+git push --force origin feature              # overwrites whatever is there
+```
+
+## Repository hygiene
+
+```bash
+git stash push -m "wip: parser"    # park changes without a commit
+git stash list; git stash pop
+git count-objects -v               # size of the object database
+git gc --prune=now                 # repack and drop unreachable objects
+```
+
+Large binaries belong outside history (Git LFS, or not in Git at all): once committed, a 200 MB file is
+in every clone forever unless history is rewritten. That is the one case where rewriting is the right
+answer — and it is a team decision, not a local chore.
+
+## Where people get hurt
+
+- **`reset --hard` with uncommitted work.** It discards working-tree changes irreversibly; stash first.
+- **Trusting the reflog as permanent.** It expires, and it is local — a fresh clone has none.
+- **Force-pushing without `--force-with-lease`.** You overwrite commits you never saw.
+- **Relying on a pre-commit hook for policy.** Not cloned, not enforceable, trivially skipped with
+  `--no-verify`.
+
+<CheckExercise
+  prompt="You ran `git reset --hard HEAD~2` on local commits. What is the reliable way back?"
+  options={[
+    { id: "a", label: "Nothing — reset --hard deletes the commits immediately" },
+    { id: "b", label: "Find the old tip in `git reflog` and `git reset --hard` to it" },
+    { id: "c", label: "Re-clone from the remote, which kept them" },
+  ]}
+  correctId="b"
+  explanation="The commits still exist as objects; only the branch ref moved. The reflog records the previous tip, so resetting to it restores the branch. Uncommitted working-tree changes, by contrast, are genuinely gone."
+  correctExplanation="The commits still exist as objects; only the branch ref moved. The reflog records the previous tip, so resetting to it restores the branch. Uncommitted working-tree changes are genuinely gone."
+/>
+
+## Practice
+
+1. Delete a branch with unmerged commits, then restore it from the reflog.
+2. Run a manual bisect over at least eight commits to find an intentionally broken one, then repeat it
+   with `bisect run`.
+3. Undo a bad merge on a shared branch with `revert -m 1` and explain why `reset` was not allowed.
+4. Add a `pre-commit` hook that rejects whitespace errors, then prove `--no-verify` bypasses it and say
+   where the real check belongs.

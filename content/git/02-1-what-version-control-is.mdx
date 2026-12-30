@@ -1,0 +1,125 @@
+# What version control is, and why Git stores snapshots
+
+Version control is the one tool that survives every language, framework and employer. Nothing else in
+this trail assumes it and everything after this level needs it: level 03 configures the shell, level 04
+runs pandas exercises that need versioned notebooks, and level 11 (testing) and 18 (CI) are unbuildable
+without a history to run against. *Pro Git* (PDF pp. 17–19) covers the three generations of version
+control, p. 21 the snapshot model, p. 22 the hashing and locality guarantees, and p. 23 the three states
+and three areas; *Learning Git* (PDF pp. 21–22) gives the working definition, and pp. 55–62 build the
+four-area diagram this lesson uses.
+
+<BigIdea>
+A commit is not a diff. It is a <strong>snapshot</strong> of the whole project, addressed by a hash of
+its own content, pointing at the snapshot before it. A branch is a pointer to one of those snapshots,
+and HEAD is the pointer you move when you commit.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Version control evolved in three generations: **local** (RCS, one machine), **centralised** (one server everyone talks to), **distributed** (every clone is a full repository) | PG p. 17–19 | Git is the third kind; that is where its speed and its offline behaviour come from |
+| Git does not store "changes to a base version"; it thinks of its data as **a series of snapshots of a miniature filesystem** | PG p. 21 | Every command is about snapshots and pointers, not patches |
+| If a file has not changed, Git stores a **link to the previous identical copy**, not the file again | PG p. 21 | Storing a whole tree per commit is cheap |
+| Everything in Git is checksummed with a **SHA-1 hash**: a 40-character hexadecimal string computed from the content | PG p. 22 | Content determines the name; change one byte and the name changes |
+| **Nearly every operation is local** — history, diffs, searching and committing need no network | PG p. 22 | Branching, log and diff are instant; only fetch/push touch the server |
+| A file is **modified**, **staged** or **committed**, and those three states map onto the working tree, the staging area ("index") and the Git directory | PG p. 23 | Three states, three areas, three commands (`add`, `commit`, nothing) |
+| The workflow is fixed: modify in the working tree → stage selectively → commit the staging area as a snapshot | PG p. 23 | Staging is a design choice, not bureaucracy |
+| Git tracks changes to a project and helps you collaborate; the areas are **working directory, staging area, commit history, local repository** | LG pp. 21–22, 55–62 | The four-area diagram is the mental picture to carry |
+| The command line is the only interface where **all** commands exist; GUIs implement a subset | PG p. 24 | Learning the CLI never blocks you |
+
+## The problem version control solves
+
+Three failure modes, and each generation of tool attacked one of them.
+
+```bash
+# The "solution" everybody tries first
+cp report.txt report-final.txt
+cp report.txt report-final-v2.txt
+cp report.txt report-final-v2-USE-THIS.txt
+```
+
+This records *that* something changed but not *why*, cannot merge two people's work, and has no answer
+to "what did this look like on the day the bug appeared". A version control system records the
+sequence of states, who made each one and why, and lets you move between them without copying files.
+
+Git's third-generation choice — every clone is a complete repository with the whole history (PG p. 19)
+— is what makes the rest cheap: you can branch, diff, search and commit on a plane.
+
+## What a commit actually contains
+
+Take a repository apart and the claim "Git stores snapshots" stops being a slogan.
+
+```bash
+mkdir snapshots && cd snapshots
+git init
+git config user.name "you"
+git config user.email "you@example.com"
+
+printf 'version 1\n' > test.txt
+git add test.txt
+git commit -m "first version"
+
+printf 'version 2\n' > test.txt
+git add test.txt
+git commit -m "second version"
+
+# every file Git has stored, by hash: two blobs, because two versions existed
+find .git/objects -type f | sort
+```
+
+`Pro Git` p. 423 runs exactly this experiment and then reads the old version straight back out of the
+database with `git cat-file -p <hash>`, even after deleting the working file. The filename is not in the
+blob — names live in *trees*, trees live in *commits*, and commits are what refs point at.
+
+```bash
+# read a commit: tree, parent, author, message
+git cat-file -p HEAD
+git cat-file -p HEAD^{tree}
+git ls-tree HEAD
+```
+
+The commit object on p. 427–428 is four things: a tree hash (the snapshot), zero or more parent hashes
+(the previous snapshots), author/committer with timestamps, and the message. No diff anywhere.
+
+## Where all of it lives
+
+```bash
+ls .git            # HEAD, config, objects/, refs/, index
+cat .git/HEAD      # ref: refs/heads/main  (or master)
+git rev-parse HEAD # the 40-character hash HEAD resolves to
+```
+
+The `.git` directory *is* the repository; the files beside it are just a checkout of one snapshot. That
+is why deleting `.git` turns a project into a folder of files, and why cloning copies `.git` and then
+checks out — the history travels, the working tree is regenerated (PG p. 23).
+
+## Where people get hurt
+
+- **Treating a commit as a diff.** It is a snapshot plus a pointer to its parent. That is why `git show`
+  can *compute* a diff for you and why `git diff A..B` is a question you ask, not a thing stored.
+- **Assuming the server is the truth.** Every clone has the full history (PG p. 19); "the remote" is a
+  convention, not a master copy with special powers.
+- **Committing without a name.** Git refuses, because author identity is part of the hashed commit
+  content (PG p. 29). Set it before the first commit, not after.
+
+<CheckExercise
+  prompt="You commit the same file twice with no other change. How many blob objects exist for that file?"
+  options={[
+    { id: "a", label: "One, because the content is identical both times" },
+    { id: "b", label: "Two, if the content differs at all — the hash is derived from the content" },
+    { id: "c", label: "One per commit, always" },
+  ]}
+  correctId="b"
+  explanation="Objects are content-addressed. Identical content produces the identical hash, so the second commit simply points at the same blob; different content produces a new object."
+  correctExplanation="Objects are content-addressed. Identical content produces the identical hash, so the second commit simply points at the same blob; different content produces a new object."
+/>
+
+## Practice
+
+1. Make two commits that change the same file, then `find .git/objects -type f` before and after. Which
+   hashes appeared, and why did the count change that way?
+2. `git cat-file -p HEAD` and identify the four components of the commit object by name.
+3. Delete the working file, then restore its old content with `git cat-file -p <blob-hash> > test.txt`.
+   Prove to yourself that history does not depend on the working tree.
+4. Break `.git` on purpose in a throwaway repo (rename it) and describe what the directory became.

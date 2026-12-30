@@ -1,0 +1,99 @@
+# The three areas: working tree, staging area and repository
+
+Most Git confusion is one confusion: *which area is this file in?* `Pro Git` (PDF p. 23) names the
+areas and the three states, p. 41 the case where a file is simultaneously staged and modified, p. 36 the
+`status` wording, and p. 232 the interactive staging that makes a commit honest. *Learning Git* (PDF
+p. 78) introduces `git status` as the tool that answers the question, and p. 82 makes the point that a
+directory full of edits does not have to become one commit.
+
+<BigIdea>
+The staging area is a real snapshot-in-progress. A commit copies the staging area, not your working
+tree — which is exactly why you can stage half of a file, commit that, and keep working.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| The **working tree** is a single checkout of one version, expanded onto disk for you to edit | PG p. 23 | Files you see are a materialised snapshot, not the repository |
+| The **staging area** (technically the "index") stores what will go into the next commit | PG p. 23 | It is a file, and you can manipulate it directly |
+| The **Git directory** holds metadata and the object database; it is what cloning copies | PG p. 23 | `.git` is the repository |
+| A file can be **staged and then modified again**: `status` shows it in both sections at once | PG p. 41 | This is the state that confuses everyone first, and it is normal |
+| `git diff` shows unstaged changes; `git diff --staged` shows what will be committed | PG p. 41 | Each diff answers a different question |
+| `git status` reports the state of the working directory and staging area | LG p. 78 | Read it every time instead of guessing |
+| You do not have to save every changed file in one commit | LG p. 82 | Commits are units of intent, so they can be smaller than a working session |
+| `git add -p` lets you stage **parts of a file**, and the same patch mode exists for reset, checkout and stash | PG p. 232 | Reviewable commits start here |
+
+## One file, three places
+
+```bash
+git init demo && cd demo
+git config user.name "you"; git config user.email "you@example.com"
+
+printf 'line 1\n' > notes.txt
+git status --short        # ?? notes.txt        (untracked: only in the working tree)
+
+git add notes.txt
+git status --short        # A  notes.txt         (staged: the index has a copy)
+
+printf 'line 2\n' >> notes.txt
+git status --short        # AM notes.txt         (staged version + a newer working copy)
+```
+
+`AM` is the state `Pro Git` p. 41 describes in words: the index holds "line 1", the working tree holds
+both lines. `git commit` will store **the index**, so line 2 stays behind.
+
+```bash
+git diff                  # working tree vs index   -> "+ line 2"
+git diff --staged         # index vs HEAD           -> "+ line 1"
+git commit -m "add line 1"
+git status --short        #  M notes.txt   (modified, uncommitted)
+```
+
+## Staging is a review step, not a formality
+
+Staging exists so a commit can be a *coherent* change rather than "whatever was on disk when I panicked".
+
+```bash
+# stage only the hunk you actually mean
+git add -p notes.txt
+# y = stage this hunk, n = skip, s = split into smaller hunks, e = edit by hand
+
+# reconsider: move a staged change back out of the index, keeping the edit
+git restore --staged notes.txt      # modern spelling
+git reset HEAD notes.txt            # older spelling, same effect
+```
+
+This is the difference between a history someone can review and a history that says "misc" 400 times.
+Level 11 (testing) and every code-review habit later in the trail depend on it.
+
+## Where people get hurt
+
+- **`git commit -a` as a default.** It stages every tracked modification silently, which defeats the
+  review step and sweeps in debug prints.
+- **Thinking `--staged` is optional.** `git diff` alone never shows the thing you are about to commit.
+- **Editing after staging and expecting the commit to include it.** The commit is the index; restage or
+  `git commit --amend` (lesson 05).
+- **Untracked files are not in any diff.** `git status` must be read, because `git diff` cannot show a
+  file Git has never seen.
+
+<CheckExercise
+  prompt="You edit app.py, run `git add app.py`, then edit it again. What does `git commit -m 'x'` store?"
+  options={[
+    { id: "a", label: "Both edits — the working tree is what gets committed" },
+    { id: "b", label: "Only the first edit — the commit copies the staging area" },
+    { id: "c", label: "It fails, because app.py has unstaged changes" },
+  ]}
+  correctId="b"
+  explanation="A commit snapshots the index. The second edit lives only in the working tree until it is staged; `git status --short` would show `AM`."
+  correctExplanation="A commit snapshots the index. The second edit lives only in the working tree until it is staged; `git status --short` would show `AM`."
+/>
+
+## Practice
+
+1. Produce all of `??`, `A `, `AM` and ` M` in one repository and write down, for each, which area holds
+   what.
+2. Stage three separate edits from one file with `git add -p` and commit only two of them.
+3. Use `git restore --staged` to unstage without losing work, then `git diff` to prove the edit is still
+   in the working tree.
+4. Explain from memory why `git diff` shows nothing after `git add` — then check the manual.

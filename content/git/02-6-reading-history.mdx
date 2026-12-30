@@ -1,0 +1,110 @@
+# Reading history: log, ranges, pickaxe and blame
+
+History is only useful if you can interrogate it. `Pro Git` covers the formats `git log` offers (PDF
+pp. 47–48), limiting by author, date and path (pp. 51–52), the graph view (p. 50), searching for content
+with `-S` and `-G` and the line-history `-L` (pp. 245–248), blame (p. 53 onward), and reflog-style
+shortnames with `rev-parse` (pp. 226–227) — plus the range syntax `A...B` on p. 232.
+
+<BigIdea>
+History questions are of four kinds: <em>what changed</em> (diff), <em>who and when</em> (log filters),
+<em>when did this string appear</em> (pickaxe), and <em>which commits are in this branch and not that
+one</em> (ranges). Each has one command, and none of them needs the network.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| `git log` shows hash, author, date and message; `--stat` adds file counts, `-p` the patches | PG pp. 47–48 | Start with `--oneline`, then narrow |
+| `--pretty=format:` and `--graph --decorate` change the view without changing the history | PG pp. 49–50 | Graphs are how merges become legible |
+| `--author`, `--since`, `--before`, `--grep` and a trailing `-- <path>` filter the list | PG pp. 51–52 | Path filters are how you find "who broke this file" |
+| `--no-merges` removes merge commits from the listing | PG p. 52 | Merge noise otherwise hides the real commits |
+| The **pickaxe** `-S<string>` finds commits where the number of occurrences of a string changed; `-G<regex>` matches the diff text | PG pp. 247–248 | This is how you find when a constant appeared |
+| `-L <start>,<end>:<file>` prints the history of a line range or function | PG p. 248 | The fastest answer to "why is this line like this" |
+| `A...B` shows commits reachable from either side but not both; `--left-right` marks which side | PG p. 232 | Symmetric difference for branch comparison |
+| `git rev-parse` resolves names (branch, `HEAD~2`, `@{5}`) to hashes | PG pp. 226–227 | Scriptable, exact references |
+
+## The four questions, with the syntax that answers each
+
+```bash
+git log --oneline --graph --decorate --all      # shape of history, all refs
+git log --stat -3                                # what the last three commits touched
+git log -p -- src/app.py                         # patches for one path
+git log --author="Ana" --since="2 weeks ago" --no-merges
+git log --grep="timeout" --oneline
+```
+
+```bash
+# when did this constant appear, and when did it change?
+git log -S "MAX_RETRIES" --oneline
+git log -G "MAX_RETRIES *= *[0-9]+" --oneline
+
+# every change to one function, ever
+git log -L :parse_config:src/config.py
+```
+
+The pickaxe answers a question `grep` cannot: not "where is it now" but "which commit introduced or
+removed it" (PG pp. 247–248).
+
+```bash
+# what is on my branch that is not on main?
+git log --oneline main..HEAD
+# what is on main that I do not have?
+git log --oneline HEAD..main
+# the symmetric difference, marked
+git log --left-right --oneline main...HEAD
+```
+
+## Naming a commit exactly
+
+```bash
+git rev-parse HEAD            # full hash
+git rev-parse HEAD~2          # two first-parents back
+git rev-parse HEAD^2          # second parent of a merge
+git rev-parse v1.0.0^{commit} # peel a tag to its commit
+git rev-parse HEAD@{1}        # where HEAD was one move ago (reflog)
+```
+
+`HEAD~2` walks first parents (the main line); `HEAD^2` takes a merge's second parent (the branch that was
+merged in). Confusing the two is the classic way to look at the wrong side of a merge.
+
+## Blame, and how not to use it
+
+```bash
+git blame src/config.py            # per line: commit, author, date
+git blame -L 40,60 src/config.py   # only the region you care about
+git log -1 --format='%h %an %ad %s' $(git blame -L 42,42 --porcelain src/config.py | head -1)
+```
+
+Blame points at the commit that *last touched* a line — often a reformat, not the author of the logic.
+Follow it with `git log -L` or `git show` before drawing conclusions. The tool that ends "who wrote
+this" arguments is `git log -S`, not blame.
+
+## Where people get hurt
+
+- **Paging into a wall of text.** `--oneline` first, then `-p` on one commit.
+- **`..` versus `...`.** `A..B` is B minus A; `A...B` is the symmetric difference (PG p. 232).
+- **Blaming a line after a mass reformat.** Use `git blame -w` (ignore whitespace) and `-C` (follow
+  moved code) before naming a person.
+- **Trusting dates.** Author date and commit date differ after rebase or cherry-pick; `--date=iso`
+  makes which one you are looking at explicit.
+
+<CheckExercise
+  prompt="Which command finds the commit that introduced the string `MAX_RETRIES`?"
+  options={[
+    { id: "a", label: "grep -r MAX_RETRIES ." },
+    { id: "b", label: "git log -S MAX_RETRIES --oneline" },
+    { id: "c", label: "git log --author=MAX_RETRIES" },
+  ]}
+  correctId="b"
+  explanation="The pickaxe (-S) walks history and reports commits where the count of that string changed — that is, where it was added or removed. grep only sees the current working tree."
+  correctExplanation="The pickaxe (-S) walks history and reports commits where the count of that string changed — that is, where it was added or removed. grep only sees the current working tree."
+/>
+
+## Practice
+
+1. Print a graph of a repository with at least one merge, and label the merge's two parents.
+2. Use `-S` to find when a function was added and when its name changed.
+3. Compare `main..HEAD`, `HEAD..main` and `main...HEAD` on a branch with two commits.
+4. Run `git blame -w -C` on a file that has been reformatted and explain why the answer differs from
+   plain `git blame`.

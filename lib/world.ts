@@ -203,7 +203,9 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Head First Git", reason: "Slow and repetitive" },
       { title: "Version Control with Git", reason: "Reference style" },
     ],
-    status: "next",
+    status: "live",
+    href: "/git",
+    lessons: 12,
   },
   {
     num: 3,
@@ -259,7 +261,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Linux Bible", reason: "Broad survey" },
       { title: "Linux Basics for Hackers", reason: "Security tour, not the system" },
     ],
-    status: "locked",
+    status: "next",
   },
   {
     num: 4,

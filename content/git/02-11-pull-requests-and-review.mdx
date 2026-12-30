@@ -1,0 +1,102 @@
+# Pull requests: the review loop, and what a good one contains
+
+A pull request is not a Git feature — it is a conversation bolted onto a branch diff. *Pro Git* covers
+the GitHub Flow centred on PRs (PDF p. 178), forking versus branching (p. 178), referencing commits and
+issues from the conversation (p. 190), and the commit-message discipline that makes review possible
+(pp. 136, 344). *Learning Git* chapter 12 (pp. 471–505) is the slower, diagrammatic version: how a PR
+integrates a branch in a *remote* repository, and how the reviewers' view differs from yours.
+
+<BigIdea>
+A pull request is a diff plus a conversation, frozen at a moment and updated every time you push. Its
+quality is decided before it opens: small, coherent commits with honest messages are reviewable;
+one giant branch is not.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| The GitHub Flow: fork or branch, commit to a topic branch, open a PR, discuss, then merge | PG p. 178 | The loop most teams actually run |
+| Forking gives you a writeable copy when you lack push access; branching is the same flow inside one repo | PG p. 178 | Same review mechanics, different permissions |
+| PRs are discussions attached to a branch comparison, and can reference issues and commits | PG p. 190 | Cross-linking is how decisions stay findable |
+| Commits should not contain whitespace errors; `git diff --check` finds them | PG p. 136 | Noise in a diff costs reviewer attention |
+| A good message has a short subject line (around 50 characters) and a detailed body | PG p. 344 | The subject is what everyone reads in `log` |
+| A PR integrates a branch in a **remote** repository, not a local one | LG p. 471 | Explains why the merge happens server-side |
+
+## The loop, from branch to merged
+
+```bash
+git switch -c fix-token-refresh
+# ... work in small commits ...
+git add -p && git commit -m "refresh tokens before expiry, not after"
+git push -u origin fix-token-refresh
+# open the PR, get review, push follow-up commits as the discussion continues
+```
+
+Review comments are addressed by **pushing more commits to the same branch** — the PR updates itself.
+Rewriting the branch (force push) is legitimate on your own PR *if* reviewers know; it is hostile when
+they are mid-review.
+
+## What a good PR contains
+
+```text
+Subject: Refresh tokens before expiry instead of after
+
+Why: refresh calls were failing 100% of the time for sessions idle over 30 minutes,
+because we refreshed only after a 401.
+What: refresh when < 2 minutes remain, single-flight per session.
+Risk: one extra call per active session per 30 min.
+How to verify: run `pytest tests/auth`, or: log in, idle 29 minutes, click anything.
+Closes #482.
+```
+
+Small enough to review in one sitting, one reason to exist, a stated risk, and a way to check it. `Pro Git`
+p. 344's rule — short subject, detailed body — is the same idea at commit scale.
+
+## Merge strategies, and what each does to history
+
+| Platform button | What it produces | When it is right |
+|---|---|---|
+| **Merge commit** | a merge commit with two parents, preserving every commit | the branch's individual commits matter |
+| **Squash and merge** | one commit on the base branch, combining the whole PR | the branch was noisy and the PR is one logical change |
+| **Rebase and merge** | the PR's commits replayed individually onto the base, no merge commit | you want linear history *and* the individual commits |
+
+Whatever the button, the local equivalent is `merge --no-ff`, `merge --squash` plus commit, or `rebase`
+then fast-forward. Deciding this per team, once, prevents a history with all three shapes in it.
+
+## Protection rules that make PRs mean something
+
+- Require the branch to be up to date before merging (prevents "green on a stale base").
+- Require CI to pass — level 18 builds the pipeline; this lesson is why it exists.
+- Require at least one review, and dismiss stale approvals on new pushes.
+- Disallow force pushes and deletions on the default branch.
+
+These are platform settings, but each maps to a Git fact from earlier lessons: stale base = merge you did
+not test; force push = rewritten hashes other clones cannot reconcile.
+
+## Where people get hurt
+
+- **A 60-file PR.** Review quality collapses; split by concern, not by file count.
+- **`git push --force` during review.** Reviewers lose the line comments they placed.
+- **Merging your own PR with red CI.** The gate exists precisely for the day you are sure.
+- **Squash-merging a branch others depend on.** Their commits vanish from the base branch's history.
+
+<CheckExercise
+  prompt="Your PR is a mess of nine WIP commits, but the net change is one coherent fix. Which merge strategy fits?"
+  options={[
+    { id: "a", label: "Merge commit, to preserve every WIP commit" },
+    { id: "b", label: "Squash and merge, so the base branch gets one honest commit" },
+    { id: "c", label: "Rebase and merge, to keep all nine" },
+  ]}
+  correctId="b"
+  explanation="Squash collapses the branch into a single commit with one message. Preserving nine WIP commits preserves noise; interactive rebase before opening the PR is the other legitimate fix."
+  correctExplanation="Squash collapses the branch into a single commit with one message. Preserving nine WIP commits preserves noise; interactive rebase before opening the PR is the other legitimate fix."
+/>
+
+## Practice
+
+1. Open a PR against your own scratch repo with two commits and a description using the template above.
+2. Address a review comment by pushing a commit, then by amending and force-pushing with lease; describe
+   what a reviewer sees in each case.
+3. Merge one PR with a merge commit, one with squash, and compare `git log --graph`.
+4. Write the four protection rules you would enable on a shared repository and the Git fact behind each.

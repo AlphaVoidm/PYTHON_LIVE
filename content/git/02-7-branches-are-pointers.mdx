@@ -1,0 +1,111 @@
+# Branches are pointers, and HEAD is where you are
+
+One sentence carries this whole lesson, and it is in *Pro Git* on PDF p. 70: a branch is "simply a
+lightweight movable pointer" to a commit. p. 73 shows HEAD pointing at the current branch, p. 75 explains
+that creating a branch writes 41 bytes (a hash and a newline), p. 66 covers checking out a tag and the
+detached HEAD that follows. *Learning Git* builds the same picture visually across pp. 92–125: branches
+as labels attached to commits, and pp. 99–114 the move that makes a feature branch.
+
+<BigIdea>
+A branch is a file in <code>.git/refs/heads/</code> holding one 40-character hash. Creating one copies
+nothing; switching one rewrites files on disk to match a different snapshot. That is why branching is
+free and why switching is not always instant.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| "A branch in Git is simply a lightweight movable pointer" to a commit | PG p. 70 | No copying, no directory duplication |
+| Creating a branch writes a **41-byte** file: 40 hex characters plus a newline | PG p. 75 | The branch itself costs nothing, whatever the repo size |
+| `HEAD` is a pointer to the branch you are on, and moves when you commit | PG p. 73 | Commits advance the *current* branch only |
+| Checking out a commit (or a tag) puts you in **detached HEAD** state | PG p. 66 | Commits made there belong to no branch until you name one |
+| `git switch` (and the older `git checkout`) changes which snapshot is materialised | PG pp. 71–73 | Uncommitted changes may block or follow the switch |
+| A feature branch is created **off** another branch, so both initially point at the same commit | LG pp. 99–114 | The split in history happens at the first new commit |
+
+## The whole model in eight commands
+
+```bash
+git init branches && cd branches
+git config user.name "you"; git config user.email "you@example.com"
+printf 'v1\n' > app.txt && git add . && git commit -m "v1"
+
+cat .git/refs/heads/main          # 40 hex characters
+cat .git/HEAD                     # ref: refs/heads/main
+
+git branch feature                # 41 bytes written, nothing else
+cat .git/refs/heads/feature       # identical hash to main
+
+git switch feature                # HEAD now says refs/heads/feature
+printf 'v2\n' >> app.txt && git add . && git commit -m "v2"
+
+git switch main                   # app.txt reverts to "v1" on disk
+git log --oneline --all --graph --decorate
+```
+
+`--decorate` prints the labels, which makes the two-pointer picture visible in the terminal:
+
+```bash
+git branch -v                     # each branch and the commit it points at
+git switch -c hotfix              # create and switch in one step
+git branch -m hotfix urgent-fix   # rename: the file is renamed, the commits are untouched
+git branch -d feature             # refuses if the commits are not merged anywhere
+git branch -D feature             # force: the commits become unreachable (recoverable, lesson 12)
+```
+
+## Detached HEAD, deliberately
+
+```bash
+git switch --detach HEAD~1        # HEAD holds a hash instead of a branch name
+git status                        # "HEAD detached at ..."
+printf 'experiment\n' > try.txt && git add . && git commit -m "what if"
+git switch main                   # the commit is now reachable only from the reflog
+```
+
+Anything committed while detached is not on any branch. If it was deliberate, name it immediately:
+
+```bash
+git switch -c experiment-idea     # adopt the detached commit as a branch
+```
+
+If it was not, `git reflog` still has the hash (lesson 12). This is the single most common way people
+"lose work" in Git — the work is nearly always still there.
+
+## Why switching is not free
+
+Switching rewrites the files in the working tree to match the target snapshot (PG pp. 71–73). Two
+consequences:
+
+- Uncommitted changes to a file that differs between branches block the switch, by design. Commit them,
+  stash them (lesson 12), or take them with you deliberately.
+- Large binary files make switching slow, because the working tree really is being rewritten.
+
+## Where people get hurt
+
+- **`git checkout` with an ambiguous argument.** The old command does both "switch branch" and "restore
+  file". `git switch` and `git restore` exist to end that ambiguity — use them.
+- **Deleting a branch and assuming the commits are gone.** They are unreachable, not erased; the reflog
+  has them for weeks.
+- **Committing on `main` by accident.** Check `git status`/prompt; the branch you are on is the branch
+  your next commit advances.
+
+<CheckExercise
+  prompt="You create a branch and make three commits on it. What did creating the branch cost?"
+  options={[
+    { id: "a", label: "A full copy of the working tree at that moment" },
+    { id: "b", label: "A 41-byte ref file holding the current commit hash" },
+    { id: "c", label: "A new commit object recording the branch point" },
+  ]}
+  correctId="b"
+  explanation="A branch is a ref: 40 hex characters plus a newline. No objects are written until you commit, and even then only the new snapshot is stored."
+  correctExplanation="A branch is a ref: 40 hex characters plus a newline. No objects are written until you commit, and even then only the new snapshot is stored."
+/>
+
+## Practice
+
+1. Create a branch, inspect `.git/refs/heads/*` and `.git/HEAD`, and show that the two refs are
+   identical before the first new commit.
+2. Make a commit on the branch, switch back, and prove the working file reverted.
+3. Detach HEAD at an older commit, commit something, then adopt it with `git switch -c`.
+4. Make a branch whose commits are unmerged and watch `git branch -d` refuse; explain why `-D` is
+   different.

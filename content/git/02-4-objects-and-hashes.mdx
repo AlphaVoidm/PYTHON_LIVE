@@ -1,0 +1,121 @@
+# Blobs, trees and commits: the four objects and their hashes
+
+This is the lesson that makes Git stop being a set of rituals. `Pro Git` builds the object database from
+nothing: blobs stored by content and read back with `cat-file` (PDF pp. 422–423), trees listing mode,
+type, hash and filename (p. 425), commit objects with a tree and parents (pp. 426–428), the on-disk
+object header and zlib compression (p. 429), and packfiles that collapse many objects into one file
+(pp. 435–436). The checksum contract itself is stated on p. 22.
+
+<BigIdea>
+A Git object's name is the hash of its contents. Identical content is the same object; different
+content is a different object with a different name. Nothing is renamed, nothing is "updated" —
+new objects are written, and refs move.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Object names are **SHA-1 hashes of the content**: 40 hexadecimal characters | PG p. 22 | The name *is* a checksum; corruption is detectable |
+| Objects live under `.git/objects/` in directories named by the first two characters of the hash | PG p. 423 | You can inspect the database with `find` |
+| A **blob** stores file content only — no name, no permissions | PG p. 423 | Names live in trees, so renames are not copies |
+| A **tree** lists entries as `mode type hash filename`, where mode is `100644`, `100755` or `120000` for files | PG p. 425 | File mode and symlink identity are part of the snapshot |
+| A **commit** names exactly one tree, zero or more parents, an author/committer with timestamps, and a message | PG pp. 426–428 | Everything else is derived from this |
+| A **tag** object (annotated tag) stores a message plus the object it points at | PG p. 433 | Annotated tags are objects; lightweight tags are only refs |
+| Every object has a header — `type SP size NUL` — then the compressed content | PG p. 429 | Hash covers header and body, which is why identical content alone is not enough to collide |
+| Many loose objects get packed into a single binary **packfile** by `git gc` or on push | PG pp. 435–436 | Small object count on disk, cheap transfers |
+
+## Build the database by hand
+
+```bash
+mkdir objects && cd objects && git init
+git config user.name "you"; git config user.email "you@example.com"
+
+# 1) a blob is just content, hashed
+echo 'what is up, doc?' | git hash-object -w --stdin
+#  => d670460b4b4aece5915caf5c68d12f560a9fe3e4   (the hash of the header + body)
+
+# 2) the same content again writes no new object
+echo 'what is up, doc?' | git hash-object -w --stdin
+find .git/objects -type f        # still one object
+
+# 3) read it back without a working tree
+git cat-file -p d670460b4b4aece5915caf5c68d12f560a9fe3e4
+git cat-file -t d670460b4b4aece5915caf5c68d12f560a9fe3e4   # blob
+```
+
+The header is why two files with the same bytes but different *types* cannot collide (PG p. 429): the
+hash input is `blob 16\0what is up, doc?`, not the text alone.
+
+## Trees give content a name
+
+```bash
+printf 'version 1\n' > test.txt
+git add test.txt                      # writes the blob and an index entry
+git write-tree                        # writes the tree from the index
+git cat-file -p $(git write-tree)
+# 100644 blob 83baae61...    test.txt
+
+git ls-tree HEAD                      # the tree of a commit, same shape
+git rev-parse HEAD^{tree}             # peel a commit to its tree
+```
+
+Note what is missing from the blob: the filename. That is why a rename costs nothing — the blob is
+already stored, and the new tree simply names it differently (PG p. 425).
+
+## Commits point at trees and at their parent
+
+```bash
+git commit -m "first version"
+git cat-file -p HEAD
+# tree d8329fc1...      <- the snapshot
+# parent ...            <- absent for the first commit
+# author / committer    <- names, emails, timestamps
+# <message>
+```
+
+A commit's parent field is what makes history a *graph*: one parent is a normal commit, two or more is a
+merge (lesson 08), zero is a root. Every branch, tag and HEAD is a name for one of these hashes, which is
+the whole of lesson 07.
+
+```bash
+git cat-file -p HEAD | head -3
+git rev-list --all --count            # how many commits exist
+git count-objects -v                  # loose objects, packs, size
+```
+
+## Packfiles: the same model, smaller on disk
+
+Loose objects are one file each, which is fine for hundreds and terrible for millions, so Git packs them
+into a single binary packfile plus an index, either when there are too many loose objects, on `git gc`,
+or when pushing (PG pp. 435–436). The model does not change — `cat-file` still answers by hash — only the
+storage layout does. That separation is the reason `git gc` is safe to run at any time.
+
+## Where people get hurt
+
+- **Assuming a hash identifies a commit's *position*.** A hash identifies *content*. The same tree can
+  appear in many commits, and an amended commit is a brand-new object (lesson 05).
+- **Editing object files by hand.** They are zlib streams; use `hash-object`/`mktree`/`commit-tree`.
+- **Deleting `.git/objects` "to clear space".** That deletes history. Use `git gc` or `git prune` with
+  its reachability rules.
+- **Thinking a rename is recorded.** Renames are *detected* at diff time by similarity; nothing is stored.
+
+<CheckExercise
+  prompt="You rename a 5 MB file and commit. How much new content does the object database store for it?"
+  options={[
+    { id: "a", label: "The whole 5 MB again, under the new name" },
+    { id: "b", label: "Nothing new — the blob is unchanged and only the tree entry's name differs" },
+    { id: "c", label: "Half of it, because Git stores deltas" },
+  ]}
+  correctId="b"
+  explanation="Content is hashed, names live in trees. A rename writes a new tree (and commit) that references the same blob, so the object database does not grow by the file size."
+  correctExplanation="Content is hashed, names live in trees. A rename writes a new tree (and commit) that references the same blob, so the object database does not grow by the file size."
+/>
+
+## Practice
+
+1. Use `hash-object -w` twice on identical content and show with `find` that only one object exists.
+2. Build a tree with `write-tree`, print it with `cat-file -p`, and identify each column.
+3. Create a commit with `commit-tree` from a tree hash and a message; then point a branch at it with
+   `git update-ref`.
+4. Run `git count-objects -v`, then `git gc`, then again — and explain the difference.

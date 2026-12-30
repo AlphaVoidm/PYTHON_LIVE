@@ -1,0 +1,136 @@
+# Merging: fast-forward, three-way, and conflicts
+
+A merge combines two lines of history, and there are exactly two cases. *Pro Git* shows the fast-forward
+on PDF p. 79 (the word literally appears in the output), the three-way merge with its common ancestor and
+two-parent merge commit on pp. 81–82, conflict markers on p. 83, and `merge --abort` with the conflict
+workflow on pp. 279–280. *Learning Git* is more patient: merge types on pp. 126–129, a full three-way
+merge across pp. 267–339, and conflict resolution across pp. 340–383, including the markers on p. 349 and
+`--abort` on pp. 368–369.
+
+<BigIdea>
+Git merges <em>three</em> snapshots: the common ancestor, and the two tips. If one tip is a descendant of
+the other there is nothing to reconcile and the pointer just moves (fast-forward). Otherwise Git computes
+a real merge and records it as a commit with <strong>two parents</strong>.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Two merge types exist: **fast-forward** and **three-way**; which one happens depends on whether the branches diverged | LG p. 129 | The output tells you which happened |
+| A fast-forward simply moves the branch pointer forward — no commit is created | PG p. 79 | History stays linear; nothing records that a merge happened |
+| A three-way merge uses **two snapshots plus the common ancestor** | PG p. 81 | The ancestor is what tells Git which side changed what |
+| If a merge cannot fast-forward, Git creates a **merge commit with more than one parent** | PG p. 82 | This is where graph history comes from |
+| Conflicts are written into files with `<<<<<<<`, `=======`, `>>>>>>>` markers | PG p. 83; LG p. 349 | The file on disk is the question, not the answer |
+| `git merge --abort` returns to the pre-merge state | PG pp. 279–280; LG pp. 368–369 | You can always back out before finishing |
+| Conflict markers during a three-way merge occur when **both sides changed the same region** | LG pp. 340–349 | Understanding the condition stops the panic |
+
+## Fast-forward: the pointer moves
+
+```bash
+git init ff && cd ff
+git config user.name "you"; git config user.email "you@example.com"
+printf 'line 1\n' > f.txt && git add . && git commit -m "base"
+
+git switch -c feature
+printf 'line 2\n' >> f.txt && git add . && git commit -m "add line 2"
+git switch main
+
+git merge feature
+# Updating 1a2b3c4..5d6e7f8
+# Fast-forward
+git log --oneline --graph     # a straight line: no merge commit exists
+```
+
+Because `main` had no commits of its own after the branch point, there is nothing to reconcile. The
+result is indistinguishable from having committed on `main` directly — which is why some teams pass
+`--no-ff` when they want the merge recorded.
+
+## Three-way: the common ancestor decides
+
+```bash
+git switch -c topic  HEAD~1
+printf 'topic change\n' > topic.txt && git add . && git commit -m "topic work"
+git switch main
+printf 'main change\n' > main.txt && git add . && git commit -m "main work"
+
+git merge topic
+# Merge made by the 'ort' strategy.   <- a merge commit, two parents
+git log --graph --oneline             # the branch and join are now visible
+git cat-file -p HEAD | head -4        # note the two "parent" lines
+```
+
+Git compares each side against the **merge base** (`git merge-base main topic`), so independent edits to
+different files merge silently. Two edits to the same region do not.
+
+## Conflict: read it, resolve it, finish it
+
+```bash
+git switch -c left  HEAD~1 && printf 'LEFT\n' > shared.txt && git add . && git commit -m left
+git switch main && printf 'MAIN\n' > shared.txt && git add . && git commit -m main
+git merge left
+# CONFLICT (content): Merge conflict in shared.txt
+```
+
+```text
+<<<<<<< HEAD
+MAIN
+=======
+LEFT
+>>>>>>> left
+```
+
+The three sections are *yours*, *the separator*, and *theirs* — and the honest resolution is often
+neither side verbatim:
+
+```bash
+printf 'MAIN and LEFT together\n' > shared.txt
+git add shared.txt
+git commit                # completes the merge, keeping the prepared message
+```
+
+```bash
+git merge --abort         # before committing: back to exactly the pre-merge state
+git merge --continue      # if you resolved and left the index staged
+```
+
+The books show the same sequence twice (PG pp. 279–280; LG pp. 368–369) because the step people skip is
+`git add`: a conflict is not resolved until the index holds the resolution.
+
+## Let Git remember resolutions
+
+```bash
+git config --global rerere.enabled true
+```
+
+Rerere ("reuse recorded resolution") records how you resolved a hunk and replays it when the identical
+conflict appears again — exactly what happens when you rebase a long-lived branch repeatedly (PG p. 168).
+
+## Where people get hurt
+
+- **Resolving by deleting one side without reading the base.** Use `git diff` against the merge base:
+  `git diff $(git merge-base HEAD MERGE_HEAD) -- shared.txt`.
+- **Committing with markers still in the file.** Add a pre-commit check or CI grep for `<<<<<<<`.
+- **Merging with uncommitted changes.** Git refuses when files would be overwritten; commit or stash
+  first.
+- **Assuming a merge means conflicts.** Most merges are silent; conflicts are the exception.
+
+<CheckExercise
+  prompt="`main` and `feature` both have new commits since they diverged. What does merging feature into main produce?"
+  options={[
+    { id: "a", label: "A fast-forward, because feature is ahead" },
+    { id: "b", label: "A merge commit with two parents, computed from the merge base and both tips" },
+    { id: "c", label: "A rebase of main onto feature" },
+  ]}
+  correctId="b"
+  explanation="A fast-forward is only possible when the target is an ancestor of the source. Diverged histories require a three-way merge, recorded as a commit with two parents."
+  correctExplanation="A fast-forward is only possible when the target is an ancestor of the source. Diverged histories require a three-way merge, recorded as a commit with two parents."
+/>
+
+## Practice
+
+1. Produce a fast-forward merge and show there is no merge commit in the graph.
+2. Produce a three-way merge and print both `parent` lines from `HEAD`.
+3. Create a conflict in one file, resolve it by combining both sides, and finish the merge.
+4. Create the same conflict again, abort it, and confirm the working tree is back to the pre-merge state.
+5. Enable rerere, resolve a conflict, then reproduce it and watch Git resolve it for you.

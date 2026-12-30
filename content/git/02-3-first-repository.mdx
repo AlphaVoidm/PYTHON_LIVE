@@ -1,0 +1,118 @@
+# Your first repository, configured and readable
+
+A repository is only as good as its first ten minutes. `Pro Git` covers installation and the three
+config levels (PDF pp. 25–31), the `--show-origin` trick that tells you *which* file a setting came from
+(p. 30), line-ending conversion via `core.autocrlf` (p. 350), `git init` and the first `add`/`commit`
+(p. 36), ignore rules and `git rm --cached` (pp. 44–45), and reading history with `log` (pp. 46–48).
+*Learning Git* (pp. 21–40) covers the shell basics this assumes, and pp. 55–78 the first local
+repository and its first commit.
+
+<BigIdea>
+Configure identity, editor and line endings once — at the right level — before the first commit.
+Everything after that is reading state: <strong>status</strong> before you act, <strong>log</strong> after
+you commit.
+</BigIdea>
+
+## Verified insights from the two books
+
+| Insight | Where it is stated | Why it matters |
+|---|---|---|
+| Git reads settings from **system → global → local**, with later levels winning | PG pp. 27–29 | Machine-wide defaults, per-user habits, per-repo overrides |
+| `git config --list --show-origin` prints **which file** each value came from | PG p. 30 | Ends "why is this setting on?" forever |
+| Author name and email are required and are stored *inside* the commit | PG p. 29 | Wrong identity is burned into history |
+| `core.autocrlf` converts line endings on checkout/commit (Windows concern, not macOS/Linux) | PG p. 350 | Otherwise every file looks rewritten across platforms |
+| `git init` creates `.git`; `git clone` does the same plus a checkout and a remote | PG p. 36 | Two ways to start, one internal result |
+| `.gitignore` patterns are matched against paths, and **ordering and negation** matter | PG pp. 44–45 | Wrong patterns silently ignore the wrong things |
+| `git rm --cached` untracks a file while keeping it on disk | PG p. 45 | The fix for committing a huge or secret file |
+| `git log` is the default history reader; `--stat`, `-p` and `--oneline` change the view | PG pp. 47–48 | History you can read is history you can use |
+| Practice the command line first: every exercise in the book is done there | LG pp. 21–40 | GUIs hide the area a file is in |
+
+## Configure once, at the right level
+
+```bash
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"      # or vim, nano, ...
+
+# per-repository override (e.g. a work identity)
+cd project && git config user.email "you@company.com"
+
+git config --list --show-origin | head
+```
+
+Three levels, later wins: system (the machine), global (`~/.gitconfig`), local (`.git/config`). The
+`--show-origin` listing is the only reliable way to answer "where did this come from" (PG p. 30).
+
+```bash
+git config --global core.autocrlf input   # macOS/Linux
+git config --global core.autocrlf true    # Windows: CRLF on checkout, LF in the repo
+```
+
+Line endings belong in the config, not in a code review. Mixed endings show up as "the whole file
+changed" — a diff nobody can review (PG p. 350).
+
+## Start a repository and make the first commit honest
+
+```bash
+mkdir notes && cd notes
+git init
+git status                     # "No commits yet", nothing tracked
+
+printf '# Notes\n\nFirst line.\n' > README.md
+printf 'build/\n*.log\n.env\n!keep.log\n' > .gitignore
+
+git status --short             # ?? .gitignore  ?? README.md
+git add .gitignore README.md
+git commit -m "Initial commit: README and ignore rules"
+```
+
+Ignore rules are patterns over paths, evaluated in order, with `!` re-including (PG pp. 44–45). Two
+consequences people miss:
+
+- `build/` ignores the directory; `build` would ignore any file *or* directory with that name.
+- A tracked file ignores `.gitignore` forever. Untrack it with `git rm --cached <file>` — the disk copy
+  stays (PG p. 45).
+
+```bash
+git log                        # full: hash, author, date, message
+git log --oneline --graph --decorate   # one line per commit, branch labels, shape
+git log -p -- README.md        # the patches that touched one path
+git show HEAD                  # the whole commit: metadata + diff
+```
+
+## Read before you act
+
+A workable habit for the rest of this level: `git status` before every command that changes anything,
+`git log --oneline` after every commit. Both are free, both prevent the mistakes the recovery lesson
+exists for.
+
+## Where people get hurt
+
+- **Committing with the wrong identity.** It is inside the hash; fixing it later means rewriting history.
+- **Committing secrets.** `.env` must be in `.gitignore` *before* the first `git add .`, and a secret
+  that was committed must be rotated, not merely deleted.
+- **`git add .` in a fresh repo.** It stages everything, including editor backups and virtualenvs.
+- **Reading `git log` with pager confusion.** `git --no-pager log --oneline` when scripting; `q` when not.
+
+<CheckExercise
+  prompt="A file was committed before you added it to .gitignore. What actually happens now?"
+  options={[
+    { id: "a", label: "Git starts ignoring it, because the pattern is newer" },
+    { id: "b", label: "Nothing changes — ignore rules do not apply to tracked files" },
+    { id: "c", label: "Git deletes it from the working tree on the next commit" },
+  ]}
+  correctId="b"
+  explanation="`.gitignore` only affects untracked files. To stop tracking it, `git rm --cached <file>` and commit that removal; the file stays on disk."
+  correctExplanation="`.gitignore` only affects untracked files. To stop tracking it, `git rm --cached <file>` and commit that removal; the file stays on disk."
+/>
+
+## Practice
+
+1. Set a global identity, then override it in one repository and prove with `--show-origin` that the
+   override won.
+2. Write an ignore file that ignores `*.log` but keeps `keep.log`, and verify with `git status`.
+3. Commit a file, add it to `.gitignore`, and demonstrate that nothing changed — then untrack it
+   correctly.
+4. Show the difference between `git log --oneline`, `git log --stat` and `git show HEAD` on the same
+   commit.

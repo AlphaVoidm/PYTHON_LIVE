@@ -57,6 +57,9 @@ export default function LessonShell({
   prev,
   next,
   example,
+  hubHref = "/curriculum",
+  hubLabel = "Learning path",
+  hideConsole = false,
   children,
 }: {
   eyebrow: string;
@@ -69,6 +72,11 @@ export default function LessonShell({
   prev?: AdjacentLink;
   next?: AdjacentLink;
   example?: LessonExample;
+  /** Where the breadcrumb's first link goes (defaults to the Python learning path). */
+  hubHref?: string;
+  hubLabel?: string;
+  /** Hide the Python console for levels that do not run Python. */
+  hideConsole?: boolean;
   children: ReactNode;
 }) {
   const { isComplete, markComplete } = useProgress();
@@ -94,12 +102,12 @@ export default function LessonShell({
   return (
     <article ref={articleRef} className="mx-auto max-w-[1360px] px-4 sm:px-6 py-6 sm:py-8 scroll-mt-40">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted">
-        <Link href="/curriculum" className="hover:text-accent font-display font-semibold">
-          Learning path
+        <Link href={hubHref} className="hover:text-accent font-display font-semibold">
+          {hubLabel}
         </Link>
         <span aria-hidden>›</span>
         <Link
-          href="/curriculum"
+          href={hubHref}
           className="hover:text-accent font-display font-semibold max-w-[38ch] truncate"
           title={moduleTitle}
         >
@@ -172,7 +180,7 @@ export default function LessonShell({
       <div className="mt-4 grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] items-start">
         <div className="min-w-0">
           {children}
-          <MiniConsole />
+          {hideConsole ? null : <MiniConsole />}
         </div>
 
         {/* Right rail (reference-style side panels) */}

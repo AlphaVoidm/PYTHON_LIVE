@@ -6,7 +6,7 @@ pixel-art **trail of 59 levels**; each level is one skill, and each level is
 taught to textbook depth (not a summary), verified against the books it is built
 from, and experienced through a hands-on code laboratory.
 
-**Level 01 — Python Live — is finished and live.** The other 58 levels are
+**Level 01 (Python Live) and level 02 (Git) are finished and live.** The other 57 levels are
 planned on the map and get built one at a time, when their books arrive.
 
 The trail grew to **55 levels across 6 regions** in round 55, to **58** in round 56 and
@@ -27,6 +27,8 @@ identity inside level 01.
 | `/levels` | The same 59 levels as a plain list, grouped by region |
 | `/levels/[num]` | One page per level: Chapter 0 orientation → Chapter 1 the ground → Chapter 2 the deep dive → the artefact that proves it is finished → the book, and what still has to happen before it opens |
 | `/python` | Level 01 itself — the 48-lesson Python course described below |
+| `/git` | Level 02 — the 12-lesson Git course: four modules, 12 check-yourself quizzes, built from both Git books |
+| `/git/[module]/[lesson]` | One Git lesson: three chapters, a claims table with book pages, command walkthroughs, a quiz and a practice set |
 
 The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 6
 `PHASES` and 59 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
@@ -160,6 +162,26 @@ several are combined. Video and course resources are deliberately excluded, and
 there are no study-time estimates anywhere.
 
 ## Status
+
+### Level 02 — Git & Version Control
+
+✅ **12 lessons, 4 modules, every claim cited to a PDF page in one of two books.**
+
+| Module | Lessons |
+| --- | --- |
+| 01 · What version control is, and what Git stores | what version control is · the three areas · your first repository |
+| 02 · What a commit really is | blobs, trees and hashes · the index and amend · reading history |
+| 03 · Branching, merging and rewriting | branches are pointers · merges and conflicts · rebase and cherry-pick |
+| 04 · Working with other people | remotes and sync · pull requests · recovery and hygiene |
+
+Sources: `PG` = *Pro Git* 2nd ed (Chacon & Straub, Apress 2014, 501 PDF pages) and `LG` = *Learning Git*
+(Skoulikari, O'Reilly 2023, 633 PDF pages), both in the repository. Every lesson opens with a paragraph
+naming its pages, keeps a "verified insights" table with a page per row, and ends with a quiz and
+exercises run in a throwaway repository.
+
+The lesson shell gained two small things for this level: `hideConsole` (Git lessons do not run Python, so
+the Python console is hidden) and `hubHref`/`hubLabel` so the breadcrumb points at `/git` rather than the
+Python learning path.
 
 ### Level 01 — Python
 
