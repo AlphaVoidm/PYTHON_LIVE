@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 3,
+  "written": 4,
   "units": 6
  },
  "units": [
@@ -325,16 +325,16 @@
   {
    "id": "L04",
    "slug": "what-a-file-is-ls-in-long-format-file-less-links",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L04-what-a-file-is-ls-long-format-file-less-links.md",
    "title": "What a file is: ls in long format, file, less, links",
    "unit": "1 · Foundations",
    "optional": false,
    "summary": "Read the long listing as data: type, permissions, links, owner, size, time, name.",
    "volume": {
     "pages_tlc": 13,
-    "pages_hlw": 8,
-    "chars": 37130,
-    "commands": 34,
+    "pages_hlw": 3,
+    "chars": 31048,
+    "commands": 8,
     "figrefs": 0,
     "images": 0
    },
@@ -384,7 +384,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L05",
@@ -396,9 +396,9 @@
    "summary": "The destructive commands, and the arithmetic of links and overwrites.",
    "volume": {
     "pages_tlc": 28,
-    "pages_hlw": 11,
-    "chars": 65548,
-    "commands": 21,
+    "pages_hlw": 16,
+    "chars": 71630,
+    "commands": 47,
     "figrefs": 0,
     "images": 0
    },

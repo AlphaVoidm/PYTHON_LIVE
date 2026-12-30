@@ -4415,10 +4415,10 @@
   "L04": {
    "title": "What a file is: ls in long format, file, less, links",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L04-what-a-file-is-ls-long-format-file-less-links.md",
+   "status": "References verified",
+   "citations_verified": 25,
    "sections": [
     {
      "book": "HLW",

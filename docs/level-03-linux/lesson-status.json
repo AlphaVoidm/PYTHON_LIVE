@@ -102,5 +102,36 @@
    "The usrmerge exception and the missing /vmlinuz are this machine's facts, not the books', and are labelled as such.",
    "Filename punctuation advice in TLC p. 11 is summarised; the full bullet list is not reproduced."
   ]
+ },
+ "L04": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 13-17 (PDF 45-49)",
+   "TLC printed pp. 21-22 (PDF 53-54)",
+   "HLW PDF pp. 26-27 (2.3, 2.3.1)"
+  ],
+  "figures": [
+   "No figures on the assigned pages; TLC Table 3-2 is a table, reproduced as a markdown table with its fields explained."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 25,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "TLC's guided tour of /bin, /usr, /var (pp. 18-21) is represented by the FHS coverage in L03 and not re-walked here.",
+   "HLW 2.3.2-2.3.6 (cp, mv, touch, rm, echo) moved to L05 by the inventory, so this lesson does not teach the file verbs.",
+   "file(1) is not installed in this environment; the lesson says so and shows the magic-byte method instead of a fake transcript.",
+   "Hard-link creation is shown with ln, whose full treatment (and symlink flags) is L05's."
+  ]
  }
 }

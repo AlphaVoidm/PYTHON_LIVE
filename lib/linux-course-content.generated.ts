@@ -14,4 +14,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L01: () => import("@/docs/level-03-linux/lessons/L01-what-a-shell-is-and-what-a-terminal-is-not.md"),
   L02: () => import("@/docs/level-03-linux/lessons/L02-the-machine-under-the-prompt-kernel-user-space-users.md"),
   L03: () => import("@/docs/level-03-linux/lessons/L03-navigation-and-the-filesystem-tree.md"),
+  L04: () => import("@/docs/level-03-linux/lessons/L04-what-a-file-is-ls-long-format-file-less-links.md"),
 };
