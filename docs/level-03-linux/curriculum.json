@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 14,
+  "written": 15,
   "units": 6
  },
  "units": [
@@ -923,7 +923,7 @@
   {
    "id": "L15",
    "slug": "users-groups-and-becoming-root",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L15-users-groups-and-becoming-root.md",
    "title": "Users, groups and becoming root",
    "unit": "3 · The machine",
    "optional": false,
@@ -992,7 +992,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L16",

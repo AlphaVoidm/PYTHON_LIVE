@@ -5137,10 +5137,10 @@
   "L15": {
    "title": "Users, groups and becoming root",
    "unit": "3 · The machine",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L15-users-groups-and-becoming-root.md",
+   "status": "References verified",
+   "citations_verified": 51,
    "sections": [
     {
      "book": "HLW",

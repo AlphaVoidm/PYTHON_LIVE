@@ -442,5 +442,37 @@
    "ACLs, SELinux/AppArmor labels and mount options (nosuid/noexec) are named in Limits and deferred; none is in the assigned pages.",
    "The setuid demonstration uses a copy of /bin/true owned by the invoking user, so it shows the mode string only: becoming root to demonstrate a real privilege escalation is out of scope for a lesson that runs as an unprivileged user."
   ]
+ },
+ "L15": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 91-98 (PDF 123-130), rest of chapter 9",
+   "HLW PDF pp. 34-35 (2.6 password/shell), 62-63 (2.20 su/sudo/sudoers), 199-203 (7.3 user management files), 210-215 (7.8-7.10 UIDs, PAM)"
+  ],
+  "figures": [
+   "TLC Figure 9-2 (group dialog, p. 96), HLW Figures 7-1/7-2 (passwd and group field diagrams, PDF pp. 200, 203) are diagrams; the field layouts are reproduced as awk field dumps instead. TLC Table 9-7 (chown arguments) is exercised."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 51,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "The sandbox grants passwordless sudo (NOPASSWD: ALL), which is NOT a normal desktop configuration; every privileged transcript is labelled a sandbox convenience and the difference is stated in the prose.",
+   "su is never executed: it needs a tty and a password. Both su transcripts are the book's, quoted as such.",
+   "The second account (karen) was created with useradd and removed with userdel -r after the sticky-bit demonstration; the lesson says so, and the setuid copy of sleep was deleted immediately.",
+   "HLW 7.10 PAM is summarised and cited at the level the assigned pages allow; no PAM configuration lines are demonstrated because /etc/pam.d is not in the assigned range and editing it is out of scope.",
+   "useradd/adduser flag details, chage, visudo and /etc/login.defs are named but not demonstrated; the assigned pages only mention them in passing.",
+   "groups, newgrp and the login-time caching of group membership are described from behaviour because the sandbox has a single human user and no way to re-login as another account."
+  ]
  }
 }
