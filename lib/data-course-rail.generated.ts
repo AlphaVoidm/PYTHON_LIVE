@@ -97,7 +97,7 @@ export const DATA_RAIL: RailUnit[] = [
     title: "9 · Time series",
     short: "Time series",
     lessons: [
-      { id: "L27", title: "Date ranges, frequencies and shifting", written: false, optional: false },
+      { id: "L27", title: "Date ranges, frequencies and shifting", written: true, optional: false },
       { id: "L28", title: "Time zones and period arithmetic", written: false, optional: false },
       { id: "L29", title: "Resampling and frequency conversion", written: false, optional: false },
       { id: "L30", title: "Moving windows: rolling, expanding, exponentially weighted", written: false, optional: false },

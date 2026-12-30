@@ -37,4 +37,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L24: () => import("@/docs/level-04-data-analysis/lessons/L24-groupby-mechanics-and-aggregation.md"),
   L25: () => import("@/docs/level-04-data-analysis/lessons/L25-apply-transform-and-windows.md"),
   L26: () => import("@/docs/level-04-data-analysis/lessons/L26-pivot-tables-and-crosstab.md"),
+  L27: () => import("@/docs/level-04-data-analysis/lessons/L27-time-zones-periods-resampling-windows.md"),
 };

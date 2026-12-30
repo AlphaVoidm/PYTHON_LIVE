@@ -3457,10 +3457,10 @@
   "L27": {
    "title": "Date ranges, frequencies and shifting",
    "unit": "9 · Time series",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L27-time-zones-periods-resampling-windows.md",
+   "status": "References verified",
+   "citations_verified": 16,
    "sections": [
     {
      "book": "PCB",

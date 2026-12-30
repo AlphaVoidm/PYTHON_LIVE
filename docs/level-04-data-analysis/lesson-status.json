@@ -909,5 +909,40 @@
       "crosstab with values=/aggfunc is mentioned but not exercised.",
       "No figure or Excel export of a pivot table is produced."
     ]
+  },
+  "L27": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 375-400: pytz time zone names, tz_localize versus tz_convert with the DST examples, Period and asfreq with how=start/end and fiscal-year periods, period_range, to_period and to_timestamp, what resampling is, resample with aggregation and kind='period', Table 11-5, closed and label, OHLC aggregation, filling on resample, upsampling conventions, grouped time series and Grouper, moving window functions, and time-offset rolling",
+      "PCB has no time-series chapter; the datetime type recipes in its Data Types chapter were re-checked for tz-aware containers, and that absence is recorded as a gap"
+    ],
+    "figures": [
+      "Figure 11-2 (quarterly frequency conventions) and Figure 11-6 (60-day moving average chart) are on the assigned pages and were looked at; they are described in prose and their computations reproduced numerically."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: tz_localize with the DST offset change and tz_convert to UTC (09:30 versus 08:30 showing a 23-hour day), the nonexistent-time ValueError and shift_forward, the ambiguous-time ValueError and ambiguous=[True], resampling a tz-aware 12h series to D and 6h, period_range, asfreq how=start/end on a fiscal year, to_period collapsing three days to one month, resample('ME') with mean/agg/ohlc on 100 days, the four-bin closed/label table on four timestamps, upsampling with asfreq and ffill, groupby('key').resample('2ME') with its MultiIndex keys, and rolling(3)/rolling('3D')/expanding/ewm on one series.",
+      "Measured: the DST boundary shows -05:00 then -04:00 and 09:30Z then 08:30Z; monthly means 15/45/75 on a 0-99 daily ramp."
+    ],
+    "omissions": [
+      "pytz is not installed, so pytz.common_timezones cannot be run; zoneinfo.available_timezones() is named as the standard-library equivalent and the package check is shown.",
+      "The 'A-DEC' annual alias is now 'Y-DEC' and 'M' is now 'ME' for resample; both are shown as errors with the working replacement rather than silently corrected.",
+      "Figure 11-6's matplotlib chart is not reproduced; only the underlying rolling means are computed.",
+      "Business-day and holiday calendars are deferred to lesson 28, and pandas_market_calendars is not installed.",
+      "No resample performance comparison on a large series is included."
+    ]
   }
 }
