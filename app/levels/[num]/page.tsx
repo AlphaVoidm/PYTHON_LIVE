@@ -216,6 +216,24 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
             Every lesson ends in running code, a deliberate-error challenge and a common-mistakes table. A
             level is finished when you can build that artefact without the notes — not when a timer runs out.
           </p>
+          <div className="mt-4 border-2 border-line bg-surface2 p-3">
+            <p className="font-pixel text-[9px] tracking-wider text-accent">PLANNED ON TOP OF EVERY LEVEL</p>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-snug text-muted">
+              <li>
+                <span className="font-display font-bold text-text">Interview drill</span> — a researched question
+                library per skill, the kind big-tech loops actually ask.
+              </li>
+              <li>
+                <span className="font-display font-bold text-text">Project brief</span> — the artefact above,
+                specified with milestones and acceptance checks.
+              </li>
+              <li>
+                <span className="font-display font-bold text-text">Practice sets</span> — problems pulled from
+                judges (Codeforces, HackerRank), graded here.
+              </li>
+            </ul>
+            <p className="mt-1.5 text-[11px] text-muted">Planned, not built yet.</p>
+          </div>
           {level.status === "live" ? (
             <>
               <h3 className="mt-5 font-display text-[13px] font-bold uppercase tracking-wider text-muted">
