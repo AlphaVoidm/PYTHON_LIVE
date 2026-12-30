@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 27,
+  "written": 28,
   "units": 12
  },
  "units": [
@@ -1345,7 +1345,7 @@
   {
    "id": "L27",
    "slug": "date-ranges-frequencies-and-shifting",
-   "file": "docs/level-04-data-analysis/lessons/L27-time-zones-periods-resampling-windows.md",
+   "file": "docs/level-04-data-analysis/lessons/L27-date-ranges-frequencies-and-shifting.md",
    "title": "Date ranges, frequencies and shifting",
    "unit": "9 · Time series",
    "optional": false,
@@ -1389,7 +1389,7 @@
   {
    "id": "L28",
    "slug": "time-zones-and-period-arithmetic",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L28-time-zones-and-period-arithmetic.md",
    "title": "Time zones and period arithmetic",
    "unit": "9 · Time series",
    "optional": false,
@@ -1423,7 +1423,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L29",

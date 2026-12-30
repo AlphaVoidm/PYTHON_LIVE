@@ -913,14 +913,14 @@
   "L27": {
     "status": "References verified",
     "sources_read": [
-      "PDA printed pp. 375-400: pytz time zone names, tz_localize versus tz_convert with the DST examples, Period and asfreq with how=start/end and fiscal-year periods, period_range, to_period and to_timestamp, what resampling is, resample with aggregation and kind='period', Table 11-5, closed and label, OHLC aggregation, filling on resample, upsampling conventions, grouped time series and Grouper, moving window functions, and time-offset rolling",
-      "PCB has no time-series chapter; the datetime type recipes in its Data Types chapter were re-checked for tz-aware containers, and that absence is recorded as a gap"
+      "PDA printed pp. 362-373: DatetimeIndex container, alignment of differently indexed series, ns-resolution claim, indexing and partial-string selection, slices with endpoints not in the index, truncate, duplicated timestamps with is_unique and groupby(level=0), date_range with start/end/periods, Table 11-4 frequency aliases (WOM, Q, A, B, BQ, QS), base frequency plus multiplier, anchored offsets, the WOM-3FRI example, shift with and without freq, the percent-change idiom, and Day/MonthEnd offsets with rollforward/rollback",
+      "PCB printed pp. 301-305: DateOffsets (why Timedelta cannot add a month), DateOffset keyword arithmetic and its clamping to a valid day, negative offsets, multi-keyword offsets, business-day offsets, CustomBusinessDay with weekmask, and Datetime selection on a DatetimeIndex"
     ],
     "figures": [
-      "Figure 11-2 (quarterly frequency conventions) and Figure 11-6 (60-day moving average chart) are on the assigned pages and were looked at; they are described in prose and their computations reproduced numerically."
+      "No figure on pp. 362-373 or pp. 301-305 carries an argument that is not also in the prose or in Table 11-4; the pages were rendered and looked at, and the table's alias rows were reproduced as executed date_range calls instead."
     ],
     "figure_method": "pages rendered and looked at, not caption-only",
-    "citations_verified": 16,
+    "citations_verified": 17,
     "verifier": "scripts/data/verify-lesson-citations.py",
     "gate": {
       "sources_examined": true,
@@ -934,15 +934,48 @@
       "standalone": true
     },
     "artifacts": [
-      "Executed probes: tz_localize with the DST offset change and tz_convert to UTC (09:30 versus 08:30 showing a 23-hour day), the nonexistent-time ValueError and shift_forward, the ambiguous-time ValueError and ambiguous=[True], resampling a tz-aware 12h series to D and 6h, period_range, asfreq how=start/end on a fiscal year, to_period collapsing three days to one month, resample('ME') with mean/agg/ohlc on 100 days, the four-bin closed/label table on four timestamps, upsampling with asfreq and ffill, groupby('key').resample('2ME') with its MultiIndex keys, and rolling(3)/rolling('3D')/expanding/ewm on one series.",
-      "Measured: the DST boundary shows -05:00 then -04:00 and 09:30Z then 08:30Z; monthly means 15/45/75 on a 0-99 daily ramp."
+      "Executed probes: datetime64[us] index dtype, ts+ts[::2] alignment, partial-string selection of a year and a month on a 400-day index, endpoint-inclusive slicing, truncate, duplicated-index lookups returning a Series, groupby(level=0).mean, date_range in all three forms plus 4h/90min/B/ME/QE-DEC/W-FRI/normalize, the three retired-alias ValueErrors, WOM-3FRI for 2012, Day/MonthEnd/rollforward/rollback/is_on_offset, DateOffset(months=1) collapsing three January dates onto 2024-02-29, the Series-plus-MonthEnd TypeError, BDay(3) and CustomBusinessDay(weekmask='Mon Tue Wed Thu'), shift(1)/shift(-2)/diff/pct_change, and shift(2, freq='ME') on the four-row monthly series.",
+      "Measured: the 2012 WOM-3FRI dates run 01-20, 02-17, 03-16, 04-20, 05-18, 06-15, 07-20, 08-17; BDay(3) maps Mon/Tue/Wed to Thu/Fri/Mon."
     ],
     "omissions": [
-      "pytz is not installed, so pytz.common_timezones cannot be run; zoneinfo.available_timezones() is named as the standard-library equivalent and the package check is shown.",
-      "The 'A-DEC' annual alias is now 'Y-DEC' and 'M' is now 'ME' for resample; both are shown as errors with the working replacement rather than silently corrected.",
-      "Figure 11-6's matplotlib chart is not reproduced; only the underlying rolling means are computed.",
-      "Business-day and holiday calendars are deferred to lesson 28, and pandas_market_calendars is not installed.",
-      "No resample performance comparison on a large series is included."
+      "pandas_market_calendars and holiday calendars are not installed; business-day rules are shown with BDay and CustomBusinessDay weekmasks only.",
+      "Table 11-4 is summarised as an alias table rather than reproduced in full, because most of its rows (BQ, BQS, RE) are business variants of the four families that are demonstrated.",
+      "The performance note in the book about Offset objects is not benchmarked; no timing comparison is included.",
+      "Custom DateOffset business calendars with holidays= are named but not exercised, because no holiday package is installed."
+    ]
+  },
+  "L28": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 374-386: pytz wrapping and the two operations, tz_localize on a range, tz_convert, DST offset change, nonexistent and ambiguous times, tz_localize(None), Period and period arithmetic, asfreq with how=start/end and fiscal-year periods, the 4 p.m. second-to-last-business-day puzzle, to_timestamp placement, to_period, period_range, and PeriodIndex construction from year/quarter arrays",
+      "PCB printed pp. 298-300: Timezone handling - why naive timestamps are ambiguous, localizing, converting, and dropping a timezone for interoperability at system boundaries"
+    ],
+    "figures": [
+      "Figure 11-1 (DST offset change) is on the assigned pages and was looked at; the same transition is reproduced numerically with real tz_localize output rather than the figure."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 14,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed probes: tz_localize('US/Eastern') across 2012-03-10..12 giving -05:00 then -04:00, tz_convert('UTC') giving 09:30 then 08:30, the nonexistent-time ValueError on 02:30 and its shift_forward fix, the ambiguous-time ValueError on 2012-11-04 01:30 and ambiguous=[True], tz_localize(None) keeping the wall clock, pd.Period('2012Q3') start_time/end_time, p+1/p-2, asfreq('M', how=start/end), period subtraction giving <3 * MonthEnds>, ordinal, the 4 p.m. second-to-last-business-day construction landing on 2012-09-27 16:00, period_range, PeriodIndex.from_fields, to_timestamp, and Series.asfreq('Q').",
+      "Measured: the 4 p.m. puzzle resolves to 2012-09-27 (Thursday), and asfreq('Q') on a three-month Series keeps only 3.0 for Q1 rather than summing."
+    ],
+    "omissions": [
+      "pytz is not installed; the book's pytz.common_timezones listing is described and zoneinfo is used instead, which changes nothing about the offsets observed.",
+      "Period with BDay frequency is deprecated and warns; the book's asfreq('B') path is shown with the warning rather than replaced.",
+      "PeriodIndex(year=..., quarter=..., freq=) is gone in pandas 3; from_fields is shown instead of the book's constructor.",
+      "No figure reproducing a period-indexed macrodata plot is included; the pipeline itself is exercised in lesson 23."
     ]
   }
 }

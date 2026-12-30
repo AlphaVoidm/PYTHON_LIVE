@@ -3458,9 +3458,9 @@
    "title": "Date ranges, frequencies and shifting",
    "unit": "9 · Time series",
    "written": true,
-   "file": "docs/level-04-data-analysis/lessons/L27-time-zones-periods-resampling-windows.md",
+   "file": "docs/level-04-data-analysis/lessons/L27-date-ranges-frequencies-and-shifting.md",
    "status": "References verified",
-   "citations_verified": 16,
+   "citations_verified": 17,
    "sections": [
     {
      "book": "PCB",
@@ -3503,10 +3503,10 @@
   "L28": {
    "title": "Time zones and period arithmetic",
    "unit": "9 · Time series",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L28-time-zones-and-period-arithmetic.md",
+   "status": "References verified",
+   "citations_verified": 14,
    "sections": [
     {
      "book": "PCB",
