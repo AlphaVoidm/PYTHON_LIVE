@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 33
-- Citations verified across written lessons: 1394
+- Lessons written: 34
+- Citations verified across written lessons: 1422
 
 ## Coverage by lesson
 
@@ -63,7 +63,7 @@ its PDF page is the citation.
 | L31 | Strings, numbers, arithmetic and arrays | yes | References verified | 42 | 56 | 0 |
 | L32 | Troubleshooting: syntax, logic, set -x, traps | yes | References verified | 37 | 39 | 0 |
 | L33 | Networking: addresses, routes, DNS and diagnostics | yes | References verified | 60 | 7 | 111 |
-| L34 | SSH: keys, agents, tunnels and remote commands | no | planned | 0 | 12 | 22 |
+| L34 | SSH: keys, agents, tunnels and remote commands | yes | References verified | 28 | 12 | 22 |
 | L35 | Moving files: scp, rsync, NFS and Samba | no | planned | 0 | 6 | 43 |
 | L36 | Archiving and compression: tar, gzip, xz, zip | no | planned | 0 | 25 | 11 |
 | L37 | Packages and building from source | no | planned | 0 | 43 | 79 |

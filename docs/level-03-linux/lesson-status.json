@@ -1062,5 +1062,39 @@
       "Port scanning was demonstrated only against 127.0.0.1; the book's Nmap examples against networks were not run, as scanning hosts one does not own is out of scope for a lesson environment.",
       "The socket accept()/fork() flowchart is described in prose; it is a C-level interface and no socket program is compiled or run here."
     ]
+  },
+  "L34": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 188-193: networking wrap-up, wget, secure communication with remote hosts, ssh, host verification, remote command execution and quoting, tunneling with SSH, scp and sftp, an SSH client for Windows, and the chapter summary",
+      "HLW PDF pp. 301-309: network servers and the fork-per-connection model, SSH and its features, sshd and sshd_config, host keys and key files, starting the server, the SSH client, host key verification failures, SSH file transfer clients, and inetd/xinetd with TCP wrappers",
+      "HLW PDF pp. 315-318: port-scanning results, RPC, and network security rules of thumb"
+    ],
+    "figures": [
+      "The assigned pages carry no diagrams needed for this lesson; HLW's only figure in range belongs to the socket-accept discussion already covered in L33."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 28,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "There is no sshd binary on PATH in this image (the port 22 listener belongs to the sandbox host), so the server sections rely on HLW's sshd_config fragment and host-key table, and the transcripts are real client sessions to 127.0.0.1 rather than a locally controlled server.",
+      "Non-interactive authentication was already configured for this image, so the password prompt, ssh-agent and ssh-copy-id flows are described but not exercised; no passphrase-protected user key was created.",
+      "The host-key-changed warning is quoted from TLC and described from HLW rather than reproduced, because replacing the server's host key would break the sandbox's own SSH path.",
+      "rsync, telnet and ftp are not installed, so HLW's rsync recommendation is quoted rather than demonstrated.",
+      "X11 forwarding and agent forwarding are named only; there is no X server and no agent in this environment.",
+      "The inetd/xinetd and TCP wrappers sections are summarised from HLW without configuration examples, since those daemons are not present and are largely historical.",
+      "HLW's security chapter (10.7) is used for its rules of thumb only; the full attack taxonomy is out of scope for a networking-tools lesson."
+    ]
   }
 }

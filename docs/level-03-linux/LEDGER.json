@@ -7037,10 +7037,10 @@
   "L34": {
    "title": "SSH: keys, agents, tunnels and remote commands",
    "unit": "6 · Network and operations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L34-secure-remote-access-ssh-scp-sftp.md",
+   "status": "References verified",
+   "citations_verified": 28,
    "sections": [
     {
      "book": "HLW",

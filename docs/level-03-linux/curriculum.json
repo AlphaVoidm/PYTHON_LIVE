@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 33,
+  "written": 34,
   "units": 6
  },
  "units": [
@@ -2322,7 +2322,7 @@
   {
    "id": "L34",
    "slug": "ssh-keys-agents-tunnels-and-remote-commands",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L34-secure-remote-access-ssh-scp-sftp.md",
    "title": "SSH: keys, agents, tunnels and remote commands",
    "unit": "6 · Network and operations",
    "optional": false,
@@ -2376,7 +2376,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L35",
