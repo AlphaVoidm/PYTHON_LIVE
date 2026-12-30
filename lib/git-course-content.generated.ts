@@ -42,4 +42,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L29: () => import("@/docs/level-02-git/lessons/L29-revision-selection-the-language-of-commit-names.md"),
   L30: () => import("@/docs/level-02-git/lessons/L30-stash-and-clean-work-in-progress-without-fake.md"),
   L31: () => import("@/docs/level-02-git/lessons/L31-signing-keys-signed-commits-signed-tags-verification.md"),
+  L32: () => import("@/docs/level-02-git/lessons/L32-submodules-bundles-replace-and-archives.md"),
 };

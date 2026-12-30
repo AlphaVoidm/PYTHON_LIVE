@@ -1004,5 +1004,45 @@
    "git verify-commit and git verify-tag (the plumbing under tag -v) are named only in passing.",
    "GitHub's own signature-verification and vigilant mode settings are deferred to L27."
   ]
+ },
+ "L32": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 298-329 (PDF 304-335)"
+  ],
+  "figures": [
+   "PG's submodule add transcript reproduced: .gitmodules with path and url, 'new file: DbConnector', the +Subproject commit diff, the (new submodule) form under --submodule and create mode 160000",
+   "PG's clone-with-submodules transcripts reproduced three ways: plain clone with an empty DbConnector, init plus update, and clone --recurse-submodules",
+   "PG's status.submodulesummary output reproduced, including the '* DbConnector c3f01dc...014f60f (1):' summary and the '>' arrow, and the '<' arrows after a pull that fetched but did not check out",
+   "PG's update --remote transcript reproduced, plus the branch = stable variant written with -f .gitmodules",
+   "PG's detached HEAD warning reproduced the hard way: a commit made in the submodule became unreachable after submodule update and was found again only in the submodule reflog",
+   "PG's --remote --merge conflict reproduced (Auto-merging src/db.c, CONFLICT (content), fatal: Unable to merge ... in submodule path 'DbConnector') and the uncommitted-changes variant",
+   "PG's push --recurse-submodules=check refusal reproduced verbatim, and the on-demand run captured together with the failure caused by a submodule branch with no upstream",
+   "PG's divergent-submodule merge reproduced as 'Failed to merge submodule DbConnector (commits don't follow merge-base)' plus CONFLICT (submodule), then resolved by merging inside the submodule and committing the pointer",
+   "PG's bundle transcripts reproduced: create, clone from the file, range bundle, verify, list-heads, and the missing-prerequisite errors in a repository with no history",
+   "PG's replace walkthrough reproduced end to end: history branch, parentless commit-tree base, rebase --onto, truncated clone, fetch of the history remote, git replace, the substituted cat-file output and the refs/replace entry",
+   "git archive transcribed as an observation for the lesson's title, with bundle and archive sizes compared"
+  ],
+  "figure_method": "three fixtures: /tmp/vc/sub (DbConnector, MainProject, bare main.git and db.git, clones BobsProject, Fast, Work, A, B), /tmp/vc/bund (repo, FromBundle, Receiver, archives) and /tmp/vc/repl (project, project-history.git, project.git, clone). Local-path submodules required protocol.file.allow=always, which the lesson explains",
+  "citations_verified": 91,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L32 no LG pages. LG introduces submodules only in passing.",
+  "omissions": [
+   "git submodule deinit and .git/config versus .git/modules layout are not demonstrated.",
+   "The 'Found a possible merge resolution' suggestion (PG p. 313) is quoted but not triggered, because the fixture could not produce a submodule merge commit containing both sides.",
+   "git archive is demonstrated as an observation only; the book's chapter on exporting is L33's source.",
+   "Alternatives to submodules (subtree, package managers, git subrepo) are named in prose but not exercised."
+  ]
  }
 }

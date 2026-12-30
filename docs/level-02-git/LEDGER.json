@@ -1048,8 +1048,8 @@
    "id": "L32",
    "unit": "6 · Tools and customisation",
    "title": "Submodules, bundles, replace and archives",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 91,
    "sources": {
     "PG": [
      "Git Tools",
