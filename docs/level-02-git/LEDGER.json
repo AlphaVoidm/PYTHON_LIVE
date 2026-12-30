@@ -991,8 +991,8 @@
    "id": "L30",
    "unit": "6 · Tools and customisation",
    "title": "Stash and clean: work in progress without fake commits",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 46,
    "sources": {
     "PG": [
      "Stashing and Cleaning",

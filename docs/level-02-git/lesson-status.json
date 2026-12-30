@@ -932,5 +932,40 @@
    "Reflog expiry times are not quoted because PG only says a few months.",
    "The SHA-1 collision aside is summarised; the full probability discussion is left in the book."
   ]
+ },
+ "L30": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 230-235 (PDF 236-241)"
+  ],
+  "figures": [
+   "PG's stash transcript (dirty status, git stash, clean status, stash list with three entries) reproduced, with the modern output drift noted: no 'HEAD is now at' line and no restore hint",
+   "PG's apply versus apply --index comparison reproduced as git status -s showing ' M' for both files versus 'M ' plus ' M'",
+   "PG's --keep-index transcript reproduced as status -s retaining 'M  index.html' after the stash",
+   "PG's -u and -a transcripts reproduced, extended with git stash show --include-untracked to prove the ignored and untracked files really are in the stash",
+   "PG's stash branch transcript reproduced, including the Dropped refs/stash@{0} line",
+   "PG's clean dry-run pair (with and without -x) and the real removal reproduced verbatim, plus the nested-repository skip"
+  ],
+  "figure_method": "everything was run in /tmp/vc/stash (w for stash work, c for clean-up): the conflicting apply and pop, the pathspec push with -m, and the two-parent stash commit inspected with cat-file -p",
+  "citations_verified": 46,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L30 no LG pages. LG covers branch switching and merging but not stashing or cleaning.",
+  "omissions": [
+   "git stash --patch is quoted from PG's prompt but not driven interactively; the hunk language is exercised in L18.",
+   "git clean -i is quoted from PG's menu but not driven.",
+   "The stash commit anatomy in section 7 is an observation from the reproduction, not a claim attributed to either book; it is flagged as preparation for L36.",
+   "Rebase --autostash and the interaction with worktrees are mentioned as connections only."
+  ]
  }
 }
