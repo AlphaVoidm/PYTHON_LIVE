@@ -133,5 +133,35 @@
    "file(1) is not installed in this environment; the lesson says so and shows the magic-byte method instead of a fake transcript.",
    "Hard-link creation is shown with ln, whose full treatment (and symlink flags) is L05's."
   ]
+ },
+ "L05": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 23-37 (PDF 55-69)",
+   "HLW PDF pp. 27-29 (2.3.2-2.3.6)"
+  ],
+  "figures": [
+   "No figures on the assigned pages; TLC Tables 4-1 to 4-9 are reproduced as runnable patterns and transcripts rather than copied as tables."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 55,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "TLC's GUI symlink notes (p. 37) are not restated; the level is command-line only.",
+   "The `rm * .html` disaster is demonstrated with `echo`, never executed: the lesson shows the expansion rm would receive.",
+   "HLW 2.5 (grep, less, diff, head, sort, find) was reassigned by the inventory to L10, L11 and L13.",
+   "mkdir -p is named and used but not given a separate demonstration; it is exercised in L24's script."
+  ]
  }
 }

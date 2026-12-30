@@ -2407,7 +2407,7 @@
      33
     ],
     "printed": null,
-    "lesson": "L05",
+    "lesson": "L11",
     "status": "assigned",
     "reason": null
    },
@@ -4497,20 +4497,11 @@
   "L05": {
    "title": "Manipulating files: wildcards, mkdir, cp, mv, rm, ln",
    "unit": "1 · Foundations",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L05-manipulating-files-wildcards-mkdir-cp-mv-rm-ln.md",
+   "status": "References verified",
+   "citations_verified": 55,
    "sections": [
-    {
-     "book": "HLW",
-     "title": "2.5 Intermediate Commands",
-     "printed": null,
-     "pdf": [
-      31,
-      33
-     ]
-    },
     {
      "book": "TLC",
      "title": "Wildcards",
@@ -4967,6 +4958,15 @@
    "status": "planned",
    "citations_verified": 0,
    "sections": [
+    {
+     "book": "HLW",
+     "title": "2.5 Intermediate Commands",
+     "printed": null,
+     "pdf": [
+      31,
+      33
+     ]
+    },
     {
      "book": "TLC",
      "title": "Applications of Text",

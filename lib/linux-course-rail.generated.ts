@@ -27,7 +27,7 @@ export const LINUX_RAIL: RailUnit[] = [
       { id: "L02", title: "The machine under the prompt: kernel, user space, users", written: true, optional: false },
       { id: "L03", title: "Navigation and the filesystem tree", written: true, optional: false },
       { id: "L04", title: "What a file is: ls in long format, file, less, links", written: true, optional: false },
-      { id: "L05", title: "Manipulating files: wildcards, mkdir, cp, mv, rm, ln", written: false, optional: false },
+      { id: "L05", title: "Manipulating files: wildcards, mkdir, cp, mv, rm, ln", written: true, optional: false },
       { id: "L06", title: "Commands are programs: types, help, aliases, history, editing", written: false, optional: false },
     ],
   },

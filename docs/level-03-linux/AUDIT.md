@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 4
-- Citations verified across written lessons: 133
+- Lessons written: 5
+- Citations verified across written lessons: 188
 
 ## Coverage by lesson
 
@@ -32,17 +32,17 @@ its PDF page is the citation.
 | --- | --- | --- | --- | --- | --- | --- |
 | L01 | What a shell is, and what a terminal is not | yes | References verified | 25 | 15 | 7 |
 | L02 | The machine under the prompt: kernel, user space, users | yes | References verified | 35 | 0 | 18 |
-| L03 | Navigation and the filesystem tree | yes | References verified | 48 | 11 | 14 |
-| L04 | What a file is: ls in long format, file, less, links | yes | References verified | 25 | 13 | 3 |
-| L05 | Manipulating files: wildcards, mkdir, cp, mv, rm, ln | no | planned | 0 | 28 | 16 |
+| L03 | Navigation and the filesystem tree | yes | References verified | 48 | 11 | 15 |
+| L04 | What a file is: ls in long format, file, less, links | yes | References verified | 25 | 13 | 4 |
+| L05 | Manipulating files: wildcards, mkdir, cp, mv, rm, ln | yes | References verified | 55 | 28 | 5 |
 | L06 | Commands are programs: types, help, aliases, history, editing | no | planned | 0 | 33 | 7 |
 | L07 | Redirection: three streams, files, and /dev/null | no | planned | 0 | 10 | 15 |
 | L08 | Pipes and filters: a command line is a pipeline | no | planned | 0 | 12 | 0 |
 | L09 | Expansion and quoting: what the shell does before the command runs | no | planned | 0 | 22 | 0 |
-| L10 | Regular expressions and grep | no | planned | 0 | 31 | 0 |
-| L11 | Text processing: sorting, slicing, joining, comparing | no | planned | 0 | 45 | 0 |
+| L10 | Regular expressions and grep | no | planned | 0 | 31 | 1 |
+| L11 | Text processing: sorting, slicing, joining, comparing | no | planned | 0 | 45 | 7 |
 | L12 | Editing on the fly: sed, awk and formatted output | no | planned | 0 | 56 | 0 |
-| L13 | Finding files: locate, find and the paths they search | no | planned | 0 | 25 | 0 |
+| L13 | Finding files: locate, find and the paths they search | no | planned | 0 | 25 | 1 |
 | L14 | Permissions: mode bits, chmod, umask, special bits | no | planned | 0 | 15 | 8 |
 | L15 | Users, groups and becoming root | no | planned | 0 | 12 | 40 |
 | L16 | Processes: what runs, what ps shows, and signals | no | planned | 0 | 24 | 9 |

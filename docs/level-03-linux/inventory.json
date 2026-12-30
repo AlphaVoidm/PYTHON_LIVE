@@ -59,9 +59,9 @@
    "why": "One tree, one current directory, and the commands that read it.",
    "volume": {
     "pages_tlc": 11,
-    "pages_hlw": 14,
-    "chars": 40804,
-    "commands": 22,
+    "pages_hlw": 15,
+    "chars": 42231,
+    "commands": 25,
     "figrefs": 2,
     "images": 2
    }
@@ -74,9 +74,9 @@
    "why": "Read the long listing as data: type, permissions, links, owner, size, time, name.",
    "volume": {
     "pages_tlc": 13,
-    "pages_hlw": 3,
-    "chars": 31048,
-    "commands": 8,
+    "pages_hlw": 4,
+    "chars": 32475,
+    "commands": 11,
     "figrefs": 0,
     "images": 0
    }
@@ -89,9 +89,9 @@
    "why": "The destructive commands, and the arithmetic of links and overwrites.",
    "volume": {
     "pages_tlc": 28,
-    "pages_hlw": 16,
-    "chars": 71630,
-    "commands": 47,
+    "pages_hlw": 5,
+    "chars": 54563,
+    "commands": 26,
     "figrefs": 0,
     "images": 0
    }
@@ -164,9 +164,9 @@
    "why": "The pattern language under grep, sed, awk and most of what follows.",
    "volume": {
     "pages_tlc": 31,
-    "pages_hlw": 0,
-    "chars": 55114,
-    "commands": 0,
+    "pages_hlw": 1,
+    "chars": 56370,
+    "commands": 2,
     "figrefs": 0,
     "images": 0
    }
@@ -179,9 +179,9 @@
    "why": "The workhorses that turn a pipeline into an answer.",
    "volume": {
     "pages_tlc": 45,
-    "pages_hlw": 0,
-    "chars": 88572,
-    "commands": 0,
+    "pages_hlw": 7,
+    "chars": 100102,
+    "commands": 10,
     "figrefs": 0,
     "images": 0
    }
@@ -209,9 +209,9 @@
    "why": "Searching a filesystem is not searching a file; find is the general tool and its expression language matters.",
    "volume": {
     "pages_tlc": 25,
-    "pages_hlw": 0,
-    "chars": 51364,
-    "commands": 0,
+    "pages_hlw": 1,
+    "chars": 52791,
+    "commands": 3,
     "figrefs": 0,
     "images": 0
    }
@@ -9422,7 +9422,7 @@
    "pdf_to": 33,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L11",
    "status": "assigned",
    "reason": null,
    "chars": 4527,
@@ -9439,7 +9439,7 @@
    "pdf_to": 31,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L10",
    "status": "assigned",
    "reason": null,
    "chars": 1256,
@@ -9456,7 +9456,7 @@
    "pdf_to": 32,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L11",
    "status": "assigned",
    "reason": null,
    "chars": 1844,
@@ -9473,7 +9473,7 @@
    "pdf_to": 33,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L03",
    "status": "assigned",
    "reason": null,
    "chars": 1427,
@@ -9490,7 +9490,7 @@
    "pdf_to": 33,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L11",
    "status": "assigned",
    "reason": null,
    "chars": 1427,
@@ -9507,7 +9507,7 @@
    "pdf_to": 33,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L04",
    "status": "assigned",
    "reason": null,
    "chars": 1427,
@@ -9524,7 +9524,7 @@
    "pdf_to": 33,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L13",
    "status": "assigned",
    "reason": null,
    "chars": 1427,
@@ -9541,7 +9541,7 @@
    "pdf_to": 34,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L11",
    "status": "assigned",
    "reason": null,
    "chars": 1866,
@@ -9558,7 +9558,7 @@
    "pdf_to": 34,
    "printed_from": null,
    "label": null,
-   "lesson": "L05",
+   "lesson": "L11",
    "status": "assigned",
    "reason": null,
    "chars": 1866,
