@@ -76,12 +76,12 @@ export interface WorldLevel {
 }
 
 export const PHASES: WorldPhase[] = [
-  { id: "foundation", title: "Foundation", tagline: "The ground floor", roadmapWindow: "Levels 01\u201309", accent: "#5ea9e6" },
-  { id: "swe", title: "Software engineering", tagline: "Build the thing properly", roadmapWindow: "Levels 10\u201323", accent: "#4ade80" },
-  { id: "de", title: "Data engineering", tagline: "Move and model the data", roadmapWindow: "Levels 24\u201333", accent: "#ffd43b" },
-  { id: "ml", title: "AI / machine learning", tagline: "Make it learn", roadmapWindow: "Levels 34\u201341", accent: "#f783ac" },
-  { id: "llm", title: "LLM engineering", tagline: "Put a model in a product", roadmapWindow: "Levels 42\u201352", accent: "#2dd4bf" },
-  { id: "spec", title: "Scale & ship", tagline: "Scale it, ship it, run it", roadmapWindow: "Levels 53\u201358", accent: "#b197fc" },
+  { id: "foundation", title: "Foundation", tagline: "The ground floor", roadmapWindow: "Levels 01\u201310", accent: "#5ea9e6" },
+  { id: "swe", title: "Software engineering", tagline: "Build the thing properly", roadmapWindow: "Levels 11\u201324", accent: "#4ade80" },
+  { id: "de", title: "Data engineering", tagline: "Move and model the data", roadmapWindow: "Levels 25\u201334", accent: "#ffd43b" },
+  { id: "ml", title: "AI / machine learning", tagline: "Make it learn", roadmapWindow: "Levels 35\u201342", accent: "#f783ac" },
+  { id: "llm", title: "LLM engineering", tagline: "Put a model in a product", roadmapWindow: "Levels 43\u201353", accent: "#2dd4bf" },
+  { id: "spec", title: "Scale & ship", tagline: "Scale it, ship it, run it", roadmapWindow: "Levels 54\u201359", accent: "#b197fc" },
 ];
 
 type LevelSeed = Omit<WorldLevel, "intro" | "musts">;
@@ -523,6 +523,73 @@ const LEVEL_SEEDS: LevelSeed[] = [
   },
   {
     num: 9,
+    slug: "calculus-and-optimization",
+    title: "Calculus & Optimisation",
+    phase: "foundation",
+    what: "Limits and the derivative as a rate of change, rules of differentiation, the chain rule, partial derivatives and the gradient, the Jacobian and the Hessian, Taylor expansion, convexity, constrained optimisation and Lagrange multipliers, and the optimisation algorithms machine learning actually runs on: gradient descent and its variants, momentum, Adam, learning-rate schedules, and why a loss surface is not a bowl.",
+    topics: [
+      "What a derivative is: the limit of a rate of change",
+      "Differentiation rules, and the chain rule that backprop is built from",
+      "Partial derivatives and the gradient: which way is downhill",
+      "The Jacobian and the Hessian: shape of a multi-variable function",
+      "Taylor expansion: local approximation, and why it explains a learning rate",
+      "Convexity, saddle points and local minima",
+      "Constrained optimisation and Lagrange multipliers",
+      "Gradient descent, stochastic gradient descent, minibatches",
+      "Momentum, RMSProp, Adam and learning-rate schedules",
+      "Numerical stability: vanishing and exploding gradients, clipping",
+      "Automatic differentiation: forward and reverse mode",
+      "Reading a loss curve, and diagnosing optimisation from it",
+    ],
+    why: "Backpropagation is the chain rule applied mechanically, and every training failure — divergence, plateau, exploding gradient, bad learning rate — is a calculus statement. Without this level the model levels are memorised, not understood.",
+    project: "Implement gradient descent and Adam from scratch on a function with a known minimum, then train a small network with your own reverse-mode autodiff and show the loss curves for a working and a broken learning rate.",
+    books: [
+      {
+        title: "Calculus: Early Transcendentals",
+        authors: "James Stewart, Daniel Clegg, Saleem Watson",
+        publisher: "Cengage",
+        year: 2020,
+        edition: "9th",
+        role: "Ground: limits, derivatives, integrals, multivariable calculus",
+        why: "The standard full treatment, with the exercise volume needed to make differentiation automatic rather than effortful.",
+        weaknesses: ["Long", "No machine-learning framing"],
+        availability: "Print, ebook, library",
+        verified: true,
+      },
+      {
+        title: "Mathematics for Machine Learning",
+        authors: "Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong",
+        publisher: "Cambridge University Press",
+        year: 2020,
+        edition: "1st",
+        role: "Deep dive: vector calculus, gradients, optimisation for ML",
+        why: "The applied half: the same calculus, but written for exactly the models later levels build. Free PDF from the authors.",
+        weaknesses: ["Compressed", "Assumes linear algebra"],
+        availability: "Print, ebook, free PDF",
+        verified: true,
+      },
+      {
+        title: "Convex Optimization",
+        authors: "Stephen Boyd, Lieven Vandenberghe",
+        publisher: "Cambridge University Press",
+        year: 2004,
+        edition: "1st",
+        role: "Reference: convexity, duality, optimality conditions",
+        why: "Where to look when the question is why an optimum is the optimum. Free PDF.",
+        weaknesses: ["Reference, not a course", "Assumes maturity"],
+        availability: "Print, free PDF",
+        verified: true,
+      },
+    ],
+    rejectedBooks: [
+      { title: "Calculus Made Easy", reason: "Charming, but too thin for gradients and optimisation" },
+      { title: "Deep Learning (Goodfellow et al.), chapter 4 alone", reason: "A chapter, not a level — used as a cross-check, not the spine" },
+    ],
+    market: "Every model level above this one assumes gradients: fine-tuning, LoRA, RLHF and distillation are all statements about a loss surface.",
+    status: "locked",
+  },
+  {
+    num: 10,
     slug: "probability-and-statistics",
     title: "Probability & Statistics",
     phase: "foundation",
@@ -538,6 +605,10 @@ const LEVEL_SEEDS: LevelSeed[] = [
       "Confidence intervals",
       "Maximum likelihood estimation",
       "Statistical intuition for ML models",
+      "Entropy: how much uncertainty a distribution carries",
+      "Cross-entropy and KL divergence — the loss every language model trains on",
+      "Perplexity, and what it does and does not say about a model",
+      "Sampling and estimation in high dimensions",
     ],
     why: "Evaluation, A/B tests and uncertainty are statistics, not vibes.",
     project: "Design and analyse an experiment end to end, including power.",
@@ -576,7 +647,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 10,
+    num: 11,
     slug: "testing-and-tdd",
     title: "Testing & TDD",
     phase: "swe",
@@ -631,7 +702,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 11,
+    num: 12,
     slug: "software-architecture",
     title: "Software Design, Architecture & Patterns",
     phase: "swe",
@@ -701,7 +772,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 12,
+    num: 13,
     slug: "async-programming",
     title: "Async Programming",
     phase: "swe",
@@ -743,7 +814,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 13,
+    num: 14,
     slug: "web-backends-with-fastapi",
     title: "Web Backends with FastAPI",
     phase: "swe",
@@ -797,7 +868,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 14,
+    num: 15,
     slug: "typescript-and-the-web-platform",
     title: "TypeScript & the Web Platform",
     phase: "swe",
@@ -832,7 +903,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 15,
+    num: 16,
     slug: "api-design",
     title: "API Design & Contracts",
     phase: "swe",
@@ -897,7 +968,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 16,
+    num: 17,
     slug: "docker-and-compose",
     title: "Docker & Compose",
     phase: "swe",
@@ -950,7 +1021,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 17,
+    num: 18,
     slug: "cloud-platforms-aws-gcp-azure",
     title: "Cloud Platforms (AWS / GCP / Azure)",
     phase: "swe",
@@ -984,7 +1055,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 18,
+    num: 19,
     slug: "ci-cd-pipelines",
     title: "CI/CD Pipelines",
     phase: "swe",
@@ -1037,7 +1108,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 19,
+    num: 20,
     slug: "observability-and-monitoring",
     title: "Observability & Monitoring",
     phase: "swe",
@@ -1072,7 +1143,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 20,
+    num: 21,
     slug: "security-owasp-auth",
     title: "Security (OWASP / Auth)",
     phase: "swe",
@@ -1137,7 +1208,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 21,
+    num: 22,
     slug: "distributed-systems-advanced",
     title: "Distributed Systems (Advanced)",
     phase: "swe",
@@ -1171,7 +1242,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 22,
+    num: 23,
     slug: "system-design",
     title: "System Design",
     phase: "swe",
@@ -1225,7 +1296,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 23,
+    num: 24,
     slug: "working-with-coding-agents",
     title: "Working with Coding Agents",
     phase: "swe",
@@ -1267,7 +1338,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 24,
+    num: 25,
     slug: "data-warehouses-snowflake-bigquery-redshift",
     title: "Data Warehouses (Snowflake / BigQuery / Redshift)",
     phase: "de",
@@ -1303,7 +1374,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 25,
+    num: 26,
     slug: "dimensional-modeling-kimball",
     title: "Dimensional Modeling (Kimball)",
     phase: "de",
@@ -1339,7 +1410,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 26,
+    num: 27,
     slug: "dbt-data-build-tool",
     title: "dbt (data build tool)",
     phase: "de",
@@ -1375,7 +1446,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 27,
+    num: 28,
     slug: "etl-elt-pipelines",
     title: "ETL / ELT Pipelines",
     phase: "de",
@@ -1410,7 +1481,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 28,
+    num: 29,
     slug: "apache-airflow",
     title: "Apache Airflow",
     phase: "de",
@@ -1446,7 +1517,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 29,
+    num: 30,
     slug: "apache-kafka",
     title: "Apache Kafka",
     phase: "de",
@@ -1480,7 +1551,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 30,
+    num: 31,
     slug: "apache-spark-pyspark",
     title: "Apache Spark / PySpark",
     phase: "de",
@@ -1516,7 +1587,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 31,
+    num: 32,
     slug: "nosql-databases",
     title: "NoSQL Databases",
     phase: "de",
@@ -1546,7 +1617,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 32,
+    num: 33,
     slug: "data-quality-and-testing",
     title: "Data Quality & Testing",
     phase: "de",
@@ -1579,7 +1650,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 33,
+    num: 34,
     slug: "data-lakehouse-iceberg-delta-lake",
     title: "Data Lakehouse (Iceberg / Delta Lake)",
     phase: "de",
@@ -1613,7 +1684,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 34,
+    num: 35,
     slug: "classical-machine-learning",
     title: "Classical Machine Learning",
     phase: "ml",
@@ -1650,7 +1721,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 35,
+    num: 36,
     slug: "deep-learning-fundamentals",
     title: "Deep Learning Fundamentals",
     phase: "ml",
@@ -1686,7 +1757,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 36,
+    num: 37,
     slug: "pytorch",
     title: "PyTorch",
     phase: "ml",
@@ -1721,7 +1792,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 37,
+    num: 38,
     slug: "computer-vision-and-multimodal",
     title: "Computer Vision & Multimodal Foundations",
     phase: "ml",
@@ -1755,7 +1826,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 38,
+    num: 39,
     slug: "transformers-and-nlp",
     title: "Transformers, NLP & HuggingFace",
     phase: "ml",
@@ -1794,7 +1865,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 39,
+    num: 40,
     slug: "model-evaluation-and-metrics",
     title: "Model Evaluation & Metrics",
     phase: "ml",
@@ -1827,7 +1898,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 40,
+    num: 41,
     slug: "feature-engineering",
     title: "Feature Engineering",
     phase: "ml",
@@ -1860,7 +1931,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 41,
+    num: 42,
     slug: "mlops-and-model-deployment",
     title: "MLOps, Experiment Tracking & Deployment",
     phase: "ml",
@@ -1903,7 +1974,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 42,
+    num: 43,
     slug: "llms-and-fine-tuning-lora-rlhf",
     title: "LLMs & Fine-Tuning (LoRA / RLHF)",
     phase: "llm",
@@ -1937,7 +2008,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 43,
+    num: 44,
     slug: "context-engineering",
     title: "Context Engineering & Structured Output",
     phase: "llm",
@@ -1972,7 +2043,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 44,
+    num: 45,
     slug: "search-and-ranking",
     title: "Search & Ranking",
     phase: "llm",
@@ -2007,7 +2078,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 45,
+    num: 46,
     slug: "recommender-systems",
     title: "Recommender Systems & Personalisation",
     phase: "llm",
@@ -2041,7 +2112,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 46,
+    num: 47,
     slug: "llm-evaluation-and-guardrails",
     title: "LLM Evaluation & Error Analysis",
     phase: "llm",
@@ -2074,7 +2145,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 47,
+    num: 48,
     slug: "rag-and-vector-databases",
     title: "RAG & Vector Databases",
     phase: "llm",
@@ -2108,7 +2179,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 48,
+    num: 49,
     slug: "document-ai-and-multimodal-ingestion",
     title: "Document AI & Multimodal Ingestion",
     phase: "llm",
@@ -2143,7 +2214,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 49,
+    num: 50,
     slug: "ai-agents-and-tool-use",
     title: "AI Agents & Tool Use",
     phase: "llm",
@@ -2179,7 +2250,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 50,
+    num: 51,
     slug: "realtime-voice-agents",
     title: "Realtime Voice Agents",
     phase: "llm",
@@ -2215,7 +2286,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 51,
+    num: 52,
     slug: "ai-security-and-red-teaming",
     title: "AI Security & Red-Teaming",
     phase: "llm",
@@ -2253,7 +2324,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 52,
+    num: 53,
     slug: "llm-inference-and-serving",
     title: "LLM Inference & Serving",
     phase: "llm",
@@ -2289,7 +2360,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 53,
+    num: 54,
     slug: "streaming-systems-flink-spark-streaming",
     title: "Streaming Systems (Flink / Spark Streaming)",
     phase: "spec",
@@ -2324,7 +2395,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 54,
+    num: 55,
     slug: "kubernetes-advanced-helm",
     title: "Kubernetes & Helm",
     phase: "spec",
@@ -2364,7 +2435,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 55,
+    num: 56,
     slug: "full-stack-ui-for-ai",
     title: "Full-Stack UI for AI Products",
     phase: "spec",
@@ -2399,7 +2470,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 56,
+    num: 57,
     slug: "ai-product-and-business",
     title: "AI Product & Business",
     phase: "spec",
@@ -2434,7 +2505,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 57,
+    num: 58,
     slug: "ai-governance-privacy-licensing",
     title: "AI Governance, Privacy & Licensing",
     phase: "spec",
@@ -2470,7 +2541,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
     status: "locked",
   },
   {
-    num: 58,
+    num: 59,
     slug: "online-experimentation",
     title: "Online Experimentation & Causal Inference",
     phase: "spec",

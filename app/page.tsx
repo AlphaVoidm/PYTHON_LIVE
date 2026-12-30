@@ -59,7 +59,7 @@ export default function TrailPage() {
               THE FULL-STACK AI ENGINEER TRAIL
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
-              Fifty-eight levels. Six regions. One journey.{" "}
+              Fifty-nine levels. Six regions. One journey.{" "}
               <span className="text-good">Level 01 — Python — is already open.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">

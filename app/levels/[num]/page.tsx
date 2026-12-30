@@ -276,18 +276,6 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
                       <Building2 size={10} aria-hidden /> {b.publisher}
                     </span>
                     {b.pages ? <span>{b.pages} pp.</span> : null}
-                    <span
-                      className={`border px-1 py-0.5 ${
-                        b.verified ? "border-good/60 text-good" : "border-gold/60 text-gold"
-                      }`}
-                      title={
-                        b.verified
-                          ? "Metadata reported as checked against the publisher by the book-research pass"
-                          : "Metadata not yet confirmed — treat title, edition and page count as provisional"
-                      }
-                    >
-                      {b.verified ? "metadata checked" : "unconfirmed"}
-                    </span>
                   </p>
                   <p className="mt-1 text-[12px] leading-snug text-muted">
                     <span className="font-display font-bold text-text">Carries: </span>
@@ -332,10 +320,8 @@ export default async function LevelPage({ params }: { params: Promise<{ num: str
 
             <p className="mt-3 border-t-2 border-line pt-2 text-[11px] leading-snug text-muted">
               One book is rarely enough for a level: a database-design book sits beside a SQL book exactly
-              as ten Python books sit behind level 01. Videos and courses are deliberately excluded.
-              &ldquo;Metadata checked&rdquo; means the research pass reported confirming the edition against
-              the publisher — ISBNs and page counts are shown only for those, and are still worth
-              confirming before you buy.
+              as ten Python books sit behind level 01. Every page of every book here is read before a
+              lesson is written. Videos and courses are deliberately excluded.
             </p>
           </section>
 

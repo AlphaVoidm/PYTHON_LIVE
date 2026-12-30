@@ -2,15 +2,15 @@
 
 A personal, interactive platform for becoming an engineer who can build an AI
 product end to end — idea, model, data, service, deployment, business. It is a
-pixel-art **trail of 58 levels**; each level is one skill, and each level is
+pixel-art **trail of 59 levels**; each level is one skill, and each level is
 taught to textbook depth (not a summary), verified against the books it is built
 from, and experienced through a hands-on code laboratory.
 
-**Level 01 — Python Live — is finished and live.** The other 57 levels are
+**Level 01 — Python Live — is finished and live.** The other 58 levels are
 planned on the map and get built one at a time, when their books arrive.
 
-The trail grew to **55 levels across 6 regions** in round 55, and to **58** in
-round 56 after an outside curriculum audit was merged in — merges, one split, one
+The trail grew to **55 levels across 6 regions** in round 55, to **58** in round 56 and
+to **59** in round 57 after an outside curriculum audit was merged in — merges, one split, one
 cut, six new levels, and a researched book set attached to every level that has
 one. Levels are numbered in teaching order, so `SELECT` is not the first thing
 you meet in SQL; a database is.
@@ -23,13 +23,13 @@ identity inside level 01.
 
 | Route | What it is |
 | --- | --- |
-| `/` | The trail map: 6 painted pixel-art regions, 58 nodes on a dotted path, a walking dino on the live node, and a spotlight panel for the node you point at |
-| `/levels` | The same 58 levels as a plain list, grouped by region |
+| `/` | The trail map: 6 painted pixel-art regions, 59 nodes on a dotted path, a walking dino on the live node, and a spotlight panel for the node you point at |
+| `/levels` | The same 59 levels as a plain list, grouped by region |
 | `/levels/[num]` | One page per level: Chapter 0 orientation → Chapter 1 the ground → Chapter 2 the deep dive → the artefact that proves it is finished → the book, and what still has to happen before it opens |
 | `/python` | Level 01 itself — the 48-lesson Python course described below |
 
 The trail's data lives in a single file, [`lib/world.ts`](lib/world.ts): 6
-`PHASES` and 58 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
+`PHASES` and 59 `LEVELS` (num, slug, title, phase, `what`, `topics`, `why`,
 `project`, `books[]`, optional `rejectedBooks` / `noGoodBook`, `market`, `status`,
 optional `href`/`lessons`). A level's `books[]` is the researched reading set —
 each entry carries what the book *carries* inside the level, its weaknesses, and
@@ -84,8 +84,8 @@ Book research for the new levels:
 [Best LLM and AI Engineering Books 2027](https://wetheflywheel.com/en/ai/education/books/llm-engineering-books/).
 
 Renumbering note: the trail is numbered in teaching order, so numbers moved
-(round 56: foundation 01–09, software engineering 10–23, data engineering 24–33,
-ML 34–41, LLM engineering 42–52, scale & ship 53–58). Level 01 is unchanged and
+(round 57: foundation 01–10, software engineering 11–24, data engineering 25–34,
+ML 35–42, LLM engineering 43–53, scale & ship 54–59). Level 01 is unchanged and
 still lives at `/python`.
 
 ### Round 56 — the outside audit, and what was actually taken
@@ -119,9 +119,39 @@ levels were written *into* that shape rather than around it — every one of the
 arrived with its Chapter 0, its prerequisites and its deep dive in the same change,
 because `lib/world.ts` throws if a seed has no arc.
 
+### Round 57 — the maths gap
+
+The audit's list had linear algebra and probability but **no calculus**, which is
+the one omission that would break every level above it: backpropagation is the
+chain rule, and every training failure (divergence, plateau, exploding gradient,
+a learning rate one order of magnitude too large) is a statement about a loss
+surface. So **09 · Calculus & Optimisation** now sits between linear algebra (08)
+and probability (10), and the foundation band is 10 levels:
+
+- limits, derivatives, the chain rule, partial derivatives, the gradient, Jacobian
+  and Hessian, Taylor expansion, convexity, Lagrange multipliers;
+- gradient descent, SGD and minibatches, momentum, Adam, schedules, clipping,
+  numerical stability, forward and reverse-mode autodiff;
+- the project is a hand-written reverse-mode autodiff plus both optimisers, with
+  the loss curves of a working and a deliberately broken learning rate.
+
+**Information theory** was the second quiet omission: cross-entropy is the loss a
+language model trains on, and KL divergence is what fine-tuning and distillation
+are regulated with. It does not need its own level — it belongs to probability —
+so entropy, cross-entropy, KL divergence and perplexity are now taught inside
+**10 · Probability & Statistics**.
+
+Books for 09: *Calculus: Early Transcendentals* (Stewart) as the ground,
+*Mathematics for Machine Learning* (Deisenroth, Faisal, Ong — free PDF) as the
+applied half, *Convex Optimization* (Boyd & Vandenberghe — free PDF) as the
+reference.
+
+Metadata is no longer shown as a warning on the site: you verify the books, the
+site states them.
+
 **How a level gets built** (and why most are still locked): a level needs its
-book(s) first. 17 of the 58 levels now have a researched, metadata-checked book
-set; the rest show their candidate and wait. Every page is read start to finish, the corpus is indexed, the
+book(s) first. 20 of the 59 levels now have a researched book set; the rest show their
+candidate and wait. Every page is read start to finish, the corpus is indexed, the
 usual way the topic is taught is researched, the three chapters are designed to
 cover everything beginner→advanced, and every claim stays traceable to the
 uploaded books. One book is rarely enough for a level this size — a database book

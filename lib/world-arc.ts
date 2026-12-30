@@ -129,6 +129,18 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
   },
   9: {
     intro: {
+      title: "What calculus is, and why a model that learns needs it",
+      body: "Calculus is the mathematics of change: how much one quantity moves when another moves slightly. A model learns by nudging thousands of numbers to make an error smaller, so the whole of training is one question — in which direction, and how far? Derivatives answer the first; the learning rate answers the second.",
+    },
+    musts: [
+      "Slope as a limit, and why the derivative is a function of its own",
+      "The chain rule: composition is what a neural network is",
+      "The gradient as the direction of steepest increase — so descend the negative",
+      "Local approximation: a derivative only tells you about a small neighbourhood",
+    ],
+  },
+  10: {
+    intro: {
       title: "Why every model is a probability statement",
       body: "A model's output is not a fact; it is a distribution, an estimate with an error bar. Orientation here is randomness, sampling and inference: what a p-value does and does not tell you, why a confidence interval describes a procedure rather than a number, and how a likelihood turns data into parameters.",
     },
@@ -139,7 +151,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "How statistics becomes a loss: likelihood → cross-entropy → what training minimises",
     ],
   },
-  10: {
+  11: {
     intro: {
       title: "What a test is for, and what it can never tell you",
       body: "A test is an executable claim about behaviour; it buys you the right to change code. Orientation is the shape of a suite — what belongs in a unit, an integration, an end-to-end test — and where tests become worse than useless, as brittle mirrors of implementation.",
@@ -151,7 +163,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Coverage as a diagnostic rather than a target; property-based thinking",
     ],
   },
-  11: {
+  12: {
     intro: {
       title: "What software architecture is, and what it is deciding",
       body: "Architecture is the set of decisions that are expensive to reverse: where the boundaries are, which direction dependencies point, and what can change without a rewrite. It exists because software is read and modified far more often than it is written.",
@@ -167,7 +179,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Reading large codebases to recognise shapes in the wild",
     ],
   },
-  12: {
+  13: {
     intro: {
       title: "What concurrency is for, and what is actually slow",
       body: "Almost all waiting in a service is I/O — a socket, a disk, another API. Async is one way to overlap that waiting, not a way to make one CPU faster. Orientation is the difference between blocking, threading and an event loop, and knowing which one your bottleneck needs.",
@@ -179,7 +191,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Processes and queues for CPU-bound work, which is the shape of a model server",
     ],
   },
-  13: {
+  14: {
     intro: {
       title: "What happens between a click and a database row",
       body: "A web framework is a thin, opinionated layer over HTTP: parse the request, route it, run a handler, serialise a response. Orientation is HTTP itself — methods, status codes, headers, cookies — and the server contract underneath FastAPI or Django (WSGI vs ASGI).",
@@ -191,7 +203,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Serving it for real: process model, workers, reverse proxy, static assets",
     ],
   },
-  14: {
+  15: {
     intro: {
       title: "What the web platform is, and why TypeScript is the frontend language",
       body: "The browser is a runtime with its own concurrency model, rendering pipeline and network rules; TypeScript is the type layer that keeps a growing client honest. Orientation means knowing where code executes and why a blocking call freezes the page.",
@@ -203,7 +215,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The network boundary: CORS, cookies, auth headers, streaming responses",
     ],
   },
-  15: {
+  16: {
     intro: {
       title: "What an API is, and why the contract matters more than the code",
       body: "An API is a promise to callers you do not control: other services, a UI, an agent. The design work is deciding what that promise is — resources, operations, errors, versions — because a contract that changes under people's feet breaks them, not you.",
@@ -215,7 +227,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Auth, rate limits and abuse as part of the design, not afterwards",
     ],
   },
-  16: {
+  17: {
     intro: {
       title: "What a container is, and which problem images solve",
       body: "A container is a process with a private view of the filesystem, network and users, assembled from layers. Orientation is that model plus the deployment problem it answers: how do you get identical software running on a laptop, in CI, and on a cluster?",
@@ -227,7 +239,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Compose as a deployment unit: services, networks, volumes, and the point where it stops being enough",
     ],
   },
-  17: {
+  18: {
     intro: {
       title: "What the cloud is, and what you are actually renting",
       body: "The cloud is someone else's data centre exposed as APIs: compute, storage, network, identity, managed services. Orientation is that abstraction and its bill — you are renting time, bytes and requests, and the architecture follows from those three meters.",
@@ -239,7 +251,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Cost as a design input, with billing alerts from day one",
     ],
   },
-  18: {
+  19: {
     intro: {
       title: "What automation replaces, and why the pipeline is the team's heartbeat",
       body: "CI/CD is the machinery that turns a commit into a verified, deployable artefact, then into a running deployment. Orientation is the shape of a pipeline and its failure modes: flaky tests, leaked secrets, deploys that cannot be undone.",
@@ -251,7 +263,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The pipeline as a product: duration, flake rate, cost, who gets paged",
     ],
   },
-  19: {
+  20: {
     intro: {
       title: "What monitoring misses, and what a system's signals are",
       body: "Observability is the ability to answer questions you did not anticipate from what the system emits: logs, metrics, traces — and for AI, the model's own behaviour. Orientation is the three pillars plus the SLI/SLO loop that makes an alert mean something.",
@@ -263,7 +275,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Model monitoring: drift, quality degradation, delayed ground truth, feedback loops",
     ],
   },
-  20: {
+  21: {
     intro: {
       title: "What 'secure' means for a system, and what an attacker tries first",
       body: "Security is about what data crosses a trust boundary and who is allowed to cross it. Orientation is threat modelling — assets, actors, entry points — before a single mitigation. In AI products the boundary now includes prompts, models and retrieved documents, all of which are untrusted input.",
@@ -275,7 +287,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "AI-specific risks: prompt injection, tool-driven data exfiltration, model and data leakage",
     ],
   },
-  21: {
+  22: {
     intro: {
       title: "What 'distributed' costs, and why the network is never free",
       body: "Once a system spans machines, the failure modes change: partial failure, reordering, clocks that disagree. Orientation is the impossibility results — you cannot have all three of consistency, availability and partition tolerance — and the practical patterns that trade against them.",
@@ -287,7 +299,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Operational reality: retries, timeouts, circuit breakers, backoff with jitter",
     ],
   },
-  22: {
+  23: {
     intro: {
       title: "What a system design is, and what question it answers",
       body: "System design is the practice of connecting components — storage, compute, queues, caches — so that the whole meets a stated requirement for latency, throughput and cost. Orientation is estimating and naming trade-offs before drawing any boxes.",
@@ -299,7 +311,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Cost and operational burden as first-class constraints",
     ],
   },
-  23: {
+  24: {
     intro: {
       title: "What a coding agent is, and what it is not",
       body: "A coding agent is a model in a loop with tools: it reads files, runs commands, writes diffs. It is fast and confidently wrong, so the engineering skill is not prompting — it is decomposition, verification and review.",
@@ -311,7 +323,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The blast radius of giving an agent shell access",
     ],
   },
-  24: {
+  25: {
     intro: {
       title: "What a data warehouse is for, and why it is not your app database",
       body: "A warehouse is a columnar, analytical store built for scanning and aggregating large tables, kept separate from the transactional database that runs the product. Orientation is why that split exists (OLTP vs OLAP) and how the cloud separated storage from compute.",
@@ -323,7 +335,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Getting data in: stages, file formats, incremental loads",
     ],
   },
-  25: {
+  26: {
     intro: {
       title: "What a data model is for analysis, and why Kimball still wins",
       body: "Dimensional modelling shapes tables so business questions become simple queries: facts measure events, dimensions describe them. Orientation is the grain — 'what does one row mean?' — because every later modelling decision follows from that one answer.",
@@ -335,7 +347,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "History: what 'as of' means to the business, and why SCD2 exists",
     ],
   },
-  26: {
+  27: {
     intro: {
       title: "What dbt is, and why SQL needs a build tool",
       body: "dbt turns a directory of SELECT statements into a dependency graph of models, tests and docs that it builds in order. Orientation is the shift from 'a query I ran once' to 'a versioned, tested, documented transformation in a repository'.",
@@ -347,7 +359,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Jinja and macros: power, and the failure modes of generated SQL",
     ],
   },
-  27: {
+  28: {
     intro: {
       title: "What a data pipeline is, and why it is mostly about failure",
       body: "Pipelines move and reshape data between systems on a schedule; the hard part is never the happy path but idempotency, late data and recovery. Orientation is the life of one record from source to warehouse, and every place it can be lost, duplicated or silently altered.",
@@ -359,7 +371,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Observability: freshness, volume, lineage, alerting",
     ],
   },
-  28: {
+  29: {
     intro: {
       title: "What a workflow orchestrator is, and what a DAG means",
       body: "Airflow schedules and monitors tasks and expresses their dependencies as a DAG. Orientation is the separation of orchestration from execution: the scheduler decides when, the workers do what, and the DAG is a specification you can test and version.",
@@ -371,7 +383,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Operating Airflow: scheduler health, queues, testing DAGs before deploy",
     ],
   },
-  29: {
+  30: {
     intro: {
       title: "What an event log is, and why services talk through one",
       body: "Kafka is an append-only, replayable log that decouples producers from consumers. Orientation is the log abstraction itself — partitions, offsets, ordering guarantees and retention — because every later streaming property derives from it.",
@@ -383,7 +395,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Operating it: rebalancing, lag, monitoring, disaster recovery",
     ],
   },
-  30: {
+  31: {
     intro: {
       title: "What Spark is, and what 'big data' changes about a program",
       body: "Spark is a distributed execution engine for data too large for one machine. Orientation is its architecture (driver, executors, shuffles) and the mental shift it demands: your code is a plan that the engine rewrites, splits and schedules, so performance is a property of that plan.",
@@ -395,7 +407,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The cost model: the shuffle is almost always the bill",
     ],
   },
-  31: {
+  32: {
     intro: {
       title: "What 'NoSQL' actually means, and what you give up for it",
       body: "NoSQL is a family — document, key-value, wide-column, graph — that relaxes the relational model to buy scale or shape flexibility. Orientation is the consistency trade behind that choice, and the access-pattern-first design that replaces normalisation.",
@@ -407,7 +419,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Choosing an engine: the decision table that stops the wrong database being picked",
     ],
   },
-  32: {
+  33: {
     intro: {
       title: "What 'correct' data means, and who is accountable for it",
       body: "Data quality is not a property of a dataset; it is a set of expectations agreed with the people who use it. Orientation is defining those expectations — completeness, accuracy, timeliness, uniqueness, validity — and placing gates where they can actually stop bad data.",
@@ -419,7 +431,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Alerting that survives on-call reality without alert fatigue",
     ],
   },
-  33: {
+  34: {
     intro: {
       title: "What a lakehouse is, and why it needed a new file format",
       body: "A lakehouse puts warehouse semantics — tables, transactions, schema, time travel — on top of cheap object storage, using an open table format. Orientation is the metadata layer: a table is a manifest of files with a log of commits, not a directory of Parquet.",
@@ -431,7 +443,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Catalogues and governance: one table, many engines (Spark, Trino, Flink)",
     ],
   },
-  34: {
+  35: {
     intro: {
       title: "What machine learning is, and what a model actually is",
       body: "A model is a function whose parameters are fitted to data by minimising a loss; classical ML is the family of methods that does this well on structured problems. Orientation is problem framing — label, features, metric, decision — and the discipline of beating a baseline you can explain.",
@@ -443,7 +455,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Tabular models are still the baseline to beat in most real products",
     ],
   },
-  35: {
+  36: {
     intro: {
       title: "What a neural network is, and why depth helps",
       body: "A neural network is a stack of differentiable functions trained by gradient descent; everything else is engineering detail. Orientation is the forward pass, the loss, and backpropagation as the chain rule applied to a graph.",
@@ -455,7 +467,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The numerics: precision, exploding and vanishing gradients, stability tricks",
     ],
   },
-  36: {
+  37: {
     intro: {
       title: "What a tensor framework does for you",
       body: "PyTorch gives you arrays that live on a GPU, an autograd engine that records operations, and modules that hold parameters. Orientation is the computational graph and the training-loop contract: forward, loss, backward, step, zero.",
@@ -467,7 +479,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Device placement, memory and reproducibility (seeds, mixed precision)",
     ],
   },
-  37: {
+  38: {
     intro: {
       title: "Why images get convolutions, and what a convolution sees",
       body: "Images have spatial structure; a convolution is a small learned filter applied everywhere, which is how a network exploits that structure. Orientation is the inductive bias (locality, translation) and the pipeline: pixels → edges → parts → objects.",
@@ -479,7 +491,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Label quality and dataset bias, the usual bottleneck in vision work",
     ],
   },
-  38: {
+  39: {
     intro: {
       title: "What a transformer is, and why attention replaced recurrence",
       body: "Attention lets every position look at every other position, so context is built in one step instead of by walking a sequence. Orientation is tokens and embeddings first, then attention, then the encoder/decoder families and what each is actually good for.",
@@ -495,7 +507,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Deployment reality: memory, quantisation, latency, batching",
     ],
   },
-  39: {
+  40: {
     intro: {
       title: "What 'the model works' means, and who decided",
       body: "Evaluation turns a product requirement into a measurable claim: which metric, on which slice, against which baseline, with how much noise. Orientation is that a metric is a decision rule — and that most model failures in production are evaluation failures first.",
@@ -507,7 +519,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "LLM-era evaluation: golden sets, model-as-judge, human review loops",
     ],
   },
-  40: {
+  41: {
     intro: {
       title: "What a feature is, and why the value usually lives there",
       body: "A feature is a measurable property that makes the target learnable; for tabular AI it matters more than the algorithm. Orientation is the journey from raw event to feature — and the danger of doing it twice, once in training and once in serving. ",
@@ -519,7 +531,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Training/serving skew, and the feature-store answer to it",
     ],
   },
-  41: {
+  42: {
     intro: {
       title: "What happens to a model after it ships",
       body: "MLOps is the engineering that keeps a model correct over time: packaging, serving, monitoring, retraining, rolling back. Orientation is treating the model as a component of a product with a schema, an SLA and a failure mode, rather than as a file on a laptop.",
@@ -535,7 +547,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Team workflow: naming, tags, pruning, and avoiding experiment sprawl",
     ],
   },
-  42: {
+  43: {
     intro: {
       title: "What an LLM is, and what fine-tuning can and cannot fix",
       body: "A large language model is a next-token predictor trained on a very large corpus; fine-tuning adapts that base behaviour to yours. Orientation is the training stack (pretraining → supervised fine-tuning → preference tuning) plus an honest decision tree: prompt, retrieve, or fine-tune.",
@@ -547,7 +559,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Before/after evaluation: one golden set, human review, regression checks",
     ],
   },
-  43: {
+  44: {
     intro: {
       title: "What a prompt is, and what context engineering replaced",
       body: "A prompt is not a sentence; it is the entire payload a model receives: system instructions, tool definitions, retrieved documents, conversation history and the token budget that decides how much of each fits. This level is about engineering that payload.",
@@ -559,7 +571,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Why deterministic outputs require schemas, not wishes",
     ],
   },
-  44: {
+  45: {
     intro: {
       title: "What search is, and why ranking is a separate problem from matching",
       body: "Search has two jobs: find the documents that could answer the query, then order them so the best is first. Matching is an index problem; ranking is a relevance problem, and relevance is measured with people or with judged queries.",
@@ -571,7 +583,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The difference between recall (did we find it) and ranking (is it first)",
     ],
   },
-  45: {
+  46: {
     intro: {
       title: "What a recommender does, and why ranking people is not ranking queries",
       body: "A recommender predicts what a specific person will engage with, from their history and everyone else's. That pulls in retrieval, ranking, feedback data and evaluation — plus a bias problem, because the system's own past choices shape the data it learns from.",
@@ -583,7 +595,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Why logged data is biased by the previous model",
     ],
   },
-  46: {
+  47: {
     intro: {
       title: "What it means for an LLM feature to be correct",
       body: "There is no single expected output to assert against, so correctness becomes a distribution you sample and grade: golden cases, rubrics, judges, traces. This level builds the machinery that lets you change a prompt or a model and know whether the product got better or worse.",
@@ -595,7 +607,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Human review as the ground truth everything else is calibrated against",
     ],
   },
-  47: {
+  48: {
     intro: {
       title: "What retrieval-augmented generation is solving",
       body: "RAG grounds an answer in documents the model never memorised: retrieve the relevant chunks, place them in the context, generate with citations. Orientation is that most of the quality is the retrieval problem — chunking, embedding and ranking — not the prompt.",
@@ -607,7 +619,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Evaluating retrieval recall and generation faithfulness separately",
     ],
   },
-  48: {
+  49: {
     intro: {
       title: "What document AI is, and where text actually comes from",
       body: "A document is a visual artefact before it is text: pages, layout, tables, stamps, handwriting. Document AI is the pipeline that turns that surface into structured, trustworthy data — and its weak points decide whether retrieval or extraction fails later.",
@@ -619,7 +631,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The economics: escalate to a vision model only where it pays",
     ],
   },
-  49: {
+  50: {
     intro: {
       title: "What an agent is, and what it changes about failure",
       body: "An agent is a loop: the model chooses a tool, the system runs it, the result returns to the model, and it decides again. That loop turns a single prediction into a sequence of actions with state — which is why the hard questions become permissions, budgets, recovery and evaluation.",
@@ -631,7 +643,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Safety: what must never be allowed without a human",
     ],
   },
-  50: {
+  51: {
     intro: {
       title: "What a realtime voice system is, and why latency changes the design",
       body: "A voice agent is a pipeline of streaming stages: audio in, speech to text, a model turn, speech out. Each stage adds latency and can stall the others, so the architecture is dominated by one budget: how long silence may last before a user thinks the system died.",
@@ -643,7 +655,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Cost accounting for minutes of audio",
     ],
   },
-  51: {
+  52: {
     intro: {
       title: "What 'secure' means once a model has tools",
       body: "Traditional web security secures the code path; an LLM system also executes natural language. The attack surface now includes everything the model reads and every tool it may call, which turns a stray sentence in a PDF into a potential action.",
@@ -655,7 +667,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Why a prompt-level 'do not' is not a control",
     ],
   },
-  52: {
+  53: {
     intro: {
       title: "What happens between a token request and a token out",
       body: "Serving an LLM is a systems problem: memory bandwidth, cache, batching and scheduling. Understanding the machine — how weights and KV cache occupy GPU memory, how batching trades latency for throughput — is what makes cost and p95 controllable.",
@@ -667,7 +679,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "The economics: GPU-hour cost divided by useful requests",
     ],
   },
-  53: {
+  54: {
     intro: {
       title: "What streaming changes about a computation",
       body: "Streaming processes unbounded data as it arrives, so correctness now depends on time. Orientation is event time versus processing time, and the watermark as the mechanism that decides when a window is allowed to fire.",
@@ -679,7 +691,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "When streaming is the wrong tool (batch is cheaper and easier to operate)",
     ],
   },
-  54: {
+  55: {
     intro: {
       title: "What a production cluster needs beyond a working deployment",
       body: "Kubernetes gives you a desired-state API; production is everything around it — packaging, identity, policy, autoscaling, upgrades. Orientation is the control-plane model and reconciliation, then the operational concerns layered on top of it.",
@@ -691,7 +703,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Capacity: requests and limits, autoscaling, disruption budgets, multi-tenancy",
     ],
   },
-  55: {
+  56: {
     intro: {
       title: "What the user actually experiences, and why AI breaks UI patterns",
       body: "An AI feature is slow, streaming, probabilistic and sometimes refuses. The interface has to make that feel intentional: show progress, show sources, allow retry and edit, and never pretend a failed call succeeded.",
@@ -703,7 +715,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Trust surfaces: citations, confidence and what the system did",
     ],
   },
-  56: {
+  57: {
     intro: {
       title: "What makes an AI product a business, and not a demo",
       body: "A product is a problem someone pays to have removed, delivered at a cost that leaves margin. With AI, both halves are non-obvious: inference has a real per-request price, and quality is a distribution you must price risk against.",
@@ -715,7 +727,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Metrics that reflect model failure, not just engagement",
     ],
   },
-  57: {
+  58: {
     intro: {
       title: "What AI governance actually requires, and why engineers own most of it",
       body: "Governance is the set of obligations attached to a system: which risk tier it falls in, what must be disclosed, which data may be used and what must be provable. Most of the evidence is engineering artefact, so the work lands on the team that builds.",
@@ -727,7 +739,7 @@ export const LEVEL_ARC: Record<number, LevelArc> = {
       "Where obligations live in the codebase and the pipeline",
     ],
   },
-  58: {
+  59: {
     intro: {
       title: "What a causal question is, and why a moving metric is not an answer",
       body: "Experimentation turns 'the number went up' into 'the change caused the number to go up'. It exists because products, seasons and users all move at once — and because model behaviour is non-deterministic, so comparisons need design rather than eyeballing.",
