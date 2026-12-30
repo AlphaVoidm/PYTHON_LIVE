@@ -102,5 +102,36 @@
    "LG's Follow Alongs are converted into the reader's own exercises rather than reproduced step by step; their commands and expected output appear inline.",
    "The macOS and Windows installers' screenshots (PG Figure 7, p. 19) are named but not described: they show installer dialogs, not behaviour."
   ]
+ },
+ "L04": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 21-23, 26-27 (PDF 27-29, 32-33)",
+   "LG PDF pp. 55-63, 71-73, 75-90"
+  ],
+  "figures": [
+   "PG Figure 7 (p. 19, installer, named only)",
+   "LG Figure 2-1 (PDF 63, .git contents)"
+  ],
+  "figure_method": "LG figure caption and surrounding text read; the .git contents are reproduced as a real ls transcript instead of the screenshot",
+  "citations_verified": 53,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "PG chapter 2's routine commands (status/diff detail, .gitignore, mv/rm) are L05, L06 and L10; this lesson uses only what the first commit needs.",
+   "Cloning is one paragraph with PG's 'full copy' point; the protocol and depth material is L28.",
+   "LG's Visualize It diagrams are described as state changes rather than reproduced; their informational content is in the status transcripts.",
+   "Windows-specific config paths (PG p. 21) are summarised as 'needs admin rights' rather than listed, because they change between Windows versions."
+  ]
  }
 }

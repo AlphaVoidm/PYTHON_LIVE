@@ -117,8 +117,8 @@
    "id": "L04",
    "unit": "1 · Foundations",
    "title": "First repository: init, the first commit, reading the log",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 53,
    "sources": {
     "PG": [
      "First-Time Git Setup",
