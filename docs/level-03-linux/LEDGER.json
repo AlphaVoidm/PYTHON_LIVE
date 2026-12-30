@@ -6156,10 +6156,10 @@
   "L26": {
    "title": "Functions and top-down design",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L26-functions-subshells-and-includes.md",
+   "status": "References verified",
+   "citations_verified": 34,
    "sections": [
     {
      "book": "HLW",

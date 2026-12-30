@@ -802,5 +802,36 @@
       "`$@` versus `$*`, unquoted `$@` splitting and IFS are only touched through the quoted/unquoted rule and are developed in lesson 26-27 rather than here.",
       "The backtick form of command substitution is quoted from the book but no backtick example is executed, since the lesson recommends $() and the terminal transcripts would be indistinguishable."
     ]
+  },
+  "L26": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 340-347: top-down design, shell functions (both syntactic forms, the step2 demo, definition order), stub functions and keeping the script runnable, fleshing out report_uptime/report_disk_space/report_home_space, functions in .bashrc and the chapter summary",
+      "HLW PDF pp. 348-350: 11.11 subshells, 11.12 including other files with the dot operator, 11.13 reading user input with read, and 11.14 when (not) to use shell scripts"
+    ],
+    "figures": [
+      "No figures on the assigned pages; prose, code listings and console transcripts only, transcribed as text."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 34,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "The full sys_info_page report is not assembled end to end: the functions and stubs are demonstrated individually and the report_home_space privilege problem is described rather than run against a multi-user /home, which this image does not have.",
+      "HLW's tar subshell pipeline is quoted but deliberately not executed, since a mistake can overwrite a directory tree; the book's own warning is reproduced next to it.",
+      "Interactive menus and the read-validate script from TLC chapter 28 are outside the assigned pages and are not covered here; read is shown with piped input instead of a keyboard.",
+      "`local` behaviour differences between bash and dash are asserted only for bash, with a pointer to lesson 24, because dash's local semantics were not probed in this container.",
+      "The pipeline-subshell fix `shopt -s lastpipe` is named as an option but not demonstrated, to keep the transcript to the two-line reproduction that actually shows the bug."
+    ]
   }
 }
