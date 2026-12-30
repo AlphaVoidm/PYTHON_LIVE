@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 28,
+  "written": 29,
   "units": 6
  },
  "units": [
@@ -1895,7 +1895,7 @@
   {
    "id": "L29",
    "slug": "reading-input-menus-and-case",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L29-read-and-case.md",
    "title": "Reading input, menus and case",
    "unit": "5 · Scripting",
    "optional": false,
@@ -1948,7 +1948,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L30",

@@ -39,4 +39,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L26: () => import("@/docs/level-03-linux/lessons/L26-functions-subshells-and-includes.md"),
   L27: () => import("@/docs/level-03-linux/lessons/L27-conditionals-and-test.md"),
   L28: () => import("@/docs/level-03-linux/lessons/L28-loops.md"),
+  L29: () => import("@/docs/level-03-linux/lessons/L29-read-and-case.md"),
 };

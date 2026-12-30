@@ -23,8 +23,8 @@ its PDF page is the citation.
 - Excluded, with a reason: 22
 - Unassigned: 0
 - Lessons planned: 38 (+1 optional)
-- Lessons written: 28
-- Citations verified across written lessons: 1203
+- Lessons written: 29
+- Citations verified across written lessons: 1227
 
 ## Coverage by lesson
 
@@ -58,7 +58,7 @@ its PDF page is the citation.
 | L26 | Functions and top-down design | yes | References verified | 34 | 9 | 5 |
 | L27 | Branching: if, test, [[ ]] and exit status | yes | References verified | 42 | 19 | 19 |
 | L28 | Loops: while, until and for | yes | References verified | 27 | 16 | 4 |
-| L29 | Reading input, menus and case | no | planned | 0 | 24 | 0 |
+| L29 | Reading input, menus and case | yes | References verified | 24 | 24 | 0 |
 | L30 | Positional parameters: turning a script into a tool | no | planned | 0 | 16 | 10 |
 | L31 | Strings, numbers, arithmetic and arrays | no | planned | 0 | 56 | 0 |
 | L32 | Troubleshooting: syntax, logic, set -x, traps | no | planned | 0 | 39 | 0 |

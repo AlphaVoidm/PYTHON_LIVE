@@ -6429,10 +6429,10 @@
   "L29": {
    "title": "Reading input, menus and case",
    "unit": "5 · Scripting",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L29-read-and-case.md",
+   "status": "References verified",
+   "citations_verified": 24,
    "sections": [
     {
      "book": "TLC",

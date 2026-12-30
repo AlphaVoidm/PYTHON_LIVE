@@ -898,5 +898,37 @@
       "Nested loops, labelled breaks and the `break 2` syntax are named in passing and not demonstrated.",
       "HLW 11.6's while-loop example that appends to a file until tail no longer matches is not run; it needs a sleep-driven loop and belongs to no other lesson's tests."
     ]
+  },
+  "L29": {
+    "status": "References verified",
+    "sources_read": [
+      "TLC printed pp. 364-371: read (syntax, multiple variables and the too-few/too-many rule, REPLY, the options table, -p/-t/-s, IFS and the /etc/passwd example, the 'you can't pipe read' sidebar, and the read-validate script)",
+      "TLC printed pp. 396-400: the case command (case-menu replacing an if chain, the pattern table, alternation with |, and multiple actions with ;;& after bash 4.0)"
+    ],
+    "figures": [
+      "The assigned pages contain two tables (read options, case pattern examples) reproduced as markdown tables; no pictorial figures."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 24,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Interactive keyboard input is not demonstrated: this environment has no terminal, so every read is fed from a pipe, a here string or -n/-t with redirected input. The -s (silent), -e (readline) and -i (default reply) options are listed from the table but not exercised, because they require a tty.",
+      "The menu programs (read-menu, case-menu) are described rather than run, since they call clear and read from a keyboard; the case mechanism they use is demonstrated with a standalone classifier.",
+      "TLC's read-validate script is quoted but not executed in full; its regexes are reproduced and their behaviour explained rather than typed at a prompt.",
+      "'You can't pipe read' is demonstrated with the empty-REPLY symptom and both fixes, but TLC's reference forward to Chapter 36's alternative is only noted.",
+      "The `;&` fall-through form is named and distinguished from ;;& but not demonstrated, because the three-way distinction is better taught by the two forms that run here.",
+      "HLW's treatment of case (11.5.6) was already covered in lesson 27, so this lesson cites TLC for the fuller pattern table and ;;& material and does not repeat HLW's page citations."
+    ]
   }
 }
