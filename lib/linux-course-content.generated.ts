@@ -19,4 +19,5 @@ export const LESSON_CONTENT: Record<string, () => Promise<MDXModule>> = {
   L06: () => import("@/docs/level-03-linux/lessons/L06-commands-are-programs-types-help-aliases-history-editing.md"),
   L07: () => import("@/docs/level-03-linux/lessons/L07-redirection-three-streams-files-and-dev-null.md"),
   L08: () => import("@/docs/level-03-linux/lessons/L08-pipes-and-filters-a-command-line-is-a-pipeline.md"),
+  L09: () => import("@/docs/level-03-linux/lessons/L09-expansion-and-quoting.md"),
 };

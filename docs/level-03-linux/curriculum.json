@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 8,
+  "written": 9,
   "units": 6
  },
  "units": [
@@ -628,7 +628,7 @@
   {
    "id": "L09",
    "slug": "expansion-and-quoting-what-the-shell-does-before",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L09-expansion-and-quoting.md",
    "title": "Expansion and quoting: what the shell does before the command runs",
    "unit": "2 · Streams and text",
    "optional": false,
@@ -661,7 +661,7 @@
     ],
     "HLW": []
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L10",

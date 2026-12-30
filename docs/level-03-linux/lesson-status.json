@@ -255,5 +255,35 @@
    "Regular expressions inside grep are explicitly deferred to L10; only literal matching and -i/-v appear here.",
    "HLW 2.14's pipe example is quoted (head | tr) but the tr lesson belongs to L11, so tr itself is not taught here."
   ]
+ },
+ "L09": {
+  "status": "References verified",
+  "sources_read": [
+   "TLC printed pp. 61-72 (PDF 93-104), chapter 7 complete"
+  ],
+  "figures": [
+   "Table 7-1 arithmetic operators and Table 7-2 backslash escapes (pp. 64, 70) are text tables, reproduced as commands rather than pasted as images."
+  ],
+  "figure_method": "pages rendered and looked at, not caption-only",
+  "citations_verified": 42,
+  "verifier": "scripts/linux/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "omissions": [
+   "HLW has no chapter on expansion or quoting beyond 2.10 Special Characters, which L06 already used; this lesson is therefore TLC-only and the gate note says so.",
+   "The book's `file $(ls -d /usr/bin/*zip | grep zip)` example is replaced by ls on the same pipeline because file(1) is absent in this sandbox (established in L04).",
+   "Modern bash does not include . and .. in `.*`; the divergence from the book's 2019 output is shown and explained rather than reproduced.",
+   "cal(1) is not installed, so the book's 38-argument demonstration is reproduced with printf, which has the same word-splitting behaviour.",
+   "Parameter expansion modifiers (${x:-default}, ${x%pat}) are deferred to L25 and L31 as the curriculum assigns."
+  ]
  }
 }

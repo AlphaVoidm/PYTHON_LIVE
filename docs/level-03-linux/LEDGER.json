@@ -4798,10 +4798,10 @@
   "L09": {
    "title": "Expansion and quoting: what the shell does before the command runs",
    "unit": "2 · Streams and text",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L09-expansion-and-quoting.md",
+   "status": "References verified",
+   "citations_verified": 42,
    "sections": [
     {
      "book": "TLC",
