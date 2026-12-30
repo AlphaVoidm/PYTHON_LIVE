@@ -639,5 +639,39 @@
       "No reboot, rescue boot or kernel-parameter edit is performed, because the machine serves this page; the lesson explains the GRUB prompt procedure from the book instead of demonstrating it.",
       "The initramfs is absent here (no /boot, no Initramfs line in dmesg) because the virtio block driver is built in; the concept is cited from HLW 5.2 and 5.8.3 and the absence is explained."
     ]
+  },
+  "L21": {
+    "status": "References verified",
+    "sources_read": [
+      "HLW PDF pp. 148-193: chapter 6 in full (6.1 init, 6.2 runlevels, 6.3 identification, 6.4 systemd through 6.4.9, Upstart 6.5, System V 6.6, shutdown 6.7, initramfs 6.8, emergency/single-user 6.9)",
+      "HLW PDF p. 203 (7.4 getty and login) and pp. 298-300 (10.1 the basics of services, 10.1.1 a closer look)",
+      "TLC printed p. 100 as the second book's account of init launching the services"
+    ],
+    "figures": [
+      "HLW Figures 6-1 (unit dependency tree), 6-2/6-3 (sequential versus resource-unit boot timelines), 4-4/4-5 aside, and the getty screenshots are diagrams; the dependency relationships are instead read from real unit files (chronyd.service, multi-user.target, getty-static.service) and from the real .wants symlinks. No figure is claimed to have been inspected."
+    ],
+    "figure_method": "pages rendered and looked at, not caption-only",
+    "citations_verified": 69,
+    "verifier": "scripts/linux/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "systemctl cannot perform a single state operation here: there is no D-Bus (/run/dbus absent, no dbus-daemon or dbus-broker), so status, list-units, is-enabled, get-default and cat all fail with 'Failed to connect to bus'. The lesson shows the failures and reads unit files, .wants symlinks and default.target by hand instead.",
+      "Socket activation, timers and on-demand startup cannot be demonstrated without a bus; the echo.socket/echo@.service example is the book's, labelled as such, and only the visible consequence (active sockets with dead services) is described.",
+      "Upstart and System V init are summarised from the book, not demonstrated: /etc/init does not exist and /etc/inittab, while present, is an unread relic of the image's own provisioning, which the lesson says explicitly rather than presenting the machine as SysV.",
+      "No shutdown, reboot or single-user boot is performed, because the machine serves this page; the eight-step sequence is quoted and cross-referenced to lesson 16's signals.",
+      "systemd-analyze time and critical-chain cannot run (they need the bus); systemd-analyze verify does run and is shown, including its noise about missing man pages.",
+      "The six agetty processes and the getty-static.service conditions are analysed, but no login is attempted on a virtual terminal and no password prompt is shown (lesson 15 covers that).",
+      "The network-service demonstration uses python3 -m http.server on 127.0.0.1:8080 with nc standing in for the absent telnet; the book's port-80 Wikipedia example is quoted, not reproduced."
+    ]
   }
 }

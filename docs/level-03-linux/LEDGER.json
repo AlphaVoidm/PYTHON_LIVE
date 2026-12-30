@@ -5710,10 +5710,10 @@
   "L21": {
    "title": "init, systemd and what a service is",
    "unit": "4 · The system",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/L21-user-space-init-units-and-services.md",
+   "status": "References verified",
+   "citations_verified": 69,
    "sections": [
     {
      "book": "HLW",

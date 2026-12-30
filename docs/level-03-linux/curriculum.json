@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 20,
+  "written": 21,
   "units": 6
  },
  "units": [
@@ -1350,7 +1350,7 @@
   {
    "id": "L21",
    "slug": "init-systemd-and-what-a-service-is",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/L21-user-space-init-units-and-services.md",
    "title": "init, systemd and what a service is",
    "unit": "4 · The system",
    "optional": false,
@@ -1423,7 +1423,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L22",
