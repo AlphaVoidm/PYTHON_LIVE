@@ -97,7 +97,7 @@ export const LINUX_RAIL: RailUnit[] = [
     title: "Appendix A · Optional",
     short: "Appendix A · optional extension",
     lessons: [
-      { id: "A1", title: "vi, the prompt, and the interactive shell, in depth", written: false, optional: true },
+      { id: "A1", title: "vi, the prompt, and the interactive shell, in depth", written: true, optional: true },
     ],
   },
 ];

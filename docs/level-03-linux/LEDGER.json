@@ -7519,10 +7519,10 @@
   "A1": {
    "title": "vi, the prompt, and the interactive shell, in depth",
    "unit": "Appendix A · Optional",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-03-linux/lessons/A1-vi-the-prompt-and-the-interactive-shell.md",
+   "status": "References verified",
+   "citations_verified": 27,
    "sections": [
     {
      "book": "HLW",

@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 38,
+  "written": 39,
   "units": 6
  },
  "units": [
@@ -2682,7 +2682,7 @@
   {
    "id": "A1",
    "slug": "vi-the-prompt-and-the-interactive-shell-in-depth",
-   "file": null,
+   "file": "docs/level-03-linux/lessons/A1-vi-the-prompt-and-the-interactive-shell.md",
    "title": "vi, the prompt, and the interactive shell, in depth",
    "unit": "Appendix A · Optional",
    "optional": true,
@@ -2786,7 +2786,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   }
  ]
 }
