@@ -1146,5 +1146,39 @@
       "The pie-chart recipe is covered in lesson 31's patch discussion and is only summarised here.",
       "Interactive/continuous canvases and the chapter's seaborn advanced-plot section are deferred to lesson 32's seaborn coverage."
     ]
+  },
+  "L34": {
+    "status": "References verified",
+    "sources_read": [
+      "PDA printed pp. 505-508: the performance-tips list, C- versus F-contiguity with the timing comparison, and the warning that views are not guaranteed contiguous",
+      "PCB printed pp. 331-340: why these recipes exist, the dtype=object trap and the pandas 3 string dtype history, convert_dtypes(dtype_backend='numpy_nullable') and its misnomer, the 100,000-row all-integer frame, downcasting with to_numeric(downcast='signed'), the for-loop-versus-vectorised summation, groupby iteration, and mutation cost under Copy-on-Write"
+    ],
+    "figures": [
+      "No figures are cited by this lesson; the performance claims are all numeric and were re-measured in the sandbox rather than read off a chart."
+    ],
+    "figure_method": "no figures on the assigned pages carry the argument; timings were measured locally",
+    "citations_verified": 16,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Measured on Python 3.11.2 / pandas 3.1.2: object 1,275,132 bytes versus category 100,184 bytes for 100,000 four-value strings; default string dtype now 'str'; a 100,000-row int64 frame at 3,200,132 bytes, convert_dtypes at 3,600,132 bytes (larger), narrowed int8/int16/int32 at 1,500,132 bytes; a Python loop over 1,000,000 floats at 0.1016 s versus Series.sum at 0.001599 s (63.5x); list comprehension 0.0285 s versus np.maximum 0.00085 s (33.5x); apply(axis=1) 0.9862 s versus column arithmetic 0.00076 s (1299x); iterrows 0.4898 s versus itertuples 0.0080 s versus to_numpy 0.00013 s (3875x and 63x); groupby.apply faster than groupby.max with 5 groups but 153x slower with 20,000 groups.",
+      "Environment checks: numba missing, numexpr 2.14.2 installed, pd.eval works, Copy-on-Write always True and the option emits Pandas4Warning."
+    ],
+    "omissions": [
+      "numba is not installed, so the JIT-compilation advice is described from the text rather than executed.",
+      "The contiguity timings are quoted from the book (444 us versus 581 us) rather than re-measured, because the sandbox timing noise is larger than the effect at that size; the mechanism is explained instead.",
+      "No profiling with cProfile or line_profiler is included; the lesson measures end-to-end block timings only.",
+      "Memory figures are for a single machine and dtype set; the ratios are reported rather than absolute promises."
+    ]
   }
 }

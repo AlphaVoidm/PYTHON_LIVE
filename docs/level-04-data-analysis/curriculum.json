@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 33,
+  "written": 34,
   "units": 12
  },
  "units": [
@@ -1636,7 +1636,7 @@
   {
    "id": "L34",
    "slug": "performance-memory-dtypes-and-cutting-loops",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L34-performance-memory-dtypes-and-loops.md",
    "title": "Performance: memory, dtypes, and cutting loops",
    "unit": "11 · Performance and craft",
    "optional": false,
@@ -1685,7 +1685,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L35",
