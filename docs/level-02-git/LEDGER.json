@@ -444,8 +444,8 @@
    "id": "L14",
    "unit": "3 · Branching and merging",
    "title": "Conflicts: markers, resolution strategy, abort, rerere",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 35,
    "sources": {
     "PG": [
      "Basic Merge Conflicts",
@@ -478,8 +478,8 @@
    "id": "L15",
    "unit": "3 · Branching and merging",
    "title": "Branch management, long-running branches, workflow shapes",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 39,
    "sources": {
     "PG": [
      "Branch Management",

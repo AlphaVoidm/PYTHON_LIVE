@@ -409,5 +409,66 @@
       "The pull.rebase decision is named and deferred to L17.",
       "Fast-forward merges are not re-taught; L12 owns them."
     ]
+  },
+  "L14": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 76-78 and 288-294 (PDF 82-84, 294-300)",
+      "LG PDF pp. 340-382"
+    ],
+    "figures": [
+      "PG Figures 160-162 (two branches changing the same part of the file, recorded resolution, automatic re-resolution) reproduced with real conflicts and real rerere output",
+      "LG Figures 10-2 to 10-4 (the file before/after editing, before/after removing markers, the merge commit) and Visualize it 10-3 to 10-8 read as rendered diagrams, then re-run as commands"
+    ],
+    "figure_method": "diagrams read as rendered pages; the conflict, the marker block, the three index stages, the abort and the rerere replay were all produced on /tmp/vc/conflict so every transcript is real",
+    "citations_verified": 35,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Advanced merging (rename/delete conflicts, -Xours/-Xtheirs, subtree merges) is deferred to L19.",
+      "git rerere's gc and rr-cache housekeeping is not exercised; only the record/replay cycle is shown.",
+      "mergetool is described in one paragraph because 'merge.tool' must be configured per machine.",
+      "Undoing a merge that already completed is deferred to L20/L21."
+    ]
+  },
+  "L15": {
+    "status": "References verified",
+    "sources_read": [
+      "PG printed pp. 79-84 (PDF 85-90)",
+      "LG PDF pp. 242-252"
+    ],
+    "figures": [
+      "PG Figures 26-28 (linear view of progressive-stability branching, the silo view, multiple topic branches) read as rendered diagrams and described in words rather than reproduced, since they are shapes not commands",
+      "LG Visualize it 8-5 and 8-6 (the green commit before and after the push) reproduced with a bare origin and a clone"
+    ],
+    "figure_method": "the shape diagrams were read as rendered pages; the management commands (branch -v, --merged, --no-merged, -d refusal, -D, -m plus remote delete, branch -vv) were run in /tmp/vc/bm",
+    "citations_verified": 39,
+    "verifier": "scripts/git/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "both_books_used": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "omissions": [
+      "Named workflows (Git Flow, GitHub Flow, trunk-based) are named and deferred to L20/L21.",
+      "The full master-to-main migration is summarised as PG's checklist; the commands are shown but not rehearsed.",
+      "Remote branch deletion is shown only in its local-consequence sense; L16 owns remote-tracking branches."
+    ]
   }
 }

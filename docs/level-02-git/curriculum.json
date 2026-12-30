@@ -4,7 +4,7 @@
  "counts": {
   "lessons": 38,
   "optional": 1,
-  "written": 13,
+  "written": 15,
   "units": 7
  },
  "units": [
@@ -1212,7 +1212,7 @@
   {
    "id": "L14",
    "slug": "conflicts-markers-resolution-strategy-abort-rerere",
-   "file": "docs/level-02-git/lessons/L14-conflicts-markers-resolution-strategy-abort-rerere.md",
+   "file": "docs/level-02-git/lessons/L14-conflicts-markers-resolution-abort-rerere.md",
    "title": "Conflicts: markers, resolution strategy, abort, rerere",
    "unit": "3 · Branching and merging",
    "optional": false,
@@ -1294,12 +1294,12 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L15",
    "slug": "branch-management-long-running-branches-workflow",
-   "file": "docs/level-02-git/lessons/L15-branch-management-long-running-branches-workflow.md",
+   "file": "docs/level-02-git/lessons/L15-branch-management-long-running-branches-and-workflow-shapes.md",
    "title": "Branch management, long-running branches, workflow shapes",
    "unit": "3 · Branching and merging",
    "optional": false,
@@ -1360,7 +1360,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "L16",
