@@ -247,8 +247,8 @@
    "id": "L08",
    "unit": "2 · The local repository",
    "title": "Reading history: log, formats, filters, ranges",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 28,
    "sources": {
     "PG": [
      "Viewing the Commit History",
@@ -272,8 +272,8 @@
    "id": "L09",
    "unit": "2 · The local repository",
    "title": "Undoing things locally: restore, reset, checkout, rm",
-   "status": "Not examined",
-   "citations_verified": 0,
+   "status": "References verified",
+   "citations_verified": 33,
    "sources": {
     "PG": [
      "Removing Files",

@@ -223,5 +223,65 @@
    "The content half of --amend (staging a forgotten file then amending) is described but demonstrated only for the message, to keep the transcript short; L18 demonstrates the content case.",
    "PG p. 244's mechanics of amend (and its warning not to amend pushed commits beyond p. 243's box) are left to L17."
   ]
+ },
+ "L08": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 40-46 (PDF 46-52)"
+  ],
+  "figures": [
+   "none: PG 2.3 has no figures in this range"
+  ],
+  "figure_method": "no figure needed; every option was run on a purpose-built repository with two authors and set commit dates",
+  "citations_verified": 28,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: LG has no log-format pages in the inventory (its 'Viewing a List of Commits', p. 88, is used in L04).",
+  "omissions": [
+   "PG p. 44's full Table 2 is summarised to the six options this course uses rather than reproduced.",
+   "Revision ranges (A..B, --all, HEAD~n) are used but not taught; L29 owns revision syntax.",
+   "--decorate, --date-order, --topo-order, --follow and merge-diff flags are labelled as own knowledge and left to L11-L16, L21 and L29.",
+   "PG's example repository (simplegit-progit) is not cloned; equivalent transcripts were generated locally, and the lesson says so."
+  ]
+ },
+ "L09": {
+  "status": "References verified",
+  "sources_read": [
+   "PG printed pp. 38-40, 46-49 (PDF 44-46, 52-55)"
+  ],
+  "figures": [
+   "none in this range"
+  ],
+  "figure_method": "no figure needed; each command's effect was reproduced, including the git rm refusal message",
+  "citations_verified": 33,
+  "verifier": "scripts/git/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "both_books_used": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "gate_note": "both_books_used is false by assignment: the inventory assigns L09 no LG pages; LG's unstaging story is used in L06.",
+  "omissions": [
+   "git reset without a path (including --hard) is deliberately excluded: L20 teaches it.",
+   "PG p. 46's amend mechanics are covered here as undo, which completes L07's listed omission.",
+   "Stashing is named and deferred to L30, as PG p. 49 does.",
+   "Recovery of amended or deleted commits (reflog, fsck) is named and deferred to L38."
+  ]
  }
 }
