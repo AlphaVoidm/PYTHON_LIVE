@@ -4008,10 +4008,10 @@
   "L38": {
    "title": "The pandas ecosystem: what to reach for next",
    "unit": "12 · Capstone",
-   "written": false,
-   "file": null,
-   "status": "planned",
-   "citations_verified": 0,
+   "written": true,
+   "file": "docs/level-04-data-analysis/lessons/L38-the-pandas-ecosystem.md",
+   "status": "References verified",
+   "citations_verified": 13,
    "sections": [
     {
      "book": "PCB",

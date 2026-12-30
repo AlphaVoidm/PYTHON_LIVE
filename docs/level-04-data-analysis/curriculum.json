@@ -24,7 +24,7 @@
  "counts": {
   "lessons": 38,
   "optional": 2,
-  "written": 37,
+  "written": 38,
   "units": 12
  },
  "units": [
@@ -1850,7 +1850,7 @@
   {
    "id": "L38",
    "slug": "the-pandas-ecosystem-what-to-reach-for-next",
-   "file": null,
+   "file": "docs/level-04-data-analysis/lessons/L38-the-pandas-ecosystem.md",
    "title": "The pandas ecosystem: what to reach for next",
    "unit": "12 · Capstone",
    "optional": false,
@@ -1903,7 +1903,7 @@
      }
     ]
    },
-   "written": false
+   "written": true
   },
   {
    "id": "A1",

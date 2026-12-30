@@ -1282,5 +1282,39 @@
       "Time-zone heavy analysis from the Bitly chapter is summarised, since lesson 28 already covers the timezone mechanics.",
       "No statistical test beyond bootstrap intervals is applied; p-values are deliberately not used with these sample sizes."
     ]
+  },
+  "L38": {
+    "status": "References verified",
+    "sources_read": [
+      "PCB printed pp. 348-372: foundational libraries (NumPy and PyArrow, including the advice against to_numpy for non-numeric data), exploratory data analysis with YData Profiling, data validation with Great Expectations and its JSON result, interactive plotting with Plotly and PyGWalker, the data-science integrations, DuckDB, Ibis, Dask, Polars and cuDF",
+      "PDA's I/O chapter was re-checked for the storage-format material, which is used here at ecosystem level rather than repeated in full"
+    ],
+    "figures": [
+      "The chapter's figures (profiling histograms, word clouds, Plotly hover, PyGWalker) demonstrate tools that are not installed in this sandbox; the pages were looked at and the capability is described from the text with the absence stated, not simulated."
+    ],
+    "figure_method": "pages rendered and looked at; no tool screenshots reproduced because none of those tools are installed",
+    "citations_verified": 13,
+    "verifier": "scripts/data/verify-lesson-citations.py",
+    "gate": {
+      "sources_examined": true,
+      "concepts_found": true,
+      "explained_not_mentioned": true,
+      "details_preserved": true,
+      "second_book_checked": true,
+      "commands_explained": true,
+      "citations_verified": true,
+      "omissions_listed": true,
+      "standalone": true
+    },
+    "artifacts": [
+      "Executed with pandas 3.1.2, numpy 2.4.6, pyarrow 27.0.0: dtype_backend comparison (Int64/string/Float64 versus int64[pyarrow]/string[pyarrow]/double[pyarrow]), a pyarrow table round trip showing int64 becoming double[pyarrow], a hand-written profiling audit of tips.csv (dtypes, nulls, nunique per column), a SQLite round trip through SQLAlchemy preserving dtypes when no integer is null, Parquet/HDF5/Excel round trips with the HDF5 PickleSecurityWarning, to_markdown and to_html output, and a version audit of nine packages.",
+      "Availability audit of the ecosystem: pyarrow, matplotlib, seaborn, sqlalchemy, openpyxl, tables and IPython installed; duckdb, polars, dask, geopandas, scipy, sklearn, statsmodels, pandera and great_tables all missing."
+    ],
+    "omissions": [
+      "YData Profiling, Great Expectations, Pandera, Plotly, Altair, PyGWalker, DuckDB, Ibis, Dask, Polars and cuDF are not installed, so each is described from the book with a hand-written substitute demonstrated instead of a fabricated session.",
+      "The chapter's visual outputs (profiling reports, word clouds, interactive hover) are not reproduced; the lesson states this rather than implying a run.",
+      "No large-dataset benchmark compares pandas with Dask or Polars, because none of the alternatives can be installed here.",
+      "Cloud storage (S3/GCS) connectors are named in the chapter plan but not exercised, since no network credentials or clients are available."
+    ]
   }
 }
