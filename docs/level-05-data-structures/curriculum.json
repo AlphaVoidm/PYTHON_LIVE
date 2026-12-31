@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 11,
+  "written": 12,
   "units": 8
  },
  "units": [
@@ -1372,12 +1372,12 @@
   {
    "id": "L12",
    "slug": "link-based-versus-array-based-decided-by-measurement",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L12-access-frequencies.md",
    "title": "Link-based versus array-based, decided by measurement",
    "unit": "3 \u00b7 Linked storage",
    "optional": false,
    "summary": "Skiena's stripping-triangulations war story is the case where the asymptotically better structure lost; measure both instead of trusting the table.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 13,
     "pages_tadm": 4,
