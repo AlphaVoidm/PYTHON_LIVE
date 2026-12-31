@@ -737,5 +737,44 @@
    "A single integer mixer is used throughout; its avalanche quality is evidenced by the distributions, not proved.",
    "The salt comes from random, not a cryptographic source, so the adversarial section is illustrative rather than a security analysis."
   ]
+ },
+ "L21": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 10.3 Sorted Maps: the exact-search limitation, the sorted map ADT's range operations, the SortedTableMap analysis, and the maxima-set application — printed pp. 427-436",
+   "GTG 10.4 Skip Lists: the compromise argument, the layered lists S0..Sh, SkipSearch and the update operations, the topmost-level policy, and the probabilistic height analysis — printed pp. 437-446",
+   "GTG 10.5 Sets, Multisets and Multimaps: the set ADT and its relationship to the map — printed pp. 447-448",
+   "GTG exercise C-10.49 on OrderedDict's FIFO iteration guarantee — printed p. 457",
+   "TADM 15.5 Set Data Structures: bit vectors as subset representations, the bitwise union/intersection argument, and the sparse-subset drawback — printed pp. 457-459"
+  ],
+  "figures": [
+   "Figure 10.11 (GTG p. 439): the SkipSearch descent through the tower on a worked example.",
+   "Figure 10.13 (GTG p. 442): insertion into a skip list with the update array marked.",
+   "TADM's Fibonacci chaining/probing figures are cited in L19; no new figure here."
+  ],
+  "figure_method": "pages read; the descent is reproduced by the probe's comparison counter, and the height distribution by the probe's level census rather than by the figure",
+  "citations_verified": 9,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L21-skip-lists.py — a p=1/2 skip list at n = 10,000/40,000/160,000 (comparisons per search 27.0/28.9/35.1 against 2 log2 n, heights 14/16/20, build 36.6/134.9/1178.3 ms), a 100,000-node level census matching (1/2)^level to three decimals, a range query returning 541 keys in 29.6 us against 6747.9 us for a dict scan (228x), search on built structures at n = 200,000 and 400,000 (skip list 7355/7903 ns, bisect 1076/1308 ns, dict 95/222 ns), int bit vectors against sets of ints for union/intersection/difference (15.6/8.2/14.4 us against 57.4/30.6/29.1 ms, 2021-3726x), membership (48.6 ms for sets against 2594.0 ms for bitsets, 53x the other way), space (0.133 MB against 32.8 MB), and the dict insertion-order demonstration."
+  ],
+  "omissions": [
+   "No skip-list deletion, which is the operation that exercises the update array most.",
+   "p is fixed at 1/2; other probabilities and the optimal p are not measured.",
+   "No comparison against a balanced search tree, which L22 supplies as the real rival.",
+   "Bit vectors require a pre-known universe, the restriction that makes them fast.",
+   "The density crossover between bit vector and hash set is inferred from one dense data point, not swept."
+  ]
  }
 }

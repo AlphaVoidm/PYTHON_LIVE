@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 20,
+  "written": 21,
   "units": 8
  },
  "units": [
@@ -2042,12 +2042,12 @@
   {
    "id": "L21",
    "slug": "sorted-maps-skip-lists-sets-and-multisets",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L21-skip-lists.md",
    "title": "Sorted maps, skip lists, sets and multisets",
    "unit": "5 \u00b7 Maps and hashing",
    "optional": false,
    "summary": "When order in the key matters, the hash table stops helping; skip lists are the randomised answer, and sets are the map specialisation everyone uses.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 32,
     "pages_tadm": 4,
