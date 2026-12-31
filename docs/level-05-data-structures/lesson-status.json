@@ -88,5 +88,40 @@
    "Timing figures are single-machine observations and vary run to run; the lesson says so rather than presenting them as constants.",
    "dataclasses and attrs postdate the book and appear only in the divergence table."
   ]
+ },
+ "L03": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 3: 3.1 Experimental Studies (time module, wall clock, the three limitations), 3.2 The Seven Functions Used in This Book, 3.3 Asymptotic Analysis (growth rates, big-Oh definition, Example 3.6), 3.4 Simple Justification Techniques — printed pp. 111-112, 115, 123-124, 137",
+   "TADM Chapter 2: 2.1 The RAM Model of Computation, 2.2 The Big Oh Notation (bumps, required detail), 2.3 Growth Rates and Dominance Relations, 2.4 Working with the Big Oh, 2.6 Summations, 2.7 Logarithms and Their Applications — printed pp. 31, 34, 37, 39, 46-49"
+  ],
+  "figures": [
+   "Figure 3.5 (GTG p. 124): the big-Oh picture — f(n) below c·g(n) from n0 onward, with the two curves crossing at n0. The lesson points at it as the drawn form of the set-versus-list crossover it measures."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the crossing at n0 is read from the figure and matched to the measured crossover, not inferred from the caption",
+  "citations_verified": 11,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L03-growth.py — minimum-of-five timing rig, log-log exponent fit, doubling-ratio table with the n log n prediction, list-versus-set crossover from n=5 to n=5000, constant-factor comparison of a Python loop against builtin sum, harmonic and logarithm checks.",
+   "Measured on Python 3.11.2: exponents 0.99 (find_max), 1.06 (set duplicate scan), 2.00 (nested scan), 0.99 (sorted); five-run spread 1.25x; a measured addition 753 ns against a 1 ns clock resolution; crossover between n=5 and n=20; Python loop versus sum() 8x and 7x at 10^5 and 4x10^5; H_100000 = 12.090146 against ln n + gamma = 12.090141."
+  ],
+  "omissions": [
+   "No statistical treatment: the rig reports the minimum of five runs, which is a robust habit rather than an estimator. No confidence intervals, no repeated-measures analysis.",
+   "Only one machine and one interpreter are measured. Absolute numbers are labelled as this sandbox's; the shapes are the claim.",
+   "The fits stop at n = 65,536 to keep the probe quick, which is why the slope cannot separate n from n log n — stated in the lesson instead of hidden by a bigger table.",
+   "Space complexity is not measured here; memory is handled the way L01 did it and revisited in L28.",
+   "The chapter's justification techniques (induction, contradiction, loop invariants) are used in later lessons but not taught here; L06 and L22 carry them."
+  ]
  }
 }

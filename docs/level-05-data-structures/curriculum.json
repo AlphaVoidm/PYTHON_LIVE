@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 2,
+  "written": 3,
   "units": 8
  },
  "units": [
@@ -502,12 +502,12 @@
   {
    "id": "L03",
    "slug": "algorithm-analysis-measuring-growth-before-claiming-it",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L03-measuring-growth.md",
    "title": "Algorithm analysis: measuring growth before claiming it",
    "unit": "1 \u00b7 Ground",
    "optional": false,
    "summary": "Asymptotics are a claim about how a measurement scales. Fit the curve, don't recite it.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 37,
     "pages_tadm": 37,
