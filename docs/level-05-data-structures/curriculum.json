@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 16,
+  "written": 17,
   "units": 8
  },
  "units": [
@@ -1750,12 +1750,12 @@
   {
    "id": "L17",
    "slug": "heaps-in-use-heapsort-adaptable-queues-and-heapq",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L17-adaptable-priority-queues.md",
    "title": "Heaps in use: heapsort, adaptable queues and heapq",
    "unit": "4 \u00b7 Trees and heaps",
    "optional": false,
    "summary": "What Python's heapq gives and withholds, and what it costs to add the operations it lacks.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 16,
     "pages_tadm": 3,

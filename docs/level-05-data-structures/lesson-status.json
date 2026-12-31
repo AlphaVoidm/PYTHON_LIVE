@@ -587,5 +587,41 @@
    "Only random and descending input orders are measured.",
    "Heap height is asserted at one size rather than swept."
   ]
+ },
+ "L17": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 9.4 Sorting with a Priority Queue: comparability of keys, the pq-sort recipe (Code Fragment 9.10), and heap-sort with the in-place variant and Figure 9.9 — printed pp. 385-389",
+   "GTG 9.5 Adaptable Priority Queues: the standby-passenger motivation for remove and update, locators (9.5.1), and the Locator implementation carrying the array index (9.5.2) — printed pp. 390-394",
+   "TADM 15.2 Priority Queues (catalogue): the problem statement and the implementation comparison — printed p. 445"
+  ],
+  "figures": [
+   "Figure 9.9 (GTG p. 389): the six snapshots of in-place heap-sort's second phase.",
+   "Figure 9.10 (GTG p. 391): a heap stored as locators, each entry carrying its own array index."
+  ],
+  "figure_method": "both pages read; Figure 9.10's index field is what the probe implements and measures rather than transcribes",
+  "citations_verified": 10,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L17-adaptable-pq.py — pq-sort three ways at n = 2,000/4,000/8,000 (unsorted 39.7/196.5/622.1 ms, sorted-list 41.9/177.1/651.0 ms, heap 0.48/1.00/2.27 ms, sorted() 0.18/0.40/0.93 ms, about 280x at 8,000), the identity check against hand-written selection and insertion sort (57.7/40.1 ms against 37.1/38.6 ms at n=2,000 and 216.0/150.4 against 151.1/153.6 ms at 4,000), a locator heap with index-tracking entries against heapq's lazy-deletion workaround at n = 2,000-8,000 (8.9/19.2/41.5 ms against 4.2/8.9/20.0 ms — the C workaround is 2x faster), the memory comparison at 20,000 entries and 20,000 updates (7.61 MB lazy against 3.29 MB locator, 2.3x), and a small correctness check that the locator heap emits a sorted sequence after two priority updates."
+  ],
+  "omissions": [
+   "No in-place heap-sort implementation, so its memory advantage is argued from GTG rather than measured.",
+   "The lazy workaround's worst case (all stale entries at the top) is not constructed.",
+   "No comparison against a production library such as heapdict, only against heapq.",
+   "One update workload shape: uniform random priorities, no skew.",
+   "key= customisation is discussed via GTG but not measured."
+  ]
  }
 }
