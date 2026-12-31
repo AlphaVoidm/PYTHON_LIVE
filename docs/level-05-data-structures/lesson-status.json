@@ -297,5 +297,40 @@
    "Sparse matrices are out of scope here and reappear with graphs in L27.",
    "The largest table measured is 1000x1000; 10,000^2 would need the compact representation but would not finish in a probe-sized run."
   ]
+ },
+ "L09": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 6: 6.1 Stacks (the ADT, the array-based implementation, reversing data, matching parentheses and HTML tags), 6.2 Queues (the ADT, the circular-array implementation), 6.3 Double-Ended Queues (the ADT, the circular-array deque, and the collections.deque mapping in Table 6.4) — printed pp. 229-249",
+   "TADM 3.2 Containers: Stacks and Queues — the container definition, the retrieval-order distinction, and the LIFO/FIFO operation sets — printed pp. 75-76. This is TADM's first substantive contribution to level 05: GTG has the implementations, TADM has the definition."
+  ],
+  "figures": [
+   "Figure 6.4 (GTG p. 239): real-world FIFO examples (a ticket line, a call centre queue) — illustrative, not reproduced.",
+   "Table 6.4 (GTG p. 249): the deque ADT to collections.deque name mapping, transcribed into the lesson's divergences table."
+  ],
+  "figure_method": "page image read for Figure 6.4's caption and the table's names; neither is quantitative, so no reproduction is claimed",
+  "citations_verified": 8,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L09-stacks-queues.py — list-as-stack (200,000 pushes 13.63 ms / 68.2 ns, pops 7.90 ms / 39.5 ns), list versus deque as a queue at n = 2,000-16,000 (0.33/0.87/3.65/16.59 ms against 0.11/0.18/0.37/0.80 ms, doubling ratios 2.6/4.2/4.5, ratio 21x at 16,000), deque appendleft/popleft (44.1/35.9 ns) against middle-index reads (deque 345.9 ms versus list 0.3 ms over 10,000 reads, 1,195x), deque maxlen behaviour at both ends, bracket matching on five strings, and a 200,001-node breadth-first walk (deque 38.16 ms versus list 1533.08 ms, 40x)."
+  ],
+  "omissions": [
+   "The circular-array queue and deque are described, not implemented; L10-L11 build the linked representations instead.",
+   "No concurrency: deque's atomic appends and queue.Queue's locking belong outside this level.",
+   "Bracket matching is limited to three bracket types; the book's HTML-tag matcher is not implemented.",
+   "deque's internal block size is not measured, so the per-append constants are not explained structurally.",
+   "No comparison against a self-written stack class; the overhead of wrapping a list is left to the exercises."
+  ]
  }
 }

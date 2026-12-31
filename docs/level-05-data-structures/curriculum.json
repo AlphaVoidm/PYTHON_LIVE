@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 8,
+  "written": 9,
   "units": 8
  },
  "units": [
@@ -1098,12 +1098,12 @@
   {
    "id": "L09",
    "slug": "stacks-queues-and-deques",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L09-stacks-queues-deques.md",
    "title": "Stacks, queues and deques",
    "unit": "2 \u00b7 Contiguous storage",
    "optional": false,
    "summary": "The two ADTs every algorithm reaches for, the array-vs-list decisions behind them, and why Python's deque exists at all.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 26,
     "pages_tadm": 1,
