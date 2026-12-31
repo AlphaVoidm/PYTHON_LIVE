@@ -550,5 +550,42 @@
    "The Euler tour template is cited rather than re-measured here; L14 verified its 2n-1 step count.",
    "The recursion ceiling is CPython 3.11's; only the phenomenon is general."
   ]
+ },
+ "L16": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 9.1 The Priority Queue ADT: priorities by key, the air-traffic-control motivation, and the ADT operations — printed pp. 363-365",
+   "GTG 9.2 Implementing a Priority Queue: the composition pattern, the unsorted-list and sorted-list implementations and their O(1)/O(n) trade — printed pp. 365-369",
+   "GTG 9.3 Heaps: the heap-order and complete-binary-tree properties, Proposition 9.2 (height = floor(log n)), up-heap and down-heap bubbling, the array-based representation, the analysis section, bottom-up construction, and Python's heapq — printed pp. 370-386",
+   "TADM 3.5 Priority Queues: the three primary operations (Insert, Find-Minimum, Delete-Minimum) and the argument that a priority queue beats re-sorting — printed pp. 87-88"
+  ],
+  "figures": [
+   "Figure 9.1 (GTG p. 371): the 13-entry heap with its last position marked, used to define completeness.",
+   "Figure 9.4 (GTG p. 376): the same heap laid out in array indices 0..12, which the probe reproduces with zero gaps."
+  ],
+  "figure_method": "pages rendered and read; the array layout's packing and the heap-order property are verified on a 10,000-node random array instead of being transcribed",
+  "citations_verified": 10,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L16-heaps.py — the three implementations on an interleaved n-insert/n-extract-min workload at n = 5,000/10,000/20,000 (unsorted 243.3/989.5/3957.3 ms, sorted 4.2/16.2/68.7 ms, heap 1.24/2.73/6.11 ms, both lists quadratic at 4x per doubling and 648x apart from the heap at 20,000), a descending-order sorted list still quadratic (3.3/12.7 ms), heapify against n pushes at 200k-800k (6.82/16.07/32.69 ms against 13.57/28.87/55.72 ms, 2.0/1.8/1.7x), hand-written comparison counts on random input (1,932/30,864/123,356 against 2,304/37,425/149,914, 1.2x) and on descending input (2,026/32,738/131,038 against 8,192/196,578/917,413, 4.0/6.0/7.0x), heap-property and packing verification on 10,000 nodes, the heapq tuple TypeError and its counter fix, and heapsort against sorted() (141.3/325.4 ms against 42.9/96.7 ms, 3.3/3.4x)."
+  ],
+  "omissions": [
+   "No decrease-key, index-based heap, or meldable heap; Dijkstra in L27 will note the gap.",
+   "No k-way merge application of heapq.",
+   "Comparison counts come from a hand-written heap, so the asymptotics transfer but heapq's C constants do not.",
+   "Only random and descending input orders are measured.",
+   "Heap height is asserted at one size rather than swept."
+  ]
  }
 }
