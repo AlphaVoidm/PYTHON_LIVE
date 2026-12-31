@@ -123,5 +123,40 @@
    "Space complexity is not measured here; memory is handled the way L01 did it and revisited in L28.",
    "The chapter's justification techniques (induction, contradiction, loop invariants) are used in later lessons but not taught here; L06 and L22 carry them."
   ]
+ },
+ "L04": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 4: 4.1 Illustrative Examples (factorial, English ruler, binary search, file systems), 4.2 Analyzing Recursive Algorithms (activation accounting, recursion traces), 4.3 Recursion Run Amok (unique3, Fibonacci, 4.3.1 Maximum Recursive Depth in Python), 4.4 Further Examples (linear, binary and multiple recursion), 4.5 Designing Recursive Algorithms, 4.6 Eliminating Tail Recursion — printed pp. 149-151, 161, 165, 168, 178",
+   "TADM: checked for recursion material and found none that belongs here — its recursion appears as induction (1.4) and dynamic programming (ch. 10), both deferred to level 06. Recorded as an absence rather than padded with an unrelated citation."
+  ],
+  "figures": [
+   "Figure 4.1 (GTG p. 151): the recursion trace for factorial(5) — five nested calls descending to factorial(0), then returns 1, 1, 2, 6, 24 climbing back. It is the picture of the frame stack this lesson measures."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the descent and the unwinding order are described from the figure, and the frame costs are measured separately",
+  "citations_verified": 8,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L04-recursion.py — default limit and measured maximum chain (995), recursive vs iterative sum at 900 elements (12682 us and 3.2 MB against 247 us and 0.8 KB), fib call counts (3.2 calls per answer), memoised fib with cache_info, the unique3 call counts (exactly 2^n - 1), binary-search frame counts against ceil(log2 n), RecursionError on a deep tail call, and a limit raised to 5000 and restored.",
+   "Stable measurements quoted as facts: 995 frames at the default limit; 2^n - 1 calls for unique3; 5/11/17/21 frames for binary search at n = 16/1024/65536/1048576; fact_recursive(20) exact, deep tail call raising RecursionError. Timings vary between runs and the lesson says so."
+  ],
+  "omissions": [
+   "No frame introspection: sys._getframe walking and frame.f_locals are not used; frame cost is inferred from tracemalloc peaks of whole workloads.",
+   "No per-frame micro-benchmark; the 51x time and 4279x memory figures are workload totals, not unit costs.",
+   "Trampolining is named and dismissed in one line rather than implemented.",
+   "The C stack is never deliberately overflowed — raising the limit to 5000 and calling 4000 deep is the furthest the probe goes, because a segfault would end the session rather than teach anything.",
+   "Generators and coroutines, the other suspended-frame mechanism, are left to L09."
+  ]
  }
 }

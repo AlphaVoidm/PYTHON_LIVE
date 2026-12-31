@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 3,
+  "written": 4,
   "units": 8
  },
  "units": [
@@ -784,12 +784,12 @@
   {
    "id": "L04",
    "slug": "recursion-the-call-frame-as-a-data-structure",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L04-recursion-as-a-stack.md",
    "title": "Recursion: the call frame as a data structure",
    "unit": "1 \u00b7 Ground",
    "optional": false,
    "summary": "Every recursive algorithm builds a stack. Seeing the frame is what stops 'RecursionError: maximum recursion depth' being a mystery.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 33,
     "pages_tadm": 0,
