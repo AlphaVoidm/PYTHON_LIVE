@@ -193,5 +193,40 @@
    "Cache and locality effects are not isolated here; L29 measures them.",
    "The book's claim that characters take 16 bits is quoted and then contradicted with measurement (PEP 393), not silently corrected."
   ]
+ },
+ "L06": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 5: 5.3 Dynamic Arrays and Amortization — 5.3.1 the ctypes-based DynamicArray class and its resize strategy (printed pp. 192-196), 5.3.2 Amortized Analysis of Dynamic Arrays (big-Omega motivation, cyber-dollar accounting, Proposition 5.1), including the book's own sys.getsizeof experiment and its 72-to-104 first-insert observation — printed pp. 192, 194, 197-198",
+   "TADM: checked; its treatment of dynamic arrays/amortisation is not in the data-structures chapter used here, and its amortised-analysis material sits with the algorithm chapters deferred to level 06. Recorded as an absence."
+  ],
+  "figures": [
+   "Figure 5.13 (GTG p. 197): primitive operations per append for sixteen inserts, spiking at 1, 2, 4, 8 and 16 — the drawn form of the single-append worst case this lesson measures at 52 microseconds.",
+   "Figure 5.11 (an array of 12 declared bytes) was read for the fixed-capacity argument but not reproduced."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the spike positions are compared against the measured resize points rather than assumed",
+  "citations_verified": 8,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L06-dynamic-array.py — the re-run of the book's capacity experiment (56 bytes empty, first insert to 88, capacities 4/8/16/24), the full growth pattern to one million appends (86 resizes, multipliers 1.125-2.0, 56,084 slack slots at the end), copy counts for doubling versus +1 growth (1.0/1.6/1.3 copies per append against 499.5/4999.5/24999.5), a pure-Python DynamicArray timed against list.append (65.41 ms against 16.74 ms for 300,000 appends), the worst single append (52.1 us at n=295847 against a 0.080 us average), and front-insertion cost at three sizes (0.58/3.26/15.55 us)."
+  ],
+  "omissions": [
+   "Capacity is inferred from sys.getsizeof divided by the pointer size, not read from CPython's list internals.",
+   "The 1.125 growth factor is reported as an observed multiplier with the likely rule named, not asserted from source code that was read.",
+   "pop, extend, remove and slicing are left to L07; only append and front insert are timed.",
+   "Allocator behaviour (realloc, fragmentation) is invisible to these measurements and is not speculated about.",
+   "Timings vary between runs by roughly 20%; the copy counts and capacities do not."
+  ]
  }
 }
