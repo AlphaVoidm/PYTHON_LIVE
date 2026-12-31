@@ -514,5 +514,41 @@
    "No lazy/incremental traversal analysis beyond the observation that a generator is a frame.",
    "sys.setrecursionlimit is not used to raise the ceiling, per the L04 decision."
   ]
+ },
+ "L15": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 8.4.5 Applications of Tree Traversals: tables of contents from preorder with depth, the parenthetic string representation, and the disk-space postorder — printed pp. 337-341",
+   "GTG 8.4.6 Euler Tour Traversal: the template-method EulerTour class with previsit/postvisit hooks and its binary-tree variant — printed pp. 342-347",
+   "GTG 8.5 Case Study: An Expression Tree: the class, postorder evaluation (Code Fragments 8.36-8.37), and the stack-based bottom-up construction from a fully parenthesised string — printed pp. 348-351"
+  ],
+  "figures": [
+   "Figure 8.21/8.8 (GTG pp. 341-346): the expression tree for (((3+1)x4)/((9-5)+2)) with its external nodes numbered.",
+   "Figure 8.22 (GTG p. 347): the inorder drawing produced by the BinaryEulerTour layout subclass."
+  ],
+  "figure_method": "pages rendered and read; the figure's expression is re-derived by the probe (parse, print, evaluate) rather than transcribed",
+  "citations_verified": 9,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L15-expression-trees.py — the book's example parsed, printed back identically, printed in prefix, evaluated to 2.666667 against eval()'s 2.666667, and dumped as postfix; the parser's maximum stack depth (5); 200 of 200 random four-level expressions surviving parse-print-parse-evaluate; recursive evaluation against eval() at 250/500/900 operators (0.095/0.231/0.446 ms against 0.140/0.302/0.636 ms, i.e. the tree walk is faster); an iterative evaluator at 2,000/8,000/16,000 operators (0.78/4.28/5.38 ms) where the recursive one raises; the recursion ceiling measured by bisection at 997 operators; and the failure modes for unparenthesised input (5 and 3 items left on the stack)."
+  ],
+  "omissions": [
+   "No precedence parsing: shunting-yard and recursive descent are named but not implemented, and unparenthesised input fails deliberately.",
+   "Numeric tokens only, with no unary minus, exponentiation or variables.",
+   "No comparison against ast.parse or a real parser library.",
+   "The Euler tour template is cited rather than re-measured here; L14 verified its 2n-1 step count.",
+   "The recursion ceiling is CPython 3.11's; only the phenomenon is general."
+  ]
  }
 }
