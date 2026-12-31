@@ -776,5 +776,42 @@
    "Bit vectors require a pre-known universe, the restriction that makes them fast.",
    "The density crossover between bit vector and hash set is inferred from one dense data point, not swept."
   ]
+ },
+ "L22": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 11.1 Binary Search Trees: the sorted-map framing, navigation (first, last, before, after, find_position), search, insert, the three deletion cases, the TreeMap implementation, and the O(h) table plus the closing height argument — printed pp. 460-474",
+   "TADM 3.4 Binary Search Trees: the tree struct, searching by key comparison, insertion, the three deletion cases with Figure 3.5, and the sorted-insertion degenerate-tree warning — printed pp. 81-86"
+  ],
+  "figures": [
+   "Figure 11.3 (GTG p. 464): the caricature of a BST with a zig-zag search path costing O(1) per level.",
+   "Figure 11.5 (GTG p. 467): deletion of a two-child node by successor promotion.",
+   "Figure 11.7 (GTG p. 474): the degenerate tree produced by ascending insertion.",
+   "Figure 3.5 (TADM p. 85): the three deletion cases side by side."
+  ],
+  "figure_method": "all four pages rendered and read; the deletion cases and the degenerate shape are reproduced by the probe rather than transcribed from the diagrams",
+  "citations_verified": 9,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L22-bst.py — mean heights of five randomly built trees at n = 1,000/10,000/100,000 (20.4/32.2/39.2, i.e. 2.05/2.42/2.36 x log2 n) with comparisons per search 12.9/18.6/22.9 against 1.39 log2 n = 13.9/18.5/23.1; sorted insertion giving height n-1 exactly (999/3,999/15,999), comparisons n/2 (494.5/1,995.8/8,326.9), build 31.1/445.1/8,271.7 ms and search 25.1/100.1/473.1 us; a recursive search breaking at the default limit on a 2,000-node chain while the iterative one succeeds; all three deletion cases verified by inorder walk; a 5,000-operation randomised property test with zero invariant violations; range query on a 100,000-node tree (147.9 us against 16,677.6 us for a dict scan, 113x); search at 2,514 ns against dict 80 ns and bisect 766 ns; and the input-order comparison (random height 32, build 38.2 ms; ascending height 19,999, build 13,753.9 ms, 360x)."
+  ],
+  "omissions": [
+   "No balancing: every number here is the unbalanced baseline that L23 improves.",
+   "Deletion is iterative only; GTG's position-based delete(p) is described but not implemented.",
+   "No mixed-workload comparison against the skip list of L21 or the hash map of L19.",
+   "Height statistics use five trees per size, enough to show the ratio but not to fit the asymptotic constant.",
+   "Duplicate keys are overwritten rather than counted; multimap semantics are out of scope."
+  ]
  }
 }

@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 21,
+  "written": 22,
   "units": 8
  },
  "units": [
@@ -2138,12 +2138,12 @@
   {
    "id": "L22",
    "slug": "binary-search-trees",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L22-binary-search-trees.md",
    "title": "Binary search trees",
    "unit": "6 \u00b7 Search trees",
    "optional": false,
    "summary": "The structure with the best average case and the worst worst case: insert ordered keys and watch it degenerate to a list.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 15,
     "pages_tadm": 6,
