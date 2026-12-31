@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 1,
+  "written": 2,
   "units": 8
  },
  "units": [
@@ -330,12 +330,12 @@
   {
    "id": "L02",
    "slug": "objects-inheritance-and-copying-the-protocol-a-container-must-honour",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L02-objects-and-the-container-protocol.md",
    "title": "Objects, inheritance and copying: the protocol a container must honour",
    "unit": "1 \u00b7 Ground",
    "optional": false,
    "summary": "A container is a class with promises. Before writing one, know how attribute lookup, inheritance and shallow-vs-deep copy actually behave.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 52,
     "pages_tadm": 0,

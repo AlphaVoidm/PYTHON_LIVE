@@ -50,5 +50,43 @@
    "The 2013 text's 33 reserved words are kept as a quote and corrected in a divergence table rather than silently paraphrased, so the count in the book and the count in 3.11 can both be checked.",
    "Typical beginner material (loops, functions, classes) is assumed, not retaught; L01 of level 01 is the prerequisite."
   ]
+ },
+ "L02": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 2: 2.1 Goals, Principles, and Patterns (design goals and principles), 2.3 Class Definitions (CreditCard example, operator overloading and Table 2.1, implied methods, the Range class and the Python 2 range history), 2.4 Inheritance, 2.5 Namespaces and Object-Orientation (instance and class namespaces), 2.6 Shallow and Deep Copying and the copy module — printed pp. 57-58, 69, 74-76, 80-82, 96, 101-102",
+   "TADM: checked for the same ground. Its chapter on data structures (3) discusses containers' interfaces but not Python's object model, so it contributes nothing here; that absence is recorded rather than filled with an unrelated citation."
+  ],
+  "figures": [
+   "Figure 2.10 (GTG p. 102): shallow copy of a list of colours — two list boxes whose element arrows lead to the same three colour objects.",
+   "Figure 2.11 (GTG p. 102): deep copy — the second list points at its own duplicate colour objects.",
+   "The two figures side by side are exactly the shallow/deep distinction the lesson measures; 2.9 (alias) was read on the previous page but not reproduced."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the lesson's copy transcript is the same distinction measured, not the figure restated",
+  "citations_verified": 14,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L02-protocol.py — len/bool/truthiness from __len__, iteration and membership through the __getitem__ fallback, len() returning a float, __eq__ removing __hash__, repr/str fallback.",
+   "docs/level-05-data-structures/probes/L02-inheritance.py — __add__/__radd__/__iadd__ and NotImplemented, C3 MRO of a diamond with cooperative super(), Sequence.register versus MutableSequence inheritance, instance dict versus class namespace (mappingproxy).",
+   "docs/level-05-data-structures/probes/L02-copying.py — shallow copy sharing elements, deepcopy memo and cycle handling, __copy__/__deepcopy__ hooks, 20,000-row shallow vs deep timing (99.8 us vs 21.1 ms, 211x), __slots__ memory at 200,000 instances (128 vs 88 bytes each), slots rejecting undeclared attributes."
+  ],
+  "omissions": [
+   "The chapter's design vocabulary (robustness, adaptability, reusability; modularity, abstraction, encapsulation) is quoted for context and otherwise left to the book; this lesson is about mechanism and cost.",
+   "Multiple inheritance beyond one diamond is not explored, and metaclasses are not touched at all.",
+   "copy.deepcopy internals past the memo (dispatch table, __reduce_ex__, pickling) are out of scope; only the observable behaviour is measured.",
+   "Timing figures are single-machine observations and vary run to run; the lesson says so rather than presenting them as constants.",
+   "dataclasses and attrs postdate the book and appear only in the divergence table."
+  ]
  }
 }
