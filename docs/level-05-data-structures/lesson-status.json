@@ -332,5 +332,41 @@
    "deque's internal block size is not measured, so the per-append constants are not explained structurally.",
    "No comparison against a self-written stack class; the overhead of wrapping a list is left to the exercises."
   ]
+ },
+ "L10": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 7 through 7.1: the three disadvantages of the array, the node and head/tail representation, insertion at the head, removal of the head, and the O(n) search and delete-at-position operations — printed pp. 256-260",
+   "GTG 7.1.1-7.1.2: the LinkedStack and LinkedQueue implementations, the 'only at the head' argument, and the head/tail orientation of the queue — printed pp. 261-265",
+   "TADM 3.1 Lists: the C struct node with data and pointer fields, the 'pointers, not data' observation, contiguity versus pointer allocation, and the three basic operations — printed pp. 71-72"
+  ],
+  "figures": [
+   "Figure 7.2 (GTG p. 257): the airport-code list with head and tail arrows and the None terminator.",
+   "Figure 7.4 (GTG p. 258): the three-stage head insertion — before, after node creation, after head reassignment."
+  ],
+  "figure_method": "both pages rendered and read; the arrow diagrams are confirmed by the probe's measured pointer behaviour rather than reproduced",
+  "citations_verified": 9,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L10-linked-lists.py — 100,000-node memory comparison (plain 11.99 MB / 119.9 B per node, __slots__ 7.99 MB / 79.9 B, list 3.99 MB / 39.9 B, node objects 56 and 48 B), front insertion at n = 10k/20k/40k (list 3,264/6,327/12,782 ns per op against linked 180/200/218 ns, ratios 18/32/59x), middle reads (27 ns against 0.83/1.60/3.46 ms, 30,542/58,992/136,998x), scans (11.3-14.4x), a linked queue at n = 20k-160k with doubling ratios 2.1/2.1/2.2 and 7-8x against deque, the million-live-node collector test (14.13 against 13.68 ms, 3%), and the add_first ordering print."
+  ],
+  "omissions": [
+   "No doubly linked list; L11 adds prev and measures the extra pointer.",
+   "Middle insertion is not measured separately, only its two components.",
+   "The cache explanation is inferred from the constant factor, not instrumented; L29 counts misses.",
+   "No index-based __getitem__ on the linked class beyond the walk already measured.",
+   "The 107 ms anomaly from the first run is recorded as refuted noise rather than explained; only the linear series is claimed."
+  ]
  }
 }

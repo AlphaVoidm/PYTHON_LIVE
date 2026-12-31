@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 9,
+  "written": 10,
   "units": 8
  },
  "units": [
@@ -1218,12 +1218,12 @@
   {
    "id": "L10",
    "slug": "singly-linked-lists-the-pointer-that-replaces-an-index",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L10-linked-lists.md",
    "title": "Singly linked lists: the pointer that replaces an index",
    "unit": "3 \u00b7 Linked storage",
    "optional": false,
    "summary": "One indirection changes everything about insert cost \u2014 and adds a cache miss per step that big-O hides.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 14,
     "pages_tadm": 6,
