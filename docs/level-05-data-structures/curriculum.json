@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 17,
+  "written": 18,
   "units": 8
  },
  "units": [
@@ -1828,12 +1828,12 @@
   {
    "id": "L18",
    "slug": "the-map-adt-and-the-dict-contract",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L18-maps.md",
    "title": "The map ADT and the dict contract",
    "unit": "5 \u00b7 Maps and hashing",
    "optional": false,
    "summary": "Every mapping you write is judged against dict: insertion order, key equality, hash-ability. Know the contract before implementing it.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 8,
     "pages_tadm": 10,

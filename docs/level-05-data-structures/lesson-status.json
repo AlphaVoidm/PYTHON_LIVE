@@ -623,5 +623,42 @@
    "One update workload shape: uniform random priorities, no skew.",
    "key= customisation is discussed via GTG but not measured."
   ]
+ },
+ "L18": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 10.1 Maps and Dictionaries: the dict/map distinction, the five core behaviours of the map ADT, the word-frequency case study, the Mapping and MutableMapping ABCs, MapBase, and the unsorted table map — printed pp. 402-409",
+   "GTG 10.1.6 SortedTableMap: the sorted-key implementation with binary-search lookup and O(n) insertion — printed pp. 409-410",
+   "TADM 3.3 Dictionaries: access by content, the primary operations, and the 'Stop and Think' question asking for all seven dictionary operations across an unsorted and a sorted array — printed pp. 76-77",
+   "TADM 15.1 Dictionaries (catalogue): the problem statement and the comparison against hash tables, skip lists and search trees — printed p. 440"
+  ],
+  "figures": [
+   "Figure 10.1 (GTG p. 402): the country-to-currency map used to introduce the ADT.",
+   "Figure 10.2 (GTG p. 407): the preview of all the map implementations the chapter will build, which this lesson's two sit at the bottom of."
+  ],
+  "figure_method": "pages read as text; the ADT's behaviour is instead verified by running all three implementations on the same corpus and asserting identical outputs",
+  "citations_verified": 9,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L18-maps.py — word frequency over a seeded 200,000-token Zipf corpus with a 5,000-word vocabulary (unsorted 5507.2 ms, sorted 142.3 ms, dict 11.9 ms, all 4,944 distinct), the seven-operation table at n = 20,000 (search 364,732/472/167 ns, insert 73/3,639/513 ns, min 175 ns, max 150 ns, successor 474 ns, predecessor 470 ns, with the ordered four marked as undefined for dict), binary-search comparison counts of 10 and 20 against linear averages of 500 and 500,000, and a memory comparison of 100,000 items (dict 5.77 MB / 57.7 B per item against list of pairs 8.00 MB / 80.0 B per item)."
+  ],
+  "omissions": [
+   "No hashing: this lesson is the list-based baseline, and L19 builds the hash table.",
+   "Delete is not timed, though TADM's seven-operation question calls for it; it follows the same scan-or-shift argument as search and insert.",
+   "One vocabulary size and one token count for the word-frequency job, so the ratio is corpus-dependent.",
+   "The memory comparison is against a list of lists, the least favourable list representation.",
+   "No dict internals (probing, load factor, resize), which are L19's subject."
+  ]
  }
 }
