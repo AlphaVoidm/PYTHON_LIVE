@@ -228,5 +228,40 @@
    "Allocator behaviour (realloc, fragmentation) is invisible to these measurements and is not speculated about.",
    "Timings vary between runs by roughly 20%; the copy counts and capacities do not."
   ]
+ },
+ "L07": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 5: 5.4 Efficiency of Python's Sequence Types — 5.4.1 list and tuple non-mutating behaviours (Table 5.3, constant-time operations, scanning, lexicographic comparison, instance creation), 5.4.2 mutating behaviours (Table 5.4, insertion and the shifting discussion, Table 5.5's insert experiment at k = 0, n/2 and n) — printed pp. 202-205",
+   "GTG 5.5 Using Array-Based Sequences read for the sorting and string-assembly sections that the last part of this lesson applies; the insertion-sort discussion itself is level 06 material."
+  ],
+  "figures": [
+   "Figure 5.16 (GTG p. 205): making room at index k by shifting references rightward, with the arrows showing the copy order from n-1 down to k. It is the drawing of the insert row this lesson measures.",
+   "Table 5.5 (GTG p. 205) read as a table: 351,590 microseconds per insert at k = 0 versus 0.397 at k = n for N = 1,000,000."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the shift direction and the table's per-operation convention are read from the page, then reconciled with this probe's different measurement convention",
+  "citations_verified": 8,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L07-list-costs.py — constant-time operations at n = 10^6 (index read 71.7 ns, index write 159.7 ns, len 75.7 ns, append 70.2 ns, pop 63.2 ns), nine linear operations at n = 10^6 and 4x10^6 with ratios (scanning rows 3.9-5.5, shifting rows 7.0-9.9), extend versus append loop (4.58 ms vs 41.87 ms, 9x), += versus + (identity preserved and about 5x faster; + allocates a new two-million-reference list), reverse (0.66 ms) and sort (498.91 ms) with sorted() adding an 8 MB copy, str += versus join at 20,000 pieces (4.20 ms vs 0.18 ms, 24x), and containment at first/last/absent positions (0.000 / 6.421 / 7.378 ms)."
+  ],
+  "omissions": [
+   "Table 5.5's million-call loop is not replicated; the lesson compares its per-operation average with a single-insert measurement and explains why the numbers differ by three orders of magnitude.",
+   "sort() is timed only on shuffled input; sortedness-dependent Timsort behaviour belongs to level 06.",
+   "bisect and heapq alternatives are left to L17-L21.",
+   "Allocator variance is acknowledged: the += versus + timings differed between runs (8.9 ms vs 6.3 ms in one run, 2.6 ms vs 12.8 ms in another), so identity is presented as the durable fact.",
+   "String costs beyond += versus join are left to L26."
+  ]
  }
 }

@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 6,
+  "written": 7,
   "units": 8
  },
  "units": [
@@ -1000,12 +1000,12 @@
   {
    "id": "L07",
    "slug": "what-list-really-costs-measured",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L07-what-list-really-costs.md",
    "title": "What list really costs, measured",
    "unit": "2 \u00b7 Contiguous storage",
    "optional": false,
    "summary": "Insert, pop, extend, index, contains: the documented big-O compared against timings on the machine you are actually using.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 17,
     "pages_tadm": 0,
