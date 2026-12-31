@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 13,
+  "written": 14,
   "units": 8
  },
  "units": [
@@ -1526,12 +1526,12 @@
   {
    "id": "L14",
    "slug": "traversals-preorder-postorder-inorder-breadth-first-euler-tours",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L14-traversals.md",
    "title": "Traversals: preorder, postorder, inorder, breadth-first, Euler tours",
    "unit": "4 \u00b7 Trees and heaps",
    "optional": false,
    "summary": "Traversal order is the algorithm. Recursive and explicit-stack versions must agree, which makes them testable against each other.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 20,
     "pages_tadm": 0,
