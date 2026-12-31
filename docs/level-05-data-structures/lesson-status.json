@@ -1,0 +1,54 @@
+{
+ "_note": "Nine-key gate per written lesson, same shape as level 04. `citations_verified` is the row count the verifier checks against the PDF page labels; `gate.second_book_checked` means the other book was examined for this lesson's material, and an absence is recorded in `omissions` rather than glossed.",
+ "_vocabulary": {
+  "status": "References verified = every quote machine-checked against the PDF, every claim traceable to a page.",
+  "sources_examined": "the assigned pages were opened and read, not inferred from a table of contents.",
+  "concepts_found": "the lesson names the concepts the source teaches, including the ones it only gestures at.",
+  "explained_not_mentioned": "sources named as background are explained where used, not dropped in as jargon.",
+  "details_preserved": "numbers, warnings and error texts are the ones the tools actually produced.",
+  "second_book_checked": "the level's other book was opened for this lesson; if it has nothing, that is stated.",
+  "commands_explained": "every command in a transcript is explained in prose.",
+  "citations_verified": "scripts/data/verify-lesson-citations.py --all --course level-05-data-structures passes.",
+  "omissions_listed": "what the lesson deliberately does not do is written down.",
+  "standalone": "the lesson can be read without the previous one."
+ },
+ "L01": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 1: 1.2 Objects in Python (identifiers, objects, assignment, aliasing, built-in classes and their mutability), 1.8 Iterators and Generators, 1.9 Additional Python Conveniences (conditional expressions, comprehension syntax), 1.10 Scopes and Namespaces (name resolution, first-class objects) — printed pp. 4-7, 39-40, 42-43, 46-47",
+   "GTG Table 1.1 (reserved words) counted on the page: 33 entries in four rows of 9, 8, 8, 8",
+   "TADM: checked for corresponding primer material. Chapter 1 is correctness and modelling, not a Python primer, and is deferred to level 06, so this lesson's second-book check is an absence, recorded here rather than padded with an unrelated citation."
+  ],
+  "figures": [
+   "Figure 1.1 (GTG p. 4): temperature drawn as an arrow into a float box holding 98.6 — the picture the lesson's first section describes.",
+   "Figure 1.8 (GTG p. 46): two namespaces side by side, caller (gpa, grades, major) and callee (n, target, data, item), with arrows out to shared str/int/list objects; it is the visual form of the scoping section."
+  ],
+  "figure_method": "both pages rendered at 100 dpi and looked at directly; nothing in the lesson is inferred from a caption",
+  "citations_verified": 17,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L01-references.py — aliasing and rebinding, identity vs equality, the small-int boundary, interning, hashability, iter vs iterator, list-vs-generator memory (tracemalloc), slot sizes.",
+   "docs/level-05-data-structures/probes/L01-scopes.py — shallow vs real size, global/rebinding/UnboundLocalError, closures and nonlocal, the class-body comprehension quirk, namespaces as dictionaries.",
+   "docs/level-05-data-structures/probes/L01-containers.py — recursive hashability, the 1/1.0/True key collapse, the for-loop protocol by hand, live dict views, comprehension flavours, repetition vs comprehension rows, copy depth.",
+   "Measured on Python 3.11.2 / 64-bit CPython: keyword.kwlist 35 + softkwlist ['_', 'case', 'match']; small-int cache boundary -5..256 with 257 not shared when built at runtime; list comprehension peak 40.4 MB vs generator 0.001 MB at n = 10^6; empty list 56 B, 8 B per slot, 36 B per large int, array('q') itemsize 8."
+  ],
+  "omissions": [
+   "No CPython C source is read: every size and cache boundary is measured through sys, keyword, tracemalloc and id. A 32-bit build or PyPy would report different numbers.",
+   "The primer's input/output, exception-handling and module sections are used rather than taught; they belong to level 04's file work and are imported on demand here.",
+   "id values are not printed anywhere in the lesson or the probes, because they change per run and would make the transcript unreproducible; identity is compared instead.",
+   "The 2013 text's 33 reserved words are kept as a quote and corrected in a divergence table rather than silently paraphrased, so the count in the book and the count in 3.11 can both be checked.",
+   "Typical beginner material (loops, functions, classes) is assumed, not retaught; L01 of level 01 is the prerequisite."
+  ]
+ }
+}
