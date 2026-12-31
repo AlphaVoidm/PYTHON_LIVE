@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 7,
+  "written": 8,
   "units": 8
  },
  "units": [
@@ -1064,12 +1064,12 @@
   {
    "id": "L08",
    "slug": "multidimensional-data-and-the-row-major-trap",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L08-multidimensional-data.md",
    "title": "Multidimensional data and the row-major trap",
    "unit": "2 \u00b7 Contiguous storage",
    "optional": false,
    "summary": "Nested lists are pointers to pointers. Building a matrix the obvious way costs O(n\u00b2) memory in a way row-major arrays do not.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 9,
     "pages_tadm": 0,

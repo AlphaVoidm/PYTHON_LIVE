@@ -263,5 +263,39 @@
    "Allocator variance is acknowledged: the += versus + timings differed between runs (8.9 ms vs 6.3 ms in one run, 2.6 ms vs 12.8 ms in another), so identity is presented as the durable fact.",
    "String costs beyond += versus join are left to L26."
   ]
+ },
+ "L08": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 5: 5.6 Multidimensional Data Sets — the matrix definition, the list-of-lists representation, the two flawed constructions and the comprehension that fixes them, and the tic-tac-toe board discussion that follows — printed pp. 219-221",
+   "TADM: checked; it treats matrices only in the numerical catalogue (ch. 16), which is deferred to level 06 and is about linear algebra rather than storage layout. Absence recorded."
+  ],
+  "figures": [
+   "Figure 5.23 (GTG p. 220): the flawed 3x6 construction drawn as three row pointers into a single six-cell list — the aliasing the probe reproduces as '1000 of 1000 rows changed'."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the arrow diagram is confirmed by the measured row count rather than assumed",
+  "citations_verified": 6,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L08-matrices.py — the three construction attempts with their consequences, the thousand-row corruption and its fix, four 1000x1000 representations measured with tracemalloc and getsizeof (8.07 / 31.84 / 39.99 / 8.18 MB, with getsizeof reporting 0.01 MB for the nested case), row-major versus column-major traversal on nested lists and flat arrays (22.2 / 45.0 / 36.6 / 57.0 ms), the transpose-by-zip type change, and nested[i][j] against flat[i*n+j] (424.8 us vs 439.9 us per 1000 rows)."
+  ],
+  "omissions": [
+   "No NumPy: two-dimensional numeric work in production Python uses it, and it belongs to level 04.",
+   "Cache behaviour is inferred from timings, not instrumented; L29 counts misses.",
+   "Only integer tables are measured; float tables have the same structure and different object sizes.",
+   "Sparse matrices are out of scope here and reappear with graphs in L27.",
+   "The largest table measured is 1000x1000; 10,000^2 would need the compact representation but would not finish in a probe-sized run."
+  ]
  }
 }
