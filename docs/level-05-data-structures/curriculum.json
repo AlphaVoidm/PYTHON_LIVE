@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 4,
+  "written": 5,
   "units": 8
  },
  "units": [
@@ -902,12 +902,12 @@
   {
    "id": "L05",
    "slug": "python-s-sequences-and-the-low-level-array-underneath",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L05-sequences-and-arrays.md",
    "title": "Python's sequences and the low-level array underneath",
    "unit": "2 \u00b7 Contiguous storage",
    "optional": false,
    "summary": "A list is not an array and an array is not a list. Get the two layers straight and the rest of this level's complexity claims become checkable.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 8,
     "pages_tadm": 0,

@@ -158,5 +158,40 @@
    "The C stack is never deliberately overflowed — raising the limit to 5000 and calling 4000 deep is the furthest the probe goes, because a segfault would end the session rather than teach anything.",
    "Generators and coroutines, the other suspended-frame mechanism, are left to L09."
   ]
+ },
+ "L05": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG Chapter 5: 5.1 Python's Sequence Types (public behaviours and implementation details), 5.2 Low-Level Arrays (memory addresses, cells, fixed width, the string example), 5.2.1 Referential Arrays (the hospital-beds example, aliasing under repetition, extend), 5.2.2 Compact Arrays in Python — printed pp. 184-187, 189-190",
+   "TADM: checked for array representation material; its data-structures chapter treats contiguous vs linked storage at the level of cost, not layout, and that material is used in L10. Nothing of TADM's belongs in this lesson, which is recorded rather than forced."
+  ],
+  "figures": [
+   "Figure 5.4 (GTG p. 187): an array of six cells holding references, arrows out to the six string objects — the picture this lesson verifies by counting distinct ids.",
+   "Figures 5.1 and 5.2 (memory bytes and a string as an array of cells) were read for the addressing argument but are not reproduced here."
+  ],
+  "figure_method": "page rendered at 100 dpi and looked at; the arrow diagram is confirmed against measured id equality rather than assumed",
+  "citations_verified": 9,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L05-arrays.py — the eight aliased cells and the rebinding after +=, a shallow copy sharing elements, array('q') itemsize and boxing on read, one million integers as list / array / bytearray with tracemalloc peaks (39.99 MB vs 8.18 MB vs 8.00 MB) and getsizeof (8.00 MB for the list), sum over list vs array (4.29 ms vs 10.68 ms), PEP 393 string widths (1.05 / 2.07 / 4.08 bytes per char), row-major offset arithmetic against nested lists (144 vs 352 bytes), array('b') OverflowError against an unbounded int, and frombytes vs append (0.25 ms vs 32.34 ms, 129x)."
+  ],
+  "omissions": [
+   "No ctypes pointer arithmetic: buffer access is shown through memoryview only, because raw addresses are not stable facts to teach from.",
+   "NumPy is out of scope; it is the production version of compact storage and belongs to level 04.",
+   "Only 'q' arrays are timed; itemsize for other typecodes is platform-dependent and stated rather than tabulated.",
+   "Cache and locality effects are not isolated here; L29 measures them.",
+   "The book's claim that characters take 16 bits is quoted and then contradicted with measurement (PEP 393), not silently corrected."
+  ]
  }
 }
