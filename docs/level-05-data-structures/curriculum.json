@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 18,
+  "written": 19,
   "units": 8
  },
  "units": [
@@ -1906,12 +1906,12 @@
   {
    "id": "L19",
    "slug": "hash-tables-chaining-open-addressing-and-the-load-factor",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L19-hashing.md",
    "title": "Hash tables: chaining, open addressing and the load factor",
    "unit": "5 \u00b7 Maps and hashing",
    "optional": false,
    "summary": "Collisions are the whole design. Build both schemes, measure them at the same load factor, and watch the stranger's theory become your numbers.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 17,
     "pages_tadm": 5,

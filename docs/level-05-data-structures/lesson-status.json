@@ -660,5 +660,42 @@
    "The memory comparison is against a list of lists, the least favourable list representation.",
    "No dict internals (probing, load factor, resize), which are L19's subject."
   ]
+ },
+ "L19": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 10.2.1 Hash Functions: the goal of a hash function, what 'good' means, hash codes (bit representation, polynomial, cyclic shift with Table 10.1, Python's hash) and compression functions — printed pp. 411-417",
+   "GTG 10.2.2 Collision-Handling Schemes: separate chaining in detail and the open-addressing family (linear, quadratic, double hashing) — printed pp. 417-419",
+   "GTG 10.2.3 Load Factors, Rehashing, and Efficiency: the lambda bounds for each scheme and the rehashing discussion — printed pp. 420-421",
+   "TADM 3.7 Hashing: the polynomial hash derivation, chaining (Figure 3.10) and open addressing with sequential probing (Figure 3.11) — printed pp. 93-96"
+  ],
+  "figures": [
+   "Table 10.1 (GTG p. 414): collision counts for cyclic-shift amounts 0-13 over 230,000 English words, reproduced in shape on a 20,000-word synthetic vocabulary.",
+   "Figures 3.10 and 3.11 (TADM p. 94): the same eight Fibonacci keys under chaining and under sequential probing."
+  ],
+  "figure_method": "both books' tables and figures read as text and images; the probe re-runs GTG's experiment at a smaller scale rather than transcribing its numbers",
+  "citations_verified": 12,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L19-hashing.py — four hash schemes over 20,000 synthetic 8-letter words into 4,096 buckets (sum of ordinals 144 buckets used with a 412-item worst bucket, polynomial base 31 4,060/14, base 37 4,064/14, cyclic shift 5 3,871/17, Python hash 4,070/14), the shift sweep 0-13 (shift 8 using 807 buckets despite 19,920 distinct hashes, shift 11 using 343 despite 19,813), anagram collisions under the sum and not under the polynomial, cross-process hash randomisation with hash(-1) = -2 and hash(2**61-1) = 0, chaining against linear probing at lambda 0.25-0.99 (1.12-1.49 probes against 1.17-43.60 probes; 18.4-11.3 ms against 6.3-109.0 ms), an adversarial key set of 2,000 collisions (1,000 probes per lookup for both schemes, 109.6 ms chaining against 235.6 ms linear for 2,000 lookups), 17 dict resizes over 200,000 insertions with the growth points listed, and a worst single insertion of 8.82 ms against a 284 ns mean (31,040x)."
+  ],
+  "omissions": [
+   "No universal or multiply-add-shift hashing families; L20 covers randomised hashing with TADM 6.3-6.5.",
+   "The open-addressing table has no deletion, so tombstones are described rather than measured.",
+   "One synthetic vocabulary only; GTG's 230,000-word experiment is cited, not repeated.",
+   "Probe counts use str keys; integer keys hash to themselves and compress differently.",
+   "The adversarial construction relies on a str subclass; the real attack surface is the randomised string hash, which is described."
+  ]
  }
 }
