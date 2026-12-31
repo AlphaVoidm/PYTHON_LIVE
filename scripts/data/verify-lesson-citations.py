@@ -1,4 +1,4 @@
-"""Verify a level-04 lesson's page citations against the two book PDFs.
+"""Verify a lesson's page citations against its course's book PDFs.
 
 A lesson ends with a claims table whose rows are:
 
@@ -13,16 +13,16 @@ Three checks, each fatal:
      cannot slip in without evidence;
   3. every row in the table is cited in the prose (no orphan evidence).
 
-Page conventions, both taken from the PDFs themselves:
+Page conventions are read from each PDF's own page labels, so a book that
+numbers front matter roman and body pages arabic resolves both without an
+arithmetic offset. Both printed labels and "... PDF p. N" are accepted.
 
-  PDA  Python for Data Analysis numbers its body pages arabic and its front
-       matter roman. The printed label is read from the PDF's own page labels,
-       so "PDA p. 3" and "PDA p. xiii" both resolve without an arithmetic guess.
-  PCB  Pandas Cookbook does the same, with a different offset, and is also
-       cited by its printed page. Both books also accept "... PDF p. N".
+Which lessons belong to which course, and which book codes its citations may
+use, live in scripts/data/courses.py.
 
 Usage:  python3 scripts/data/verify-lesson-citations.py docs/level-04-data-analysis/lessons/L01-*.md
         python3 scripts/data/verify-lesson-citations.py --all
+        python3 scripts/data/verify-lesson-citations.py --all --course level-05-data-structures
 """
 
 from __future__ import annotations
@@ -35,17 +35,11 @@ import unicodedata
 
 import pymupdf
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-LESSONS = ROOT / "docs/level-04-data-analysis/lessons"
-BOOKS = {
-    "PDA": ROOT / "Data Analysis/Python-for-Data-Analysis.pdf",
-    "PCB": ROOT / "Data Analysis/Pandas Cookbook -- William Ayd Matthew Harrison.pdf",
-}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from courses import COURSES, MissingBook, book_path, course_ids  # noqa: E402
 
-# A citation token: book, optional "PDF", then an arabic or roman page.
-TOKEN = r"(PDA|PCB) (PDF )?p{1,2}\. ([ivxlc]+|\d+)(?:[–-]([ivxlc]+|\d+))?"
-SOURCE = re.compile(rf"^{TOKEN}$")
-PROSE_CITE = re.compile(TOKEN)
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
 ROMAN = re.compile(r"^[ivxlc]+$")
 
 
@@ -56,12 +50,20 @@ def norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", text.casefold())
 
 
+def citation_pattern(codes: list[str]) -> re.Pattern[str]:
+    """A citation token: book code, optional "PDF", then an arabic or roman page."""
+    alternation = "|".join(re.escape(c) for c in sorted(codes, key=len, reverse=True))
+    return re.compile(
+        rf"({alternation}) (PDF )?p{{1,2}}\. ([ivxlc]+|\d+)(?:[–-]([ivxlc]+|\d+))?"
+    )
+
+
 class Book:
     """Printed-or-PDF page label -> PDF page index, built from the file itself."""
 
-    def __init__(self, code: str) -> None:
+    def __init__(self, code: str, path: pathlib.Path) -> None:
         self.code = code
-        self.doc = pymupdf.open(BOOKS[code])
+        self.doc = pymupdf.open(path)
         self.by_label: dict[str, int] = {}
         self.by_pdf: dict[int, int] = {}
         for p in range(self.doc.page_count):
@@ -90,11 +92,13 @@ def cite_key(code: str, page: str) -> tuple[str, str]:
     return (code, page.lower())
 
 
-def parse(path: pathlib.Path) -> tuple[list[dict], set[tuple[str, str]]]:
+def parse(
+    path: pathlib.Path, source: re.Pattern[str], prose: re.Pattern[str]
+) -> tuple[list[dict], set[tuple[str, str]]]:
     rows, prose_pages = [], set()
     for line in path.read_text().splitlines():
         if not line.startswith("|"):
-            for m in PROSE_CITE.finditer(line):
+            for m in prose.finditer(line):
                 code, _pdf, a, b = m.group(1), m.group(2), m.group(3), m.group(4)
                 prose_pages.add(cite_key(code, a))
                 if b:
@@ -103,7 +107,7 @@ def parse(path: pathlib.Path) -> tuple[list[dict], set[tuple[str, str]]]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) < 3:
             continue
-        m = SOURCE.match(cells[1])
+        m = source.match(cells[1])
         if not m:
             continue
         code, _pdf, page = m.group(1), m.group(2), m.group(3)
@@ -113,9 +117,14 @@ def parse(path: pathlib.Path) -> tuple[list[dict], set[tuple[str, str]]]:
     return rows, prose_pages
 
 
-def check(path: pathlib.Path, books: dict[str, Book]) -> list[str]:
+def check(
+    path: pathlib.Path,
+    books: dict[str, Book],
+    source: re.Pattern[str],
+    prose: re.Pattern[str],
+) -> list[str]:
     problems: list[str] = []
-    rows, prose_pages = parse(path)
+    rows, prose_pages = parse(path, source, prose)
     if not rows:
         return [f"{path.name}: no claims table found"]
     verified: set[tuple[str, str]] = set()
@@ -139,32 +148,72 @@ def check(path: pathlib.Path, books: dict[str, Book]) -> list[str]:
     return problems
 
 
+def lessons_for(course_id: str) -> list[pathlib.Path]:
+    """Every lesson file in a course, in curriculum order (L01, L02, ... A1, A2)."""
+    folder = COURSES[course_id].lessons_dir
+    found = [p for p in folder.glob("*.md") if re.match(r"^[LA]\d+-", p.name)]
+    return sorted(found, key=lambda p: (p.name[0] == "A", int(re.match(r"^[LA](\d+)", p.name)[1])))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("lesson", nargs="*", type=pathlib.Path)
     ap.add_argument("--all", action="store_true", help="check every lesson that exists")
+    ap.add_argument("--course", help="restrict to one course id from scripts/data/courses.py")
     args = ap.parse_args()
 
-    targets = (sorted(p for p in LESSONS.glob("*.md") if re.match(r"^[LA]\d+-", p.name))
-               if args.all else args.lesson)
+    available = course_ids()
+    if args.course:
+        if args.course not in available:
+            print(f"unknown or empty course: {args.course} (have: {', '.join(available)})")
+            sys.exit(2)
+        selected = [args.course]
+    else:
+        selected = available
+
+    targets = [p for c in selected for p in (lessons_for(c) if args.all else [])]
+    if not args.all:
+        # Explicit paths: keep only those inside a selected course.
+        for path in args.lesson:
+            resolved = path.resolve()
+            for c in selected:
+                if COURSES[c].lessons_dir.resolve() in resolved.parents:
+                    targets.append(path)
+                    break
+            else:
+                print(f"skipping {path}: not inside any known course's lessons directory")
     if not targets:
         print("no lesson files given")
         sys.exit(2)
 
-    books = {code: Book(code) for code in BOOKS}
     failures: list[str] = []
     total = 0
-    for path in targets:
-        problems = check(path, books)
-        rows, _ = parse(path)
-        total += len(rows)
-        if problems:
-            failures += problems
-            print(f"FAIL {path.name} ({len(rows)} citations)")
-            for p in problems:
-                print("   ", p)
-        else:
-            print(f"OK   {path.name}: {len(rows)} citations verified")
+    for course_id in selected:
+        course = COURSES[course_id]
+        mine = [p for p in targets if course.lessons_dir.resolve() in p.resolve().parents]
+        if not mine:
+            continue
+        try:
+            books = {code: Book(code, book_path(code, spec)) for code, spec in course.books.items()}
+        except MissingBook as exc:
+            print(f"SKIP {course_id}: {exc}")
+            failures.append(f"{course_id}: {exc}")
+            continue
+        source = citation_pattern(list(books))
+        prose = source
+        print(f"== {course_id}")
+        for path in mine:
+            problems = check(path, books, source, prose)
+            rows, _ = parse(path, source, prose)
+            total += len(rows)
+            if problems:
+                failures += problems
+                print(f"FAIL {path.name} ({len(rows)} citations)")
+                for p in problems:
+                    print("   ", p)
+            else:
+                print(f"OK   {path.name}: {len(rows)} citations verified")
+
     print(f"\n{len(targets)} lesson(s), {total} citations, {len(failures)} problem(s)")
     sys.exit(1 if failures else 0)
 

@@ -13,3 +13,7 @@ playwright-report/
 # Book scan cache + regenerable digests (see scripts/book-scan.py)
 .cache/
 docs/book-analysis/digests/
+
+# Python bytecode from scripts/data
+__pycache__/
+*.pyc
