@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 10,
+  "written": 11,
   "units": 8
  },
  "units": [
@@ -1308,12 +1308,12 @@
   {
    "id": "L11",
    "slug": "doubly-linked-lists-and-the-positional-list-adt",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L11-doubly-linked-lists.md",
    "title": "Doubly linked lists and the positional list ADT",
    "unit": "3 \u00b7 Linked storage",
    "optional": false,
    "summary": "Positions as first-class objects: the interface that makes insertion O(1) without leaking node internals to the caller.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 16,
     "pages_tadm": 0,

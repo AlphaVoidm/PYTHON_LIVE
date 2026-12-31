@@ -368,5 +368,42 @@
    "No index-based __getitem__ on the linked class beyond the walk already measured.",
    "The 107 ms anomaly from the first run is recorded as refuted noise rather than explained; only the linear series is claimed."
   ]
+ },
+ "L11": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 7.3 Doubly Linked Lists: the asymmetry argument, the two-pointer node, the header/trailer sentinels and the unified insert/delete argument — printed pp. 270-272",
+   "GTG 7.3.1-7.3.2: DoublyLinkedBase, insert_between and delete_node, the deque built on the same base — printed pp. 273-276",
+   "GTG 7.4 The Positional List ADT: positions as tokens, the accessor and update methods, and the doubly linked implementation — printed pp. 277-284",
+   "GTG 7.5 Sorting a Positional List: insertion sort in terms of marker, pivot and walk — printed pp. 285-286",
+   "TADM 3.1 re-checked: it stops at the singly linked list and gives doubly linked lists one sentence (p. 72), so no TADM citation is used in this lesson. Recorded."
+  ],
+  "figures": [
+   "Figure 7.11 and Figure 7.13 (GTG pp. 274-275): insert_between and delete_node drawn as pointer rewiring."
+  ],
+  "figure_method": "pages rendered and read; the probe's pointer writes implement exactly the drawn rewiring, and the sentinel behaviour is confirmed by the empty-list insert",
+  "citations_verified": 8,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L11-doubly-linked.py — node cost with the second pointer (79.9 against 87.9 B per node, 32 against 40 B per object), build-and-drain-from-the-tail at n = 4,000/8,000/16,000 (singly 139.94/555.16/2307.21 ms with 4.0/4.2x doubling, doubly 1.47/3.12/6.31 ms, ratio 95/178/366x), the empty-list sentinel insert, held-position deletion against middle-index deletion (1.46 against 10.05 ms, 7x), insertion sort against sorted() at n = 1,000-8,000 (13.06/50.95/210.23/869.57 ms with 3.9/4.1/4.1x doubling, 170/287/510/928x), and a hand-built sentinel deque against collections.deque (25.64 against 2.50 ms at 50k, 57.95 against 5.52 ms at 100k, about 10.5x)."
+  ],
+  "omissions": [
+   "No complete PositionalList API: add_before, add_after, find and delete-by-unknown-position are exercised only through the measured paths.",
+   "Stale positions are not dereferenced after their node is deleted; invalidation is described, not probed.",
+   "The 7x gap for index deletion is size-dependent and is reported as measured rather than as an asymptotic claim.",
+   "No cycle detection or None-terminated versus sentinel-terminated comparison; L12 takes these up.",
+   "The Position wrapper's own memory is not measured, so its per-element cost is not counted."
+  ]
  }
 }
