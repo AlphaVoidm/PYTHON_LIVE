@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 12,
+  "written": 13,
   "units": 8
  },
  "units": [
@@ -1432,12 +1432,12 @@
   {
    "id": "L13",
    "slug": "general-trees-and-binary-trees",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L13-trees.md",
    "title": "General trees and binary trees",
    "unit": "4 \u00b7 Trees and heaps",
    "optional": false,
    "summary": "The vocabulary that makes every later tree chapter readable, and the two ways Python expresses a tree node.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 28,
     "pages_tadm": 0,

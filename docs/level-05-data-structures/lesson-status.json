@@ -441,5 +441,43 @@
    "The hop counts are implementation-specific in absolute terms; only the comparisons are claimed.",
    "The dict version is recorded as the practical answer and deliberately left outside the chapter's comparison."
   ]
+ },
+ "L13": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 8.1 General Trees: the hierarchical definition, the parent/children formal properties, the tree ADT methods, and the depth/height definitions with Proposition 8.4 — printed pp. 300-310",
+   "GTG 8.1.3 in detail: Code Fragments 8.3 (depth), 8.4 (height1, the O(n^2) version) and 8.5 (height2, the O(n) top-down version), including the book's own complexity analysis — printed pp. 308-311",
+   "GTG 8.2 Binary Trees: proper and improper trees, Proposition 8.8 (the n, n_E, n_I, h relations), and the level-capacity argument — printed pp. 311-316",
+   "GTG 8.3 Implementing Trees: the linked structure, and the array-based level numbering f(p)=2f(q)+1 / 2f(q)+2 with its warning about potential versus actual positions — printed pp. 317-327"
+  ],
+  "figures": [
+   "Figure 8.2 (GTG p. 301): the 17-node Electronics R'Us organisation tree, height 4.",
+   "Figure 8.9 (GTG p. 315): level capacity 1, 2, 4, 8 doubling down the levels.",
+   "Figure 8.12 (GTG p. 325): level numbering, including the 13/14 gaps that a chain makes enormous."
+  ],
+  "figure_method": "all three pages rendered and read; every figure's claim is re-derived in the probe (level counts, n_E = n_I + 1, array slot counts) rather than assumed",
+  "citations_verified": 10,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L13-trees.py — height1 against a one-pass height on three shapes at n = 1,000/2,000/4,000 (chain 0.15/0.26/0.48 ms, balanced 0.28/0.50/0.94 ms, caterpillar 2.57/10.87/45.66 ms with 4.2x doubling and ratios 22/34/74x), the recursion ceiling for depth_recursive (899 survives, 1,100 raises) and for height2 (longest chain 333 nodes, about three frames per level), an iterative height on a 20,000-node chain (2.2 ms), n_E = n_I + 1 verified at 7/63/255 leaves, level counts to 2^11, and the array-versus-linked storage comparison (1,023 slots for a complete 1,023-node tree against 1,048,576 slots / 8.39 MB for a 21-node chain, versus 3.0 KB of linked nodes)."
+  ],
+  "omissions": [
+   "No traversal-order coverage: preorder, inorder, postorder and breadth-first are L14's subject, although the probe walks the trees iteratively.",
+   "Only three tree shapes are measured; the caterpillar is a constructed adversary, not a survey.",
+   "The array representation is measured for space only, not for the access speed that is its real advantage.",
+   "No full tree API (positions, children, parent) beyond what the measurements need.",
+   "Recursion ceilings are CPython 3.11's; only the ratios are claimed as durable."
+  ]
  }
 }
