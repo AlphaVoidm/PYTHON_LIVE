@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 19,
+  "written": 20,
   "units": 8
  },
  "units": [
@@ -1996,12 +1996,12 @@
   {
    "id": "L20",
    "slug": "hash-functions-universal-hashing-and-bloom-filters",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L20-randomized-hashing.md",
    "title": "Hash functions, universal hashing and Bloom filters",
    "unit": "5 \u00b7 Maps and hashing",
    "optional": false,
    "summary": "Why hashing is a randomised algorithm, what a bad hash does to a good table, and the structure that trades exactness for space.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 0,
     "pages_tadm": 5,

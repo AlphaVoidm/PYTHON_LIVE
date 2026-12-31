@@ -697,5 +697,45 @@
    "Probe counts use str keys; integer keys hash to themselves and compress differently.",
    "The adversarial construction relies on a str subclass; the real attack surface is the randomised string hash, which is described."
   ]
+ },
+ "L20": {
+  "status": "References verified",
+  "sources_read": [
+   "TADM 6.2 Understanding Balls and Bins: the ball-and-bin model, average versus maximum load, and the coupon collector with Figure 6.5 — printed pp. 179-180",
+   "TADM 6.3 Why Is Hashing a Randomized Algorithm?: the adversarial argument and the construction of random hash families via a random modulus p — printed pp. 181-183",
+   "TADM 6.4 Bloom Filters: the bit-vector table's false-positive rate, multi-hash filtering, and Figures 6.6-6.7 — printed pp. 183-184",
+   "TADM 6.5 The Birthday Paradox and Perfect Hashing: the sqrt(m) collision threshold (Figure 6.8), two-level FKS hashing and its linear-space argument (Figure 6.9) — printed pp. 184-186"
+  ],
+  "figures": [
+   "Figure 6.5 (TADM p. 180): ten bins filled by random tosses, complete at the 33rd.",
+   "Figure 6.6 (TADM p. 183): a 5 in 8-bit Bloom filter with two hash functions and a false positive for x = 5.",
+   "Figure 6.7 (TADM p. 184): error probability against load for k = 1..5.",
+   "Figure 6.8 (TADM p. 185): the rapid fall of no-collision probability for m = 365.",
+   "Figure 6.9 (TADM p. 186): the two-level perfect hash table with per-bucket ranges."
+  ],
+  "figure_method": "all five pages rendered and read; every quantitative claim in them is re-derived by simulation rather than traced from the artwork",
+  "citations_verified": 11,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L20-randomized-hashing.py — maximum balls-and-bins load for n = 10^3..10^6 (6, 7, 8, 9) against log n / log log n (3.6-5.3) and sqrt(2n ln n) (117-5257); coupon-collector tosses at four sizes (28/532/7238/97532 against 29/518/7485/97875); first-collision distances for 365, 10,000 and 1,000,000 buckets (means 23/135/1115, spreads 4-51, 34-200, 436-2708) against sqrt(pi m / 2); Bloom false-positive rates at 4, 8 and 16 bits per item for k = 1..7, matching (1-e^{-kn/m})^k to about 10%; empirical optimal k (3/5/10) against (m/n) ln 2 (2.77/5.55/11.09); a two-level perfect hash table at 3.31/3.42/3.38 slots per key for n = 1,000/4,000/16,000 with all keys found; and a keyed salt spreading L19's 2,000 colliding keys over 255-256 of 256 buckets with a maximum load of 15-17."
+  ],
+  "omissions": [
+   "No dynamic perfect hashing (cuckoo hashing or dynamic FKS); the static-structure limitation is stated rather than solved.",
+   "Bloom filters are membership-only; counting filters and deletion are not covered.",
+   "The probabilistic bounds are simulated, not proved.",
+   "A single integer mixer is used throughout; its avalanche quality is evidenced by the distributions, not proved.",
+   "The salt comes from random, not a cryptographic source, so the adversarial section is illustrative rather than a security analysis."
+  ]
  }
 }
