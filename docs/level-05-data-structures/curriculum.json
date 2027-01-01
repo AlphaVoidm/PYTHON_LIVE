@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 24,
+  "written": 25,
   "units": 8
  },
  "units": [
@@ -2332,12 +2332,12 @@
   {
    "id": "L25",
    "slug": "2-4-trees-and-red-black-trees",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L25-24-and-red-black-trees.md",
    "title": "(2,4) trees and red-black trees",
    "unit": "6 \u00b7 Search trees",
    "optional": false,
    "summary": "Multi-way nodes, then the binary encoding of the same idea \u2014 the structure behind Python's own sorted containers in other languages.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 34,
     "pages_tadm": 0,

@@ -888,5 +888,43 @@
    "The sequential-pass result comes from one starting shape rather than an average over shapes."
   ],
   "second_book_note": "TADM has no splay-tree section; 3.4.3 only names splay trees as one of the balanced structures. Only GTG is a source for this lesson."
+ },
+ "L25": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 11.5 (2,4) Trees: multiway search trees, the size and depth properties, Proposition 11.8 with the h <= log(n+1) <= 2h derivation, insertion by cascading splits, deletion by transfer and fusion, and the performance summary — printed pp. 502-511",
+   "GTG 11.6 Red-Black Trees: the motivation (O(1) structural changes per update), the root/red/depth properties, the correspondence with (2,4) trees, Proposition 11.9 and the log(n+1)-1 <= h <= 2log(n+1)-2 derivation, insertion and deletion cases, the implementation, and Proposition 11.10 on constant restructuring — printed pp. 512-527",
+   "TADM 3.4.3: balanced search trees named as black boxes for algorithm design — printed p. 86"
+  ],
+  "figures": [
+   "Figure 11.24 (GTG p. 505): a (2,4) tree with its node degrees.",
+   "Figure 11.26 (GTG p. 507): splitting a node with four keys.",
+   "Figure 11.31 and 11.32 (GTG p. 513): the correspondence between (2,4) nodes and red-black clusters.",
+   "Figures 11.33-11.41 (GTG pp. 515-523): red-black insertion and deletion cases."
+  ],
+  "figure_method": "pages read; the correspondence is verified by encoding a (2,4) tree into a red-black tree in code and comparing black depths, and the split cascade is counted rather than read off the diagrams",
+  "citations_verified": 16,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L25-24-redblack.py — a (2,4) tree and a red-black tree built on the same keys: the encoding check that the (2,4) height equals the red-black black depth at n = 10/100/1,000/10,000/100,000 (2/4/7/9/11 both sides, asserted), ascending insertion giving (2,4) heights 6/9/11 against log2(n+1) 10.0/13.3/16.6 with 493/4,992/49,991 splits and maximum cascades 5/8/10; 100,000 random insertions giving black depth 11, height 20 inside GTG's 15.61..31.22 bound, 51,854 splits, 58,599 rotations (0.586 per insert, maximum 2 in any single insert) and 232,054 recolourings (2.321 per insert); full verification of the size and depth properties of the (2,4) tree (34,232 leaves at depth 11) and the root/red/black-depth properties of the red-black tree; and a four-way search comparison at 100,000 keys (bst 22.9 comparisons/2,514 ns, avl 16.8/2,028 ns, red-black 17.0/2,031 ns, (2,4) 10.8/5,285 ns)."
+  ],
+  "omissions": [
+   "No deletion in either structure: the (2,4) fusions and transfers and the four red-black deletion cases are described but not implemented.",
+   "No treaps, because GTG's chapter has no treap section; the earlier plan note that mentioned them was wrong.",
+   "The independently inserted red-black tree is one black level shallower than the encoded one, so the h' = d claim is verified structurally rather than between two insert traces.",
+   "The (2,4) node-internal search is a linear scan over at most three keys.",
+   "No comparison against L21's skip list on the same workload."
+  ]
  }
 }
