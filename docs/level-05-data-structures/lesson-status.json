@@ -813,5 +813,43 @@
    "Height statistics use five trees per size, enough to show the ratio but not to fit the asymptotic constant.",
    "Duplicate keys are overwritten rather than counted; multimap semantics are out of scope."
   ]
+ },
+ "L23": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 11.2 Balanced Search Trees: the O(n) worst-case framing, the rotation definition and single/double rotations, and the trinode restructuring algorithm — printed pp. 475-480",
+   "GTG 11.3 AVL Trees: the height-balance property, the n(h) Fibonacci argument and Proposition 11.2, the height bound 2 log n + 2, insertion and deletion repair, the 'at most one unbalanced node' claim, Table 11.2 and the AVLTreeMap implementation — printed pp. 481-489",
+   "TADM 3.4.3 Balanced Search Trees: the motivation for a repair-on-insert procedure and the O(log n) guarantee for dictionary operations — printed p. 86"
+  ],
+  "figures": [
+   "Figure 11.8 (GTG p. 477): the single and double rotations as Cartesian-plane transformations.",
+   "Figure 11.9 (GTG p. 478): the four trinode restructuring configurations unified as a/b/c relabelling.",
+   "Figure 11.11 (GTG p. 481): an AVL tree annotated with node heights.",
+   "Figure 11.12 and 11.14 (GTG pp. 484, 486): insertion and deletion repair with balance factors."
+  ],
+  "figure_method": "pages read; the rotation cases are reproduced in code and the balance claims are measured by the probe rather than transcribed from the diagrams",
+  "citations_verified": 11,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L23-avl.py — ascending insertion at n = 1,000/4,000/16,000/100,000 giving heights 9/11/13/16 (log2 n = 10.0/12.0/14.0/16.6), exactly 1.00 rotation per insert, builds 5.3/26.2/125.5/938.2 ms; a head-to-head against L22's unbalanced tree at the same sizes (n=16,000: height 15,999 vs 13, build 8,271.7 vs 119.1 ms, comparisons per search 8,326.9 vs 13.0) and at 20,000 (13,753.9 vs 174.2 ms, 79x); random insertion needing 0.466 rotations per insert with heights 11.0/15.0/19.0 against the 1.4405 log2(n+2) bound of 14.4/19.1/23.9; 2,500 deletions from a 5,000-node tree with the unbalanced-node census {0: 1914, 1: 586} and maximum 1, matching GTG's claim, with full invariant verification afterwards; search at 2,028 ns and 16.8 comparisons against dict 68 ns and bisect 605 ns at n = 100,000."
+  ],
+  "omissions": [
+   "No red-black trees: GTG puts them in 11.6, which L25 covers; this lesson is AVL only.",
+   "Deletion uses the two-child successor swap rather than GTG's position-based delete(p).",
+   "Rotations are counted as part of build time, not timed individually.",
+   "No mixed insert/delete workload, so the interaction of the two repair paths is unmeasured.",
+   "No comparison against L21's skip list on the same workload."
+  ]
  }
 }

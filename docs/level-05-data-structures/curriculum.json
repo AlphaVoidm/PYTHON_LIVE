@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 22,
+  "written": 23,
   "units": 8
  },
  "units": [
@@ -2228,12 +2228,12 @@
   {
    "id": "L23",
    "slug": "avl-trees-and-the-rotation-that-keeps-the-promise",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L23-avl-trees.md",
    "title": "AVL trees and the rotation that keeps the promise",
    "unit": "6 \u00b7 Search trees",
    "optional": false,
    "summary": "Height balance restored locally: rotations, the four cases, and a test that the invariant survives a random workload.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 15,
     "pages_tadm": 0,
