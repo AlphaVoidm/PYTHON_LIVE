@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 25,
+  "written": 26,
   "units": 8
  },
  "units": [
@@ -2396,12 +2396,12 @@
   {
    "id": "L26",
    "slug": "tries-suffix-trees-and-text-structures",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L26-tries-and-suffix-arrays.md",
    "title": "Tries, suffix trees and text structures",
    "unit": "7 \u00b7 Text, graphs, memory",
    "optional": false,
    "summary": "Keyed by prefix rather than by hash: the structures that make autocomplete and substring search cheap.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 9,
     "pages_tadm": 9,

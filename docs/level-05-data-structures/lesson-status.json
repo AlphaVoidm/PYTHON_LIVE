@@ -926,5 +926,45 @@
    "The (2,4) node-internal search is a linear scan over at most three keys.",
    "No comparison against L21's skip list on the same workload."
   ]
+ },
+ "L26": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 13.5 Tries: preprocessing the text rather than the pattern, the standard trie and its search, word matching, compressed tries and redundant nodes, suffix tries with the $ terminator, and search engine indexing with inverted files — printed pp. 604-612",
+   "TADM 3.9 War Story: String 'em Up: the DNA/string framing that motivates string data structures — printed pp. 98-101",
+   "TADM 15.3 Suffix Trees and Arrays: suffix trees as tries of suffixes, the O(n^2) space catch, suffix arrays and O(lg n) substring search, and the advice to use an existing construction — printed pp. 448-451"
+  ],
+  "figures": [
+   "Figure 13.10 (GTG p. 605): standard trie for {bear, bell, bid, bull, buy, sell, stock, stop}.",
+   "Figure 13.11 (GTG p. 607): word matching over a text with the positions stored at trie leaves.",
+   "Figure 13.12 (GTG p. 608): a trie and its compressed form.",
+   "Figure 13.14 (GTG p. 611): suffix trie for \"minimize\" and its (j,k) compact representation.",
+   "Figure 15.1 (TADM p. 449): a trie over five words beside the suffix array of XYZXYZ$."
+  ],
+  "figure_method": "pages read; the node counts, redundant-node share and suffix ordering are computed by the probe rather than transcribed from the diagrams",
+  "citations_verified": 16,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L26-tries-suffix.py — a trie and a set built from the same 200,000 words (837,423 nodes, 4.19 nodes per word, 59% fewer nodes than characters, build 2,246.1 ms and 130.0 MB against 117.9 ms and 12.6 MB for the set); exact search at 913 ns against 121 ns (set 7.5x faster); 200 prefix queries returning 186,945 words at 788 us per query against 31,397 us for a startswith scan (40x); 416,105 of 837,423 nodes redundant (49.7%), leaving 421,318 after compression; a 100,000-character suffix array built by prefix doubling in 353 ms and verified sorted, answering 5,000 pattern queries at 8.8 us each against 205.2 us for str.find (23x, break-even near 1,800 queries); the O(n^2) catch as 5.0 GB of suffix characters against a 0.8 MB array (6,250x); and an inverted index over 2,000 documents where 500 term queries cost 18 us against 1,208.2 ms for scanning every document (66,964x)."
+  ],
+  "omissions": [
+   "The compressed trie is counted, not built: no compressed structure is searched.",
+   "Suffix array construction is O(n log^2 n) prefix doubling rather than a linear-time algorithm.",
+   "No suffix tree is built, following TADM's advice about hand-rolled constructions.",
+   "The text is random over a four-letter alphabet, which overstates repeated short patterns.",
+   "No trie-based word matching over running text (GTG's Figure 13.11 application).",
+   "Memory is tracemalloc peak allocation, not resident set size."
+  ]
  }
 }
