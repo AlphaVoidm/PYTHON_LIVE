@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 26,
+  "written": 27,
   "units": 8
  },
  "units": [
@@ -2468,12 +2468,12 @@
   {
    "id": "L27",
    "slug": "graphs-as-data-adjacency-lists-versus-matrices",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L27-graph-representations.md",
    "title": "Graphs as data: adjacency lists versus matrices",
    "unit": "7 \u00b7 Text, graphs, memory",
    "optional": false,
    "summary": "Representation decides which algorithms are even expressible. Measure memory per edge for both before writing any traversal.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 18,
     "pages_tadm": 5,
