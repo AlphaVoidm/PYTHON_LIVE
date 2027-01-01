@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 27,
+  "written": 28,
   "units": 8
  },
  "units": [
@@ -2558,12 +2558,12 @@
   {
    "id": "L28",
    "slug": "reference-counts-cycles-and-fragmentation",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L28-memory-management.md",
    "title": "Reference counts, cycles and fragmentation",
    "unit": "7 \u00b7 Text, graphs, memory",
    "optional": false,
    "summary": "Python's memory management is part of the data-structure story: what a container actually holds, when it is freed, and why cycles need a collector.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 7,
     "pages_tadm": 0,
