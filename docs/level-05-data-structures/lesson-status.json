@@ -851,5 +851,42 @@
    "No mixed insert/delete workload, so the interaction of the two repair paths is unmeasured.",
    "No comparison against L21's skip list on the same workload."
   ]
+ },
+ "L24": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 11.4 Splay Trees: the absence of any height or auxiliary invariant, the move-to-front comparison, the zig-zig/zig-zag/zig cases, when to splay on search/insert/delete, the SplayTreeMap implementation, and the amortised analysis with Propositions 11.3-11.5 — printed pp. 490-501"
+  ],
+  "figures": [
+   "Figure 11.16 (GTG p. 490): zig-zig, before and after.",
+   "Figure 11.17 (GTG p. 491): zig-zag, before and after.",
+   "Figure 11.18 (GTG p. 491): zig, before and after.",
+   "Figure 11.21 (GTG p. 494): a sequence of insertions showing repeated splaying to the root."
+  ],
+  "figure_method": "pages read; the three cases are implemented with explicit counters so the case mix is measured rather than transcribed from the diagrams",
+  "citations_verified": 11,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L24-splay.py — 20,000 random insertions costing 9,871 zigs, 85,204 zig-zigs and 86,711 zig-zags in 98.4 ms with parent pointers and ordering verified; a 2,000-node chain from ascending inserts whose root is the last key and whose first access to the smallest key costs 2,000 visits; 200,000 accesses over 20,000 keys in three distributions (zipf 8.4 splay visits against 14.2 AVL visits, uniform 18.7 against 13.6, sequential 5.2 against 13.6) with wall-clock ratios 2.5x/4.7x/1.8x against AVL; post-run depths of the 100 hottest (7.54) versus coldest (17.64) keys; the access-cost distribution (mean 8.5, median 7, p99 25, max 39 against log2 n = 14.3); and six consecutive ascending passes at 3.5 then 5.4 visits per access."
+  ],
+  "omissions": [
+   "No deletion, so GTG's splay-the-parent-of-the-removed-node rule is described but not measured.",
+   "Node visits exclude rotation work by design; the wall-clock column carries it, and the two disagree.",
+   "Only one zipf exponent (1.2), so the crossover point where splaying stops paying is not located.",
+   "No comparison against L21's skip list or a sorted array with a finger.",
+   "The sequential-pass result comes from one starting shape rather than an average over shapes."
+  ],
+  "second_book_note": "TADM has no splay-tree section; 3.4.3 only names splay trees as one of the balanced structures. Only GTG is a source for this lesson."
  }
 }

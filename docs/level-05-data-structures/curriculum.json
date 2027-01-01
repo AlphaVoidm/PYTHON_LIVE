@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 23,
+  "written": 24,
   "units": 8
  },
  "units": [
@@ -2280,12 +2280,12 @@
   {
    "id": "L24",
    "slug": "splay-trees-and-amortised-cost",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L24-splay-trees.md",
    "title": "Splay trees and amortised cost",
    "unit": "6 \u00b7 Search trees",
    "optional": false,
    "summary": "A tree with no balance condition at all that is still competitive \u2014 the second amortised argument of the level, and a contrast with AVL.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 12,
     "pages_tadm": 0,
