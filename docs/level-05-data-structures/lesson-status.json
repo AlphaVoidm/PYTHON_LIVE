@@ -1119,5 +1119,40 @@
    "No memory-limited regime is exercised except where the probe reports a flat allocation.",
    "The problems are TADM's but the chosen solutions are the lesson's own; other correct solutions would give different margins."
   ]
+ },
+ "L31": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 15.5 Exercises: the reinforcement exercises on page misses (R-15.5 LRU, R-15.6 FIFO, R-15.7 random) and the projects this lesson executes (P-15.22 memory-management simulators, P-15.23 an (a,b) tree with parameterised a and b, P-15.24 a B-tree with block size 1024 counting disk transfers) — printed pp. 717-719",
+   "GTG 15.1.1 allocation strategies, revisited to test its two predictions about best-fit and worst-fit against measurement — printed p. 700"
+  ],
+  "figures": [
+   "No new figures: the lesson's evidence is the four tables produced by the probe plus the level's cross-lesson summary."
+  ],
+  "figure_method": "not applicable; every number is measured or computed",
+  "citations_verified": 10,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": false,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L31-benchmark-project.py — the R-15.5/15.6/15.7 exercises computed exactly (LRU 9, FIFO 7, optimal 6, random 6-11 over 2,000 seeds) and then re-run on 200,000 requests over 5,000 pages (LRU 70,733 misses = 1.64x optimal, FIFO and random 80,806/80,857 = 1.87x); P-15.22's four allocation policies on 5,000 requests with coalescing (first 286 failures/819 blocks/35 holes, best 281/869/24, worst 340/756/40 with the smallest largest-hole of 13, next 297/805/36) contradicting GTG p. 700 twice; P-15.24/P-15.23's B-tree at orders 16/64/256/1024/4096 (transfers per lookup 4.99/3.00/3.00/2.00/2.00, search 1.584/1.014/0.960/1.006/0.943 us); and the five-container scoreboard on 30,000 keys (build heap 1.0 ms < dict 2.4 < sorted 4.4 < avl 258.4; lookup dict 64 ns, sorted 401, avl 798; min sorted 22 ns, heap 23, avl 241; 47-key range sorted 3.62 us against the dict scan's 936.93 us, 259x)."
+  ],
+  "omissions": [
+   "One synthetic request stream for the allocation comparison, so the contradicted claims may hold for other streams.",
+   "One workload and one size for the five-container table.",
+   "No real disk I/O in the B-tree transfer counts.",
+   "Wall-clock results are CPython-specific and would compress in a compiled language.",
+   "The closing summary covers this level's measurements, not data structures in general."
+  ],
+  "second_book_note": "L31 executes GTG's own chapter-15 projects; TADM has no counterpart assignment for a benchmark project, so the gate records second_book_checked as false."
  }
 }

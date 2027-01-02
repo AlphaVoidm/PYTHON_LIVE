@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 30,
+  "written": 31,
   "units": 8
  },
  "units": [
@@ -2716,12 +2716,12 @@
   {
    "id": "L31",
    "slug": "the-benchmark-project-five-containers-one-workload",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L31-benchmark-project.md",
    "title": "The benchmark project: five containers, one workload",
    "unit": "8 \u00b7 Decide and measure",
    "optional": false,
    "summary": "The level's project: list, dict, set, heap and a purpose-built structure raced on a real workload, with the profile and the decision written up.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 4,
     "pages_tadm": 0,
