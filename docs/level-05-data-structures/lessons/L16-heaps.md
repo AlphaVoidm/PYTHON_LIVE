@@ -128,7 +128,7 @@ This is a case where the theoretically-optimal algorithm is not the practical on
 
 | The book | Here |
 | --- | --- |
-| Bottom-up construction claimed O(n) with a full-tree assumption (n = 2^{h+1} − 1) | Measured at four sizes including non-full trees; ~1.88n comparisons every time |
+| Bottom-up construction claimed O(n) with a full-tree assumption (n = 2^\{h+1\} − 1) | Measured at four sizes including non-full trees; ~1.88n comparisons every time |
 | Proof that n insertions are O(n log n) | True, and unreached on random input: 1.2× against bottom-up, not 16× |
 | Sorted list as a "trivial" O(1) min | Measured: extraction from the front shifts, and the insertion shifts anyway — Θ(n²) total |
 | `heapq` described as functions on a list | The no-class design shown to be the source of the tuple-tie `TypeError` |

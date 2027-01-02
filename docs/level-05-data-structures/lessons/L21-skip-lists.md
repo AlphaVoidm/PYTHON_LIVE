@@ -66,7 +66,7 @@ The build times are the honest part: **36.6 ms, 134.9 ms, 1,178 ms**, growing fa
 
 Fifty thousand of a hundred thousand entries are at level 1 (0.4992 against 0.5); 96 are at level 10 (0.0010 against 0.0010). The measured distribution reproduces the theoretical one to three decimal places, which is what makes the expected O(log n) search bound credible rather than hopeful.
 
-The practical consequence is a top-level policy: GTG suggests "h = max{10,2⌈logn⌉} is a reasonable choice" (GTG p. 443) — the extra levels above log₂ n cost almost nothing and keep the structure working as n grows.
+The practical consequence is a top-level policy: GTG suggests "h = max\{10,2⌈logn⌉\} is a reasonable choice" (GTG p. 443) — the extra levels above log₂ n cost almost nothing and keep the structure working as n grows.
 
 ## Range queries: the reason to keep order
 
@@ -194,7 +194,7 @@ GTG's exercise C-10.49 makes the same point about `OrderedDict`: it "guarantees 
 | Linked lists search slowly | GTG p. 437 | "we cannot perform fast searches on a standard linked list" |
 | The skip list compromise | GTG p. 437 | "Skip lists provide a clever compromise to efficiently support search and update operations." |
 | One search procedure | GTG p. 439 | "all of the skip-list search and update algorithms are based on an elegant SkipSearch method" |
-| Top-level policy | GTG p. 443 | "h = max{10,2⌈logn⌉} is a reasonable choice" |
+| Top-level policy | GTG p. 443 | "h = max\{10,2⌈logn⌉\} is a reasonable choice" |
 | Tower height probability | GTG p. 444 | "The probability that a given entry has a tower of height i" |
 | Bit vectors | TADM p. 457 | "An n-bit vector or array can represent any subset S on a universal set U containing n items." |
 | Their drawback | TADM p. 457 | "The primary drawback of a bit vector is its performance on sparse subsets." |

@@ -318,7 +318,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Pandas in Action", reason: "Introductory" },
     ],
     market: "Python is required by 59% of AI-engineer postings, and pandas/NumPy are assumed in every data-handling interview question (390-posting analysis, July 2026).",
-    status: "next",
+    status: "live",
     href: "/data",
     lessons: 40,
   },
@@ -381,7 +381,9 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Grokking Data Structures", reason: "Overview" },
       { title: "Introduction to Algorithms", reason: "Its data-structure chapters are level 06's supporting reference, not a course text" },
     ],
-    status: "locked",
+    status: "live",
+    href: "/structures",
+    lessons: 31,
   },
   {
     num: 6,
@@ -437,7 +439,7 @@ const LEVEL_SEEDS: LevelSeed[] = [
       { title: "Grokking Algorithms", reason: "Overview" },
       { title: "Data Structures and Algorithms in Python", reason: "Primary for level 05; its algorithm chapters are revisited here only where level 06 needs the code" },
     ],
-    status: "locked",
+    status: "next",
   },
   {
     num: 7,

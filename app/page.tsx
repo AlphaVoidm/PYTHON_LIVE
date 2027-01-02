@@ -5,6 +5,7 @@ import { LEVELS, LIVE_LEVELS, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world"
 import { GIT_LESSON_COUNT } from "@/lib/git-curriculum";
 import { COURSE_COUNTS } from "@/lib/linux-course";
 import { COURSE_COUNTS as DATA_COUNTS } from "@/lib/data-course";
+import { COURSE_COUNTS as STRUCT_COUNTS } from "@/lib/structures-course";
 import { ALL_LESSONS } from "@/lib/curriculum";
 
 export const metadata = {
@@ -16,6 +17,8 @@ export const metadata = {
 const LINUX_LESSON_COUNT = COURSE_COUNTS.written;
 const DATA_WRITTEN = DATA_COUNTS.written;
 const DATA_TOTAL = DATA_COUNTS.lessons + DATA_COUNTS.optional;
+const STRUCT_WRITTEN = STRUCT_COUNTS.written;
+const STRUCT_TOTAL = STRUCT_COUNTS.planned;
 
 function regions(): TrailRegion[] {
   return PHASES.map((phase) => ({
@@ -69,8 +72,8 @@ export default function TrailPage() {
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
               Fifty-nine levels. Six regions. One journey.{" "}
               <span className="text-good">
-                Levels 01–03 are open — {LIVE_LEVELS.map((l) => l.title).join(", ")} — and level
-                04 is being written now.
+                Levels 01–05 are open — {LIVE_LEVELS.map((l) => l.title).join(", ")} — and level
+                06 is next.
               </span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
@@ -104,9 +107,16 @@ export default function TrailPage() {
               <Link
                 href="/data"
                 prefetch
-                className="inline-flex items-center gap-2 border-2 border-gold bg-gold/15 px-4 py-2 font-display text-sm font-bold text-gold hover:bg-gold/25"
+                className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
               >
-                <Sparkles size={15} aria-hidden /> Data analysis · {DATA_WRITTEN} of {DATA_TOTAL} lessons
+                <Sparkles size={15} aria-hidden /> Enter Data analysis · {DATA_WRITTEN} of {DATA_TOTAL} lessons
+              </Link>
+              <Link
+                href="/structures"
+                prefetch
+                className="inline-flex items-center gap-2 border-2 border-good bg-good/15 px-4 py-2 font-display text-sm font-bold text-good hover:bg-good/25"
+              >
+                <Layers size={15} aria-hidden /> Enter Data structures · {STRUCT_WRITTEN} of {STRUCT_TOTAL} lessons
               </Link>
               {NEXT_LEVEL ? (
                 <Link

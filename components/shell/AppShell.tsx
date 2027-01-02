@@ -21,6 +21,7 @@ import { ALL_LESSONS, MODULES } from "@/lib/curriculum";
 import { GitRail } from "@/components/shell/GitRail";
 import { LinuxRail } from "@/components/shell/LinuxRail";
 import { DataRail } from "@/components/shell/DataRail";
+import { StructuresRail } from "@/components/shell/StructuresRail";
 import { GIT_RAIL } from "@/lib/git-course-rail.generated";
 import { lessonId, rankFor, RANKS, resetProgress, useProgress } from "@/lib/progress";
 import { useProfile } from "@/lib/profile";
@@ -316,6 +317,8 @@ export function RailNav() {
   const onGitRoute = pathname === "/git" || pathname.startsWith("/git/");
   const onLinuxRoute = pathname === "/linux" || pathname.startsWith("/linux/");
   const onDataRoute = pathname === "/data" || pathname.startsWith("/data/");
+  const onStructuresRoute =
+    pathname === "/structures" || pathname.startsWith("/structures/");
   const hideRail = onTrailRoute;
   const currentIdx = ALL_LESSONS.findIndex((l) => pathname === l.href);
   const pct =
@@ -328,6 +331,7 @@ export function RailNav() {
   if (onGitRoute) return <GitRail />;
   if (onLinuxRoute) return <LinuxRail />;
   if (onDataRoute) return <DataRail />;
+  if (onStructuresRoute) return <StructuresRail />;
 
   return (
     <nav
