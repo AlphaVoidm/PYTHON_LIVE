@@ -1,0 +1,43 @@
+{
+ "_note": "Honest per-lesson status for level 06. Written by hand only after the lesson passes its checks; build-audit-doc-l6.py will merge it into LEDGER.json and AUDIT.md and never infers a status on its own. A false second_book_checked is allowed only when second_book_note says what the other book has instead.",
+ "L01": {
+  "status": "References verified",
+  "sources_read": [
+   "TADM 1.1 Robot Tour Optimization: the manufacturing framing, the nearest-neighbour and closest-pair heuristics, the two counterexample figures, and the enumeration that establishes the optimum (printed pp. 5-9)",
+   "TADM 1.2 Selecting the Right Jobs: earliest-start and shortest-job-first broken by construction, earliest-completion proved optimal (printed pp. 9-11)",
+   "TADM 1.3 Reasoning about Correctness and 1.7 About the War Stories, including the psychic-modelling story and its moral (printed pp. 11-25)",
+   "CLRS 1.1 Algorithms and 1.2 Algorithms as a technology: the definition, the ten-million-number experiment, and the instruction-count arithmetic that goes with it (printed pp. 5-14)"
+  ],
+  "figures": [
+   "Figure 1.2 (TADM p. 5): a good instance for the nearest-neighbour heuristic, redrawn as a synthetic convex ring because the book prints a picture rather than coordinates.",
+   "Figure 1.3 (TADM p. 6): the bad instance for nearest-neighbour, with its coordinates read off the page text.",
+   "Figure 1.4 (TADM p. 8): the bad instance for the closest-pair heuristic.",
+   "Figure 1.6 (TADM p. 10): bad instances for the earliest-job and shortest-job heuristics."
+  ],
+  "figure_method": "the book's own coordinate pairs where the page prints numbers (Figure 1.3 type in verbatim, 5! = 120 tours); brute force supplies the optimum so every ratio is exact rather than eyeballed from a drawing",
+  "citations_verified": 14,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-06-algorithms/probes/L06-L01-two-arguments.py — experiment A on TADM Figure 1.3's coordinates: optimal 78.09 against nearest-neighbour 87.99 (1.13x) and closest-pair 87.08 (1.12x); over 60 random nine-point sets with exact optima (40,320 tours each) nearest-neighbour was optimal 8/60 with median 1.088x and worst 1.347x, closest-pair 0/60 with median 1.339x and worst 1.731x. Experiment B over 300 random interval sets: earliest-start suboptimal on 32/300 (worst 0.600 of optimal), shortest-first on 15/300 (worst 0.750), earliest-completion on 0/300. Experiment C: insertion sort 0.80/3.02/12.46/53.23 ms against merge sort 0.25/0.53/1.21/2.55 ms at n = 250/500/1000/2000; fitted constants 1.265e-08 s/op^2 and 1.195e-07 s/(op*log2 op); fit check at n = 8000 measured 0.875 s against 0.810 s predicted (7% low); extrapolated to 10^7, insertion 351.4 h and merge 0.46 min; CLRS's experiment replayed with machine A 1000x faster gives A 21.09 min against B 0.46 min, so the algorithm wins by 45.5x where CLRS's instruction arithmetic says 17.20x."
+  ],
+  "omissions": [
+   "The 10-million-number run is an extrapolation from n = 8000, not a measurement; running it would take days and the lesson says so.",
+   "Figure 1.2 is a picture, not coordinates, so the ring used in its place is synthetic and labelled as such.",
+   "Random interval sampling never constructs the adversarial instance that makes shortest-first reach half the optimum; only the book's figure does.",
+   "No correctness proof is reproduced in this lesson — the exchange argument for earliest-completion is TADM 1.2's and is taken up properly in L23.",
+   "Python's Timsort is not in the comparison; the CLRS experiment uses hand-written insertion and merge sort so that the constants are the lesson's own.",
+   "Only one random seed per experiment family, so the failure rates carry sampling error the lesson does not quantify."
+  ]
+ }
+}

@@ -1,0 +1,2761 @@
+{
+ "generated_from": "docs/level-06-algorithms/inventory.json",
+ "authoritative_source": "docs/level-06-algorithms/lessons/*.md",
+ "books": {
+  "TADM": {
+   "name": "The Algorithm Design Manual, 3rd edition (Skiena, 2020)",
+   "pages": 800,
+   "printed_offset": 18,
+   "chapters": 26,
+   "sections": 204,
+   "subsections": 126,
+   "cited_by": "printed page",
+   "file": "Algorithms/The Algorithm Design Manual.pdf"
+  },
+  "CLRS": {
+   "name": "Introduction to Algorithms, 4th edition (Cormen, Leiserson, Rivest, Stein, 2022)",
+   "pages": 1312,
+   "printed_offset": 22,
+   "chapters": 78,
+   "sections": 200,
+   "subsections": 0,
+   "cited_by": "printed page",
+   "file": "Algorithms/Introduction to Algorithms.pdf"
+  }
+ },
+ "counts": {
+  "planned": 31,
+  "written": 1,
+  "units": 8
+ },
+ "units": [
+  {
+   "name": "1 \u00b7 Ground",
+   "lessons": [
+    "L01",
+    "L02",
+    "L03",
+    "L04"
+   ]
+  },
+  {
+   "name": "2 \u00b7 Recurrence and divide",
+   "lessons": [
+    "L05",
+    "L06",
+    "L07",
+    "L08"
+   ]
+  },
+  {
+   "name": "3 \u00b7 Sorting",
+   "lessons": [
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13"
+   ]
+  },
+  {
+   "name": "4 \u00b7 Graphs",
+   "lessons": [
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18"
+   ]
+  },
+  {
+   "name": "5 \u00b7 Dynamic programming",
+   "lessons": [
+    "L19",
+    "L20",
+    "L21",
+    "L22"
+   ]
+  },
+  {
+   "name": "6 \u00b7 Greedy",
+   "lessons": [
+    "L23",
+    "L24",
+    "L25"
+   ]
+  },
+  {
+   "name": "7 \u00b7 Search and heuristics",
+   "lessons": [
+    "L26",
+    "L27",
+    "L28"
+   ]
+  },
+  {
+   "name": "8 \u00b7 Hardness and measure",
+   "lessons": [
+    "L29",
+    "L30",
+    "L31"
+   ]
+  }
+ ],
+ "coverage": {
+  "pages": {
+   "TADM": {
+    "assigned": 540,
+    "deferred": 163,
+    "excluded": 68,
+    "unowned": 29
+   },
+   "CLRS": {
+    "assigned": 620,
+    "deferred": 521,
+    "excluded": 126,
+    "unowned": 45
+   }
+  },
+  "unassigned": 0
+ },
+ "lessons": [
+  {
+   "id": "L01",
+   "slug": "how-these-two-books-argue-the-war-story-and-the-theorem",
+   "file": "docs/level-06-algorithms/lessons/L01-two-arguments.md",
+   "title": "How these two books argue: the war story and the theorem",
+   "unit": "1 \u00b7 Ground",
+   "optional": false,
+   "summary": "Skiena teaches by failure and estimation, CLRS by definition and proof. A level built on both has to know which kind of claim it is reading \u2014 and which one Python can settle by measurement.",
+   "written": true,
+   "volume": {
+    "pages_tadm": 40,
+    "pages_clrs": 21,
+    "chars": 149076,
+    "commands": 0,
+    "figrefs": 45,
+    "images": 1
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 1 Introduction to Algorithm Design",
+      "printed_from": "3",
+      "pdf_from": 20,
+      "pdf_to": 47
+     },
+     {
+      "title": "1.1 Robot Tour Optimization",
+      "printed_from": "5",
+      "pdf_from": 22,
+      "pdf_to": 24
+     },
+     {
+      "title": "1.2 Selecting the Right Jobs",
+      "printed_from": "8",
+      "pdf_from": 25,
+      "pdf_to": 27
+     },
+     {
+      "title": "1.7 About the War Stories",
+      "printed_from": "22",
+      "pdf_from": 39,
+      "pdf_to": 39
+     },
+     {
+      "title": "1.8 War Story: Psychic Modeling",
+      "printed_from": "22",
+      "pdf_from": 39,
+      "pdf_to": 41
+     },
+     {
+      "title": "1.9 Estimation",
+      "printed_from": "25",
+      "pdf_from": 42,
+      "pdf_to": 43
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "1 The Role of Algorithms in Computing",
+      "printed_from": "5",
+      "pdf_from": 27,
+      "pdf_to": 37
+     },
+     {
+      "title": "1.1 Algorithms",
+      "printed_from": "5",
+      "pdf_from": 27,
+      "pdf_to": 33
+     },
+     {
+      "title": "1.2 Algorithms as a technology",
+      "printed_from": "12",
+      "pdf_from": 34,
+      "pdf_to": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "L02",
+   "slug": "the-ram-model-and-big-o-defined-before-it-is-used",
+   "file": null,
+   "title": "The RAM model and Big-O, defined before it is used",
+   "unit": "1 \u00b7 Ground",
+   "optional": false,
+   "summary": "Big-O is a claim about a model of computation. Fix the model, then the notation, or every later 'faster' is unquantified.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 52,
+    "pages_clrs": 38,
+    "chars": 187730,
+    "commands": 0,
+    "figrefs": 42,
+    "images": 4
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 2 Algorithm Analysis",
+      "printed_from": "31",
+      "pdf_from": 48,
+      "pdf_to": 84
+     },
+     {
+      "title": "2.1 The RAM Model of Computation",
+      "printed_from": "31",
+      "pdf_from": 48,
+      "pdf_to": 50
+     },
+     {
+      "title": "2.1.1 Best-Case, Worst-Case, and Average-Case Complexity",
+      "printed_from": "32",
+      "pdf_from": 49,
+      "pdf_to": 50
+     },
+     {
+      "title": "2.2 The Big Oh Notation",
+      "printed_from": "34",
+      "pdf_from": 51,
+      "pdf_to": 53
+     },
+     {
+      "title": "2.3 Growth Rates and Dominance Relations",
+      "printed_from": "37",
+      "pdf_from": 54,
+      "pdf_to": 55
+     },
+     {
+      "title": "2.3.1 Dominance Relations",
+      "printed_from": "38",
+      "pdf_from": 55,
+      "pdf_to": 55
+     },
+     {
+      "title": "2.4 Working with the Big Oh",
+      "printed_from": "39",
+      "pdf_from": 56,
+      "pdf_to": 57
+     },
+     {
+      "title": "2.4.1 Adding Functions",
+      "printed_from": "40",
+      "pdf_from": 57,
+      "pdf_to": 57
+     },
+     {
+      "title": "2.4.2 Multiplying Functions",
+      "printed_from": "40",
+      "pdf_from": 57,
+      "pdf_to": 57
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "3 Characterizing Running Times",
+      "printed_from": "49",
+      "pdf_from": 71,
+      "pdf_to": 95
+     },
+     {
+      "title": "3.1 O-notation, \u03a9-notation, and \u0398-notation",
+      "printed_from": "50",
+      "pdf_from": 72,
+      "pdf_to": 74
+     },
+     {
+      "title": "3.2 Asymptotic notation: formal definitions",
+      "printed_from": "53",
+      "pdf_from": 75,
+      "pdf_to": 84
+     }
+    ]
+   }
+  },
+  {
+   "id": "L03",
+   "slug": "summations-logarithms-and-the-arithmetic-of-growth",
+   "file": null,
+   "title": "Summations, logarithms and the arithmetic of growth",
+   "unit": "1 \u00b7 Ground",
+   "optional": false,
+   "summary": "Most algorithm analysis is algebra of sums and logs. Doing it once, carefully, removes the hand-waving from the rest of the level.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 29,
+    "pages_clrs": 33,
+    "chars": 102060,
+    "commands": 0,
+    "figrefs": 23,
+    "images": 0
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "2.5 Reasoning about Efficiency",
+      "printed_from": "41",
+      "pdf_from": 58,
+      "pdf_to": 62
+     },
+     {
+      "title": "2.5.1 Selection Sort",
+      "printed_from": "41",
+      "pdf_from": 58,
+      "pdf_to": 58
+     },
+     {
+      "title": "2.5.2 Insertion Sort",
+      "printed_from": "42",
+      "pdf_from": 59,
+      "pdf_to": 59
+     },
+     {
+      "title": "2.5.3 String Pattern Matching",
+      "printed_from": "43",
+      "pdf_from": 60,
+      "pdf_to": 61
+     },
+     {
+      "title": "2.5.4 Matrix Multiplication",
+      "printed_from": "45",
+      "pdf_from": 62,
+      "pdf_to": 62
+     },
+     {
+      "title": "2.6 Summations",
+      "printed_from": "46",
+      "pdf_from": 63,
+      "pdf_to": 64
+     },
+     {
+      "title": "2.7 Logarithms and Their Applications",
+      "printed_from": "48",
+      "pdf_from": 65,
+      "pdf_to": 68
+     },
+     {
+      "title": "2.7.1 Logarithms and Binary Search",
+      "printed_from": "49",
+      "pdf_from": 66,
+      "pdf_to": 66
+     },
+     {
+      "title": "2.7.2 Logarithms and Trees",
+      "printed_from": "49",
+      "pdf_from": 66,
+      "pdf_to": 66
+     },
+     {
+      "title": "2.7.3 Logarithms and Bits",
+      "printed_from": "50",
+      "pdf_from": 67,
+      "pdf_to": 67
+     },
+     {
+      "title": "2.7.4 Logarithms and Multiplication",
+      "printed_from": "50",
+      "pdf_from": 67,
+      "pdf_to": 67
+     },
+     {
+      "title": "2.7.5 Fast Exponentiation",
+      "printed_from": "50",
+      "pdf_from": 67,
+      "pdf_to": 67
+     },
+     {
+      "title": "2.7.6 Logarithms and Summations",
+      "printed_from": "51",
+      "pdf_from": 68,
+      "pdf_to": 68
+     },
+     {
+      "title": "2.7.7 Logarithms and Criminal Justice",
+      "printed_from": "51",
+      "pdf_from": 68,
+      "pdf_to": 68
+     },
+     {
+      "title": "2.8 Properties of Logarithms",
+      "printed_from": "52",
+      "pdf_from": 69,
+      "pdf_to": 70
+     },
+     {
+      "title": "2.10 Advanced Analysis (*)",
+      "printed_from": "57",
+      "pdf_from": 74,
+      "pdf_to": 75
+     },
+     {
+      "title": "2.10.1 Esoteric Functions",
+      "printed_from": "57",
+      "pdf_from": 74,
+      "pdf_to": 74
+     },
+     {
+      "title": "2.10.2 Limits and Dominance Relations",
+      "printed_from": "58",
+      "pdf_from": 75,
+      "pdf_to": 75
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "3.3 Standard notations and common functions",
+      "printed_from": "63",
+      "pdf_from": 85,
+      "pdf_to": 92
+     },
+     {
+      "title": "A Summations",
+      "printed_from": "1140",
+      "pdf_from": 1162,
+      "pdf_to": 1174
+     },
+     {
+      "title": "A.1 Summation formulas and properties",
+      "printed_from": "1140",
+      "pdf_from": 1162,
+      "pdf_to": 1166
+     },
+     {
+      "title": "A.2 Bounding summations",
+      "printed_from": "1145",
+      "pdf_from": 1167,
+      "pdf_to": 1173
+     }
+    ]
+   }
+  },
+  {
+   "id": "L04",
+   "slug": "correctness-induction-contradiction-and-the-loop-invariant",
+   "file": null,
+   "title": "Correctness: induction, contradiction and the loop invariant",
+   "unit": "1 \u00b7 Ground",
+   "optional": false,
+   "summary": "An algorithm that is fast and wrong is worthless. Three proof shapes cover almost everything in both books, and Python can test the invariant they assume.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 19,
+    "pages_clrs": 48,
+    "chars": 162769,
+    "commands": 0,
+    "figrefs": 33,
+    "images": 0
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "1.3 Reasoning about Correctness",
+      "printed_from": "11",
+      "pdf_from": 28,
+      "pdf_to": 31
+     },
+     {
+      "title": "1.3.1 Problems and Properties",
+      "printed_from": "11",
+      "pdf_from": 28,
+      "pdf_to": 28
+     },
+     {
+      "title": "1.3.2 Expressing Algorithms",
+      "printed_from": "12",
+      "pdf_from": 29,
+      "pdf_to": 29
+     },
+     {
+      "title": "1.3.3 Demonstrating Incorrectness",
+      "printed_from": "13",
+      "pdf_from": 30,
+      "pdf_to": 31
+     },
+     {
+      "title": "1.4 Induction and Recursion",
+      "printed_from": "15",
+      "pdf_from": 32,
+      "pdf_to": 33
+     },
+     {
+      "title": "1.5 Modeling the Problem",
+      "printed_from": "17",
+      "pdf_from": 34,
+      "pdf_to": 37
+     },
+     {
+      "title": "1.5.1 Combinatorial Objects",
+      "printed_from": "17",
+      "pdf_from": 34,
+      "pdf_to": 35
+     },
+     {
+      "title": "1.5.2 Recursive Objects",
+      "printed_from": "19",
+      "pdf_from": 36,
+      "pdf_to": 37
+     },
+     {
+      "title": "1.6 Proof by Contradiction",
+      "printed_from": "21",
+      "pdf_from": 38,
+      "pdf_to": 38
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "2 Getting Started",
+      "printed_from": "17",
+      "pdf_from": 39,
+      "pdf_to": 69
+     },
+     {
+      "title": "2.1 Insertion sort",
+      "printed_from": "17",
+      "pdf_from": 39,
+      "pdf_to": 46
+     },
+     {
+      "title": "2.2 Analyzing algorithms",
+      "printed_from": "25",
+      "pdf_from": 47,
+      "pdf_to": 55
+     }
+    ]
+   }
+  },
+  {
+   "id": "L05",
+   "slug": "recurrences-substitution-recursion-trees-the-master-method",
+   "file": null,
+   "title": "Recurrences: substitution, recursion trees, the master method",
+   "unit": "2 \u00b7 Recurrence and divide",
+   "optional": false,
+   "summary": "Every divide-and-conquer algorithm is a recurrence. Three ways to solve one, and the conditions under which the shortcut applies.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 27,
+    "pages_clrs": 77,
+    "chars": 229909,
+    "commands": 0,
+    "figrefs": 26,
+    "images": 62
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 5 Divide and Conquer",
+      "printed_from": "147",
+      "pdf_from": 163,
+      "pdf_to": 185
+     },
+     {
+      "title": "5.3 Recurrence Relations",
+      "printed_from": "152",
+      "pdf_from": 168,
+      "pdf_to": 169
+     },
+     {
+      "title": "5.3.1 Divide-and-Conquer Recurrences",
+      "printed_from": "153",
+      "pdf_from": 169,
+      "pdf_to": 169
+     },
+     {
+      "title": "5.4 Solving Divide-and-Conquer Recurrences",
+      "printed_from": "154",
+      "pdf_from": 170,
+      "pdf_to": 170
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "4 Divide-and-Conquer",
+      "printed_from": "76",
+      "pdf_from": 98,
+      "pdf_to": 145
+     },
+     {
+      "title": "4.3 The substitution method for solving recurrences",
+      "printed_from": "90",
+      "pdf_from": 112,
+      "pdf_to": 116
+     },
+     {
+      "title": "4.4 The recursion-tree method for solving recurrences",
+      "printed_from": "95",
+      "pdf_from": 117,
+      "pdf_to": 122
+     },
+     {
+      "title": "4.5 The master method for solving recurrences",
+      "printed_from": "101",
+      "pdf_from": 123,
+      "pdf_to": 128
+     },
+     {
+      "title": "4.6 Proof of the continuous master theorem",
+      "printed_from": "107",
+      "pdf_from": 129,
+      "pdf_to": 136
+     },
+     {
+      "title": "4.7 Akra-Bazzi recurrences",
+      "printed_from": "115",
+      "pdf_from": 137,
+      "pdf_to": 140
+     }
+    ]
+   }
+  },
+  {
+   "id": "L06",
+   "slug": "divide-and-conquer-in-code-mergesort-and-binary-search",
+   "file": null,
+   "title": "Divide and conquer in code: mergesort and binary search",
+   "unit": "2 \u00b7 Recurrence and divide",
+   "optional": false,
+   "summary": "The pattern's two canonical members, implemented and timed, so the recurrence is checked against the clock rather than trusted.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 87,
+    "pages_clrs": 11,
+    "chars": 236760,
+    "commands": 0,
+    "figrefs": 37,
+    "images": 48
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 4 Sorting",
+      "printed_from": "109",
+      "pdf_from": 125,
+      "pdf_to": 162
+     },
+     {
+      "title": "4.5 Mergesort: Sorting by Divide and Conquer",
+      "printed_from": "127",
+      "pdf_from": 143,
+      "pdf_to": 145
+     },
+     {
+      "title": "5.1 Binary Search and Related Algorithms",
+      "printed_from": "148",
+      "pdf_from": 164,
+      "pdf_to": 165
+     },
+     {
+      "title": "5.1.1 Counting Occurrences",
+      "printed_from": "148",
+      "pdf_from": 164,
+      "pdf_to": 164
+     },
+     {
+      "title": "5.1.2 One-Sided Binary Search",
+      "printed_from": "149",
+      "pdf_from": 165,
+      "pdf_to": 165
+     },
+     {
+      "title": "5.1.3 Square and Other Roots",
+      "printed_from": "150",
+      "pdf_from": 166,
+      "pdf_to": 166
+     },
+     {
+      "title": "5.2 War Story: Finding the Bug in the Bug",
+      "printed_from": "150",
+      "pdf_from": 166,
+      "pdf_to": 167
+     },
+     {
+      "title": "Chapter 17 Combinatorial Problems",
+      "printed_from": "505",
+      "pdf_from": 515,
+      "pdf_to": 549
+     },
+     {
+      "title": "17.2 Searching",
+      "printed_from": "510",
+      "pdf_from": 520,
+      "pdf_to": 523
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "2.3 Designing algorithms",
+      "printed_from": "34",
+      "pdf_from": 56,
+      "pdf_to": 66
+     }
+    ]
+   }
+  },
+  {
+   "id": "L07",
+   "slug": "fast-multiplication-when-n-stops-being-fast-enough",
+   "file": null,
+   "title": "Fast multiplication: when n\u00b2 stops being fast enough",
+   "unit": "2 \u00b7 Recurrence and divide",
+   "optional": false,
+   "summary": "Strassen and Karatsuba are the clearest examples of an algorithm beating the obvious bound \u2014 and of the constant factor deciding whether it wins in Python.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 3,
+    "pages_clrs": 10,
+    "chars": 30662,
+    "commands": 0,
+    "figrefs": 1,
+    "images": 0
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "5.5 Fast Multiplication",
+      "printed_from": "155",
+      "pdf_from": 171,
+      "pdf_to": 172
+     },
+     {
+      "title": "5.8 War Story: Going Nowhere Fast",
+      "printed_from": "161",
+      "pdf_from": 177,
+      "pdf_to": 177
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "4.1 Multiplying square matrices",
+      "printed_from": "80",
+      "pdf_from": 102,
+      "pdf_to": 106
+     },
+     {
+      "title": "4.2 Strassen\u2019s algorithm for matrix multiplication",
+      "printed_from": "85",
+      "pdf_from": 107,
+      "pdf_to": 111
+     }
+    ]
+   }
+  },
+  {
+   "id": "L08",
+   "slug": "largest-subrange-closest-pair-and-the-two-pointer-loop",
+   "file": null,
+   "title": "Largest subrange, closest pair and the two-pointer loop",
+   "unit": "2 \u00b7 Recurrence and divide",
+   "optional": false,
+   "summary": "The divide-and-conquer idea applied to arrays and points, and the linear two-pointer scan that replaces it when the data is sorted: the pattern interviews call sliding window, read from its source.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 6,
+    "pages_clrs": 0,
+    "chars": 11941,
+    "commands": 0,
+    "figrefs": 6,
+    "images": 2
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "4.1 Applications of Sorting",
+      "printed_from": "109",
+      "pdf_from": 125,
+      "pdf_to": 128
+     },
+     {
+      "title": "5.6 Largest Subrange and Closest Pair",
+      "printed_from": "157",
+      "pdf_from": 173,
+      "pdf_to": 174
+     }
+    ]
+   }
+  },
+  {
+   "id": "L09",
+   "slug": "why-sort-the-applications-that-pay-for-it",
+   "file": null,
+   "title": "Why sort: the applications that pay for it",
+   "unit": "3 \u00b7 Sorting",
+   "optional": false,
+   "summary": "Sorting is rarely the goal; it is the preprocessing step that makes the real algorithm possible. Know what each application needs before choosing the sort.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 8,
+    "pages_clrs": 0,
+    "chars": 21166,
+    "commands": 0,
+    "figrefs": 2,
+    "images": 4
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "4.2 Pragmatics of Sorting",
+      "printed_from": "113",
+      "pdf_from": 129,
+      "pdf_to": 130
+     },
+     {
+      "title": "4.4 War Story: Give me a Ticket on an Airplane",
+      "printed_from": "125",
+      "pdf_from": 141,
+      "pdf_to": 142
+     },
+     {
+      "title": "17.1 Sorting",
+      "printed_from": "506",
+      "pdf_from": 516,
+      "pdf_to": 519
+     }
+    ]
+   }
+  },
+  {
+   "id": "L10",
+   "slug": "quicksort-randomisation-and-the-expected-case",
+   "file": null,
+   "title": "Quicksort, randomisation and the expected case",
+   "unit": "3 \u00b7 Sorting",
+   "optional": false,
+   "summary": "The fastest sort in practice is quadratic in theory. Randomisation is what converts a worst case into an unlikely one, and the analysis is the level's first probabilistic argument.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 55,
+    "pages_clrs": 94,
+    "chars": 310846,
+    "commands": 0,
+    "figrefs": 87,
+    "images": 41
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "4.6 Quicksort: Sorting by Randomization",
+      "printed_from": "130",
+      "pdf_from": 146,
+      "pdf_to": 151
+     },
+     {
+      "title": "4.6.1 Intuition: The Expected Case for Quicksort",
+      "printed_from": "132",
+      "pdf_from": 148,
+      "pdf_to": 148
+     },
+     {
+      "title": "4.6.2 Randomized Algorithms",
+      "printed_from": "133",
+      "pdf_from": 149,
+      "pdf_to": 150
+     },
+     {
+      "title": "4.6.3 Is Quicksort Really Quick?",
+      "printed_from": "135",
+      "pdf_from": 151,
+      "pdf_to": 151
+     },
+     {
+      "title": "4.8 War Story: Skiena for the Defense",
+      "printed_from": "138",
+      "pdf_from": 154,
+      "pdf_to": 155
+     },
+     {
+      "title": "Chapter 6 Hashing and Randomized Algorithms",
+      "printed_from": "171",
+      "pdf_from": 186,
+      "pdf_to": 210
+     },
+     {
+      "title": "6.1 Probability Review",
+      "printed_from": "172",
+      "pdf_from": 187,
+      "pdf_to": 193
+     },
+     {
+      "title": "6.1.1 Probability",
+      "printed_from": "172",
+      "pdf_from": 187,
+      "pdf_to": 188
+     },
+     {
+      "title": "6.1.2 Compound Events and Independence",
+      "printed_from": "174",
+      "pdf_from": 189,
+      "pdf_to": 189
+     },
+     {
+      "title": "6.1.3 Conditional Probability",
+      "printed_from": "175",
+      "pdf_from": 190,
+      "pdf_to": 190
+     },
+     {
+      "title": "6.1.4 Probability Distributions",
+      "printed_from": "176",
+      "pdf_from": 191,
+      "pdf_to": 191
+     },
+     {
+      "title": "6.1.5 Mean and Variance",
+      "printed_from": "176",
+      "pdf_from": 191,
+      "pdf_to": 191
+     },
+     {
+      "title": "6.1.6 Tossing Coins",
+      "printed_from": "177",
+      "pdf_from": 192,
+      "pdf_to": 193
+     },
+     {
+      "title": "6.2 Understanding Balls and Bins",
+      "printed_from": "179",
+      "pdf_from": 194,
+      "pdf_to": 195
+     },
+     {
+      "title": "6.2.1 The Coupon Collector's Problem",
+      "printed_from": "180",
+      "pdf_from": 195,
+      "pdf_to": 195
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "5 Probabilistic Analysis and Randomized Algorithms",
+      "printed_from": "126",
+      "pdf_from": 148,
+      "pdf_to": 176
+     },
+     {
+      "title": "5.1 The hiring problem",
+      "printed_from": "126",
+      "pdf_from": 148,
+      "pdf_to": 151
+     },
+     {
+      "title": "5.2 Indicator random variables",
+      "printed_from": "130",
+      "pdf_from": 152,
+      "pdf_to": 155
+     },
+     {
+      "title": "5.3 Randomized algorithms",
+      "printed_from": "134",
+      "pdf_from": 156,
+      "pdf_to": 161
+     },
+     {
+      "title": "5.4 Probabilistic analysis and further uses of indicator random variables",
+      "printed_from": "140",
+      "pdf_from": 162,
+      "pdf_to": 174
+     },
+     {
+      "title": "7 Quicksort",
+      "printed_from": "182",
+      "pdf_from": 204,
+      "pdf_to": 225
+     },
+     {
+      "title": "7.1 Description of quicksort",
+      "printed_from": "183",
+      "pdf_from": 205,
+      "pdf_to": 208
+     },
+     {
+      "title": "7.2 Performance of quicksort",
+      "printed_from": "187",
+      "pdf_from": 209,
+      "pdf_to": 212
+     },
+     {
+      "title": "7.3 A randomized version of quicksort",
+      "printed_from": "191",
+      "pdf_from": 213,
+      "pdf_to": 214
+     },
+     {
+      "title": "7.4 Analysis of quicksort",
+      "printed_from": "193",
+      "pdf_from": 215,
+      "pdf_to": 220
+     }
+    ]
+   }
+  },
+  {
+   "id": "L11",
+   "slug": "heapsort-and-the-priority-queue-behind-it",
+   "file": null,
+   "title": "Heapsort and the priority queue behind it",
+   "unit": "3 \u00b7 Sorting",
+   "optional": false,
+   "summary": "Level 05 built the heap; here it is analysed. The same array supports an in-place sort and the priority queue that drives later graph algorithms.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 19,
+    "pages_clrs": 36,
+    "chars": 100376,
+    "commands": 0,
+    "figrefs": 34,
+    "images": 0
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "4.3 Heapsort: Fast Sorting via Data Structures",
+      "printed_from": "115",
+      "pdf_from": 131,
+      "pdf_to": 140
+     },
+     {
+      "title": "4.3.1 Heaps",
+      "printed_from": "116",
+      "pdf_from": 132,
+      "pdf_to": 133
+     },
+     {
+      "title": "4.3.2 Constructing Heaps",
+      "printed_from": "118",
+      "pdf_from": 134,
+      "pdf_to": 135
+     },
+     {
+      "title": "4.3.3 Extracting the Minimum",
+      "printed_from": "120",
+      "pdf_from": 136,
+      "pdf_to": 137
+     },
+     {
+      "title": "4.3.4 Faster Heap Construction (*)",
+      "printed_from": "122",
+      "pdf_from": 138,
+      "pdf_to": 139
+     },
+     {
+      "title": "4.3.5 Sorting by Incremental Insertion",
+      "printed_from": "124",
+      "pdf_from": 140,
+      "pdf_to": 140
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "6 Heapsort",
+      "printed_from": "161",
+      "pdf_from": 183,
+      "pdf_to": 201
+     },
+     {
+      "title": "6.1 Heaps",
+      "printed_from": "161",
+      "pdf_from": 183,
+      "pdf_to": 185
+     },
+     {
+      "title": "6.2 Maintaining the heap property",
+      "printed_from": "164",
+      "pdf_from": 186,
+      "pdf_to": 188
+     },
+     {
+      "title": "6.3 Building a heap",
+      "printed_from": "167",
+      "pdf_from": 189,
+      "pdf_to": 191
+     },
+     {
+      "title": "6.4 The heapsort algorithm",
+      "printed_from": "170",
+      "pdf_from": 192,
+      "pdf_to": 193
+     },
+     {
+      "title": "6.5 Priority queues",
+      "printed_from": "172",
+      "pdf_from": 194,
+      "pdf_to": 199
+     }
+    ]
+   }
+  },
+  {
+   "id": "L12",
+   "slug": "faster-than-comparisons-counting-radix-and-bucket-sort",
+   "file": null,
+   "title": "Faster than comparisons: counting, radix and bucket sort",
+   "unit": "3 \u00b7 Sorting",
+   "optional": false,
+   "summary": "The n log n bound is a bound on comparison sorts. Knowing which assumption buys the escape \u2014 and what it costs when the assumption fails \u2014 is the practical lesson.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 3,
+    "pages_clrs": 34,
+    "chars": 79900,
+    "commands": 0,
+    "figrefs": 30,
+    "images": 1
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "4.7 Distribution Sort: Sorting via Bucketing",
+      "printed_from": "136",
+      "pdf_from": 152,
+      "pdf_to": 153
+     },
+     {
+      "title": "4.7.1 Lower Bounds for Sorting",
+      "printed_from": "137",
+      "pdf_from": 153,
+      "pdf_to": 153
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "8 Sorting in Linear Time",
+      "printed_from": "205",
+      "pdf_from": 227,
+      "pdf_to": 246
+     },
+     {
+      "title": "8.1 Lower bounds for sorting",
+      "printed_from": "205",
+      "pdf_from": 227,
+      "pdf_to": 229
+     },
+     {
+      "title": "8.2 Counting sort",
+      "printed_from": "208",
+      "pdf_from": 230,
+      "pdf_to": 232
+     },
+     {
+      "title": "8.3 Radix sort",
+      "printed_from": "211",
+      "pdf_from": 233,
+      "pdf_to": 236
+     },
+     {
+      "title": "8.4 Bucket sort",
+      "printed_from": "215",
+      "pdf_from": 237,
+      "pdf_to": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "L13",
+   "slug": "selection-and-medians",
+   "file": null,
+   "title": "Selection and medians",
+   "unit": "3 \u00b7 Sorting",
+   "optional": false,
+   "summary": "Finding the k-th element is weaker than sorting and cheaper than it. The worst-case linear algorithm is also the best argument in either book for why 'expected' and 'worst' are different words.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 3,
+    "pages_clrs": 34,
+    "chars": 82633,
+    "commands": 0,
+    "figrefs": 20,
+    "images": 3
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "17.3 Median and Selection",
+      "printed_from": "514",
+      "pdf_from": 524,
+      "pdf_to": 526
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "9 Medians and Order Statistics",
+      "printed_from": "227",
+      "pdf_from": 249,
+      "pdf_to": 267
+     },
+     {
+      "title": "9.1 Minimum and maximum",
+      "printed_from": "228",
+      "pdf_from": 250,
+      "pdf_to": 251
+     },
+     {
+      "title": "9.2 Selection in expected linear time",
+      "printed_from": "230",
+      "pdf_from": 252,
+      "pdf_to": 257
+     },
+     {
+      "title": "9.3 Selection in worst-case linear time",
+      "printed_from": "236",
+      "pdf_from": 258,
+      "pdf_to": 264
+     }
+    ]
+   }
+  },
+  {
+   "id": "L14",
+   "slug": "traversal-what-breadth-first-and-depth-first-each-discover",
+   "file": null,
+   "title": "Traversal: what breadth-first and depth-first each discover",
+   "unit": "4 \u00b7 Graphs",
+   "optional": false,
+   "summary": "Two traversals, two different notions of distance. Everything later in this unit is a traversal with extra bookkeeping \u2014 so the bookkeeping is the lesson.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 91,
+    "pages_clrs": 59,
+    "chars": 310417,
+    "commands": 0,
+    "figrefs": 128,
+    "images": 15
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 7 Graph Traversal",
+      "printed_from": "197",
+      "pdf_from": 211,
+      "pdf_to": 256
+     },
+     {
+      "title": "7.1 Flavors of Graphs",
+      "printed_from": "198",
+      "pdf_from": 212,
+      "pdf_to": 216
+     },
+     {
+      "title": "7.1.1 The Friendship Graph",
+      "printed_from": "201",
+      "pdf_from": 215,
+      "pdf_to": 216
+     },
+     {
+      "title": "7.2 Data Structures for Graphs",
+      "printed_from": "203",
+      "pdf_from": 217,
+      "pdf_to": 220
+     },
+     {
+      "title": "7.3 War Story: I was a Victim of Moore's Law",
+      "printed_from": "207",
+      "pdf_from": 221,
+      "pdf_to": 223
+     },
+     {
+      "title": "7.4 War Story: Getting the Graph",
+      "printed_from": "210",
+      "pdf_from": 224,
+      "pdf_to": 225
+     },
+     {
+      "title": "7.5 Traversing a Graph",
+      "printed_from": "212",
+      "pdf_from": 226,
+      "pdf_to": 226
+     },
+     {
+      "title": "7.6 Breadth-First Search",
+      "printed_from": "213",
+      "pdf_from": 227,
+      "pdf_to": 230
+     },
+     {
+      "title": "7.6.1 Exploiting Traversal",
+      "printed_from": "216",
+      "pdf_from": 230,
+      "pdf_to": 230
+     },
+     {
+      "title": "7.6.2 Finding Paths",
+      "printed_from": "217",
+      "pdf_from": 231,
+      "pdf_to": 231
+     },
+     {
+      "title": "7.7 Applications of Breadth-First Search",
+      "printed_from": "217",
+      "pdf_from": 231,
+      "pdf_to": 234
+     },
+     {
+      "title": "7.7.1 Connected Components",
+      "printed_from": "218",
+      "pdf_from": 232,
+      "pdf_to": 232
+     },
+     {
+      "title": "7.7.2 Two-Coloring Graphs",
+      "printed_from": "219",
+      "pdf_from": 233,
+      "pdf_to": 234
+     },
+     {
+      "title": "7.8 Depth-First Search",
+      "printed_from": "221",
+      "pdf_from": 235,
+      "pdf_to": 237
+     },
+     {
+      "title": "7.9 Applications of Depth-First Search",
+      "printed_from": "224",
+      "pdf_from": 238,
+      "pdf_to": 243
+     },
+     {
+      "title": "7.9.1 Finding Cycles",
+      "printed_from": "224",
+      "pdf_from": 238,
+      "pdf_to": 238
+     },
+     {
+      "title": "7.9.2 Articulation Vertices",
+      "printed_from": "225",
+      "pdf_from": 239,
+      "pdf_to": 243
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "20 Elementary Graph Algorithms",
+      "printed_from": "549",
+      "pdf_from": 571,
+      "pdf_to": 605
+     },
+     {
+      "title": "20.1 Representations of graphs",
+      "printed_from": "549",
+      "pdf_from": 571,
+      "pdf_to": 575
+     },
+     {
+      "title": "20.2 Breadth-first search",
+      "printed_from": "554",
+      "pdf_from": 576,
+      "pdf_to": 584
+     },
+     {
+      "title": "20.3 Depth-first search",
+      "printed_from": "563",
+      "pdf_from": 585,
+      "pdf_to": 594
+     }
+    ]
+   }
+  },
+  {
+   "id": "L15",
+   "slug": "order-and-components-topological-sort-and-strongly-connected-components",
+   "file": null,
+   "title": "Order and components: topological sort and strongly connected components",
+   "unit": "4 \u00b7 Graphs",
+   "optional": false,
+   "summary": "Directed graphs carry an order that undirected ones do not. Finishing times from a DFS turn out to answer both questions at once.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 55,
+    "pages_clrs": 8,
+    "chars": 143327,
+    "commands": 0,
+    "figrefs": 23,
+    "images": 46
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "7.10 Depth-First Search on Directed Graphs",
+      "printed_from": "230",
+      "pdf_from": 244,
+      "pdf_to": 248
+     },
+     {
+      "title": "7.10.1 Topological Sorting",
+      "printed_from": "231",
+      "pdf_from": 245,
+      "pdf_to": 245
+     },
+     {
+      "title": "7.10.2 Strongly Connected Components",
+      "printed_from": "232",
+      "pdf_from": 246,
+      "pdf_to": 248
+     },
+     {
+      "title": "Chapter 18 Graph Problems: Polynomial Time",
+      "printed_from": "541",
+      "pdf_from": 550,
+      "pdf_to": 592
+     },
+     {
+      "title": "18.2 Topological Sorting",
+      "printed_from": "546",
+      "pdf_from": 555,
+      "pdf_to": 557
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "20.4 Topological sort",
+      "printed_from": "573",
+      "pdf_from": 595,
+      "pdf_to": 597
+     },
+     {
+      "title": "20.5 Strongly connected components",
+      "printed_from": "576",
+      "pdf_from": 598,
+      "pdf_to": 602
+     }
+    ]
+   }
+  },
+  {
+   "id": "L16",
+   "slug": "minimum-spanning-trees-and-the-disjoint-set-structure",
+   "file": null,
+   "title": "Minimum spanning trees and the disjoint-set structure",
+   "unit": "4 \u00b7 Graphs",
+   "optional": false,
+   "summary": "Kruskal needs a structure that answers 'same component?' almost instantly. Union-find is small enough to implement completely and subtle enough to need the analysis.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 65,
+    "pages_clrs": 76,
+    "chars": 290298,
+    "commands": 0,
+    "figrefs": 107,
+    "images": 18
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 8 Weighted Graph Algorithms",
+      "printed_from": "243",
+      "pdf_from": 257,
+      "pdf_to": 294
+     },
+     {
+      "title": "8.1 Minimum Spanning Trees",
+      "printed_from": "244",
+      "pdf_from": 258,
+      "pdf_to": 267
+     },
+     {
+      "title": "8.1.1 Prim's Algorithm",
+      "printed_from": "245",
+      "pdf_from": 259,
+      "pdf_to": 261
+     },
+     {
+      "title": "8.1.2 Kruskal's Algorithm",
+      "printed_from": "248",
+      "pdf_from": 262,
+      "pdf_to": 263
+     },
+     {
+      "title": "8.1.3 The Union\u2013Find Data Structure",
+      "printed_from": "250",
+      "pdf_from": 264,
+      "pdf_to": 266
+     },
+     {
+      "title": "8.1.4 Variations on Minimum Spanning Trees",
+      "printed_from": "253",
+      "pdf_from": 267,
+      "pdf_to": 267
+     },
+     {
+      "title": "8.2 War Story: Nothing but Nets",
+      "printed_from": "254",
+      "pdf_from": 268,
+      "pdf_to": 270
+     },
+     {
+      "title": "18.3 Minimum Spanning Tree",
+      "printed_from": "549",
+      "pdf_from": 558,
+      "pdf_to": 562
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "19 Data Structures for Disjoint Sets",
+      "printed_from": "520",
+      "pdf_from": 542,
+      "pdf_to": 565
+     },
+     {
+      "title": "19.1 Disjoint-set operations",
+      "printed_from": "520",
+      "pdf_from": 542,
+      "pdf_to": 544
+     },
+     {
+      "title": "19.2 Linked-list representation of disjoint sets",
+      "printed_from": "523",
+      "pdf_from": 545,
+      "pdf_to": 548
+     },
+     {
+      "title": "19.3 Disjoint-set forests",
+      "printed_from": "527",
+      "pdf_from": 549,
+      "pdf_to": 552
+     },
+     {
+      "title": "19.4 Analysis of union by rank with path compression",
+      "printed_from": "531",
+      "pdf_from": 553,
+      "pdf_to": 562
+     },
+     {
+      "title": "21 Minimum Spanning Trees",
+      "printed_from": "585",
+      "pdf_from": 607,
+      "pdf_to": 624
+     },
+     {
+      "title": "21.1 Growing a minimum spanning tree",
+      "printed_from": "586",
+      "pdf_from": 608,
+      "pdf_to": 612
+     },
+     {
+      "title": "21.2 The algorithms of Kruskal and Prim",
+      "printed_from": "591",
+      "pdf_from": 613,
+      "pdf_to": 620
+     }
+    ]
+   }
+  },
+  {
+   "id": "L17",
+   "slug": "shortest-paths-from-one-source",
+   "file": null,
+   "title": "Shortest paths from one source",
+   "unit": "4 \u00b7 Graphs",
+   "optional": false,
+   "summary": "Three algorithms, one per assumption the edge weights make. Dijkstra's greedy choice is only correct because no edge is negative, and that is a claim worth testing.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 16,
+    "pages_clrs": 68,
+    "chars": 181516,
+    "commands": 0,
+    "figrefs": 51,
+    "images": 1
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "8.3 Shortest Paths",
+      "printed_from": "257",
+      "pdf_from": 271,
+      "pdf_to": 277
+     },
+     {
+      "title": "8.3.1 Dijkstra's Algorithm",
+      "printed_from": "258",
+      "pdf_from": 272,
+      "pdf_to": 274
+     },
+     {
+      "title": "8.3.2 All-Pairs Shortest Path",
+      "printed_from": "261",
+      "pdf_from": 275,
+      "pdf_to": 276
+     },
+     {
+      "title": "8.3.3 Transitive Closure",
+      "printed_from": "263",
+      "pdf_from": 277,
+      "pdf_to": 277
+     },
+     {
+      "title": "8.4 War Story: Dialing for Documents",
+      "printed_from": "264",
+      "pdf_from": 278,
+      "pdf_to": 280
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "22 Single-Source Shortest Paths",
+      "printed_from": "604",
+      "pdf_from": 626,
+      "pdf_to": 665
+     },
+     {
+      "title": "22.1 The Bellman-Ford algorithm",
+      "printed_from": "612",
+      "pdf_from": 634,
+      "pdf_to": 637
+     },
+     {
+      "title": "22.2 Single-source shortest paths in directed acyclic graphs",
+      "printed_from": "616",
+      "pdf_from": 638,
+      "pdf_to": 641
+     },
+     {
+      "title": "22.3 Dijkstra\u2019s algorithm",
+      "printed_from": "620",
+      "pdf_from": 642,
+      "pdf_to": 647
+     },
+     {
+      "title": "22.4 Difference constraints and shortest paths",
+      "printed_from": "626",
+      "pdf_from": 648,
+      "pdf_to": 654
+     },
+     {
+      "title": "22.5 Proofs of shortest-paths properties",
+      "printed_from": "633",
+      "pdf_from": 655,
+      "pdf_to": 661
+     }
+    ]
+   }
+  },
+  {
+   "id": "L18",
+   "slug": "all-pairs-paths-network-flow-and-matching",
+   "file": null,
+   "title": "All-pairs paths, network flow and matching",
+   "unit": "4 \u00b7 Graphs",
+   "optional": false,
+   "summary": "The unit's last step: run the single-source idea from every vertex, then meet the first problems in this level where the greedy local choice needs a proof of optimality to survive.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 17,
+    "pages_clrs": 148,
+    "chars": 347223,
+    "commands": 0,
+    "figrefs": 196,
+    "images": 1
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "8.5 Network Flows and Bipartite Matching",
+      "printed_from": "267",
+      "pdf_from": 281,
+      "pdf_to": 285
+     },
+     {
+      "title": "8.5.1 Bipartite Matching",
+      "printed_from": "267",
+      "pdf_from": 281,
+      "pdf_to": 281
+     },
+     {
+      "title": "8.5.2 Computing Network Flows",
+      "printed_from": "268",
+      "pdf_from": 282,
+      "pdf_to": 285
+     },
+     {
+      "title": "8.6 Randomized Min-Cut",
+      "printed_from": "272",
+      "pdf_from": 286,
+      "pdf_to": 287
+     },
+     {
+      "title": "8.7 Design Graphs, Not Algorithms",
+      "printed_from": "274",
+      "pdf_from": 288,
+      "pdf_to": 289
+     },
+     {
+      "title": "18.9 Network Flow",
+      "printed_from": "571",
+      "pdf_from": 580,
+      "pdf_to": 582
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "23 All-Pairs Shortest Paths",
+      "printed_from": "646",
+      "pdf_from": 668,
+      "pdf_to": 689
+     },
+     {
+      "title": "23.1 Shortest paths and matrix multiplication",
+      "printed_from": "648",
+      "pdf_from": 670,
+      "pdf_to": 676
+     },
+     {
+      "title": "23.2 The Floyd-Warshall algorithm",
+      "printed_from": "655",
+      "pdf_from": 677,
+      "pdf_to": 683
+     },
+     {
+      "title": "23.3 Johnson\u2019s algorithm for sparse graphs",
+      "printed_from": "662",
+      "pdf_from": 684,
+      "pdf_to": 688
+     },
+     {
+      "title": "24 Maximum Flow",
+      "printed_from": "670",
+      "pdf_from": 692,
+      "pdf_to": 723
+     },
+     {
+      "title": "24.1 Flow networks",
+      "printed_from": "671",
+      "pdf_from": 693,
+      "pdf_to": 697
+     },
+     {
+      "title": "24.2 The Ford-Fulkerson method",
+      "printed_from": "676",
+      "pdf_from": 698,
+      "pdf_to": 714
+     },
+     {
+      "title": "24.3 Maximum bipartite matching",
+      "printed_from": "693",
+      "pdf_from": 715,
+      "pdf_to": 718
+     },
+     {
+      "title": "25 Matchings in Bipartite Graphs",
+      "printed_from": "704",
+      "pdf_from": 726,
+      "pdf_to": 763
+     },
+     {
+      "title": "25.1 Maximum bipartite matching (revisited)",
+      "printed_from": "705",
+      "pdf_from": 727,
+      "pdf_to": 737
+     }
+    ]
+   }
+  },
+  {
+   "id": "L19",
+   "slug": "caching-versus-computation-the-dp-idea",
+   "file": null,
+   "title": "Caching versus computation: the DP idea",
+   "unit": "5 \u00b7 Dynamic programming",
+   "optional": false,
+   "summary": "Dynamic programming is recursion plus a table, and the table is the whole insight. Start with the recurrence, then decide the order of evaluation.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 62,
+    "pages_clrs": 74,
+    "chars": 310831,
+    "commands": 0,
+    "figrefs": 100,
+    "images": 3
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 10 Dynamic Programming",
+      "printed_from": "307",
+      "pdf_from": 321,
+      "pdf_to": 367
+     },
+     {
+      "title": "10.1 Caching vs. Computation",
+      "printed_from": "308",
+      "pdf_from": 322,
+      "pdf_to": 327
+     },
+     {
+      "title": "10.1.1 Fibonacci Numbers by Recursion",
+      "printed_from": "308",
+      "pdf_from": 322,
+      "pdf_to": 322
+     },
+     {
+      "title": "10.1.2 Fibonacci Numbers by Caching",
+      "printed_from": "309",
+      "pdf_from": 323,
+      "pdf_to": 324
+     },
+     {
+      "title": "10.1.3 Fibonacci Numbers by Dynamic Programming",
+      "printed_from": "311",
+      "pdf_from": 325,
+      "pdf_to": 325
+     },
+     {
+      "title": "10.1.4 Binomial Coefficients",
+      "printed_from": "312",
+      "pdf_from": 326,
+      "pdf_to": 327
+     },
+     {
+      "title": "10.4 War Story: Text Compression for Bar Codes",
+      "printed_from": "326",
+      "pdf_from": 340,
+      "pdf_to": 342
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "14 Dynamic Programming",
+      "printed_from": "362",
+      "pdf_from": 384,
+      "pdf_to": 436
+     },
+     {
+      "title": "14.1 Rod cutting",
+      "printed_from": "363",
+      "pdf_from": 385,
+      "pdf_to": 394
+     },
+     {
+      "title": "14.3 Elements of dynamic programming",
+      "printed_from": "382",
+      "pdf_from": 404,
+      "pdf_to": 414
+     }
+    ]
+   }
+  },
+  {
+   "id": "L20",
+   "slug": "edit-distance-and-approximate-matching",
+   "file": null,
+   "title": "Edit distance and approximate matching",
+   "unit": "5 \u00b7 Dynamic programming",
+   "optional": false,
+   "summary": "One table that powers spell check, diff and DNA alignment. Reading the recursion off the problem, rather than memorising the table, is what transfers.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 59,
+    "pages_clrs": 7,
+    "chars": 150958,
+    "commands": 0,
+    "figrefs": 18,
+    "images": 11
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "10.2 Approximate String Matching",
+      "printed_from": "314",
+      "pdf_from": 328,
+      "pdf_to": 337
+     },
+     {
+      "title": "10.2.1 Edit Distance by Recursion",
+      "printed_from": "315",
+      "pdf_from": 329,
+      "pdf_to": 330
+     },
+     {
+      "title": "10.2.2 Edit Distance by Dynamic Programming",
+      "printed_from": "317",
+      "pdf_from": 331,
+      "pdf_to": 331
+     },
+     {
+      "title": "10.2.3 Reconstructing the Path",
+      "printed_from": "318",
+      "pdf_from": 332,
+      "pdf_to": 334
+     },
+     {
+      "title": "10.2.4 Varieties of Edit Distance",
+      "printed_from": "321",
+      "pdf_from": 335,
+      "pdf_to": 337
+     },
+     {
+      "title": "Chapter 21 Set and String Problems",
+      "printed_from": "677",
+      "pdf_from": 685,
+      "pdf_to": 719
+     },
+     {
+      "title": "21.4 Approximate String Matching",
+      "printed_from": "688",
+      "pdf_from": 696,
+      "pdf_to": 700
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "14.4 Longest common subsequence",
+      "printed_from": "393",
+      "pdf_from": 415,
+      "pdf_to": 421
+     }
+    ]
+   }
+  },
+  {
+   "id": "L21",
+   "slug": "longest-increasing-subsequence-subsets-and-knapsack",
+   "file": null,
+   "title": "Longest increasing subsequence, subsets and knapsack",
+   "unit": "5 \u00b7 Dynamic programming",
+   "optional": false,
+   "summary": "Three problems where the state, not the recursion, is the difficulty: a sequence, a boolean, a capacity. Get the state right and the code is short.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 49,
+    "pages_clrs": 9,
+    "chars": 141502,
+    "commands": 0,
+    "figrefs": 7,
+    "images": 20
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "10.3 Longest Increasing Subsequence",
+      "printed_from": "324",
+      "pdf_from": 338,
+      "pdf_to": 339
+     },
+     {
+      "title": "10.5 Unordered Partition or Subset Sum",
+      "printed_from": "329",
+      "pdf_from": 343,
+      "pdf_to": 344
+     },
+     {
+      "title": "10.6 War Story: The Balance of Power",
+      "printed_from": "331",
+      "pdf_from": 345,
+      "pdf_to": 346
+     },
+     {
+      "title": "Chapter 16 Numerical Problems",
+      "printed_from": "465",
+      "pdf_from": 476,
+      "pdf_to": 514
+     },
+     {
+      "title": "16.10 Knapsack Problem",
+      "printed_from": "497",
+      "pdf_from": 508,
+      "pdf_to": 511
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "14.2 Matrix-chain multiplication",
+      "printed_from": "373",
+      "pdf_from": 395,
+      "pdf_to": 403
+     }
+    ]
+   }
+  },
+  {
+   "id": "L22",
+   "slug": "parsing-ordered-partition-and-the-limits-of-dp",
+   "file": null,
+   "title": "Parsing, ordered partition, and the limits of DP",
+   "unit": "5 \u00b7 Dynamic programming",
+   "optional": false,
+   "summary": "Where the state space explodes \u2014 context-free parsing and the travelling salesman \u2014 the method stops being free. The lesson is knowing why before it fails.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 14,
+    "pages_clrs": 7,
+    "chars": 50993,
+    "commands": 0,
+    "figrefs": 19,
+    "images": 0
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "10.7 The Ordered Partition Problem",
+      "printed_from": "333",
+      "pdf_from": 347,
+      "pdf_to": 350
+     },
+     {
+      "title": "10.8 Parsing Context-Free Grammars",
+      "printed_from": "337",
+      "pdf_from": 351,
+      "pdf_to": 352
+     },
+     {
+      "title": "10.9 Limitations of Dynamic Programming: TSP",
+      "printed_from": "339",
+      "pdf_from": 353,
+      "pdf_to": 355
+     },
+     {
+      "title": "10.9.1 When is Dynamic Programming Correct?",
+      "printed_from": "340",
+      "pdf_from": 354,
+      "pdf_to": 354
+     },
+     {
+      "title": "10.9.2 When is Dynamic Programming Efficient?",
+      "printed_from": "341",
+      "pdf_from": 355,
+      "pdf_to": 355
+     },
+     {
+      "title": "10.10 War Story: What's Past is Prolog",
+      "printed_from": "342",
+      "pdf_from": 356,
+      "pdf_to": 358
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "14.5 Optimal binary search trees",
+      "printed_from": "400",
+      "pdf_from": 422,
+      "pdf_to": 428
+     }
+    ]
+   }
+  },
+  {
+   "id": "L23",
+   "slug": "greedy-taking-the-best-option-in-front-of-you",
+   "file": null,
+   "title": "Greedy: taking the best option in front of you",
+   "unit": "6 \u00b7 Greedy",
+   "optional": false,
+   "summary": "Greedy is the fastest design technique and the easiest to get wrong. Activity selection is the smallest problem where the exchange argument is unavoidable.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 0,
+    "pages_clrs": 43,
+    "chars": 105501,
+    "commands": 0,
+    "figrefs": 31,
+    "images": 0
+   },
+   "sources": {
+    "CLRS": [
+     {
+      "title": "15 Greedy Algorithms",
+      "printed_from": "417",
+      "pdf_from": 439,
+      "pdf_to": 468
+     },
+     {
+      "title": "15.1 An activity-selection problem",
+      "printed_from": "418",
+      "pdf_from": 440,
+      "pdf_to": 447
+     },
+     {
+      "title": "15.2 Elements of the greedy strategy",
+      "printed_from": "426",
+      "pdf_from": 448,
+      "pdf_to": 452
+     }
+    ]
+   }
+  },
+  {
+   "id": "L24",
+   "slug": "huffman-coding-and-scheduling-greedy-that-provably-wins",
+   "file": null,
+   "title": "Huffman coding and scheduling: greedy that provably wins",
+   "unit": "6 \u00b7 Greedy",
+   "optional": false,
+   "summary": "Two problems where the greedy choice is optimal and the proof is short. Huffman also shows a greedy algorithm building another data structure.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 7,
+    "pages_clrs": 9,
+    "chars": 39934,
+    "commands": 0,
+    "figrefs": 13,
+    "images": 2
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "17.9 Job Scheduling",
+      "printed_from": "534",
+      "pdf_from": 544,
+      "pdf_to": 546
+     },
+     {
+      "title": "21.5 Text Compression",
+      "printed_from": "693",
+      "pdf_from": 701,
+      "pdf_to": 704
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "15.3 Huffman codes",
+      "printed_from": "431",
+      "pdf_from": 453,
+      "pdf_to": 461
+     }
+    ]
+   }
+  },
+  {
+   "id": "L25",
+   "slug": "when-greedy-fails-and-the-caching-problem-that-proves-it",
+   "file": null,
+   "title": "When greedy fails, and the caching problem that proves it",
+   "unit": "6 \u00b7 Greedy",
+   "optional": false,
+   "summary": "The robot-tour counterexample, then Belady's offline caching: the same greedy instinct that fails there is exactly optimal here. Both extremes, one unit apart on purpose.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 0,
+    "pages_clrs": 6,
+    "chars": 16877,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 0
+   },
+   "sources": {
+    "CLRS": [
+     {
+      "title": "15.4 Offline caching",
+      "printed_from": "440",
+      "pdf_from": 462,
+      "pdf_to": 467
+     }
+    ]
+   }
+  },
+  {
+   "id": "L26",
+   "slug": "backtracking-and-pruning",
+   "file": null,
+   "title": "Backtracking and pruning",
+   "unit": "7 \u00b7 Search and heuristics",
+   "optional": false,
+   "summary": "Exhaustive search with an exit condition. Pruning is what turns exponential into practical, and the measurements show which prune earns its keep.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 48,
+    "pages_clrs": 0,
+    "chars": 97018,
+    "commands": 0,
+    "figrefs": 39,
+    "images": 11
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 9 Combinatorial Search",
+      "printed_from": "281",
+      "pdf_from": 295,
+      "pdf_to": 320
+     },
+     {
+      "title": "9.1 Backtracking",
+      "printed_from": "281",
+      "pdf_from": 295,
+      "pdf_to": 297
+     },
+     {
+      "title": "9.2 Examples of Backtracking",
+      "printed_from": "284",
+      "pdf_from": 298,
+      "pdf_to": 302
+     },
+     {
+      "title": "9.2.1 Constructing All Subsets",
+      "printed_from": "284",
+      "pdf_from": 298,
+      "pdf_to": 299
+     },
+     {
+      "title": "9.2.2 Constructing All Permutations",
+      "printed_from": "286",
+      "pdf_from": 300,
+      "pdf_to": 300
+     },
+     {
+      "title": "9.2.3 Constructing All Paths in a Graph",
+      "printed_from": "287",
+      "pdf_from": 301,
+      "pdf_to": 302
+     },
+     {
+      "title": "9.3 Search Pruning",
+      "printed_from": "289",
+      "pdf_from": 303,
+      "pdf_to": 303
+     },
+     {
+      "title": "9.4 Sudoku",
+      "printed_from": "290",
+      "pdf_from": 304,
+      "pdf_to": 308
+     },
+     {
+      "title": "9.5 War Story: Covering Chessboards",
+      "printed_from": "295",
+      "pdf_from": 309,
+      "pdf_to": 311
+     }
+    ]
+   }
+  },
+  {
+   "id": "L27",
+   "slug": "best-first-search-and-a",
+   "file": null,
+   "title": "Best-first search and A*",
+   "unit": "7 \u00b7 Search and heuristics",
+   "optional": false,
+   "summary": "A priority queue turns enumeration into search towards a goal. The heuristic is a promise about the remaining cost, and A* is only optimal while the promise holds.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 5,
+    "pages_clrs": 0,
+    "chars": 10674,
+    "commands": 0,
+    "figrefs": 6,
+    "images": 3
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "9.6 Best-First Search",
+      "printed_from": "298",
+      "pdf_from": 312,
+      "pdf_to": 313
+     },
+     {
+      "title": "9.7 The A* Heuristic",
+      "printed_from": "300",
+      "pdf_from": 314,
+      "pdf_to": 316
+     }
+    ]
+   }
+  },
+  {
+   "id": "L28",
+   "slug": "approximation-and-local-search",
+   "file": null,
+   "title": "Approximation and local search",
+   "unit": "7 \u00b7 Search and heuristics",
+   "optional": false,
+   "summary": "When exact is out of reach, the honest move is a guarantee: a ratio, a bound, or a randomised expectation. Then the heuristics that give up the guarantee on purpose.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 79,
+    "pages_clrs": 49,
+    "chars": 285877,
+    "commands": 0,
+    "figrefs": 89,
+    "images": 18
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 12 Dealing with Hard Problems",
+      "printed_from": "389",
+      "pdf_from": 402,
+      "pdf_to": 441
+     },
+     {
+      "title": "12.1 Approximation Algorithms",
+      "printed_from": "389",
+      "pdf_from": 402,
+      "pdf_to": 402
+     },
+     {
+      "title": "12.2 Approximating Vertex Cover",
+      "printed_from": "390",
+      "pdf_from": 403,
+      "pdf_to": 405
+     },
+     {
+      "title": "12.2.1 A Randomized Vertex Cover Heuristic",
+      "printed_from": "392",
+      "pdf_from": 405,
+      "pdf_to": 405
+     },
+     {
+      "title": "12.3 Euclidean TSP",
+      "printed_from": "393",
+      "pdf_from": 406,
+      "pdf_to": 408
+     },
+     {
+      "title": "12.3.1 The Christofides Heuristic",
+      "printed_from": "394",
+      "pdf_from": 407,
+      "pdf_to": 408
+     },
+     {
+      "title": "12.4 When Average is Good Enough",
+      "printed_from": "396",
+      "pdf_from": 409,
+      "pdf_to": 409
+     },
+     {
+      "title": "12.4.1 Maximum k-SAT",
+      "printed_from": "396",
+      "pdf_from": 409,
+      "pdf_to": 409
+     },
+     {
+      "title": "12.4.2 Maximum Acyclic Subgraph",
+      "printed_from": "397",
+      "pdf_from": 410,
+      "pdf_to": 410
+     },
+     {
+      "title": "12.5 Set Cover",
+      "printed_from": "397",
+      "pdf_from": 410,
+      "pdf_to": 411
+     },
+     {
+      "title": "12.6 Heuristic Search Methods",
+      "printed_from": "399",
+      "pdf_from": 412,
+      "pdf_to": 423
+     },
+     {
+      "title": "12.6.1 Random Sampling",
+      "printed_from": "400",
+      "pdf_from": 413,
+      "pdf_to": 414
+     },
+     {
+      "title": "12.6.2 Local Search",
+      "printed_from": "402",
+      "pdf_from": 415,
+      "pdf_to": 418
+     },
+     {
+      "title": "12.6.3 Simulated Annealing",
+      "printed_from": "406",
+      "pdf_from": 419,
+      "pdf_to": 422
+     },
+     {
+      "title": "12.6.4 Applications of Simulated Annealing",
+      "printed_from": "410",
+      "pdf_from": 423,
+      "pdf_to": 423
+     },
+     {
+      "title": "12.9 Genetic Algorithms and Other Heuristics",
+      "printed_from": "417",
+      "pdf_from": 430,
+      "pdf_to": 430
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "35 Approximation Algorithms",
+      "printed_from": "1104",
+      "pdf_from": 1126,
+      "pdf_to": 1156
+     },
+     {
+      "title": "35.1 The vertex-cover problem",
+      "printed_from": "1106",
+      "pdf_from": 1128,
+      "pdf_to": 1130
+     },
+     {
+      "title": "35.2 The traveling-salesperson problem",
+      "printed_from": "1109",
+      "pdf_from": 1131,
+      "pdf_to": 1136
+     },
+     {
+      "title": "35.3 The set-covering problem",
+      "printed_from": "1115",
+      "pdf_from": 1137,
+      "pdf_to": 1140
+     },
+     {
+      "title": "35.4 Randomization and linear programming",
+      "printed_from": "1119",
+      "pdf_from": 1141,
+      "pdf_to": 1145
+     }
+    ]
+   }
+  },
+  {
+   "id": "L29",
+   "slug": "np-completeness-reductions-and-what-they-prove",
+   "file": null,
+   "title": "NP-completeness: reductions and what they prove",
+   "unit": "8 \u00b7 Hardness and measure",
+   "optional": false,
+   "summary": "The one place in the trail where the answer is 'no fast algorithm is known, and here is why that is a statement about the whole class'. Reductions are the machinery.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 79,
+    "pages_clrs": 111,
+    "chars": 445185,
+    "commands": 2,
+    "figrefs": 163,
+    "images": 2
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "Chapter 11 NP-Completeness",
+      "printed_from": "355",
+      "pdf_from": 368,
+      "pdf_to": 401
+     },
+     {
+      "title": "11.1 Problems and Reductions",
+      "printed_from": "355",
+      "pdf_from": 368,
+      "pdf_to": 370
+     },
+     {
+      "title": "11.1.1 The Key Idea",
+      "printed_from": "356",
+      "pdf_from": 369,
+      "pdf_to": 369
+     },
+     {
+      "title": "11.1.2 Decision Problems",
+      "printed_from": "357",
+      "pdf_from": 370,
+      "pdf_to": 370
+     },
+     {
+      "title": "11.2 Reductions for Algorithms",
+      "printed_from": "358",
+      "pdf_from": 371,
+      "pdf_to": 373
+     },
+     {
+      "title": "11.2.1 Closest Pair",
+      "printed_from": "358",
+      "pdf_from": 371,
+      "pdf_to": 371
+     },
+     {
+      "title": "11.2.2 Longest Increasing Subsequence",
+      "printed_from": "359",
+      "pdf_from": 372,
+      "pdf_to": 372
+     },
+     {
+      "title": "11.2.3 Least Common Multiple",
+      "printed_from": "359",
+      "pdf_from": 372,
+      "pdf_to": 372
+     },
+     {
+      "title": "11.2.4 Convex Hull (*)",
+      "printed_from": "360",
+      "pdf_from": 373,
+      "pdf_to": 373
+     },
+     {
+      "title": "11.3 Elementary Hardness Reductions",
+      "printed_from": "361",
+      "pdf_from": 374,
+      "pdf_to": 379
+     },
+     {
+      "title": "11.3.1 Hamiltonian Cycle",
+      "printed_from": "362",
+      "pdf_from": 375,
+      "pdf_to": 375
+     },
+     {
+      "title": "11.3.2 Independent Set and Vertex Cover",
+      "printed_from": "363",
+      "pdf_from": 376,
+      "pdf_to": 378
+     },
+     {
+      "title": "11.3.3 Clique",
+      "printed_from": "366",
+      "pdf_from": 379,
+      "pdf_to": 379
+     },
+     {
+      "title": "11.4 Satisfiability",
+      "printed_from": "367",
+      "pdf_from": 380,
+      "pdf_to": 381
+     },
+     {
+      "title": "11.4.1 3-Satisfiability",
+      "printed_from": "367",
+      "pdf_from": 380,
+      "pdf_to": 381
+     },
+     {
+      "title": "11.5 Creative Reductions from SAT",
+      "printed_from": "369",
+      "pdf_from": 382,
+      "pdf_to": 385
+     },
+     {
+      "title": "11.5.1 Vertex Cover",
+      "printed_from": "369",
+      "pdf_from": 382,
+      "pdf_to": 383
+     },
+     {
+      "title": "11.5.2 Integer Programming",
+      "printed_from": "371",
+      "pdf_from": 384,
+      "pdf_to": 385
+     },
+     {
+      "title": "11.6 The Art of Proving Hardness",
+      "printed_from": "373",
+      "pdf_from": 386,
+      "pdf_to": 387
+     },
+     {
+      "title": "11.9 P vs. NP",
+      "printed_from": "379",
+      "pdf_from": 392,
+      "pdf_to": 395
+     },
+     {
+      "title": "11.9.1 Verification vs. Discovery",
+      "printed_from": "380",
+      "pdf_from": 393,
+      "pdf_to": 393
+     },
+     {
+      "title": "11.9.2 The Classes P and NP",
+      "printed_from": "380",
+      "pdf_from": 393,
+      "pdf_to": 393
+     },
+     {
+      "title": "11.9.3 Why Satisfiability is Hard",
+      "printed_from": "381",
+      "pdf_from": 394,
+      "pdf_to": 394
+     },
+     {
+      "title": "11.9.4 NP-hard vs. NP-complete?",
+      "printed_from": "382",
+      "pdf_from": 395,
+      "pdf_to": 395
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "34 NP-Completeness",
+      "printed_from": "1042",
+      "pdf_from": 1064,
+      "pdf_to": 1123
+     },
+     {
+      "title": "34.1 Polynomial time",
+      "printed_from": "1048",
+      "pdf_from": 1070,
+      "pdf_to": 1077
+     },
+     {
+      "title": "34.2 Polynomial-time verification",
+      "printed_from": "1056",
+      "pdf_from": 1078,
+      "pdf_to": 1082
+     },
+     {
+      "title": "34.3 NP-completeness and reducibility",
+      "printed_from": "1061",
+      "pdf_from": 1083,
+      "pdf_to": 1093
+     },
+     {
+      "title": "34.4 NP-completeness proofs",
+      "printed_from": "1072",
+      "pdf_from": 1094,
+      "pdf_to": 1101
+     },
+     {
+      "title": "34.5 NP-complete problems",
+      "printed_from": "1080",
+      "pdf_from": 1102,
+      "pdf_to": 1120
+     }
+    ]
+   }
+  },
+  {
+   "id": "L30",
+   "slug": "coping-with-hardness-heuristics-annealing-and-the-honest-answer",
+   "file": null,
+   "title": "Coping with hardness: heuristics, annealing and the honest answer",
+   "unit": "8 \u00b7 Hardness and measure",
+   "optional": false,
+   "summary": "Two war stories about failing on real inputs, then the techniques that cope: approximation, simulated annealing, genetic search. Ends with what to tell the person who asked.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 26,
+    "pages_clrs": 7,
+    "chars": 81222,
+    "commands": 0,
+    "figrefs": 20,
+    "images": 6
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "11.7 War Story: Hard Against the Clock",
+      "printed_from": "375",
+      "pdf_from": 388,
+      "pdf_to": 389
+     },
+     {
+      "title": "11.8 War Story: And Then I Failed",
+      "printed_from": "377",
+      "pdf_from": 390,
+      "pdf_to": 391
+     },
+     {
+      "title": "12.7 War Story: Only it is Not a Radio",
+      "printed_from": "411",
+      "pdf_from": 424,
+      "pdf_to": 426
+     },
+     {
+      "title": "12.8 War Story: Annealing Arrays",
+      "printed_from": "414",
+      "pdf_from": 427,
+      "pdf_to": 429
+     },
+     {
+      "title": "12.10 Quantum Computing",
+      "printed_from": "418",
+      "pdf_from": 431,
+      "pdf_to": 438
+     },
+     {
+      "title": "12.10.1 Properties of \"Quantum\" Computers",
+      "printed_from": "419",
+      "pdf_from": 432,
+      "pdf_to": 432
+     },
+     {
+      "title": "12.10.2 Grover's Algorithm for Database Search",
+      "printed_from": "420",
+      "pdf_from": 433,
+      "pdf_to": 434
+     },
+     {
+      "title": "12.10.3 The Faster \"Fourier Transform\"",
+      "printed_from": "422",
+      "pdf_from": 435,
+      "pdf_to": 435
+     },
+     {
+      "title": "12.10.4 Shor's Algorithm for Integer Factorization",
+      "printed_from": "422",
+      "pdf_from": 435,
+      "pdf_to": 436
+     },
+     {
+      "title": "12.10.5 Prospects for Quantum Computing",
+      "printed_from": "424",
+      "pdf_from": 437,
+      "pdf_to": 438
+     }
+    ],
+    "CLRS": [
+     {
+      "title": "35.5 The subset-sum problem",
+      "printed_from": "1124",
+      "pdf_from": 1146,
+      "pdf_to": 1152
+     }
+    ]
+   }
+  },
+  {
+   "id": "L31",
+   "slug": "the-project-one-workload-five-algorithms-measured",
+   "file": null,
+   "title": "The project: one workload, five algorithms, measured",
+   "unit": "8 \u00b7 Hardness and measure",
+   "optional": false,
+   "summary": "The level's artefact: a workload, five algorithms chosen from different units, a measurement harness, and a written decision. The roadmaps topic list ends here; the judgement does not.",
+   "written": false,
+   "volume": {
+    "pages_tadm": 11,
+    "pages_clrs": 0,
+    "chars": 29986,
+    "commands": 0,
+    "figrefs": 0,
+    "images": 1
+   },
+   "sources": {
+    "TADM": [
+     {
+      "title": "2.9 War Story: Mystery of the Pyramids",
+      "printed_from": "54",
+      "pdf_from": 71,
+      "pdf_to": 73
+     },
+     {
+      "title": "Chapter 13 How to Design Algorithms",
+      "printed_from": "429",
+      "pdf_from": 442,
+      "pdf_to": 447
+     },
+     {
+      "title": "13.1 Preparing for Tech Company Interviews",
+      "printed_from": "433",
+      "pdf_from": 446,
+      "pdf_to": 447
+     }
+    ]
+   }
+  }
+ ]
+}
