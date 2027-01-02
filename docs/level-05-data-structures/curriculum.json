@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 28,
+  "written": 29,
   "units": 8
  },
  "units": [
@@ -2610,12 +2610,12 @@
   {
    "id": "L29",
    "slug": "memory-hierarchies-caching-and-b-trees",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L29-hierarchies-btrees-kdtrees.md",
    "title": "Memory hierarchies, caching and B-trees",
    "unit": "7 \u00b7 Text, graphs, memory",
    "optional": false,
    "summary": "Past a certain size the constant factor is the algorithm. Block-oriented structures exist because RAM is not uniform.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 12,
     "pages_tadm": 4,

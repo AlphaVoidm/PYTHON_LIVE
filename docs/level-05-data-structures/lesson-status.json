@@ -1044,5 +1044,46 @@
    "TADM has no memory-management section, so this lesson has a single source."
   ],
   "second_book_note": "TADM's nearest material is 3.8 (specialised data structures) and the memory-hierarchy discussion is absent; GTG 15.1 is the only source, and the gate records second_book_checked as false."
+ },
+ "L29": {
+  "status": "References verified",
+  "sources_read": [
+   "GTG 15.2 Memory Hierarchies and Caching: memory systems, blocking, temporal and spatial locality, page replacement policies (FIFO, LRU, random) and their trade-offs — printed pp. 705-710",
+   "GTG 15.3 External Searching and B-Trees: I/O complexity, (a,b) trees, B-trees of order d and the choice of d from block size — printed pp. 711-714",
+   "GTG 15.4 External-Memory Sorting: multiway merge-sort, d-way merging and the choice d = M/B - 1 — printed pp. 715-716",
+   "TADM 15.6 Kd-Trees: spatial decomposition, median partitioning, cycling dimensions versus cutting the largest dimension, and quadtrees — printed pp. 460-462"
+  ],
+  "figures": [
+   "Figure 15.1 (GTG p. 706): the memory hierarchy from registers to external memory.",
+   "Figure 15.2 (GTG p. 708): blocks in external memory.",
+   "Figure 15.3 (GTG p. 709): random, FIFO and LRU replacement compared on one cache.",
+   "Figure 15.4 (GTG p. 714): a B-tree of order 6.",
+   "Figure 15.5 (GTG p. 716): a 10-way merge with one block per input stream.",
+   "Figure 15.1 of TADM (p. 460): points partitioned into kd-tree cells."
+  ],
+  "figure_method": "pages read; the block-transfer counts, cache hit rates and kd-tree visit counts are produced by the probe instead of being read off the diagrams",
+  "citations_verified": 15,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L29-hierarchy-caching-btrees.py — 1,000,000 sequential reads of a 64 MB int64 buffer at 56.5 ns against 173.7 ns in random order (3.1x); a 200,000-access Zipf trace through four cache policies at a 500-item cache (LRU 53.5% at 55.5 ms, FIFO 48.9% at 35.7 ms, LFU 61.8% at 925.8 ms, random 49.0% at 69.1 ms, against an unbounded cache's 90.0%); a B-tree of order 256 over 300,000 keys of height 3 needing 3.00 node visits per lookup at 1.326 us against bisect's 18.2 probes at 0.722 us; an external sort of 1,000,000 values in ten runs costing 41 block transfers and 611.8 ms against 276.5 ms for sorted() (2.1x) with n log2 d = 3,321,928 merge comparisons; and a kd-tree over 100,000 points answering 200 box queries in 12.1 ms (143 nodes visited) against 814.2 ms for scanning (67x) and 200 nearest-neighbour queries in 2.0 ms (24 nodes) against 3704.4 ms (1829x), every answer verified against brute force."
+  ],
+  "omissions": [
+   "No real disk I/O: block transfers are counted, not performed, and the wall-clock figures are RAM timings.",
+   "The locality measurement is Python-level and therefore a floor for the penalty.",
+   "One trace, one cache size, one skew: LFU's advantage is specific to a stationary distribution.",
+   "The kd-tree's worst case on adversarial point sets is not tested.",
+   "No cache-oblivious structures and no external-memory hash tables."
+  ]
  }
 }
