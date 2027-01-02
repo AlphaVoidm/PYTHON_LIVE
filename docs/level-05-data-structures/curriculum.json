@@ -25,7 +25,7 @@
  },
  "counts": {
   "planned": 31,
-  "written": 29,
+  "written": 30,
   "units": 8
  },
  "units": [
@@ -2688,12 +2688,12 @@
   {
    "id": "L30",
    "slug": "choosing-the-container-the-decision-map",
-   "file": null,
+   "file": "docs/level-05-data-structures/lessons/L30-decision-map.md",
    "title": "Choosing the container: the decision map",
    "unit": "8 \u00b7 Decide and measure",
    "optional": false,
    "summary": "The level's payoff, and the roadmap's stated point: picking the wrong container is the most common performance bug. One map, every structure on it, each edge backed by a measurement from an earlier lesson.",
-   "written": false,
+   "written": true,
    "volume": {
     "pages_gtg": 0,
     "pages_tadm": 6,

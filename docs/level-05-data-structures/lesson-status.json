@@ -1085,5 +1085,39 @@
    "The kd-tree's worst case on adversarial point sets is not tested.",
    "No cache-oblivious structures and no external-memory hash tables."
   ]
+ },
+ "L30": {
+  "status": "References verified",
+  "sources_read": [
+   "TADM 3.10 Exercises: the design problems this lesson answers — 3-1 balanced parentheses, 3-4 a stack with findmin, 3-10 anagrams, 3-11 an O(1) dictionary on a finite universe, 3-22 running median, 3-23 prefix printing, 3-24 k-uniqueness and 3-25 best-fit bin packing — printed pp. 103-105",
+   "GTG chapter framing on trade-offs between container implementations: p. 256 (arrays versus linked lists), p. 370 (two priority-queue strategies), p. 407 (many map implementations), p. 567 (efficiency, memory and stability)"
+  ],
+  "figures": [
+   "No figures are used: this lesson's evidence is the timing table produced by the probe, in the style of the level's earlier comparison lessons."
+  ],
+  "figure_method": "not applicable; every number is measured",
+  "citations_verified": 14,
+  "verifier": "scripts/data/verify-lesson-citations.py",
+  "gate": {
+   "sources_examined": true,
+   "concepts_found": true,
+   "explained_not_mentioned": true,
+   "details_preserved": true,
+   "second_book_checked": true,
+   "commands_explained": true,
+   "citations_verified": true,
+   "omissions_listed": true,
+   "standalone": true
+  },
+  "artifacts": [
+   "docs/level-05-data-structures/probes/L30-decision-map.py — eight TADM problems implemented two ways and timed: balanced parentheses (stack 19.53 ms vs counter 15.54 ms, but only the stack reports the offending index 100,000); min-stack (0.058 us vs 1438.2 us per findmin, 24,591x, for 36.9 ms of build); anagrams (sort 16.48 ms vs count array 20.63 ms; classes 61.00 vs 96.16 ms); direct-address membership over 10^6 (43.37 ms vs set 217.21 ms, 5.0x, with a flat 1 MB); running median (two heaps 83.72 ms vs insort 861.02 ms, 10.3x, and sort-on-demand 905.0 ms for the first 12,500 items); prefix printing (bisect 10.57 ms vs scan 889.03 ms, 84.1x); k-uniqueness (dict 79.02 ms vs sliding window 47.36 ms, 1.7x in the window's favour, naive 8x worse); and best-fit bin packing (scan 2757.76 ms vs sorted free space 18.67 ms, 147.7x, identical 10,042 bins both ways), closing with the decision-map table."
+  ],
+  "omissions": [
+   "Eight problems rather than a survey: graphs, text indexes beyond prefixes and external memory are covered by L27, L26 and L29.",
+   "One workload size per problem, so several margins would move at other scales.",
+   "Wall-clock costs are CPython-specific; a C implementation would reverse the anagram result and narrow the k-unique one.",
+   "No memory-limited regime is exercised except where the probe reports a flat allocation.",
+   "The problems are TADM's but the chosen solutions are the lesson's own; other correct solutions would give different margins."
+  ]
  }
 }
