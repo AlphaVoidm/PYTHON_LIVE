@@ -60,14 +60,26 @@ failure, same rule as level 04.
 ```sh
 python3 scripts/data/build-inventory-l5.py          # 674 rows, 0 unassigned
 python3 scripts/data/verify-lesson-citations.py --all --course level-05-data-structures
+python3 scripts/data/build-audit-doc-l5.py          # AUDIT.md + LEDGER.json, 31/31, 331 citations
 ```
 
 Expected coverage after the inventory build: GTG 675 + 45 + 39 + 11 = 770 pages,
 TADM 127 + 576 + 68 + 29 = 800 pages — every page of both books accounted for.
 
+## Built alongside the lessons
+
+- `curriculum.json` (`build-curriculum-l5.py`) — joins the inventory to the lesson
+  files; `units[].lessons` are plain id strings.
+- `lesson-status.json` — the nine-key gate, same shape as level 04's, one entry per
+  lesson for all 31.
+- `AUDIT.md` and `LEDGER.json` (`build-audit-doc-l5.py`) — generated, never edited
+  by hand. The script fails if a lesson file and a status entry disagree, if a gate
+  key is unsatisfied (a false `second_book_checked` is allowed only when a
+  `second_book_note` says why), if a status citation count disagrees with the
+  claims table in the file, or if any section of either book is unaccounted for.
+  It also writes `docs/book-coverage/level-05-data-structures.md`.
+
 ## Not yet built
 
-- `curriculum.json` for the level (lesson files, status keys) — created with L01.
-- `lesson-status.json` — the nine-key gate, same shape as level 04's.
 - The site rail and level page for a second course (level 04's `lib/data-course*`
   modules are still level-specific).

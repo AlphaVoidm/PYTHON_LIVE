@@ -1,0 +1,4724 @@
+{
+ "generated": "2027-01-02",
+ "books": {
+  "GTG": {
+   "file": "Data Structures/Data Structures and Algorithms in Python.pdf",
+   "pages": 770,
+   "printed_offset": 22,
+   "chapters": 24,
+   "sections": 102,
+   "subsections": 190,
+   "cited_by": "printed page"
+  },
+  "TADM": {
+   "file": "Algorithms/The Algorithm Design Manual.pdf",
+   "pages": 800,
+   "printed_offset": 18,
+   "chapters": 26,
+   "sections": 204,
+   "subsections": 126,
+   "cited_by": "printed page"
+  }
+ },
+ "sections": {
+  "GTG": [
+   {
+    "title": "1.1 Python Overview",
+    "pdf": [
+     24,
+     25
+    ],
+    "printed": "2",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.2 Objects in Python",
+    "pdf": [
+     26,
+     33
+    ],
+    "printed": "4",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.3 Expressions, Operators, and Precedence",
+    "pdf": [
+     34,
+     39
+    ],
+    "printed": "12",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.4 Control Flow",
+    "pdf": [
+     40,
+     44
+    ],
+    "printed": "18",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.5 Functions",
+    "pdf": [
+     45,
+     51
+    ],
+    "printed": "23",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.6 Simple Input and Output",
+    "pdf": [
+     52,
+     54
+    ],
+    "printed": "30",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.7 Exception Handling",
+    "pdf": [
+     55,
+     60
+    ],
+    "printed": "33",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.8 Iterators and Generators",
+    "pdf": [
+     61,
+     63
+    ],
+    "printed": "39",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.9 Additional Python Conveniences",
+    "pdf": [
+     64,
+     67
+    ],
+    "printed": "42",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.10 Scopes and Namespaces",
+    "pdf": [
+     68,
+     69
+    ],
+    "printed": "46",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.11 Modules and the Import Statement",
+    "pdf": [
+     70,
+     72
+    ],
+    "printed": "48",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "1.12 Exercises",
+    "pdf": [
+     73,
+     77
+    ],
+    "printed": "51",
+    "lesson": "L01",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.1 Goals, Principles, and Patterns",
+    "pdf": [
+     79,
+     83
+    ],
+    "printed": "57",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.2 Software Development",
+    "pdf": [
+     84,
+     90
+    ],
+    "printed": "62",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.3 Class Definitions",
+    "pdf": [
+     91,
+     103
+    ],
+    "printed": "69",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.4 Inheritance",
+    "pdf": [
+     104,
+     117
+    ],
+    "printed": "82",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.5 Namespaces and Object-Orientation",
+    "pdf": [
+     118,
+     122
+    ],
+    "printed": "96",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.6 Shallow and Deep Copying",
+    "pdf": [
+     123,
+     124
+    ],
+    "printed": "101",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.7 Exercises",
+    "pdf": [
+     125,
+     130
+    ],
+    "printed": "103",
+    "lesson": "L02",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.1 Experimental Studies",
+    "pdf": [
+     133,
+     136
+    ],
+    "printed": "111",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.2 The Seven Functions Used in This Book",
+    "pdf": [
+     137,
+     144
+    ],
+    "printed": "115",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.3 Asymptotic Analysis",
+    "pdf": [
+     145,
+     158
+    ],
+    "printed": "123",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.4 Simple Justification Techniques",
+    "pdf": [
+     159,
+     162
+    ],
+    "printed": "137",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.5 Exercises",
+    "pdf": [
+     163,
+     169
+    ],
+    "printed": "141",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.1 Illustrative Examples",
+    "pdf": [
+     172,
+     182
+    ],
+    "printed": "150",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.2 Analyzing Recursive Algorithms",
+    "pdf": [
+     183,
+     186
+    ],
+    "printed": "161",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.3 Recursion Run Amok",
+    "pdf": [
+     187,
+     190
+    ],
+    "printed": "165",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.4 Further Examples of Recursion",
+    "pdf": [
+     191,
+     198
+    ],
+    "printed": "169",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.5 Designing Recursive Algorithms",
+    "pdf": [
+     199,
+     199
+    ],
+    "printed": "177",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.6 Eliminating Tail Recursion",
+    "pdf": [
+     200,
+     201
+    ],
+    "printed": "178",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.7 Exercises",
+    "pdf": [
+     202,
+     204
+    ],
+    "printed": "180",
+    "lesson": "L04",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.1 Python’s Sequence Types",
+    "pdf": [
+     206,
+     206
+    ],
+    "printed": "184",
+    "lesson": "L05",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.2 Low-Level Arrays",
+    "pdf": [
+     207,
+     213
+    ],
+    "printed": "185",
+    "lesson": "L05",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.3 Dynamic Arrays and Amortization",
+    "pdf": [
+     214,
+     223
+    ],
+    "printed": "192",
+    "lesson": "L06",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.4 Efficiency of Python’s Sequence Types",
+    "pdf": [
+     224,
+     231
+    ],
+    "printed": "202",
+    "lesson": "L07",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.5 Using Array-Based Sequences",
+    "pdf": [
+     232,
+     240
+    ],
+    "printed": "210",
+    "lesson": "L07",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.6 Multidimensional Data Sets",
+    "pdf": [
+     241,
+     245
+    ],
+    "printed": "219",
+    "lesson": "L08",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "5.7 Exercises",
+    "pdf": [
+     246,
+     249
+    ],
+    "printed": "224",
+    "lesson": "L08",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.1 Stacks",
+    "pdf": [
+     251,
+     260
+    ],
+    "printed": "229",
+    "lesson": "L09",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.2 Queues",
+    "pdf": [
+     261,
+     268
+    ],
+    "printed": "239",
+    "lesson": "L09",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.3 Double-Ended Queues",
+    "pdf": [
+     269,
+     271
+    ],
+    "printed": "247",
+    "lesson": "L09",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.4 Exercises",
+    "pdf": [
+     272,
+     276
+    ],
+    "printed": "250",
+    "lesson": "L09",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.1 Singly Linked Lists",
+    "pdf": [
+     278,
+     287
+    ],
+    "printed": "256",
+    "lesson": "L10",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.2 Circularly Linked Lists",
+    "pdf": [
+     288,
+     291
+    ],
+    "printed": "266",
+    "lesson": "L10",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.3 Doubly Linked Lists",
+    "pdf": [
+     292,
+     298
+    ],
+    "printed": "270",
+    "lesson": "L11",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.4 The Positional List ADT",
+    "pdf": [
+     299,
+     306
+    ],
+    "printed": "277",
+    "lesson": "L11",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.5 Sorting a Positional List",
+    "pdf": [
+     307,
+     307
+    ],
+    "printed": "285",
+    "lesson": "L11",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.6 Case Study: Maintaining Access Frequencies",
+    "pdf": [
+     308,
+     313
+    ],
+    "printed": "286",
+    "lesson": "L12",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.7 Link-Based vs. Array-Based Sequences",
+    "pdf": [
+     314,
+     315
+    ],
+    "printed": "292",
+    "lesson": "L12",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "7.8 Exercises",
+    "pdf": [
+     316,
+     320
+    ],
+    "printed": "294",
+    "lesson": "L12",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "8.1 General Trees",
+    "pdf": [
+     322,
+     332
+    ],
+    "printed": "300",
+    "lesson": "L13",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "8.2 Binary Trees",
+    "pdf": [
+     333,
+     338
+    ],
+    "printed": "311",
+    "lesson": "L13",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "8.3 Implementing Trees",
+    "pdf": [
+     339,
+     349
+    ],
+    "printed": "317",
+    "lesson": "L13",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "8.4 Tree Traversal Algorithms",
+    "pdf": [
+     350,
+     369
+    ],
+    "printed": "328",
+    "lesson": "L14",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "8.5 Case Study: An Expression Tree",
+    "pdf": [
+     370,
+     373
+    ],
+    "printed": "348",
+    "lesson": "L15",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "8.6 Exercises",
+    "pdf": [
+     374,
+     383
+    ],
+    "printed": "352",
+    "lesson": "L15",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "9.1 The Priority Queue Abstract Data Type",
+    "pdf": [
+     385,
+     386
+    ],
+    "printed": "363",
+    "lesson": "L16",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "9.2 Implementing a Priority Queue",
+    "pdf": [
+     387,
+     391
+    ],
+    "printed": "365",
+    "lesson": "L16",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "9.3 Heaps",
+    "pdf": [
+     392,
+     406
+    ],
+    "printed": "370",
+    "lesson": "L16",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "9.4 Sorting with a Priority Queue",
+    "pdf": [
+     407,
+     411
+    ],
+    "printed": "385",
+    "lesson": "L17",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "9.5 Adaptable Priority Queues",
+    "pdf": [
+     412,
+     416
+    ],
+    "printed": "390",
+    "lesson": "L17",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "9.6 Exercises",
+    "pdf": [
+     417,
+     422
+    ],
+    "printed": "395",
+    "lesson": "L17",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "10.1 Maps and Dictionaries",
+    "pdf": [
+     424,
+     431
+    ],
+    "printed": "402",
+    "lesson": "L18",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "10.2 Hash Tables",
+    "pdf": [
+     432,
+     448
+    ],
+    "printed": "410",
+    "lesson": "L19",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "10.3 Sorted Maps",
+    "pdf": [
+     449,
+     458
+    ],
+    "printed": "427",
+    "lesson": "L21",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "10.4 Skip Lists",
+    "pdf": [
+     459,
+     467
+    ],
+    "printed": "437",
+    "lesson": "L21",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "10.5 Sets, Multisets, and Multimaps",
+    "pdf": [
+     468,
+     473
+    ],
+    "printed": "446",
+    "lesson": "L21",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "10.6 Exercises",
+    "pdf": [
+     474,
+     480
+    ],
+    "printed": "452",
+    "lesson": "L21",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.1 Binary Search Trees",
+    "pdf": [
+     482,
+     496
+    ],
+    "printed": "460",
+    "lesson": "L22",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.2 Balanced Search Trees",
+    "pdf": [
+     497,
+     502
+    ],
+    "printed": "475",
+    "lesson": "L23",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.3 AVL Trees",
+    "pdf": [
+     503,
+     511
+    ],
+    "printed": "481",
+    "lesson": "L23",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.4 Splay Trees",
+    "pdf": [
+     512,
+     523
+    ],
+    "printed": "490",
+    "lesson": "L24",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.5 (2,4) Trees",
+    "pdf": [
+     524,
+     533
+    ],
+    "printed": "502",
+    "lesson": "L25",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.6 Red-Black Trees",
+    "pdf": [
+     534,
+     549
+    ],
+    "printed": "512",
+    "lesson": "L25",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "11.7 Exercises",
+    "pdf": [
+     550,
+     557
+    ],
+    "printed": "528",
+    "lesson": "L25",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "12.1 Why Study Sorting Algorithms?",
+    "pdf": [
+     559,
+     559
+    ],
+    "printed": "537",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.2 Merge-Sort",
+    "pdf": [
+     560,
+     571
+    ],
+    "printed": "538",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.3 Quick-Sort",
+    "pdf": [
+     572,
+     583
+    ],
+    "printed": "550",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.4 Studying Sorting through an Algorithmic Lens",
+    "pdf": [
+     584,
+     588
+    ],
+    "printed": "562",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.5 Comparing Sorting Algorithms",
+    "pdf": [
+     589,
+     590
+    ],
+    "printed": "567",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.6 Python’s Built-In Sorting Functions",
+    "pdf": [
+     591,
+     592
+    ],
+    "printed": "569",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.7 Selection",
+    "pdf": [
+     593,
+     595
+    ],
+    "printed": "571",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "12.8 Exercises",
+    "pdf": [
+     596,
+     602
+    ],
+    "printed": "574",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting and selection: merge-sort, quick-sort, the comparison lower bound"
+   },
+   {
+    "title": "13.1 Abundance of Digitized Text",
+    "pdf": [
+     604,
+     605
+    ],
+    "printed": "582",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Digitised-text statistics: motivation for level 06's string algorithms"
+   },
+   {
+    "title": "13.2 Pattern-Matching Algorithms",
+    "pdf": [
+     606,
+     615
+    ],
+    "printed": "584",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Pattern-matching algorithms: brute force, Boyer-Moore, KMP"
+   },
+   {
+    "title": "13.3 Dynamic Programming",
+    "pdf": [
+     616,
+     622
+    ],
+    "printed": "594",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "13.4 Text Compression and the Greedy Method",
+    "pdf": [
+     623,
+     625
+    ],
+    "printed": "601",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Text compression and the greedy method"
+   },
+   {
+    "title": "13.5 Tries",
+    "pdf": [
+     626,
+     634
+    ],
+    "printed": "604",
+    "lesson": "L26",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "13.6 Exercises",
+    "pdf": [
+     635,
+     640
+    ],
+    "printed": "613",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Exercises for the text chapter"
+   },
+   {
+    "title": "14.1 Graphs",
+    "pdf": [
+     642,
+     648
+    ],
+    "printed": "620",
+    "lesson": "L27",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "14.2 Data Structures for Graphs",
+    "pdf": [
+     649,
+     659
+    ],
+    "printed": "627",
+    "lesson": "L27",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "14.3 Graph Traversals",
+    "pdf": [
+     660,
+     672
+    ],
+    "printed": "638",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversals: DFS, BFS and their applications"
+   },
+   {
+    "title": "14.4 Transitive Closure",
+    "pdf": [
+     673,
+     676
+    ],
+    "printed": "651",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Transitive closure"
+   },
+   {
+    "title": "14.5 Directed Acyclic Graphs",
+    "pdf": [
+     677,
+     680
+    ],
+    "printed": "655",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Directed acyclic graphs and topological order"
+   },
+   {
+    "title": "14.6 Shortest Paths",
+    "pdf": [
+     681,
+     691
+    ],
+    "printed": "659",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Shortest paths"
+   },
+   {
+    "title": "14.7 Minimum Spanning Trees",
+    "pdf": [
+     692,
+     707
+    ],
+    "printed": "670",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Minimum spanning trees"
+   },
+   {
+    "title": "14.8 Exercises",
+    "pdf": [
+     708,
+     718
+    ],
+    "printed": "686",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Exercises for the graph chapter"
+   },
+   {
+    "title": "15.1 Memory Management",
+    "pdf": [
+     720,
+     726
+    ],
+    "printed": "698",
+    "lesson": "L28",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.2 Memory Hierarchies and Caching",
+    "pdf": [
+     727,
+     732
+    ],
+    "printed": "705",
+    "lesson": "L29",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.3 External Searching and B-Trees",
+    "pdf": [
+     733,
+     736
+    ],
+    "printed": "711",
+    "lesson": "L29",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.4 External-Memory Sorting",
+    "pdf": [
+     737,
+     738
+    ],
+    "printed": "715",
+    "lesson": "L29",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.5 Exercises",
+    "pdf": [
+     739,
+     742
+    ],
+    "printed": "717",
+    "lesson": "L31",
+    "status": "taught",
+    "reason": null
+   }
+  ],
+  "TADM": [
+   {
+    "title": "To the Reader",
+    "pdf": [
+     6,
+     7
+    ],
+    "printed": "v",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "To the Instructor",
+    "pdf": [
+     8,
+     8
+    ],
+    "printed": "vii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Acknowledgments",
+    "pdf": [
+     9,
+     9
+    ],
+    "printed": "viii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "Caveat",
+    "pdf": [
+     9,
+     9
+    ],
+    "printed": "viii",
+    "lesson": null,
+    "status": "excluded",
+    "reason": "front matter."
+   },
+   {
+    "title": "1.1 Robot Tour Optimization",
+    "pdf": [
+     22,
+     24
+    ],
+    "printed": "5",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.2 Selecting the Right Jobs",
+    "pdf": [
+     25,
+     27
+    ],
+    "printed": "8",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.3 Reasoning about Correctness",
+    "pdf": [
+     28,
+     31
+    ],
+    "printed": "11",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.4 Induction and Recursion",
+    "pdf": [
+     32,
+     33
+    ],
+    "printed": "15",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.5 Modeling the Problem",
+    "pdf": [
+     34,
+     37
+    ],
+    "printed": "17",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.6 Proof by Contradiction",
+    "pdf": [
+     38,
+     38
+    ],
+    "printed": "21",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.7 About the War Stories",
+    "pdf": [
+     39,
+     39
+    ],
+    "printed": "22",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.8 War Story: Psychic Modeling",
+    "pdf": [
+     39,
+     41
+    ],
+    "printed": "22",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.9 Estimation",
+    "pdf": [
+     42,
+     43
+    ],
+    "printed": "25",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "1.10 Exercises",
+    "pdf": [
+     44,
+     47
+    ],
+    "printed": "27",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Introduction to algorithm design: correctness, induction, modelling"
+   },
+   {
+    "title": "2.1 The RAM Model of Computation",
+    "pdf": [
+     48,
+     50
+    ],
+    "printed": "31",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.2 The Big Oh Notation",
+    "pdf": [
+     51,
+     53
+    ],
+    "printed": "34",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.3 Growth Rates and Dominance Relations",
+    "pdf": [
+     54,
+     55
+    ],
+    "printed": "37",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.4 Working with the Big Oh",
+    "pdf": [
+     56,
+     57
+    ],
+    "printed": "39",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.5 Reasoning about Efficiency",
+    "pdf": [
+     58,
+     62
+    ],
+    "printed": "41",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.6 Summations",
+    "pdf": [
+     63,
+     64
+    ],
+    "printed": "46",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.7 Logarithms and Their Applications",
+    "pdf": [
+     65,
+     68
+    ],
+    "printed": "48",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.8 Properties of Logarithms",
+    "pdf": [
+     69,
+     70
+    ],
+    "printed": "52",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.9 War Story: Mystery of the Pyramids",
+    "pdf": [
+     71,
+     73
+    ],
+    "printed": "54",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.10 Advanced Analysis (*)",
+    "pdf": [
+     74,
+     75
+    ],
+    "printed": "57",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "2.11 Exercises",
+    "pdf": [
+     76,
+     84
+    ],
+    "printed": "59",
+    "lesson": "L03",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.1 Contiguous vs. Linked Data Structures",
+    "pdf": [
+     85,
+     90
+    ],
+    "printed": "69",
+    "lesson": "L10",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.2 Containers: Stacks and Queues",
+    "pdf": [
+     91,
+     91
+    ],
+    "printed": "75",
+    "lesson": "L09",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.3 Dictionaries",
+    "pdf": [
+     92,
+     96
+    ],
+    "printed": "76",
+    "lesson": "L18",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.4 Binary Search Trees",
+    "pdf": [
+     97,
+     102
+    ],
+    "printed": "81",
+    "lesson": "L22",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.5 Priority Queues",
+    "pdf": [
+     103,
+     104
+    ],
+    "printed": "87",
+    "lesson": "L16",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.6 War Story: Stripping Triangulations",
+    "pdf": [
+     105,
+     108
+    ],
+    "printed": "89",
+    "lesson": "L12",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.7 Hashing",
+    "pdf": [
+     109,
+     113
+    ],
+    "printed": "93",
+    "lesson": "L19",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.8 Specialized Data Structures",
+    "pdf": [
+     114,
+     114
+    ],
+    "printed": "98",
+    "lesson": "L27",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.9 War Story: String 'em Up",
+    "pdf": [
+     114,
+     118
+    ],
+    "printed": "98",
+    "lesson": "L26",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "3.10 Exercises",
+    "pdf": [
+     119,
+     124
+    ],
+    "printed": "103",
+    "lesson": "L30",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "4.1 Applications of Sorting",
+    "pdf": [
+     125,
+     128
+    ],
+    "printed": "109",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.2 Pragmatics of Sorting",
+    "pdf": [
+     129,
+     130
+    ],
+    "printed": "113",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.3 Heapsort: Fast Sorting via Data Structures",
+    "pdf": [
+     131,
+     140
+    ],
+    "printed": "115",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.4 War Story: Give me a Ticket on an Airplane",
+    "pdf": [
+     141,
+     142
+    ],
+    "printed": "125",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.5 Mergesort: Sorting by Divide and Conquer",
+    "pdf": [
+     143,
+     145
+    ],
+    "printed": "127",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.6 Quicksort: Sorting by Randomization",
+    "pdf": [
+     146,
+     151
+    ],
+    "printed": "130",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.7 Distribution Sort: Sorting via Bucketing",
+    "pdf": [
+     152,
+     153
+    ],
+    "printed": "136",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.8 War Story: Skiena for the Defense",
+    "pdf": [
+     154,
+     155
+    ],
+    "printed": "138",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "4.9 Exercises",
+    "pdf": [
+     156,
+     162
+    ],
+    "printed": "140",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Sorting"
+   },
+   {
+    "title": "5.1 Binary Search and Related Algorithms",
+    "pdf": [
+     164,
+     165
+    ],
+    "printed": "148",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.2 War Story: Finding the Bug in the Bug",
+    "pdf": [
+     166,
+     167
+    ],
+    "printed": "150",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.3 Recurrence Relations",
+    "pdf": [
+     168,
+     169
+    ],
+    "printed": "152",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.4 Solving Divide-and-Conquer Recurrences",
+    "pdf": [
+     170,
+     170
+    ],
+    "printed": "154",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.5 Fast Multiplication",
+    "pdf": [
+     171,
+     172
+    ],
+    "printed": "155",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.6 Largest Subrange and Closest Pair",
+    "pdf": [
+     173,
+     174
+    ],
+    "printed": "157",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.7 Parallel Algorithms",
+    "pdf": [
+     175,
+     176
+    ],
+    "printed": "159",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.8 War Story: Going Nowhere Fast",
+    "pdf": [
+     177,
+     177
+    ],
+    "printed": "161",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.9 Convolution (*)",
+    "pdf": [
+     178,
+     181
+    ],
+    "printed": "162",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "5.10 Exercises",
+    "pdf": [
+     182,
+     185
+    ],
+    "printed": "166",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Divide and conquer"
+   },
+   {
+    "title": "6.1 Probability Review",
+    "pdf": [
+     187,
+     193
+    ],
+    "printed": "172",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Probability review"
+   },
+   {
+    "title": "6.2 Understanding Balls and Bins",
+    "pdf": [
+     194,
+     195
+    ],
+    "printed": "179",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Balls and bins"
+   },
+   {
+    "title": "6.3 Why is Hashing a Randomized Algorithm?",
+    "pdf": [
+     196,
+     196
+    ],
+    "printed": "181",
+    "lesson": "L20",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.4 Bloom Filters",
+    "pdf": [
+     197,
+     198
+    ],
+    "printed": "182",
+    "lesson": "L20",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.5 The Birthday Paradox and Perfect Hashing",
+    "pdf": [
+     199,
+     200
+    ],
+    "printed": "184",
+    "lesson": "L20",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "6.6 Minwise Hashing",
+    "pdf": [
+     201,
+     202
+    ],
+    "printed": "186",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Minwise hashing"
+   },
+   {
+    "title": "6.7 Efficient String Matching",
+    "pdf": [
+     203,
+     204
+    ],
+    "printed": "188",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Efficient string matching"
+   },
+   {
+    "title": "6.8 Primality Testing",
+    "pdf": [
+     205,
+     205
+    ],
+    "printed": "190",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Primality testing"
+   },
+   {
+    "title": "6.9 War Story: Giving Knuth the Middle Initial",
+    "pdf": [
+     206,
+     206
+    ],
+    "printed": "191",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "War story: giving Knuth the middle initial"
+   },
+   {
+    "title": "6.10 Where do Random Numbers Come From?",
+    "pdf": [
+     207,
+     207
+    ],
+    "printed": "192",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Where random numbers come from"
+   },
+   {
+    "title": "6.11 Exercises",
+    "pdf": [
+     208,
+     210
+    ],
+    "printed": "193",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Exercises for the hashing chapter"
+   },
+   {
+    "title": "7.1 Flavors of Graphs",
+    "pdf": [
+     212,
+     216
+    ],
+    "printed": "198",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.2 Data Structures for Graphs",
+    "pdf": [
+     217,
+     220
+    ],
+    "printed": "203",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.3 War Story: I was a Victim of Moore's Law",
+    "pdf": [
+     221,
+     223
+    ],
+    "printed": "207",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.4 War Story: Getting the Graph",
+    "pdf": [
+     224,
+     225
+    ],
+    "printed": "210",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.5 Traversing a Graph",
+    "pdf": [
+     226,
+     226
+    ],
+    "printed": "212",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.6 Breadth-First Search",
+    "pdf": [
+     227,
+     230
+    ],
+    "printed": "213",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.7 Applications of Breadth-First Search",
+    "pdf": [
+     231,
+     234
+    ],
+    "printed": "217",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.8 Depth-First Search",
+    "pdf": [
+     235,
+     237
+    ],
+    "printed": "221",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.9 Applications of Depth-First Search",
+    "pdf": [
+     238,
+     243
+    ],
+    "printed": "224",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.10 Depth-First Search on Directed Graphs",
+    "pdf": [
+     244,
+     248
+    ],
+    "printed": "230",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "7.11 Exercises",
+    "pdf": [
+     249,
+     256
+    ],
+    "printed": "235",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Graph traversal"
+   },
+   {
+    "title": "8.1 Minimum Spanning Trees",
+    "pdf": [
+     258,
+     267
+    ],
+    "printed": "244",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.2 War Story: Nothing but Nets",
+    "pdf": [
+     268,
+     270
+    ],
+    "printed": "254",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.3 Shortest Paths",
+    "pdf": [
+     271,
+     277
+    ],
+    "printed": "257",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.4 War Story: Dialing for Documents",
+    "pdf": [
+     278,
+     280
+    ],
+    "printed": "264",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.5 Network Flows and Bipartite Matching",
+    "pdf": [
+     281,
+     285
+    ],
+    "printed": "267",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.6 Randomized Min-Cut",
+    "pdf": [
+     286,
+     287
+    ],
+    "printed": "272",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.7 Design Graphs, Not Algorithms",
+    "pdf": [
+     288,
+     289
+    ],
+    "printed": "274",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "8.8 Exercises",
+    "pdf": [
+     290,
+     294
+    ],
+    "printed": "276",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Weighted graph algorithms"
+   },
+   {
+    "title": "9.1 Backtracking",
+    "pdf": [
+     295,
+     297
+    ],
+    "printed": "281",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.2 Examples of Backtracking",
+    "pdf": [
+     298,
+     302
+    ],
+    "printed": "284",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.3 Search Pruning",
+    "pdf": [
+     303,
+     303
+    ],
+    "printed": "289",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.4 Sudoku",
+    "pdf": [
+     304,
+     308
+    ],
+    "printed": "290",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.5 War Story: Covering Chessboards",
+    "pdf": [
+     309,
+     311
+    ],
+    "printed": "295",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.6 Best-First Search",
+    "pdf": [
+     312,
+     313
+    ],
+    "printed": "298",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.7 The A* Heuristic",
+    "pdf": [
+     314,
+     316
+    ],
+    "printed": "300",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "9.8 Exercises",
+    "pdf": [
+     317,
+     320
+    ],
+    "printed": "303",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Combinatorial search"
+   },
+   {
+    "title": "10.1 Caching vs. Computation",
+    "pdf": [
+     322,
+     327
+    ],
+    "printed": "308",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.2 Approximate String Matching",
+    "pdf": [
+     328,
+     337
+    ],
+    "printed": "314",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.3 Longest Increasing Subsequence",
+    "pdf": [
+     338,
+     339
+    ],
+    "printed": "324",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.4 War Story: Text Compression for Bar Codes",
+    "pdf": [
+     340,
+     342
+    ],
+    "printed": "326",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.5 Unordered Partition or Subset Sum",
+    "pdf": [
+     343,
+     344
+    ],
+    "printed": "329",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.6 War Story: The Balance of Power",
+    "pdf": [
+     345,
+     346
+    ],
+    "printed": "331",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.7 The Ordered Partition Problem",
+    "pdf": [
+     347,
+     350
+    ],
+    "printed": "333",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.8 Parsing Context-Free Grammars",
+    "pdf": [
+     351,
+     352
+    ],
+    "printed": "337",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.9 Limitations of Dynamic Programming: TSP",
+    "pdf": [
+     353,
+     355
+    ],
+    "printed": "339",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.10 War Story: What's Past is Prolog",
+    "pdf": [
+     356,
+     358
+    ],
+    "printed": "342",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "10.11 Exercises",
+    "pdf": [
+     359,
+     367
+    ],
+    "printed": "345",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dynamic programming"
+   },
+   {
+    "title": "11.1 Problems and Reductions",
+    "pdf": [
+     368,
+     370
+    ],
+    "printed": "355",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.2 Reductions for Algorithms",
+    "pdf": [
+     371,
+     373
+    ],
+    "printed": "358",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.3 Elementary Hardness Reductions",
+    "pdf": [
+     374,
+     379
+    ],
+    "printed": "361",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.4 Satisfiability",
+    "pdf": [
+     380,
+     381
+    ],
+    "printed": "367",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.5 Creative Reductions from SAT",
+    "pdf": [
+     382,
+     385
+    ],
+    "printed": "369",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.6 The Art of Proving Hardness",
+    "pdf": [
+     386,
+     387
+    ],
+    "printed": "373",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.7 War Story: Hard Against the Clock",
+    "pdf": [
+     388,
+     389
+    ],
+    "printed": "375",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.8 War Story: And Then I Failed",
+    "pdf": [
+     390,
+     391
+    ],
+    "printed": "377",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.9 P vs. NP",
+    "pdf": [
+     392,
+     395
+    ],
+    "printed": "379",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "11.10 Exercises",
+    "pdf": [
+     396,
+     401
+    ],
+    "printed": "383",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "NP-completeness"
+   },
+   {
+    "title": "12.1 Approximation Algorithms",
+    "pdf": [
+     402,
+     402
+    ],
+    "printed": "389",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.2 Approximating Vertex Cover",
+    "pdf": [
+     403,
+     405
+    ],
+    "printed": "390",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.3 Euclidean TSP",
+    "pdf": [
+     406,
+     408
+    ],
+    "printed": "393",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.4 When Average is Good Enough",
+    "pdf": [
+     409,
+     409
+    ],
+    "printed": "396",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.5 Set Cover",
+    "pdf": [
+     410,
+     411
+    ],
+    "printed": "397",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.6 Heuristic Search Methods",
+    "pdf": [
+     412,
+     423
+    ],
+    "printed": "399",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.7 War Story: Only it is Not a Radio",
+    "pdf": [
+     424,
+     426
+    ],
+    "printed": "411",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.8 War Story: Annealing Arrays",
+    "pdf": [
+     427,
+     429
+    ],
+    "printed": "414",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.9 Genetic Algorithms and Other Heuristics",
+    "pdf": [
+     430,
+     430
+    ],
+    "printed": "417",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.10 Quantum Computing",
+    "pdf": [
+     431,
+     438
+    ],
+    "printed": "418",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "12.11 Exercises",
+    "pdf": [
+     439,
+     441
+    ],
+    "printed": "426",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Dealing with hard problems"
+   },
+   {
+    "title": "13.1 Preparing for Tech Company Interviews",
+    "pdf": [
+     446,
+     447
+    ],
+    "printed": "433",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "How to design algorithms"
+   },
+   {
+    "title": "15.1 Dictionaries",
+    "pdf": [
+     452,
+     456
+    ],
+    "printed": "440",
+    "lesson": "L18",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.2 Priority Queues",
+    "pdf": [
+     457,
+     459
+    ],
+    "printed": "445",
+    "lesson": "L17",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.3 Suffix Trees and Arrays",
+    "pdf": [
+     460,
+     463
+    ],
+    "printed": "448",
+    "lesson": "L26",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.4 Graph Data Structures",
+    "pdf": [
+     464,
+     467
+    ],
+    "printed": "452",
+    "lesson": "L27",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.5 Set Data Structures",
+    "pdf": [
+     468,
+     471
+    ],
+    "printed": "456",
+    "lesson": "L21",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "15.6 Kd-Trees",
+    "pdf": [
+     472,
+     475
+    ],
+    "printed": "460",
+    "lesson": "L29",
+    "status": "taught",
+    "reason": null
+   },
+   {
+    "title": "16.1 Solving Linear Equations",
+    "pdf": [
+     478,
+     480
+    ],
+    "printed": "467",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.2 Bandwidth Reduction",
+    "pdf": [
+     481,
+     482
+    ],
+    "printed": "470",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.3 Matrix Multiplication",
+    "pdf": [
+     483,
+     485
+    ],
+    "printed": "472",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.4 Determinants and Permanents",
+    "pdf": [
+     486,
+     488
+    ],
+    "printed": "475",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.5 Constrained/Unconstrained Optimization",
+    "pdf": [
+     489,
+     492
+    ],
+    "printed": "478",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.6 Linear Programming",
+    "pdf": [
+     493,
+     496
+    ],
+    "printed": "482",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.7 Random Number Generation",
+    "pdf": [
+     497,
+     500
+    ],
+    "printed": "486",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.8 Factoring and Primality Testing",
+    "pdf": [
+     501,
+     503
+    ],
+    "printed": "490",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.9 Arbitrary-Precision Arithmetic",
+    "pdf": [
+     504,
+     507
+    ],
+    "printed": "493",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.10 Knapsack Problem",
+    "pdf": [
+     508,
+     511
+    ],
+    "printed": "497",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "16.11 Discrete Fourier Transform",
+    "pdf": [
+     512,
+     514
+    ],
+    "printed": "501",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: numerical problems"
+   },
+   {
+    "title": "17.1 Sorting",
+    "pdf": [
+     516,
+     519
+    ],
+    "printed": "506",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.2 Searching",
+    "pdf": [
+     520,
+     523
+    ],
+    "printed": "510",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.3 Median and Selection",
+    "pdf": [
+     524,
+     526
+    ],
+    "printed": "514",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.4 Generating Permutations",
+    "pdf": [
+     527,
+     530
+    ],
+    "printed": "517",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.5 Generating Subsets",
+    "pdf": [
+     531,
+     533
+    ],
+    "printed": "521",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.6 Generating Partitions",
+    "pdf": [
+     534,
+     537
+    ],
+    "printed": "524",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.7 Generating Graphs",
+    "pdf": [
+     538,
+     541
+    ],
+    "printed": "528",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.8 Calendrical Calculations",
+    "pdf": [
+     542,
+     543
+    ],
+    "printed": "532",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.9 Job Scheduling",
+    "pdf": [
+     544,
+     546
+    ],
+    "printed": "534",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "17.10 Satisfiability",
+    "pdf": [
+     547,
+     549
+    ],
+    "printed": "537",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: combinatorial problems"
+   },
+   {
+    "title": "18.1 Connected Components",
+    "pdf": [
+     551,
+     554
+    ],
+    "printed": "542",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.2 Topological Sorting",
+    "pdf": [
+     555,
+     557
+    ],
+    "printed": "546",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.3 Minimum Spanning Tree",
+    "pdf": [
+     558,
+     562
+    ],
+    "printed": "549",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.4 Shortest Path",
+    "pdf": [
+     563,
+     567
+    ],
+    "printed": "554",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.5 Transitive Closure and Reduction",
+    "pdf": [
+     568,
+     570
+    ],
+    "printed": "559",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.6 Matching",
+    "pdf": [
+     571,
+     573
+    ],
+    "printed": "562",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.7 Eulerian Cycle/Chinese Postman",
+    "pdf": [
+     574,
+     576
+    ],
+    "printed": "565",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.8 Edge and Vertex Connectivity",
+    "pdf": [
+     577,
+     579
+    ],
+    "printed": "568",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.9 Network Flow",
+    "pdf": [
+     580,
+     582
+    ],
+    "printed": "571",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.10 Drawing Graphs Nicely",
+    "pdf": [
+     583,
+     586
+    ],
+    "printed": "574",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.11 Drawing Trees",
+    "pdf": [
+     587,
+     589
+    ],
+    "printed": "578",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "18.12 Planarity Detection and Embedding",
+    "pdf": [
+     590,
+     592
+    ],
+    "printed": "581",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: polynomial-time graph problems"
+   },
+   {
+    "title": "19.1 Clique",
+    "pdf": [
+     594,
+     596
+    ],
+    "printed": "586",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.2 Independent Set",
+    "pdf": [
+     597,
+     598
+    ],
+    "printed": "589",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.3 Vertex Cover",
+    "pdf": [
+     599,
+     601
+    ],
+    "printed": "591",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.4 Traveling Salesman Problem",
+    "pdf": [
+     602,
+     605
+    ],
+    "printed": "594",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.5 Hamiltonian Cycle",
+    "pdf": [
+     606,
+     608
+    ],
+    "printed": "598",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.6 Graph Partition",
+    "pdf": [
+     609,
+     611
+    ],
+    "printed": "601",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.7 Vertex Coloring",
+    "pdf": [
+     612,
+     615
+    ],
+    "printed": "604",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.8 Edge Coloring",
+    "pdf": [
+     616,
+     617
+    ],
+    "printed": "608",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.9 Graph Isomorphism",
+    "pdf": [
+     618,
+     621
+    ],
+    "printed": "610",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.10 Steiner Tree",
+    "pdf": [
+     622,
+     625
+    ],
+    "printed": "614",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "19.11 Feedback Edge/Vertex Set",
+    "pdf": [
+     626,
+     628
+    ],
+    "printed": "618",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: NP-hard graph problems"
+   },
+   {
+    "title": "20.1 Robust Geometric Primitives",
+    "pdf": [
+     630,
+     633
+    ],
+    "printed": "622",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.2 Convex Hull",
+    "pdf": [
+     634,
+     637
+    ],
+    "printed": "626",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.3 Triangulation",
+    "pdf": [
+     638,
+     641
+    ],
+    "printed": "630",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.4 Voronoi Diagrams",
+    "pdf": [
+     642,
+     644
+    ],
+    "printed": "634",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.5 Nearest-Neighbor Search",
+    "pdf": [
+     645,
+     648
+    ],
+    "printed": "637",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.6 Range Search",
+    "pdf": [
+     649,
+     651
+    ],
+    "printed": "641",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.7 Point Location",
+    "pdf": [
+     652,
+     655
+    ],
+    "printed": "644",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.8 Intersection Detection",
+    "pdf": [
+     656,
+     659
+    ],
+    "printed": "648",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.9 Bin Packing",
+    "pdf": [
+     660,
+     662
+    ],
+    "printed": "652",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.10 Medial-Axis Transform",
+    "pdf": [
+     663,
+     665
+    ],
+    "printed": "655",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.11 Polygon Partitioning",
+    "pdf": [
+     666,
+     668
+    ],
+    "printed": "658",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.12 Simplifying Polygons",
+    "pdf": [
+     669,
+     671
+    ],
+    "printed": "661",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.13 Shape Similarity",
+    "pdf": [
+     672,
+     674
+    ],
+    "printed": "664",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.14 Motion Planning",
+    "pdf": [
+     675,
+     678
+    ],
+    "printed": "667",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.15 Maintaining Line Arrangements",
+    "pdf": [
+     679,
+     681
+    ],
+    "printed": "671",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "20.16 Minkowski Sum",
+    "pdf": [
+     682,
+     684
+    ],
+    "printed": "674",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: computational geometry"
+   },
+   {
+    "title": "21.1 Set Cover",
+    "pdf": [
+     686,
+     689
+    ],
+    "printed": "678",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.2 Set Packing",
+    "pdf": [
+     690,
+     692
+    ],
+    "printed": "682",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.3 String Matching",
+    "pdf": [
+     693,
+     695
+    ],
+    "printed": "685",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.4 Approximate String Matching",
+    "pdf": [
+     696,
+     700
+    ],
+    "printed": "688",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.5 Text Compression",
+    "pdf": [
+     701,
+     704
+    ],
+    "printed": "693",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.6 Cryptography",
+    "pdf": [
+     705,
+     709
+    ],
+    "printed": "697",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.7 Finite State Machine Minimization",
+    "pdf": [
+     710,
+     713
+    ],
+    "printed": "702",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.8 Longest Common Substring/Subsequence",
+    "pdf": [
+     714,
+     716
+    ],
+    "printed": "706",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "21.9 Shortest Common Superstring",
+    "pdf": [
+     717,
+     719
+    ],
+    "printed": "709",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: set and string problems"
+   },
+   {
+    "title": "22.1 Algorithm Libraries",
+    "pdf": [
+     720,
+     723
+    ],
+    "printed": "713",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: algorithmic resources"
+   },
+   {
+    "title": "22.2 Data Sources",
+    "pdf": [
+     724,
+     724
+    ],
+    "printed": "717",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: algorithmic resources"
+   },
+   {
+    "title": "22.3 Online Bibliographic Resources",
+    "pdf": [
+     725,
+     725
+    ],
+    "printed": "718",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: algorithmic resources"
+   },
+   {
+    "title": "22.4 Professional Consulting Services",
+    "pdf": [
+     725,
+     725
+    ],
+    "printed": "718",
+    "lesson": "L06",
+    "status": "deferred",
+    "reason": "Catalog: algorithmic resources"
+   }
+  ]
+ },
+ "lessons": {
+  "L01": {
+   "title": "The Python these books assume, read for cost",
+   "unit": "1 · Ground",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L01-python-primer-for-cost.md",
+   "status": "References verified",
+   "citations_verified": 17,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "1.1 Python Overview",
+     "printed": "2",
+     "pdf": [
+      24,
+      25
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.2 Objects in Python",
+     "printed": "4",
+     "pdf": [
+      26,
+      33
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.3 Expressions, Operators, and Precedence",
+     "printed": "12",
+     "pdf": [
+      34,
+      39
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.4 Control Flow",
+     "printed": "18",
+     "pdf": [
+      40,
+      44
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.5 Functions",
+     "printed": "23",
+     "pdf": [
+      45,
+      51
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.6 Simple Input and Output",
+     "printed": "30",
+     "pdf": [
+      52,
+      54
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.7 Exception Handling",
+     "printed": "33",
+     "pdf": [
+      55,
+      60
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.8 Iterators and Generators",
+     "printed": "39",
+     "pdf": [
+      61,
+      63
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.9 Additional Python Conveniences",
+     "printed": "42",
+     "pdf": [
+      64,
+      67
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.10 Scopes and Namespaces",
+     "printed": "46",
+     "pdf": [
+      68,
+      69
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.11 Modules and the Import Statement",
+     "printed": "48",
+     "pdf": [
+      70,
+      72
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "1.12 Exercises",
+     "printed": "51",
+     "pdf": [
+      73,
+      77
+     ]
+    }
+   ]
+  },
+  "L02": {
+   "title": "Objects, inheritance and copying: the protocol a container must honour",
+   "unit": "1 · Ground",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L02-objects-and-the-container-protocol.md",
+   "status": "References verified",
+   "citations_verified": 14,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "2.1 Goals, Principles, and Patterns",
+     "printed": "57",
+     "pdf": [
+      79,
+      83
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "2.2 Software Development",
+     "printed": "62",
+     "pdf": [
+      84,
+      90
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "2.3 Class Definitions",
+     "printed": "69",
+     "pdf": [
+      91,
+      103
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "2.4 Inheritance",
+     "printed": "82",
+     "pdf": [
+      104,
+      117
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "2.5 Namespaces and Object-Orientation",
+     "printed": "96",
+     "pdf": [
+      118,
+      122
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "2.6 Shallow and Deep Copying",
+     "printed": "101",
+     "pdf": [
+      123,
+      124
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "2.7 Exercises",
+     "printed": "103",
+     "pdf": [
+      125,
+      130
+     ]
+    }
+   ]
+  },
+  "L03": {
+   "title": "Algorithm analysis: measuring growth before claiming it",
+   "unit": "1 · Ground",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L03-measuring-growth.md",
+   "status": "References verified",
+   "citations_verified": 11,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "3.1 Experimental Studies",
+     "printed": "111",
+     "pdf": [
+      133,
+      136
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "3.2 The Seven Functions Used in This Book",
+     "printed": "115",
+     "pdf": [
+      137,
+      144
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "3.3 Asymptotic Analysis",
+     "printed": "123",
+     "pdf": [
+      145,
+      158
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "3.4 Simple Justification Techniques",
+     "printed": "137",
+     "pdf": [
+      159,
+      162
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "3.5 Exercises",
+     "printed": "141",
+     "pdf": [
+      163,
+      169
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.1 The RAM Model of Computation",
+     "printed": "31",
+     "pdf": [
+      48,
+      50
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.2 The Big Oh Notation",
+     "printed": "34",
+     "pdf": [
+      51,
+      53
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.3 Growth Rates and Dominance Relations",
+     "printed": "37",
+     "pdf": [
+      54,
+      55
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.4 Working with the Big Oh",
+     "printed": "39",
+     "pdf": [
+      56,
+      57
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.5 Reasoning about Efficiency",
+     "printed": "41",
+     "pdf": [
+      58,
+      62
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.6 Summations",
+     "printed": "46",
+     "pdf": [
+      63,
+      64
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.7 Logarithms and Their Applications",
+     "printed": "48",
+     "pdf": [
+      65,
+      68
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.8 Properties of Logarithms",
+     "printed": "52",
+     "pdf": [
+      69,
+      70
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.9 War Story: Mystery of the Pyramids",
+     "printed": "54",
+     "pdf": [
+      71,
+      73
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.10 Advanced Analysis (*)",
+     "printed": "57",
+     "pdf": [
+      74,
+      75
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "2.11 Exercises",
+     "printed": "59",
+     "pdf": [
+      76,
+      84
+     ]
+    }
+   ]
+  },
+  "L04": {
+   "title": "Recursion: the call frame as a data structure",
+   "unit": "1 · Ground",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L04-recursion-as-a-stack.md",
+   "status": "References verified",
+   "citations_verified": 8,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "4.1 Illustrative Examples",
+     "printed": "150",
+     "pdf": [
+      172,
+      182
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "4.2 Analyzing Recursive Algorithms",
+     "printed": "161",
+     "pdf": [
+      183,
+      186
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "4.3 Recursion Run Amok",
+     "printed": "165",
+     "pdf": [
+      187,
+      190
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "4.4 Further Examples of Recursion",
+     "printed": "169",
+     "pdf": [
+      191,
+      198
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "4.5 Designing Recursive Algorithms",
+     "printed": "177",
+     "pdf": [
+      199,
+      199
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "4.6 Eliminating Tail Recursion",
+     "printed": "178",
+     "pdf": [
+      200,
+      201
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "4.7 Exercises",
+     "printed": "180",
+     "pdf": [
+      202,
+      204
+     ]
+    }
+   ]
+  },
+  "L05": {
+   "title": "Python's sequences and the low-level array underneath",
+   "unit": "2 · Contiguous storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L05-sequences-and-arrays.md",
+   "status": "References verified",
+   "citations_verified": 9,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "5.1 Python’s Sequence Types",
+     "printed": "184",
+     "pdf": [
+      206,
+      206
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "5.2 Low-Level Arrays",
+     "printed": "185",
+     "pdf": [
+      207,
+      213
+     ]
+    }
+   ]
+  },
+  "L06": {
+   "title": "Dynamic arrays and amortised append",
+   "unit": "2 · Contiguous storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L06-dynamic-arrays-and-amortisation.md",
+   "status": "References verified",
+   "citations_verified": 8,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "5.3 Dynamic Arrays and Amortization",
+     "printed": "192",
+     "pdf": [
+      214,
+      223
+     ]
+    }
+   ]
+  },
+  "L07": {
+   "title": "What list really costs, measured",
+   "unit": "2 · Contiguous storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L07-what-list-really-costs.md",
+   "status": "References verified",
+   "citations_verified": 8,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "5.4 Efficiency of Python’s Sequence Types",
+     "printed": "202",
+     "pdf": [
+      224,
+      231
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "5.5 Using Array-Based Sequences",
+     "printed": "210",
+     "pdf": [
+      232,
+      240
+     ]
+    }
+   ]
+  },
+  "L08": {
+   "title": "Multidimensional data and the row-major trap",
+   "unit": "2 · Contiguous storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L08-multidimensional-data.md",
+   "status": "References verified",
+   "citations_verified": 6,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "5.6 Multidimensional Data Sets",
+     "printed": "219",
+     "pdf": [
+      241,
+      245
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "5.7 Exercises",
+     "printed": "224",
+     "pdf": [
+      246,
+      249
+     ]
+    }
+   ]
+  },
+  "L09": {
+   "title": "Stacks, queues and deques",
+   "unit": "2 · Contiguous storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L09-stacks-queues-deques.md",
+   "status": "References verified",
+   "citations_verified": 8,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "6.1 Stacks",
+     "printed": "229",
+     "pdf": [
+      251,
+      260
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "6.2 Queues",
+     "printed": "239",
+     "pdf": [
+      261,
+      268
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "6.3 Double-Ended Queues",
+     "printed": "247",
+     "pdf": [
+      269,
+      271
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "6.4 Exercises",
+     "printed": "250",
+     "pdf": [
+      272,
+      276
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.2 Containers: Stacks and Queues",
+     "printed": "75",
+     "pdf": [
+      91,
+      91
+     ]
+    }
+   ]
+  },
+  "L10": {
+   "title": "Singly linked lists: the pointer that replaces an index",
+   "unit": "3 · Linked storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L10-linked-lists.md",
+   "status": "References verified",
+   "citations_verified": 9,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "7.1 Singly Linked Lists",
+     "printed": "256",
+     "pdf": [
+      278,
+      287
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "7.2 Circularly Linked Lists",
+     "printed": "266",
+     "pdf": [
+      288,
+      291
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.1 Contiguous vs. Linked Data Structures",
+     "printed": "69",
+     "pdf": [
+      85,
+      90
+     ]
+    }
+   ]
+  },
+  "L11": {
+   "title": "Doubly linked lists and the positional list ADT",
+   "unit": "3 · Linked storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L11-doubly-linked-lists.md",
+   "status": "References verified",
+   "citations_verified": 8,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "7.3 Doubly Linked Lists",
+     "printed": "270",
+     "pdf": [
+      292,
+      298
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "7.4 The Positional List ADT",
+     "printed": "277",
+     "pdf": [
+      299,
+      306
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "7.5 Sorting a Positional List",
+     "printed": "285",
+     "pdf": [
+      307,
+      307
+     ]
+    }
+   ]
+  },
+  "L12": {
+   "title": "Link-based versus array-based, decided by measurement",
+   "unit": "3 · Linked storage",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L12-access-frequencies.md",
+   "status": "References verified",
+   "citations_verified": 10,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "7.6 Case Study: Maintaining Access Frequencies",
+     "printed": "286",
+     "pdf": [
+      308,
+      313
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "7.7 Link-Based vs. Array-Based Sequences",
+     "printed": "292",
+     "pdf": [
+      314,
+      315
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "7.8 Exercises",
+     "printed": "294",
+     "pdf": [
+      316,
+      320
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.6 War Story: Stripping Triangulations",
+     "printed": "89",
+     "pdf": [
+      105,
+      108
+     ]
+    }
+   ]
+  },
+  "L13": {
+   "title": "General trees and binary trees",
+   "unit": "4 · Trees and heaps",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L13-trees.md",
+   "status": "References verified",
+   "citations_verified": 10,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "8.1 General Trees",
+     "printed": "300",
+     "pdf": [
+      322,
+      332
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "8.2 Binary Trees",
+     "printed": "311",
+     "pdf": [
+      333,
+      338
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "8.3 Implementing Trees",
+     "printed": "317",
+     "pdf": [
+      339,
+      349
+     ]
+    }
+   ]
+  },
+  "L14": {
+   "title": "Traversals: preorder, postorder, inorder, breadth-first, Euler tours",
+   "unit": "4 · Trees and heaps",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L14-traversals.md",
+   "status": "References verified",
+   "citations_verified": 8,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "8.4 Tree Traversal Algorithms",
+     "printed": "328",
+     "pdf": [
+      350,
+      369
+     ]
+    }
+   ]
+  },
+  "L15": {
+   "title": "Expression trees: a case study in building the right structure",
+   "unit": "4 · Trees and heaps",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L15-expression-trees.md",
+   "status": "References verified",
+   "citations_verified": 9,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "8.5 Case Study: An Expression Tree",
+     "printed": "348",
+     "pdf": [
+      370,
+      373
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "8.6 Exercises",
+     "printed": "352",
+     "pdf": [
+      374,
+      383
+     ]
+    }
+   ]
+  },
+  "L16": {
+   "title": "Priority queues and the heap invariant",
+   "unit": "4 · Trees and heaps",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L16-heaps.md",
+   "status": "References verified",
+   "citations_verified": 10,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "9.1 The Priority Queue Abstract Data Type",
+     "printed": "363",
+     "pdf": [
+      385,
+      386
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "9.2 Implementing a Priority Queue",
+     "printed": "365",
+     "pdf": [
+      387,
+      391
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "9.3 Heaps",
+     "printed": "370",
+     "pdf": [
+      392,
+      406
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.5 Priority Queues",
+     "printed": "87",
+     "pdf": [
+      103,
+      104
+     ]
+    }
+   ]
+  },
+  "L17": {
+   "title": "Heaps in use: heapsort, adaptable queues and heapq",
+   "unit": "4 · Trees and heaps",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L17-adaptable-priority-queues.md",
+   "status": "References verified",
+   "citations_verified": 10,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "9.4 Sorting with a Priority Queue",
+     "printed": "385",
+     "pdf": [
+      407,
+      411
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "9.5 Adaptable Priority Queues",
+     "printed": "390",
+     "pdf": [
+      412,
+      416
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "9.6 Exercises",
+     "printed": "395",
+     "pdf": [
+      417,
+      422
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "15.2 Priority Queues",
+     "printed": "445",
+     "pdf": [
+      457,
+      459
+     ]
+    }
+   ]
+  },
+  "L18": {
+   "title": "The map ADT and the dict contract",
+   "unit": "5 · Maps and hashing",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L18-maps.md",
+   "status": "References verified",
+   "citations_verified": 9,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "10.1 Maps and Dictionaries",
+     "printed": "402",
+     "pdf": [
+      424,
+      431
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.3 Dictionaries",
+     "printed": "76",
+     "pdf": [
+      92,
+      96
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "15.1 Dictionaries",
+     "printed": "440",
+     "pdf": [
+      452,
+      456
+     ]
+    }
+   ]
+  },
+  "L19": {
+   "title": "Hash tables: chaining, open addressing and the load factor",
+   "unit": "5 · Maps and hashing",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L19-hashing.md",
+   "status": "References verified",
+   "citations_verified": 12,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "10.2 Hash Tables",
+     "printed": "410",
+     "pdf": [
+      432,
+      448
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.7 Hashing",
+     "printed": "93",
+     "pdf": [
+      109,
+      113
+     ]
+    }
+   ]
+  },
+  "L20": {
+   "title": "Hash functions, universal hashing and Bloom filters",
+   "unit": "5 · Maps and hashing",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L20-randomized-hashing.md",
+   "status": "References verified",
+   "citations_verified": 11,
+   "sections": [
+    {
+     "book": "TADM",
+     "title": "6.3 Why is Hashing a Randomized Algorithm?",
+     "printed": "181",
+     "pdf": [
+      196,
+      196
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "6.4 Bloom Filters",
+     "printed": "182",
+     "pdf": [
+      197,
+      198
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "6.5 The Birthday Paradox and Perfect Hashing",
+     "printed": "184",
+     "pdf": [
+      199,
+      200
+     ]
+    }
+   ]
+  },
+  "L21": {
+   "title": "Sorted maps, skip lists, sets and multisets",
+   "unit": "5 · Maps and hashing",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L21-skip-lists.md",
+   "status": "References verified",
+   "citations_verified": 9,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "10.3 Sorted Maps",
+     "printed": "427",
+     "pdf": [
+      449,
+      458
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "10.4 Skip Lists",
+     "printed": "437",
+     "pdf": [
+      459,
+      467
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "10.5 Sets, Multisets, and Multimaps",
+     "printed": "446",
+     "pdf": [
+      468,
+      473
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "10.6 Exercises",
+     "printed": "452",
+     "pdf": [
+      474,
+      480
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "15.5 Set Data Structures",
+     "printed": "456",
+     "pdf": [
+      468,
+      471
+     ]
+    }
+   ]
+  },
+  "L22": {
+   "title": "Binary search trees",
+   "unit": "6 · Search trees",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L22-binary-search-trees.md",
+   "status": "References verified",
+   "citations_verified": 9,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "11.1 Binary Search Trees",
+     "printed": "460",
+     "pdf": [
+      482,
+      496
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.4 Binary Search Trees",
+     "printed": "81",
+     "pdf": [
+      97,
+      102
+     ]
+    }
+   ]
+  },
+  "L23": {
+   "title": "AVL trees and the rotation that keeps the promise",
+   "unit": "6 · Search trees",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L23-avl-trees.md",
+   "status": "References verified",
+   "citations_verified": 11,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "11.2 Balanced Search Trees",
+     "printed": "475",
+     "pdf": [
+      497,
+      502
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "11.3 AVL Trees",
+     "printed": "481",
+     "pdf": [
+      503,
+      511
+     ]
+    }
+   ]
+  },
+  "L24": {
+   "title": "Splay trees and amortised cost",
+   "unit": "6 · Search trees",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L24-splay-trees.md",
+   "status": "References verified",
+   "citations_verified": 11,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "11.4 Splay Trees",
+     "printed": "490",
+     "pdf": [
+      512,
+      523
+     ]
+    }
+   ]
+  },
+  "L25": {
+   "title": "(2,4) trees and red-black trees",
+   "unit": "6 · Search trees",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L25-24-and-red-black-trees.md",
+   "status": "References verified",
+   "citations_verified": 16,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "11.5 (2,4) Trees",
+     "printed": "502",
+     "pdf": [
+      524,
+      533
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "11.6 Red-Black Trees",
+     "printed": "512",
+     "pdf": [
+      534,
+      549
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "11.7 Exercises",
+     "printed": "528",
+     "pdf": [
+      550,
+      557
+     ]
+    }
+   ]
+  },
+  "L26": {
+   "title": "Tries, suffix trees and text structures",
+   "unit": "7 · Text, graphs, memory",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L26-tries-and-suffix-arrays.md",
+   "status": "References verified",
+   "citations_verified": 16,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "13.5 Tries",
+     "printed": "604",
+     "pdf": [
+      626,
+      634
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.9 War Story: String 'em Up",
+     "printed": "98",
+     "pdf": [
+      114,
+      118
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "15.3 Suffix Trees and Arrays",
+     "printed": "448",
+     "pdf": [
+      460,
+      463
+     ]
+    }
+   ]
+  },
+  "L27": {
+   "title": "Graphs as data: adjacency lists versus matrices",
+   "unit": "7 · Text, graphs, memory",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L27-graph-representations.md",
+   "status": "References verified",
+   "citations_verified": 12,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "14.1 Graphs",
+     "printed": "620",
+     "pdf": [
+      642,
+      648
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "14.2 Data Structures for Graphs",
+     "printed": "627",
+     "pdf": [
+      649,
+      659
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "3.8 Specialized Data Structures",
+     "printed": "98",
+     "pdf": [
+      114,
+      114
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "15.4 Graph Data Structures",
+     "printed": "452",
+     "pdf": [
+      464,
+      467
+     ]
+    }
+   ]
+  },
+  "L28": {
+   "title": "Reference counts, cycles and fragmentation",
+   "unit": "7 · Text, graphs, memory",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L28-memory-management.md",
+   "status": "References verified",
+   "citations_verified": 13,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "15.1 Memory Management",
+     "printed": "698",
+     "pdf": [
+      720,
+      726
+     ]
+    }
+   ]
+  },
+  "L29": {
+   "title": "Memory hierarchies, caching and B-trees",
+   "unit": "7 · Text, graphs, memory",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L29-hierarchies-btrees-kdtrees.md",
+   "status": "References verified",
+   "citations_verified": 15,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "15.2 Memory Hierarchies and Caching",
+     "printed": "705",
+     "pdf": [
+      727,
+      732
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "15.3 External Searching and B-Trees",
+     "printed": "711",
+     "pdf": [
+      733,
+      736
+     ]
+    },
+    {
+     "book": "GTG",
+     "title": "15.4 External-Memory Sorting",
+     "printed": "715",
+     "pdf": [
+      737,
+      738
+     ]
+    },
+    {
+     "book": "TADM",
+     "title": "15.6 Kd-Trees",
+     "printed": "460",
+     "pdf": [
+      472,
+      475
+     ]
+    }
+   ]
+  },
+  "L30": {
+   "title": "Choosing the container: the decision map",
+   "unit": "8 · Decide and measure",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L30-decision-map.md",
+   "status": "References verified",
+   "citations_verified": 14,
+   "sections": [
+    {
+     "book": "TADM",
+     "title": "3.10 Exercises",
+     "printed": "103",
+     "pdf": [
+      119,
+      124
+     ]
+    }
+   ]
+  },
+  "L31": {
+   "title": "The benchmark project: five containers, one workload",
+   "unit": "8 · Decide and measure",
+   "written": true,
+   "file": "docs/level-05-data-structures/lessons/L31-benchmark-project.md",
+   "status": "References verified",
+   "citations_verified": 10,
+   "sections": [
+    {
+     "book": "GTG",
+     "title": "15.5 Exercises",
+     "printed": "717",
+     "pdf": [
+      739,
+      742
+     ]
+    }
+   ]
+  }
+ }
+}
