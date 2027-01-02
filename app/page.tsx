@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookMarked, BookOpen, Flag, Layers, Sparkles, Terminal } from "lucide-react";
 import TrailMap, { type TrailRegion } from "@/components/world/TrailMap";
-import { LEVELS, LIVE_LEVELS, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
+import { LEVELS, NEXT_LEVEL, PHASES, levelHref } from "@/lib/world";
 import { GIT_LESSON_COUNT } from "@/lib/git-curriculum";
 import { COURSE_COUNTS } from "@/lib/linux-course";
 import { COURSE_COUNTS as DATA_COUNTS } from "@/lib/data-course";
@@ -11,7 +11,7 @@ import { ALL_LESSONS } from "@/lib/curriculum";
 export const metadata = {
   title: "ASCENT — the full-stack AI engineer trail",
   description:
-    "Forty-four levels from Python to a deployed AI product. Every level starts with what the thing is and why it exists, then the ground it stands on, then the deep dive.",
+    "Fifty-nine levels from Python to a deployed AI product. Every level starts with what the thing is and why it exists, then the ground it stands on, then the deep dive.",
 };
 
 const LINUX_LESSON_COUNT = COURSE_COUNTS.written;
@@ -42,10 +42,20 @@ function regions(): TrailRegion[] {
   }));
 }
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default function TrailPage() {
   const liveLevels = LEVELS.filter((l) => l.status === "live");
   const liveCount = liveLevels.length;
   const builtLessons = liveLevels.reduce((sum, l) => sum + (l.lessons ?? 0), 0);
+  // Derived from the level list, never typed: opening a level must not mean editing
+  // this sentence again, which is exactly what kept happening while levels shipped.
+  const openSpan =
+    liveCount === 0
+      ? "—"
+      : liveCount === 1
+        ? pad(liveLevels[0].num)
+        : `${pad(liveLevels[0].num)}–${pad(liveLevels[liveLevels.length - 1].num)}`;
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-7 sm:px-6 sm:py-9">
@@ -70,10 +80,11 @@ export default function TrailPage() {
               THE FULL-STACK AI ENGINEER TRAIL
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-black leading-[1.05] sm:text-[42px]">
-              Fifty-nine levels. Six regions. One journey.{" "}
+              {LEVELS.length} levels. {PHASES.length} regions. One journey.{" "}
               <span className="text-good">
-                Levels 01–05 are open — {LIVE_LEVELS.map((l) => l.title).join(", ")} — and level
-                06 is next.
+                Levels {openSpan} are open — {builtLessons} lessons across {liveCount}{" "}
+                {liveCount === 1 ? "course" : "courses"}
+                {NEXT_LEVEL ? ` — and level ${pad(NEXT_LEVEL.num)} is next.` : "."}
               </span>
             </h1>
             <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted">
